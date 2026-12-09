@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>镜头库 · cull</title>
+<link rel="stylesheet" href="../runtime/board.css">
+<link rel="stylesheet" href="../runtime/caps.css">
+<style>
+  .h1t .ch{display:inline-block;opacity:0;}
+
+  /* ---------- 左：原始顺序，编号留痕 ---------- */
+  #gtop{position:absolute;left:150px;top:206px;font-size:21px;font-weight:450;
+    color:var(--muted);opacity:0;}
+  /* 留痕与条目片同宽同位：片子走了，槽还在，编号还在原处 */
+  .ghost{position:absolute;left:150px;width:340px;height:46px;border-radius:9px;
+    display:flex;align-items:center;padding-left:16px;gap:12px;
+    border:1px dashed var(--edge-70);
+    font-size:19px;font-weight:500;color:var(--muted-2);opacity:0;font-variant-numeric:tabular-nums;}
+
+  /* ---------- 条目片 ---------- */
+  .chip{position:absolute;left:150px;height:46px;border-radius:9px;
+    display:flex;align-items:center;gap:12px;padding:0 16px;white-space:nowrap;
+    font-size:22px;font-weight:600;color:var(--ink);
+    background:var(--panel);border:1.5px solid var(--acc-42);
+    box-shadow:0 10px 20px -16px var(--shade-75);opacity:0;overflow:hidden;}
+  .chip i{font-style:normal;font-weight:500;font-size:19px;width:24px;flex:none;
+    color:var(--acc);font-variant-numeric:tabular-nums;}
+  .chip .ht{position:absolute;inset:0;opacity:0;pointer-events:none;border-radius:9px;
+    background:repeating-linear-gradient(135deg, var(--sheen-46) 0 6px, var(--sheen-0) 6px 14px);}
+
+  /* ---------- 两个面板：高度按条目数算 ---------- */
+  .pn{position:absolute;opacity:0;border-radius:14px;}
+  #pK{left:580px;border:1.5px solid var(--sec-50);
+    background:linear-gradient(180deg, var(--panel-80), var(--panel-92));}
+  #pD{left:1180px;border:1.5px solid rgba(196,182,224,.85);
+    background:linear-gradient(180deg, var(--panel-92), var(--panel-92));}
+  .pn .hd{position:absolute;left:22px;top:20px;font-size:22px;font-weight:600;letter-spacing:.01em;}
+  #pK .hd{color:var(--sec);}
+  #pD .hd{color:var(--muted);}
+  .pn .sub{position:absolute;left:22px;top:50px;font-size:17px;font-weight:400;color:var(--muted);}
+
+  /* ---------- 右：留几个 ---------- */
+  #stat{position:absolute;left:1180px;width:560px;opacity:0;}
+  #stat .ln{position:absolute;left:-28px;top:6px;width:2px;height:172px;
+    transform-origin:top center;
+    background:linear-gradient(180deg, var(--acc-50), var(--acc-6));}
+  #stat .big{font-size:96px;font-weight:700;line-height:1;letter-spacing:-.04em;
+    color:var(--sec);font-variant-numeric:tabular-nums;}
+  #stat .big .of{font-size:42px;font-weight:500;color:var(--faint);margin-left:8px;letter-spacing:0;}
+  #stat .lab{margin-top:12px;font-size:22px;font-weight:400;color:var(--muted);}
+  #stat .eq{margin-top:14px;font-size:20px;font-weight:450;color:var(--ink-3);
+    font-variant-numeric:tabular-nums;opacity:0;}
+</style>
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script src="../runtime/caps.js"></script>
+</head>
+<body>
+<div id="stage" class="lf" data-composition-id="cull" data-width="1920" data-height="1080" data-duration="15">
+
+  <div id="fx">
+    <div class="aur" id="aur1"></div><div class="aur" id="aur2"></div><div class="aur" id="aur3"></div>
+    <div class="grid"></div><div id="key"></div><div id="floor"></div>
+    <div class="scan"></div><div class="dust" id="dust"></div>
+  </div>
+
+  <div id="cam">
+    <div class="eyebrow l" id="eyl"></div>
+    <div class="eyebrow r" id="eyr"></div>
+    <div class="rule"></div>
+
+    <h1 class="h1t" id="h1"></h1>
+
+    <div id="gtop"></div>
+    <div id="pK" class="pn"><div class="hd" id="kHd"></div><div class="sub" id="kSub"></div></div>
+    <div id="pD" class="pn"><div class="hd" id="dHd"></div><div class="sub" id="dSub"></div></div>
+
+    <div id="stat">
+      <div class="ln"></div>
+      <div class="big"><span id="nk">0</span><span class="of" id="nof"></span></div>
+      <div class="lab" id="statLab"></div>
+      <div class="eq" id="statEq"></div>
+    </div>
+
+    <div id="foot">
+      <div class="div"></div>
+      <div class="kick">因此</div>
+      <div id="claimwrap">
+        <div id="claim"></div>
+        <div id="sweep"></div>
+      </div>
+    </div>
+
+    <div id="caps"></div>
+    <div id="page"></div>
+  </div>
+
+  <div id="corner"><i></i><i></i><i></i><i></i></div>
+  <div id="post"><div class="vignette"></div><div class="grainA"></div><div class="grainB"></div></div>
+</div>
+
+<script>
+/* ===================================================================
+   镜头类型：cull —— 一组条目逐个判定，留的归位、删的移出并留痕
+   N 条、留 K 条、删 M 条都由内容决定；格子间距、面板高度、计数全部算出来。
+   =================================================================== */
+const SHOT = Object.assign({
+  name: '取舍 · 8 个动作只留 5 个',
+  eyebrow: ['取舍 · 什么进画面', '删减筛选 · 逐条判定'],
+  title: ['8 个动作里，只有 ', '5 个', ' 能进画面'],
+  page: '03 / 06',
+  items: [
+    ['轻摇杯身', 1], ['掀开盖子', 0], ['放盖碗', 1], ['取令牌', 1],
+    ['令牌一顿', 1], ['掷在地上', 1], ['仰拍起身', 0], ['走出画面', 0]
+  ],
+  labels: {
+    gtop: '脚本里的原始顺序',
+    keepTitle: '进画面',
+    keepSub: '这条片子里留得下的',
+    dropTitle: '合并或删除',
+    dropSub: '同一秒里放不下的部分',
+    statLab: '动作留在画面里',
+    statEq: '{n} 个动作 ＝ {k} 进画面 ＋ {m} 挪位'
+  },
+  claim: '删掉的不是不重要，是没有画面位置',
+  caps: []
+}, window.SHOT || {});
+
+const ITEMS = SHOT.items || [];
+const N = ITEMS.length;
+const KEEP = [], DROP = [];
+ITEMS.forEach((it, i) => (Number(it[1]) ? KEEP : DROP).push(i));
+const K = KEEP.length, M = DROP.length;
+
+/* ---------------- 版面：全部从 N / K / M 推出来 ---------------- */
+const CX = 150, CW = 340, CH = 46;          // 左列
+const Y0 = 246, YEND = 722;                 // 左列可用区
+const PITCH = Math.min(64, (YEND - Y0 - CH) / Math.max(1, N - 1));
+
+const PW = 560, PIN = 20, PCHW = PW - PIN * 2;
+const PKX = 580, PDX = 1180, PTOP = 246;
+const HDR = 96, CPITCH = 52, CPAD = 18;     // 面板内第一个片子的位置 / 行距 / 底部留白
+
+const hOf = n => HDR + n * CH + Math.max(0, n - 1) * (CPITCH - CH) + CPAD;
+const HK = hOf(K), HD = hOf(M);
+const STAT_Y = PTOP + HD + 32;
+
+const yOf  = i => Y0 + i * PITCH;
+const slotK = k => PTOP + HDR + k * CPITCH;
+const slotD = d => PTOP + HDR + d * CPITCH;
+
+const $ = id => document.getElementById(id);
+
+/* ================= 回填 ================= */
+(function applyShot(){
+  const L = SHOT.labels || {};
+  document.title = SHOT.name;
+  $('stage').setAttribute('data-duration', String(SHOT.dur || 15));
+  $('eyl').textContent = SHOT.eyebrow[0];
+  $('eyr').textContent = SHOT.eyebrow[1];
+  $('h1').innerHTML = SHOT.title[0] + '<em>' + SHOT.title[1] + '</em>' + SHOT.title[2];
+  $('gtop').textContent = L.gtop || '';
+
+  const pk = $('pK'), pd = $('pD');
+  pk.style.top = PTOP + 'px';
+  pk.style.height = HK + 'px';
+  pk.style.width = PW + 'px';
+  pd.style.top = PTOP + 'px';
+  pd.style.height = HD + 'px';
+  pd.style.width = PW + 'px';
+
+  $('kHd').textContent = (L.keepTitle || '留下') + ' ' + K + ' 个';
+  $('kSub').textContent = L.keepSub || '';
+  $('dHd').textContent = (L.dropTitle || '删掉') + ' ' + M + ' 个';
+  $('dSub').textContent = L.dropSub || '';
+
+  const st = $('stat');
+  st.style.top = STAT_Y + 'px';
+  $('nof').textContent = '／ ' + N;
+  $('statLab').textContent = L.statLab || '';
+  $('statEq').textContent = (L.statEq || '')
+    .replace(/\{n\}/g, N).replace(/\{k\}/g, K).replace(/\{m\}/g, M);
+
+  $('claim').textContent = SHOT.claim;
+  $('page').textContent = SHOT.page;
+})();
+
+/* ================= 条目片 ================= */
+const cam = $('cam');
+/* 先放所有条目片，再补编号留痕：留痕必须压不住它自己那一片 */
+const chips = ITEMS.map((it, i) => {
+  const el = document.createElement('div');
+  el.className = 'chip';
+  el.style.top = yOf(i).toFixed(1) + 'px';
+  el.style.width = CW + 'px';
+  el.innerHTML = '<i>' + (i + 1) + '</i><span></span><div class="ht"></div>';
+  el.querySelector('span').textContent = it[0];
+  cam.appendChild(el);
+  return { el, gh: null, i, keep: !!Number(it[1]),
+           k: KEEP.indexOf(i), d: DROP.indexOf(i) };
+});
+chips.forEach(c => {
+  const gh = document.createElement('div');
+  gh.className = 'ghost';
+  gh.style.top = yOf(c.i).toFixed(1) + 'px';
+  gh.textContent = c.i + 1;
+  c.gh = gh;
+});
+chips.forEach(c => cam.insertBefore(c.gh, c.el));
+
+/* 名字长的压小，不许溢出被裁 */
+function refitChips(){
+  chips.forEach(c => {
+    window.BD.fit(c.el.querySelector('span'),
+      { max: 22, min: 12, h: 30, w: CW - 16 * 2 - 24 - 12 });
+  });
+}
+refitChips();
+document.fonts.ready.then(refitChips);
+
+const chars = window.BD.splitChars($('h1'));
+/* 标题只占一行：左列从 246 起，两行会压到编号上 */
+function refitTitle(){
+  window.BD.fit($('h1'), { max: 56, min: 34, h: 66, w: 1650, lineHeight: 1.2 });
+}
+refitTitle();
+document.fonts.ready.then(refitTitle);
+window.BD.dust($('dust'), 30);
+
+/* ================= 时间轴：固定时刻，节奏按条数分摊 ================= */
+const T_K0 = 3.10, T_K_END = 5.20;     // 留下的依次归位
+const T_D0 = 5.90, T_D_END = 7.50;     // 删掉的依次移出
+const KSTEP = K > 1 ? (T_K_END - T_K0) / (K - 1) : 0;
+const DSTEP = M > 1 ? (T_D_END - T_D0) / (M - 1) : 0;
+
+const caps = CAPS.mount($('caps'), SHOT.caps || []);
+caps.render(0);
+
+const tl = gsap.timeline({ paused: true });
+
+tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
+  .to('#aur2', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .2)
+  .to('#aur3', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .4)
+  .to('#aur1', { x: 96, y: 44, scale: 1.05, duration: 15, ease: 'none' }, 0)
+  .to('#aur2', { x: -64, y: 52, scale: 1.08, duration: 15, ease: 'none' }, 0)
+  .to('#aur3', { x: 44, y: -48, scale: 1.06, duration: 15, ease: 'none' }, 0)
+  .to('.grid', { opacity: 1, duration: 1.1, ease: 'power2.out' }, .1)
+  .to('.grid', { x: -26, y: -12, duration: 15, ease: 'none' }, 0)
+  .to('.scan', { opacity: 1, duration: 1.2, ease: 'power2.out' }, .2)
+  .to('#corner', { opacity: 1, duration: .9, ease: 'power2.out' }, .25)
+  .to('#key', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .1)
+  .to('#floor', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .3)
+  .to('#cam', { scale: 1.014, x: -5, y: -3, duration: 15, ease: 'power1.out' }, 0)
+
+  .fromTo('.eyebrow.l', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'power2.out' }, .05)
+  .fromTo('.eyebrow.r', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'power2.out' }, .18)
+  .to('.rule', { width: 132, duration: .6, ease: 'power2.out' }, .30)
+  .to(chars, { opacity: 1, duration: .5, stagger: .018, ease: 'power2.out' }, .40)
+
+/* 骨架先摆好：条目列 + 两个空面板。之后只做"空槽变实" */
+  .to('#gtop', { opacity: 1, duration: .5 }, .95)
+  .to(chips.map(c => c.el), { opacity: 1, duration: .45, stagger: .06, ease: 'power2.out' }, 1.20)
+  .fromTo('#pK', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6, immediateRender: false, ease: 'power3.out' }, 2.26)
+  .fromTo('#pD', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6, immediateRender: false, ease: 'power3.out' }, 2.40);
+
+/* 留下的：移到青绿面板，变实心紫 */
+chips.filter(c => c.keep).forEach((c, k) => {
+  const t = T_K0 + k * KSTEP;
+  tl.to(c.el, { left: PKX + PIN, top: slotK(k), width: PCHW,
+                duration: .55, ease: 'power2.inOut' }, t)
+    .to(c.el, { backgroundColor: 'var(--acc)', borderColor: 'var(--acc)', color: 'var(--on-acc)',
+                duration: .4, ease: 'power1.out' }, t + .30)
+    .to(c.el.querySelector('i'), { color: 'var(--panel-82)', duration: .4 }, t + .30)
+    .to(c.el, { boxShadow: '0 12px 24px -16px var(--shade-90)', duration: .4 }, t + .30)
+    /* 原位留痕：片子走了，编号才露出来 */
+    .to(c.gh, { opacity: 1, duration: .4, ease: 'power2.out' }, t + .06);
+});
+
+/* 删掉的：移到灰紫面板，降饱和 + 斜纹 */
+chips.filter(c => !c.keep).forEach((c, d) => {
+  const t = T_D0 + d * DSTEP;
+  tl.to(c.el, { left: PDX + PIN, top: slotD(d), width: PCHW,
+                duration: .52, ease: 'power2.inOut' }, t)
+    .to(c.el, { backgroundColor: 'var(--panel-2)', borderColor: 'var(--hair)', color: 'var(--ink-3)',
+                duration: .4, ease: 'power1.out' }, t + .26)
+    .to(c.el.querySelector('i'), { color: 'var(--muted-2)', duration: .4 }, t + .26)
+    .to(c.el.querySelector('.ht'), { opacity: 1, duration: .45 }, t + .28)
+    .to(c.el, { boxShadow: '0 0 0 var(--shade-0)', duration: .4 }, t + .26)
+    .to(c.gh, { opacity: 1, duration: .4, ease: 'power2.out' }, t + .06);
+});
+
+/* 计数 */
+tl.fromTo('#stat', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .7,
+      immediateRender: false, ease: 'power3.out' }, 7.90)
+  .fromTo('#stat .ln', { scaleY: 0 }, { scaleY: 1, duration: .6,
+      immediateRender: false, ease: 'power2.out' }, 7.94)
+  .to('#stat .eq', { opacity: 1, duration: .5, ease: 'power2.out' }, 8.42)
+
+/* 收尾 */
+  .to('#foot .div', { width: 1680, duration: .8, ease: 'power2.inOut' }, 8.95)
+  .to('#foot .kick', { opacity: 1, duration: .45 }, 9.25)
+  .to('#claim', { clipPath: 'inset(0 0% 0 0)', duration: 1.0, ease: 'power3.inOut' }, 9.48)
+  .fromTo('#sweep', { opacity: 0, x: -150 }, { opacity: .9, duration: .1, immediateRender: false }, 9.90)
+  .to('#sweep', { x: 1120, duration: .95, ease: 'power2.inOut' }, 9.90)
+  .to('#sweep', { opacity: 0, duration: .3 }, 10.74)
+  .to('#page', { opacity: 1, duration: .6 }, 10.40)
+  .to({}, { duration: .4 }, Math.max(0.4, (SHOT.dur || 15) - 0.6));
+
+/* 计数由时间算：seek 到任意时刻都是同一帧 */
+const nk = $('nk');
+const easeOut2 = p => 1 - (1 - p) * (1 - p);
+function refresh(){
+  const p = Math.max(0, Math.min(1, (tl.time() - 8.02) / .75));
+  const v = String(Math.round(K * easeOut2(p)));
+  if (nk.textContent !== v) nk.textContent = v;
+}
+
+window.__timelines = window.__timelines || {};
+window.__timelines['cull'] = tl;
+tl.eventCallback('onUpdate', () => { refresh(); caps.render(tl.time()); });
+tl.time(0, false);
+refresh();
+caps.render(0);
+</script>
+</body>
+</html>

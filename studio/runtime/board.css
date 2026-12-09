@@ -1,0 +1,96 @@
+/* ============================================================
+   紫白纸感 · 全片共享版式层
+   只放“每镜都一样”的东西：纸、氛围、顶栏、标题、收尾、角标、后期
+   场景元素写在各镜自己的 <style> 里
+   ============================================================ */
+@font-face {
+  font-family: 'HX';
+  src: url('./fonts/NotoSansSC-VF.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: block;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{
+  width:1920px;height:1080px;overflow:hidden;background:var(--paper);
+  font-family:'HX',sans-serif;color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- 纸 ---------- */
+#stage{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;
+  background:
+    radial-gradient(50% 44% at 20% 2%, var(--panel) 0%, var(--sheen-0) 68%),
+    radial-gradient(70% 64% at 88% 96%, var(--paper-2) 0%, var(--panel-0) 60%),
+    linear-gradient(104deg, var(--sheen-0) 26%, var(--sheen-50) 45%, var(--sheen-0) 64%),
+    linear-gradient(162deg, var(--panel) 0%, var(--panel) 46%, var(--paper-2) 100%);}
+
+/* ---------- 氛围：亮色下靠明度差，不靠发光 ---------- */
+#fx{position:absolute;inset:0;}
+.aur{position:absolute;border-radius:50%;opacity:0;}
+#aur1{left:-360px;top:-420px;width:1560px;height:1240px;
+  background:radial-gradient(circle at 50% 50%, var(--glow-42), var(--glow-18) 44%, transparent 80%);}
+#aur2{right:-460px;top:-200px;width:1320px;height:1320px;
+  background:radial-gradient(circle at 50% 50%, var(--sheen-60), transparent 78%);}
+#aur3{left:460px;bottom:-680px;width:1400px;height:1100px;
+  background:radial-gradient(circle at 50% 50%, var(--glow-34), var(--glow-14) 46%, transparent 78%);}
+.grid{position:absolute;inset:-40px;opacity:0;
+  background-image:linear-gradient(to right, var(--grid-18) 1px, transparent 1px),
+                   linear-gradient(to bottom, var(--grid-18) 1px, transparent 1px);
+  background-size:24px 24px;background-position:160px 136px;
+  mask-image:radial-gradient(92% 88% at 58% 48%, #000 0%, rgba(0,0,0,.5) 46%, transparent 80%);}
+.scan{position:absolute;inset:-6px;pointer-events:none;opacity:0;
+  background:repeating-linear-gradient(180deg, var(--post-4) 0 1px, transparent 1px 3px);}
+.dust{position:absolute;inset:0;pointer-events:none;}
+#key{position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(62% 56% at 20% 4%, var(--sheen-70), transparent 74%);}
+#floor{position:absolute;left:0;right:0;bottom:0;height:320px;pointer-events:none;opacity:0;
+  background:radial-gradient(72% 100% at 46% 100%, var(--sheen-55), var(--sheen-0) 84%);}
+#cam{position:absolute;inset:0;transform-origin:50% 50%;}
+
+/* ---------- 顶栏 ---------- */
+.eyebrow{position:absolute;top:54px;font-size:24px;font-weight:450;color:var(--muted);letter-spacing:.02em;}
+.eyebrow.l{left:120px;}
+.eyebrow.r{right:120px;text-align:right;}
+.rule{position:absolute;left:120px;top:96px;width:0;height:1px;
+  background:linear-gradient(90deg, var(--acc-78), var(--glow-90));}
+
+/* ---------- 标题 ---------- */
+.h1t{position:absolute;left:120px;top:104px;width:1680px;font-size:56px;font-weight:700;
+  letter-spacing:-.015em;line-height:1.22;color:var(--ink);}
+.h1t em{font-style:normal;color:var(--acc);}
+
+/* ---------- 收尾三段 ---------- */
+#foot{position:absolute;left:120px;top:812px;width:1680px;}
+#foot .div{height:1px;width:0;
+  background:linear-gradient(90deg, var(--acc-45), var(--acc-12) 46%, var(--acc-3) 82%, transparent);}
+#foot .kick{margin-top:20px;font-size:23px;color:var(--muted);font-weight:400;opacity:0;}
+#claimwrap{position:relative;margin-top:10px;height:76px;}
+#claimwrap > *{position:absolute;left:0;top:0;white-space:nowrap;}
+#claim{font-size:60px;font-weight:700;letter-spacing:-.022em;line-height:1.16;
+  clip-path:inset(0 100% 0 0);}
+#sweep{position:absolute;left:0;top:-16px;width:150px;height:104px;opacity:0;mix-blend-mode:multiply;
+  background:linear-gradient(100deg, transparent, var(--sweep-16) 50%, transparent);}
+
+/* ---------- 角标 / 页码 ---------- */
+#page{position:absolute;right:120px;bottom:74px;font-size:22px;color:var(--muted);font-weight:400;opacity:0;}
+#corner{position:absolute;inset:56px;pointer-events:none;opacity:0;}
+#corner i{position:absolute;width:26px;height:26px;border:1px solid var(--edge-75);}
+#corner i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;}
+#corner i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;}
+#corner i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;}
+#corner i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;}
+
+/* ---------- 后期 ---------- */
+#post{position:absolute;inset:0;pointer-events:none;}
+.vignette{position:absolute;inset:0;
+  background:radial-gradient(136% 116% at 50% 42%, transparent 56%, var(--post-8) 100%);}
+.grainA{position:absolute;inset:-20px;opacity:.013;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");}
+.grainB{position:absolute;inset:-20px;opacity:.011;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.42' numOctaves='2'/></filter><rect width='220' height='220' filter='url(%23m)'/></svg>");}
+
+/* ---------- 通用件 ---------- */
+.panel{background:linear-gradient(180deg, var(--panel-95), var(--panel-84));
+  border:1px solid var(--hair-95);border-radius:12px;
+  box-shadow:0 20px 44px -30px var(--shade-40), inset 0 1px 0 var(--sheen);}

@@ -1,34 +1,105 @@
 ---
 name: story-motion-studio
-description: 协同七个必需视频技能制作故事科普、流程解释与独立结构动画，以统一分镜驱动HyperFrames中文工作台，交付文稿、HTML和MP4；分析或局部修改只完成指定范围
+description: 输入内容即出片的动效视频引擎。内容 → 自动选型 → 装配 → 版面质检 → 成片；六类镜头 × 两套视觉风格，坐标与时长全部由内容推导，同样输入永远出同样的片子。
 ---
-# 故事动效工坊 v7
 
-用户入口见 [README](README.md)，新后端与迁移见[HyperFrames 接入](references/hyperframes.md)，协同与验收见[统一分镜](references/shared-production.md)
+# 故事动效工坊 · 引擎版
 
-## 当前范围
+**新片一律走 `studio/`。** 这条路径不需要挑模板、不需要调版式，只写内容。
 
-完整片实际采用七个来源，不能只列名字。它们是指导资料、代码和工具，不是七个视频模型。每项贡献对应当前镜头与真实成果；不能复制旧片报告、为了调用数量硬塞动作或让七项各产一段再拼接
+旧 HyperFrames 流程（v7）已停用，见文末「旧流程」一节。
 
-本用户当前优先精细二维图解、文字、图表和独立对象，不新造人物与环境场景、不追求三维材质，默认中文屏幕讲解、无旁白、免费工具、16:9横屏、画面文字不加句号。用户本次明确要求优先，其余约定见[用户偏好](references/user-preferences.md)
+## 一、跑起来
 
-## 新片用 HyperFrames
+```bash
+cd studio
+python engine/build.py --list                   # 有哪些镜头类型
+python engine/compose.py content/x.json --dry    # 只看选型结果，不出片
+python engine/compose.py content/x.json          # 出片 → out/compose_x.mp4
+STUDIO_THEME=dark-2d python engine/compose.py content/x.json   # 换风格
+```
 
-1. 检查 scripts/integrations.py doctor 与 scripts/hyperframes.py doctor --json，区分必需故障和未采用的可选组件。先读四个官方核心技能 hyperframes、hyperframes-cli、hyperframes-registry、media-use；按需读引用。运行时放技能目录外，固定版本，不隐式升级或调用收费服务
-2. 用 hyperframes.py --project PARENT init NEW_NAME 创建新工程，自动绑定七个来源、生成统一计划入口与视觉锁；不覆盖旧目录。explanation.json 是唯一内容源，storyboard.md 由 hf_pipeline.py board 生成。读[讲解质量](references/explainer-quality.md)，写清每镜“讲什么、哪个对象怎样变化、因此明白什么”、事实依据、阅读停留和下一镜承接
-3. 用 integrations.py read 读取七项真实资料，按[协同分工](references/shared-production.md)影响同一工程。wtt管信息与时序，lemo管问题推进与回扣，huashu管对象变化，shotcraft管镜头节奏与独立审片，dashi管视觉和阅读，mg锚定实际动效代码，xilo管实际检查与导出证据。先完成共同计划再记录贡献，不能启动多个竞争时间线
-4. 默认使用 assets/templates/engineering-2d-v1 的暗色精细二维模板；init 自动复制真实CSS、字体和动作源码并建立锁。读[风格选择](references/approved-styles.md)与[动作模块](references/mechanism-modules.md)，新工程读[自动选动作与跨镜对象](references/action-routing.md)，按资料含义建立contentFacts，选择24项中的family，用MotionActions.add接入唯一暂停时间线；登记objects、每镜objectStates和真实HTML标记，声明跨镜transfers，运行motion.py compile从分镜生成调用块，再运行motion.py trace，不能仅凭对象名称相同认定连续。用户选择Gemini蓝紫柔光或Search On蓝绿网格时，读[已认可亮色](references/bright-tech.md)，复用包内背景与语义色，不默认采用后续六版重设计；用户要求柔和渐入渐出或柔和渐显叙事时，读[渐显模块](references/soft-reveal.md)，使用包内SoftReveal接入唯一时间线；用户选择爱情样片或暗色宋体叙事时，读[暗色宋体叙事](references/editorial-serif.md)，将包内视觉层应用到同一HyperFrames工程，按画幅重排并先审核心动作样片，不冒称init自动装配；黑金＋三维结构＋粒子仅为可选风格，浅色冻结参考保留。参考认可不等于新片或新增动作认可，风格变更先做连续样片确认
-5. 先交付文稿、统一分镜与连续10秒样片，包含实际对象变化、阅读停留和一次承接。用户确认前止于样片；明确委托直接整片则按委托范围执行。preview 自动应用包内中文界面补丁，不进入预览iframe、不改用户正文、源码或文件名；冷门第三方诊断保留原文
-6. 沿同一视觉系统扩展，按拆分归并、队列并发、局部更新、双路对照等知识关系选择动作，不用重复入场代替机制，不要求每片用齐模块。HF每个组合一个暂停GSAP时间线，所有状态由时间确定；查询组件库后按需复用，没有合适项再自己实现。素材本地化并登记来源和许可，指定BGM使用真实来源，不自动继承参考音乐
-7. 用 hf_pipeline.py audit 做原生检查、实际运动采样、正反取样一致性和审片图；record 记录七项真实贡献，coverage核对当前版本。candidate 实际渲染并检查尺寸、帧率、帧数、时长、音轨和完整解码。原生警告逐项处理，不用总分掩盖问题
-8. 按 content、continuity、readability、export 四项分别独立审查，实际全速观看；有音轨则实际听音。缺少理解测试标 unverified，不把分析音量当试听。检查、候选、素材与分镜绑定当前哈希，修复阻断项后 hf_pipeline.py release 发布final.mp4；integrations.py check/release 会按后端路由。字段和哈希不能证明审美、事实或理解，审查要有具体镜头证据
+单镜调试：
 
-冲突优先：事实与讲清楚 → 阅读和连续性 → 已认可视觉系统 → 动效表现 → 单项技能一般偏好。不能为了满足七项把画面弄乱
+```bash
+python engine/build.py scenes/budget__opex.json --qa      # 装配 + 质检
+python engine/build.py scenes/budget__opex.json --render  # 再渲成 mp4
+```
 
-## 既有工程与维护
+依赖：Python 3.10+、Node 18+、ffmpeg、一个 Chrome / Edge。
+四样都自动找：`runtime/bin/` → 常见安装位置 → `MG_FFMPEG` / `MG_CHROME` 环境变量 → PATH。
+`puppeteer-core` 需要装一次：`cd studio/runtime && npm install`。
 
-旧 Canvas 项目继续 studio.py 路线，原角色契约、素材锁与发布检查不降级，不自动迁移。新片不再维护 film.json 等竞争内容源；旧片的 film.json 继续有效
+## 二、内容长什么样
 
-只做分析、文稿或局部修改时完成指定范围，不自动重做整片、发布或上传。修改前检查当前文件和用户已有改动
+`content/*.json` 里一条 beat 就是一段要讲的事，**只写内容，不写坐标、不写像素**：
 
-样例入库才读[样例管理](references/examples.md)。历史失败、执行日志与重运行时留在项目或外部备份，不塞回技能安装目录；轻量汉化补丁和已认可参考保留在assets。未请求时不更新GitHub
+```json
+{
+  "title": "把 24 分钟的演讲压到 18 分钟",
+  "theme": "paper-violet",
+  "beats": [
+    { "say": "先看一个数字。", "single": "上一版 24 分钟，观众在第 9 分钟开始看手机", "dur": 8 },
+    { "relation": "magnitude", "cap": 18,
+      "items": [["开场", 3.2], ["背景", 4.0], ["案例一", 5.1], ["案例二", 3.4], ["演示", 4.6], ["答疑", 3.7]],
+      "say": "六段加起来 24 分钟，超了 6 分钟。", "dur": 26 },
+    { "single": "删掉的不是内容，是没有画面的那 6 分钟", "dur": 8 }
+  ]
+}
+```
+
+`relation` 可选，写这条内容的关系（词表见 `studio/references/routing.md`）。
+写了就按关系选型；写了引擎做不到的关系，**它直接拒绝并说明缺哪块模板**，不硬套。
+
+## 三、六类镜头
+
+| 类型 | 机制 | 认什么内容 |
+|---|---|---|
+| `budget` | 条目逐条长出、累计超上限，再全部收窄精确压回上限线 | 总量 vs 配额、超时、超支、容量溢出 |
+| `pipe` | 一束线穿四道工序，每道断几根落到台上，最后 1 根接成品 | 流程损耗、漏斗、信息衰减 |
+| `card` | 一段原文 → 拆一次 → 若干候选，最后只留一个 | 抽象词落地、方案选择、模板填充 |
+| `cull` | N 条逐个判定，留下的归入一栏、删掉的打斜纹留痕 | 名单筛选、取舍、合规剔除 |
+| `compare` | 两个值并置成同构的牌，差值当场算出来并标尺 | 两个规格、两个方案、误差量级 |
+| `statement` | 一句话占满一屏，靠排版不靠插图 | 章节开场、落点、单独结论 |
+
+`source`（原文满屏）与 `stack`（清单堆叠）在登记表里是 `planned`，没有模板，选型不会选中。
+
+## 四、两套风格
+
+风格是一层令牌（`studio/themes/*.json`），镜头模板只认 `--acc / --ink / --edge / --panel`
+这些名字，不认具体色值。所以同一套版式换主题不会崩：
+
+| id | 观感 | 适合 |
+|---|---|---|
+| `paper-violet` | 白纸、紫为主、青绿第二强调，纸纹与斜光极轻 | 通用、讲解、汇报 |
+| `dark-2d` | 近黑纸、亮字、紫青光晕 + 细网格 | 流程与系统解释、技术内容 |
+
+一镜可单独指定主题（beat 里写 `"theme": "dark-2d"`），但一条片里别超过一种，除非是刻意的章节切换。
+
+## 五、四条硬规矩
+
+1. **时长归页面所有**：模板在 `applyShot` 里设 `data-duration`，编排器渲完实测，不传 `--to`。
+2. **所有位置从内容推导**：模板里出现"恰好等于当前内容"的常量，就是换内容必崩的信号。
+3. **质检不过不出片**：`qa.mjs` 采样量的是**文字着墨范围**不是元素盒子，出画、被裁、文字压叠 >38%、撞字幕带都拦渲染。
+4. **宁可小，不可裁**：标题、条目名、标签一律过 `BD.fit` 自适应字号。
+
+细则见 `studio/SKILL.md`，加模板清单见 `studio/references/extending.md`，质检规则见 `studio/references/quality.md`。
+
+## 六、用户偏好（先于其余约定）
+
+- 默认中文屏幕讲解、无旁白、16:9 横屏、1080p、30fps；画面文字不加句号
+- 优先精细二维图解、文字、图表与独立对象；不新造人物或环境场景，不追求三维材质
+- 本地免费工具；涉及收费服务先说明
+- 只做分析、文稿或局部修改时完成指定范围，不自动重做整片、不自动发布或上传
+- 未请求时不更新 GitHub
+
+## 七、旧流程（已停用，仅作历史参考）
+
+此前版本基于 HyperFrames 运行时 + 七个来源技能协同 + `assets/templates/engineering-2d-v1`
+暗色模板，流程见 `references/hyperframes.md` 与 `references/shared-production.md`。
+
+停用原因就一条：**它没有确定性版面**。视觉由现场排版生成，同一个主题两次出片版式不同，
+也没有出片前的量化校验，所以"效果不稳定"不是配色问题，是缺少版面机制。
+
+旧目录（`assets/`、`examples/`、`scripts/`、`install_hyperframes.py`、`docs/chinese-workbench.md`）
+保留可查、可回滚，但**新片不再经过它们**。两套渲染后端不并存，避免出现两套"什么算对的片子"。

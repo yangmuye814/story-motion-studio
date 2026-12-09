@@ -1,0 +1,9 @@
+{
+  "name": "story-motion-studio-runtime",
+  "version": "2.0.0",
+  "private": true,
+  "description": "渲染运行时依赖：CDP 驱 Chrome 逐帧截图，ffmpeg 编码。仅此一项。",
+  "dependencies": {
+    "puppeteer-core": "^25.19.0"
+  }
+}

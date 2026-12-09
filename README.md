@@ -3,6 +3,12 @@
 把主题或Markdown资料做成连续动态图解，交付 **MP4＋可修改HTML工程＋文稿分镜与来源**
 默认中文屏幕讲解、无配音、16:9横屏、1080p、30fps，使用HyperFrames本地预览与导出
 
+> **v2 渲染引擎已上线（`studio/`）**
+> 新的做法是：写内容 → 自动选型 → 装配 → 版面质检 → 成片，六类镜头 × 两套风格，
+> 坐标与时长全部由内容推导，同一份输入逐帧一致。入口见 [SKILL.md](SKILL.md) 与 [studio/SKILL.md](studio/SKILL.md)。
+> 下方 HyperFrames 路线（v7）保留可查、可回滚，**新片不再经过它**。
+
+
 [查看风格展示](https://yangmuye814.github.io/story-motion-studio/examples/) · [浏览24项解释动作](https://yangmuye814.github.io/story-motion-studio/examples/motion-library/) · [中文工作台操作手册](docs/chinese-workbench.md)
 
 ## 有哪些模板，能稳定输出什么

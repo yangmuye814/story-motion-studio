@@ -1,0 +1,42 @@
+{
+  "id": "paper-violet",
+  "label": "紫白纸感",
+  "desc": "默认风格。白纸底、紫为主、青绿只做第二强调，靠明度差和极轻的纸纹堆质感，不靠发光。",
+  "c": {
+    "paper": "#fdfcff",
+    "paper2": "#f8f3fe",
+    "ink": "#2e2740",
+    "ink2": "#4b4162",
+    "ink3": "#6f6786",
+    "muted": "#8d84a0",
+    "muted2": "#a49ab8",
+    "faint": "#c2b8d4",
+    "acc": "#7b57cc",
+    "accL": "#9b7ce0",
+    "accD": "#7150c4",
+    "sec": "#2f8f9e",
+    "edge": "#b4a4d6",
+    "panel": "#ffffff",
+    "panel2": "#f7f2fd",
+    "sheen": "#ffffff",
+    "shade": "#685498",
+    "onAcc": "#fcfaff",
+    "glow": "#e2d8fa",
+    "grid": "#baaadc",
+    "post": "#7e6aaa",
+    "sweep": "#8c6ec8",
+    "hair": "#eee9fa"
+  },
+  "fx": {
+    "paperA": "#ffffff",
+    "paperB": "#fcf9ff",
+    "tint1": "#d3c0f2",
+    "tint2": "#cbe4e6",
+    "tint3": "#f4e8fb",
+    "intensity": 1.0,
+    "dot": 0.045,
+    "fiber": 0.09,
+    "sweepMul": 1.0,
+    "grain": 0.013
+  }
+}

@@ -8,3 +8,9 @@ __pycache__/
 examples/references/
 .asset-history/
 .releases/
+
+# studio/ 生成物与本地依赖
+studio/build/
+studio/out/
+studio/runtime/node_modules/
+studio/engine/__pycache__/

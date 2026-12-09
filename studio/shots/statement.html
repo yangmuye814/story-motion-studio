@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>镜头库 · statement</title>
+<link rel="stylesheet" href="../runtime/fx.css">
+<style>
+  @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');
+    font-weight:100 900;font-display:block;}
+  
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--sheen);
+    font-family:'HX',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;}
+
+  #stage{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:var(--sheen);}
+  #bg{position:absolute;inset:0;width:1920px;height:1080px;display:block;}
+
+  .L{position:absolute;left:120px;}
+
+  #rule{position:absolute;left:120px;top:322px;width:1680px;height:1px;
+    transform-origin:left center;transform:scaleX(0);
+    background:linear-gradient(90deg, var(--acc-75) 0%, var(--acc-35) 42%, var(--edge-18) 74%, var(--edge-0) 100%);}
+
+  #kicker{top:264px;font-size:21px;font-weight:500;letter-spacing:.3em;color:var(--muted);opacity:0;}
+
+  #titleWrap{top:358px;width:1700px;}
+  #title{font-size:112px;font-weight:700;letter-spacing:-.032em;line-height:1.06;color:var(--ink);}
+  #title .ch{display:inline-block;opacity:0;}
+  /* 逐字拆分后每字是独立 span，渐变裁剪会整段消失，这里只能用实色 */
+  #title em{font-style:normal;color:var(--acc);}
+
+  #sub{top:518px;font-size:28px;font-weight:400;color:var(--muted);letter-spacing:.01em;opacity:0;}
+  #sub b{font-weight:600;color:var(--ink-2);}
+
+  /* 三个数据点：不用卡片，只用数字 + 一条分隔竖线 */
+  #stats{position:absolute;left:120px;top:664px;display:flex;gap:0;}
+  .st{position:relative;padding-right:92px;margin-right:92px;opacity:0;}
+  .st:last-child{margin-right:0;padding-right:0;}
+  .st::after{content:'';position:absolute;right:0;top:6px;width:1px;height:76px;
+    background:linear-gradient(180deg, var(--edge-50), var(--edge-0));}
+  .st:last-child::after{display:none;}
+  .st b{display:block;font-size:54px;font-weight:700;line-height:1;letter-spacing:-.03em;
+    font-variant-numeric:tabular-nums;}
+  .st:nth-child(1) b{color:var(--acc);}
+  .st:nth-child(2) b{color:var(--ink-2);}
+  .st:nth-child(3) b{color:var(--sec);}
+  .st span{display:block;margin-top:14px;font-size:20px;font-weight:400;color:var(--muted);}
+
+  #foot{position:absolute;left:120px;right:120px;bottom:66px;display:flex;justify-content:space-between;
+    font-size:19px;color:var(--muted-2);font-weight:400;letter-spacing:.02em;opacity:0;}
+  #foot .r{color:var(--faint);}
+</style>
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/fx.js"></script>
+<script src="../runtime/fxbg.js"></script>
+</head>
+<body>
+<div id="stage" data-composition-id="s0" data-width="1920" data-height="1080" data-duration="7.6">
+  <canvas id="bg" width="960" height="540"></canvas>
+
+  <div id="rule"></div>
+  <div class="L" id="kicker"></div>
+
+  <div class="L" id="titleWrap"><h1 id="title"></h1></div>
+  <div class="L" id="sub"></div>
+
+  <div id="stats"></div>
+
+  <div id="foot"><span id="fl"></span><span class="r" id="fr"></span></div>
+</div>
+
+<script>
+/* ===================================================================
+   镜头类型：statement —— 一句话占满一屏，靠排版而不是插图
+   可变：kicker / title / sub / facts / foot / dur
+   =================================================================== */
+const SHOT = Object.assign({
+  name: '片头 · 一条提示词的旅程',
+  kicker: 'MECHANISM · 01',
+  title: ['一条', '提示词', '的旅程'],
+  sub: '从 <b>1141</b> 个字符，到一个 <b>5 秒</b>就能拍完的动作序列',
+  facts: [
+    ['1141', '字 · 一句提示词的长度'],
+    ['6', '镜 · 每镜 10 到 12 秒'],
+    ['70', '秒 · 成片']
+  ],
+  foot: ['紫白纸感 · 机制说明', '1920 × 1080 · 30 fps'],
+  dur: 7.6
+}, window.SHOT || {});
+
+const DUR = SHOT.dur;
+(function applyShot(){
+  const $ = id => document.getElementById(id);
+  document.title = SHOT.name;
+  $('stage').setAttribute('data-duration', DUR);
+
+  $('kicker').textContent = SHOT.kicker;
+  $('title').innerHTML = SHOT.title[0] + '<em>' + SHOT.title[1] + '</em>' + SHOT.title[2];
+  $('sub').innerHTML = SHOT.sub;
+  $('fl').textContent = SHOT.foot[0];
+  $('fr').textContent = SHOT.foot[1];
+
+  const host = $('stats');
+  SHOT.facts.forEach(([n, lab]) => {
+    const d = document.createElement('div');
+    d.className = 'st';
+    d.innerHTML = '<b>' + n + '</b><span>' + lab + '</span>';
+    host.appendChild(d);
+  });
+})();
+
+const title = document.getElementById('title');
+(function split(root){
+  [...root.childNodes].forEach(n => {
+    if (n.nodeType === 3){
+      const frag = document.createDocumentFragment();
+      for (const ch of n.textContent){
+        const s = document.createElement('span'); s.className = 'ch';
+        /* 逐字拆成 inline-block 后，普通空格宽度会塌掉，必须换成不换行空格 */
+        s.textContent = ch === ' ' ? '\u00A0' : ch;
+        frag.appendChild(s);
+      }
+      root.replaceChild(frag, n);
+    } else if (n.nodeType === 1){ split(n); }
+  });
+})(title);
+
+const tl = gsap.timeline({ paused: true });
+
+/* 版面先立，内容后到：一条线把画幅撑开，字再落上去 */
+tl.fromTo('#rule', { scaleX: 0 }, { scaleX: 1, duration: 1.0, immediateRender: false, ease: 'power3.inOut' }, 0.10)
+  .fromTo('#kicker', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .7, immediateRender: false, ease: 'power2.out' }, 0.52)
+  .fromTo('#title .ch', { opacity: 0, y: 30, filter: 'blur(7px)' },
+    { opacity: 1, y: 0, filter: 'blur(0px)', duration: .85, stagger: .038,
+      immediateRender: false, ease: 'power3.out' }, 0.84)
+  .fromTo('#sub', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .8, immediateRender: false, ease: 'power2.out' }, 2.16)
+  .fromTo('.st', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .7, stagger: .14,
+      immediateRender: false, ease: 'power2.out' }, 2.62)
+  .fromTo('#foot', { opacity: 0 }, { opacity: .95, duration: .8, immediateRender: false }, 3.20)
+  /* 末尾按 dur 补足停留，短卡和长卡共用一条入场节奏 */
+  .to({}, { duration: Math.max(0.2, DUR - 4.0) });
+
+/* 融合层：纸 + 两道斜光错开扫过 */
+FX.mount(document.getElementById('stage'));
+/* 画面质感参数来自主题：换主题只换 themes/*.json，不动这一镜 */
+const FX_ = Object.assign({
+  paperA: '#ffffff', paperB: '#fcf9ff',
+  tint1: '#d3c0f2', tint2: '#cbe4e6', tint3: '#f4e8fb',
+  intensity: 1.0, dot: .045, fiber: .09, sweepMul: 1
+}, (window.THEME && window.THEME.fx) || {});
+
+FX.paper(tl, 0, { dot: FX_.dot, fiber: FX_.fiber });
+FX.sweep(tl, 1.42, { dur: 1.15, opacity: 1 * FX_.sweepMul, from: -780, to: 2160 });
+FX.sweep(tl, 1.67, { narrow: true, dur: .92, opacity: .85 * FX_.sweepMul, from: -620, to: 2080 });
+FX.sweep(tl, 3.42, { dur: 1.25, opacity: .7 * FX_.sweepMul, from: -760, to: 2140 });
+
+/* WebGL 弥散纸光 */
+const bg = FXBG.attach(document.getElementById('bg'), {
+  paperA: FX_.paperA, paperB: FX_.paperB,
+  tint1: FX_.tint1, tint2: FX_.tint2, tint3: FX_.tint3,
+  intensity: FX_.intensity
+});
+tl.eventCallback('onUpdate', () => bg.render(tl.time()));
+
+window.__timelines = window.__timelines || {};
+window.__timelines['s0'] = tl;
+tl.time(0, false);
+bg.render(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "note": "一个镜头类型 = 一种视觉机制 + 一组槽位。换场景只换 scenes/*.json，不动 shots/*.html。status: ready=换数据即可出片 / draft=机制已定且有源文件，尚未参数化 / planned=只有版式方向。",
+  "shots": [
+    {
+      "type": "budget",
+      "title": "预算挤压",
+      "file": "shots/budget.html",
+      "dur": 26,
+      "status": "ready",
+      "mechanism": "N 个带数值的条目逐条长出，累计超过上限；随后全部同时收窄、互相挤紧，右端精确停在上限线上。压缩比例本身就是结论。",
+      "slots": {
+        "items": "[[名称, 数值]] 4–10 条，6–8 最佳",
+        "cap": "上限数值",
+        "unit": "单位（秒 / 万元 / kg）",
+        "title": "[前缀, 高亮段, 后缀]",
+        "eyebrow": "[左眉, 右眉]",
+        "page": "页码",
+        "labels": "文案槽，支持 {n}{total}{cap}{gap}{ratio}{unit} 插值",
+        "caps": "字幕 [{t0,t1,text}]"
+      },
+      "best_for": [
+        "总量 vs 配额",
+        "预算超支",
+        "时长超限",
+        "额度 / 容量溢出"
+      ],
+      "bad_for": [
+        "条目没有可比数值",
+        "少于 4 条（压不出量感）"
+      ],
+      "examples": [
+        "scenes/budget__film.json",
+        "scenes/budget__opex.json"
+      ],
+      "caps_slots": [
+        0.9,
+        4.9,
+        8.4,
+        11.0,
+        13.0,
+        15.8,
+        19.2
+      ],
+      "labels_default": {
+        "act": "个条目",
+        "accum": "累计",
+        "req": "总计",
+        "capLabel": "上限",
+        "gap": "缺口",
+        "unitBox": "1 单位",
+        "over": "在框外",
+        "keepNote": "每段都缩了",
+        "sub": [
+          "{n} 个条目一个没少",
+          "只是每个都短了"
+        ],
+        "note": "每一份 {cap} 的额度，都在做同一道除法",
+        "claim": "限制来自总量，不是意愿"
+      },
+      "relations": [
+        "magnitude",
+        "waiting"
+      ]
+    },
+    {
+      "type": "pipe",
+      "title": "递减管道",
+      "file": "shots/pipe.html",
+      "src": "../hf/index_L13.html",
+      "dur": 28,
+      "status": "ready",
+      "mechanism": "一束 N 根线穿过 M 道工序，每道断掉几根落到下方台上；只剩 1 根接上成品框。",
+      "slots": {
+        "stages": "[[工序名, 丢下的东西]] 固定 4 道",
+        "counts": "[入口, 每道剩余] 5 个数，严格递减且末端为 1",
+        "ein": "入口计量文字",
+        "outLabel": "成品标签",
+        "shelf": "落物台标题",
+        "tally": "报账文案（支持 b）",
+        "claim": "结论",
+        "caps": "字幕 [{t0,t1,text}]"
+      },
+      "best_for": [
+        "流程损耗",
+        "筛选漏斗",
+        "信息衰减",
+        "成本逐层剥离"
+      ],
+      "bad_for": [
+        "没有\"逐层减少\"的量",
+        "结果不止一个"
+      ],
+      "caps_slots": [
+        0.9,
+        3.4,
+        7.2,
+        11.0,
+        14.8,
+        18.4,
+        22.8
+      ],
+      "examples": [
+        "scenes/pipe__talk.json"
+      ],
+      "relations": [
+        "provenance",
+        "stage-transition",
+        "handoff"
+      ]
+    },
+    {
+      "type": "card",
+      "title": "占位替换",
+      "file": "shots/card.html",
+      "src": "../hf/index_L14.html",
+      "dur": 24,
+      "status": "ready",
+      "mechanism": "左侧一张长文本卡，右侧数个虚线空槽；空槽被实心候选卡逐个替换，最后只有一个被选中并留下。",
+      "slots": {
+        "eyebrow": "[左眉, 右眉]",
+        "title": "[前缀, 高亮段, 后缀]",
+        "page": "页码",
+        "source": "{label, lines(1–4 行，[[词]] 标关键词), count}",
+        "mid": "{label, note} 断口标注",
+        "rlab": "右侧小标",
+        "candidates": "[{name, dur}] 2–4 个",
+        "win": "被选中的序号（1 起）",
+        "sum": "合计行，支持 {total}{cap}{unit} 与 b/u/s 标签",
+        "cap": "预算值",
+        "unit": "单位",
+        "kick": "抬头",
+        "claim": "结论",
+        "caps": "字幕 [{t0,t1,text}]"
+      },
+      "best_for": [
+        "抽象词 → 具体项",
+        "方案候选对比",
+        "模板填充",
+        "一个输入多种解法"
+      ],
+      "bad_for": [
+        "候选之间没有可比性"
+      ],
+      "examples": [
+        "scenes/card__metric.json"
+      ],
+      "relations": [
+        "decomposition"
+      ]
+    },
+    {
+      "type": "statement",
+      "title": "断言卡",
+      "src": "../hf/index_s0_fx.html",
+      "dur": 7.6,
+      "status": "ready",
+      "mechanism": "纯排版：横线展开 → 小标 → 标题逐字 → 副标 → 若干数据点。无插图。",
+      "slots": {
+        "kicker": "小标",
+        "title": "[前缀, 高亮段, 后缀]",
+        "sub": "副标（支持 b 标签）",
+        "facts": "[[数值, 说明]] 0–3 个",
+        "foot": "[左, 右]",
+        "dur": "时长秒，末尾自动补停留"
+      },
+      "best_for": [
+        "章节开场",
+        "章末落点",
+        "单独一句结论",
+        "转场喘息"
+      ],
+      "bad_for": [
+        "需要展示过程或对比"
+      ],
+      "file": "shots/statement.html",
+      "examples": [
+        "scenes/statement__open.json",
+        "scenes/statement__chapter2.json"
+      ],
+      "relations": [
+        "assertion",
+        "claim"
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "双值对比",
+      "src": "../hf/index_s4_violet.html",
+      "file": "shots/compare.html",
+      "dur": 14,
+      "status": "ready",
+      "mechanism": "两个值摆成两张同构的牌，中间一条竖线把它们拉到一起；差值不用人算，由两个读数当场算出数字并滚出来，再用一条长度等于该差值的条把\"小到看不见\"画出来。",
+      "slots": {
+        "a": "左值 {label, val, sub, num}",
+        "b": "右值 {label, val, sub, num}",
+        "d": "差值，可省略（从 a.num / b.num 算）",
+        "verdict": "竖排判定（默认 不一致 / 相同）",
+        "deltaNote": "差值注释，支持 {d}{pct}",
+        "fixed": "可选：已对齐那一行 {label, val, num, tag}",
+        "title": "[前缀, 高亮段, 后缀]",
+        "eyebrow": "[左眉, 右眉]",
+        "page": "页码",
+        "claim": "结论",
+        "caps": "字幕 [{t0,t1,text}]"
+      },
+      "best_for": [
+        "两种规格 / 参数",
+        "误差量级",
+        "近似 vs 相等",
+        "改前 vs 改后"
+      ],
+      "bad_for": [
+        "两个值不可直接比较",
+        "三个以上值（用 card）",
+        "差值占比小于 0.3%（条太短，读不出）"
+      ],
+      "caps_slots": [
+        0.9,
+        3.4,
+        5.9,
+        8.2,
+        10.4
+      ],
+      "examples": [
+        "scenes/compare__ratio.json",
+        "scenes/compare__spend.json"
+      ],
+      "relations": [
+        "alternatives",
+        "difference",
+        "same-position"
+      ]
+    },
+    {
+      "type": "cull",
+      "title": "删减筛选",
+      "src": "../hf/index_s3_violet.html",
+      "file": "shots/cull.html",
+      "dur": 15,
+      "status": "ready",
+      "mechanism": "N 个条目按原始编号排好，逐个判定：留下的移进面板变实心紫，删掉的移进另一栏打上斜纹，原位只留一个编号；最后落一个 K／N。取与舍都发生在同一条横排上。",
+      "slots": {
+        "items": "[[名称, 1 留 / 0 删]] 5–9 条，留 1–6、删 1–3",
+        "labels": "文案槽 {gtop, keepTitle, keepSub, dropTitle, dropSub, statLab, statEq}",
+        "title": "[前缀, 高亮段, 后缀]",
+        "eyebrow": "[左眉, 右眉]",
+        "page": "页码",
+        "claim": "结论",
+        "caps": "字幕 [{t0,t1,text}]"
+      },
+      "best_for": [
+        "名单筛选",
+        "取舍决策",
+        "合规剔除",
+        "一稿多动作里挑几条"
+      ],
+      "bad_for": [
+        "全都要保留",
+        "条目超过 9 条（左列会挤到读不出）"
+      ],
+      "caps_slots": [
+        0.9,
+        2.6,
+        4.2,
+        6.2,
+        8.4,
+        10.6
+      ],
+      "examples": [
+        "scenes/cull__actions.json",
+        "scenes/cull__shots.json"
+      ],
+      "relations": [
+        "selection",
+        "filter",
+        "consolidation",
+        "classification"
+      ]
+    },
+    {
+      "type": "source",
+      "title": "原文满屏",
+      "dur": 24,
+      "status": "planned",
+      "mechanism": "把一整段原文铺满画面，只做一处极轻的标记；用\"文字极多 / 画面极空\"制造落差。",
+      "slots": {
+        "text": "原文",
+        "count": "字符数",
+        "mark": "被标记的句/词"
+      },
+      "best_for": [
+        "展示输入的真实体量",
+        "引用原文",
+        "反差铺垫"
+      ],
+      "bad_for": [
+        "屏幕小、观看距离远"
+      ],
+      "relations": []
+    },
+    {
+      "type": "stack",
+      "title": "清单堆叠",
+      "src": "../hf/index_s6_violet.html",
+      "dur": 22,
+      "status": "planned",
+      "mechanism": "条目逐条压上来，堆到某个高度后停住，用高度本身表达\"量\"。",
+      "slots": {
+        "items": "[名称]",
+        "claim": "结论"
+      },
+      "best_for": [
+        "清单体量",
+        "待办堆积",
+        "动作条数"
+      ],
+      "bad_for": [
+        "条目需要并列比较"
+      ],
+      "relations": []
+    }
+  ],
+  "themes": [
+    {
+      "id": "paper-violet",
+      "label": "紫白纸感",
+      "status": "ready",
+      "note": "默认。白纸、紫为主、青绿为第二强调"
+    },
+    {
+      "id": "dark-2d",
+      "label": "暗色精细二维",
+      "status": "ready",
+      "note": "近黑纸、亮字、紫青光，适合流程与系统解释"
+    }
+  ],
+  "relations": {
+    "magnitude": [
+      "magnitude",
+      "waiting"
+    ],
+    "waiting": [
+      "magnitude",
+      "waiting"
+    ],
+    "provenance": [
+      "provenance",
+      "stage-transition",
+      "handoff"
+    ],
+    "stage-transition": [
+      "provenance",
+      "stage-transition",
+      "handoff"
+    ],
+    "handoff": [
+      "provenance",
+      "stage-transition",
+      "handoff"
+    ],
+    "decomposition": [
+      "decomposition"
+    ],
+    "selection": [
+      "selection",
+      "filter",
+      "consolidation",
+      "classification"
+    ],
+    "filter": [
+      "selection",
+      "filter",
+      "consolidation",
+      "classification"
+    ],
+    "consolidation": [
+      "selection",
+      "filter",
+      "consolidation",
+      "classification"
+    ],
+    "classification": [
+      "selection",
+      "filter",
+      "consolidation",
+      "classification"
+    ],
+    "alternatives": [
+      "alternatives",
+      "difference",
+      "same-position"
+    ],
+    "difference": [
+      "alternatives",
+      "difference",
+      "same-position"
+    ],
+    "same-position": [
+      "alternatives",
+      "difference",
+      "same-position"
+    ],
+    "assertion": [
+      "assertion",
+      "claim"
+    ],
+    "claim": [
+      "assertion",
+      "claim"
+    ]
+  }
+}
