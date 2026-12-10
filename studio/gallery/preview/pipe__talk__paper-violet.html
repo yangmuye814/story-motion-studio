@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>镜头库 · pipe</title>
+<link rel="stylesheet" href="../../runtime/board.css">
+<link rel="stylesheet" href="../../runtime/caps.css">
+<style>
+  .h1t .ch{display:inline-block;opacity:0;}
+
+  /* ---------- 管道：4 个 Liquid Glass 工序 ---------- */
+  .box{position:absolute;top:230px;width:180px;height:200px;border-radius:16px;
+    background:linear-gradient(160deg, var(--panel-90), var(--panel-72));
+    border:1.5px solid var(--edge-65);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:600;color:var(--muted);letter-spacing:.04em;
+    clip-path:inset(0 100% 0 0);
+    box-shadow:0 22px 44px -26px var(--shade-50), inset 0 1px 0 var(--sheen-42);}
+  .box .fill{position:absolute;inset:0;border-radius:15px;opacity:0;
+    background:linear-gradient(160deg, var(--acc-l) 0%, var(--acc) 55%, var(--acc-d) 100%);
+    box-shadow:inset 0 1px 0 var(--sheen-55), 0 14px 36px -12px var(--acc-55);}
+  .box span{position:relative;}
+  .box .ping{position:absolute;inset:0;border-radius:16px;border:2px solid var(--acc-80);
+    box-shadow:0 0 24px var(--acc-55);opacity:0;pointer-events:none;}
+
+  /* ---------- 光纤线束 ---------- */
+  .rib{position:absolute;top:310px;height:40px;transform-origin:left center;transform:scaleX(0);}
+  .rib .ln{position:absolute;left:0;right:0;height:1.8px;border-radius:2px;
+    background:var(--acc);box-shadow:0 0 8px var(--acc-55);}
+  .rib .ln.solo{height:3px;border-radius:2px;opacity:1 !important;
+    background:linear-gradient(90deg, var(--acc), var(--sec));
+    box-shadow:0 0 14px var(--sec-65);}
+
+  .fall{position:absolute;top:310px;width:26px;height:40px;}
+  .fall .ln{position:absolute;left:0;width:26px;height:1.6px;border-radius:1px;
+    background:var(--acc-72);}
+
+  .chute{position:absolute;top:430px;width:2px;height:210px;opacity:0;
+    background:repeating-linear-gradient(180deg, var(--edge-62) 0 4px, transparent 4px 11px);}
+
+  /* ---------- 丢弃物 ---------- */
+  #shelf{position:absolute;left:120px;top:640px;width:1680px;height:1px;opacity:0;
+    background:repeating-linear-gradient(90deg, var(--edge-72) 0 6px, transparent 6px 13px);}
+  #shlab{position:absolute;left:120px;top:652px;font-size:21px;font-weight:400;
+    color:var(--muted-2);opacity:0;letter-spacing:.02em;}
+
+  .drop{position:absolute;width:0;height:60px;opacity:0;}
+  .chipbox{position:absolute;left:0;top:0;transform:translateX(-50%);}
+  .chip{position:relative;height:60px;display:flex;align-items:center;
+    padding:0 24px 0 26px;white-space:nowrap;border-radius:11px;
+    border:1.5px dashed var(--err-55);
+    background:linear-gradient(155deg, var(--panel-92), var(--panel-78));
+    font-size:24px;font-weight:450;color:var(--ink-3);
+    box-shadow:0 16px 32px -20px var(--shade-58), inset 0 1px 0 var(--sheen-30);}
+  .chip i{position:absolute;left:-1.5px;top:12px;width:3px;height:36px;border-radius:2px;
+    background:var(--err);box-shadow:0 0 10px var(--err-55);transform:scaleY(0);transform-origin:50% 0;}
+
+  .land{position:absolute;top:639px;height:2px;width:0;opacity:0;
+    transform:translateX(-50%);
+    background:linear-gradient(90deg, transparent, var(--acc-50), transparent);}
+
+  /* ---------- 成片 ---------- */
+  #oph{position:absolute;left:1520px;top:251px;width:280px;height:158px;opacity:0;
+    border:1.5px dashed var(--edge-75);border-radius:6px;
+    background:var(--sheen-55);
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;font-weight:400;color:var(--muted-2);letter-spacing:.06em;}
+
+  #out{position:absolute;left:1520px;top:251px;width:280px;height:158px;opacity:0;}
+  #outbg{position:absolute;inset:-24px;border-radius:18px;opacity:0;
+    background:radial-gradient(circle at 50% 50%, var(--sec-13), transparent 68%);}
+  #outclip{position:absolute;inset:0;overflow:hidden;border-radius:5px;
+    clip-path:inset(0 100% 0 0);}
+  #outclip img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);}
+  #out .frame{position:absolute;inset:0;border:1.5px solid var(--sec);border-radius:5px;
+    box-shadow:0 0 0 var(--sec-0);}
+  #scanline{position:absolute;top:0;left:0;width:3px;height:100%;opacity:0;
+    background:linear-gradient(180deg, transparent, var(--sec) 40%, var(--sec) 60%, transparent);}
+  #olab{position:absolute;left:1520px;top:424px;font-size:20px;font-weight:400;
+    color:var(--sec);letter-spacing:.02em;opacity:0;}
+
+  /* ---------- 两端口径 ---------- */
+  #ein{position:absolute;left:120px;top:366px;font-size:21px;font-weight:500;
+    color:var(--ink-3);opacity:0;letter-spacing:.01em;}
+
+  #tally{position:absolute;right:120px;top:648px;font-size:21px;font-weight:400;
+    color:var(--muted);opacity:0;font-variant-numeric:tabular-nums;}
+  #tally b{font-weight:600;color:var(--acc);margin:0 3px;}
+
+  #uline{position:absolute;left:0;top:auto;bottom:-8px;height:2px;width:0;opacity:0;
+    background:linear-gradient(90deg, var(--acc-80), var(--acc-18));}
+</style>
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script src="../../runtime/caps.js"></script>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}:root{--acc-18:color-mix(in srgb, var(--acc) 18%, transparent);--acc-4:color-mix(in srgb, var(--acc) 4%, transparent);--acc-50:color-mix(in srgb, var(--acc) 50%, transparent);--acc-55:color-mix(in srgb, var(--acc) 55%, transparent);--acc-58:color-mix(in srgb, var(--acc) 58%, transparent);--acc-72:color-mix(in srgb, var(--acc) 72%, transparent);--acc-80:color-mix(in srgb, var(--acc) 80%, transparent);--edge-62:color-mix(in srgb, var(--edge) 62%, transparent);--edge-65:color-mix(in srgb, var(--edge) 65%, transparent);--edge-72:color-mix(in srgb, var(--edge) 72%, transparent);--edge-75:color-mix(in srgb, var(--edge) 75%, transparent);--err-55:color-mix(in srgb, var(--err) 55%, transparent);--panel-72:color-mix(in srgb, var(--panel) 72%, transparent);--panel-78:color-mix(in srgb, var(--panel) 78%, transparent);--panel-90:color-mix(in srgb, var(--panel) 90%, transparent);--panel-92:color-mix(in srgb, var(--panel) 92%, transparent);--sec-0:color-mix(in srgb, var(--sec) 0%, transparent);--sec-10:color-mix(in srgb, var(--sec) 10%, transparent);--sec-13:color-mix(in srgb, var(--sec) 13%, transparent);--sec-65:color-mix(in srgb, var(--sec) 65%, transparent);--shade-50:color-mix(in srgb, var(--shade) 50%, transparent);--shade-58:color-mix(in srgb, var(--shade) 58%, transparent);--sheen-30:color-mix(in srgb, var(--sheen) 30%, transparent);--sheen-42:color-mix(in srgb, var(--sheen) 42%, transparent);--sheen-55:color-mix(in srgb, var(--sheen) 55%, transparent);}</style>
+</head>
+<body>
+<div id="stage" class="lf" data-composition-id="L13" data-width="1920" data-height="1080" data-duration="28">
+
+  <div id="fx">
+    <div class="aur" id="aur1"></div>
+    <div class="aur" id="aur2"></div>
+    <div class="aur" id="aur3"></div>
+    <div class="grid"></div>
+    <div id="key"></div>
+    <div id="floor"></div>
+    <div class="scan"></div>
+    <div class="dust" id="dust"></div>
+  </div>
+
+  <div id="cam">
+    <div class="eyebrow l" id="eyl"></div>
+    <div class="eyebrow r" id="eyr"></div>
+    <div class="rule"></div>
+
+    <h1 class="h1t" id="h1"></h1>
+
+    <!-- 线束 -->
+    <div class="rib" id="r0" style="left:120px;width:120px"></div>
+    <div class="rib" id="r1" style="left:420px;width:130px"></div>
+    <div class="rib" id="r2" style="left:730px;width:130px"></div>
+    <div class="rib" id="r3" style="left:1040px;width:130px"></div>
+    <div class="rib" id="r4" style="left:1350px;width:170px"></div>
+
+    <!-- 四个工序 -->
+    <div class="box" id="b1" style="left:240px"><div class="fill"></div><span></span><div class="ping"></div></div>
+    <div class="box" id="b2" style="left:550px"><div class="fill"></div><span></span><div class="ping"></div></div>
+    <div class="box" id="b3" style="left:860px"><div class="fill"></div><span></span><div class="ping"></div></div>
+    <div class="box" id="b4" style="left:1170px"><div class="fill"></div><span></span><div class="ping"></div></div>
+
+    <!-- 四个断口 -->
+    <div class="chute" id="c1" style="left:485px"></div>
+    <div class="chute" id="c2" style="left:795px"></div>
+    <div class="chute" id="c3" style="left:1105px"></div>
+    <div class="chute" id="c4" style="left:1435px"></div>
+
+    <div class="fall" id="f1" style="left:472px"></div>
+    <div class="fall" id="f2" style="left:782px"></div>
+    <div class="fall" id="f3" style="left:1092px"></div>
+    <div class="fall" id="f4" style="left:1422px"></div>
+
+    <!-- 落点 -->
+    <div class="land" id="l1" style="left:485px"></div>
+    <div class="land" id="l2" style="left:795px"></div>
+    <div class="land" id="l3" style="left:1105px"></div>
+    <div class="land" id="l4" style="left:1435px"></div>
+
+    <!-- 丢下的四件 -->
+    <div class="drop" id="d1" style="left:485px;top:580px"><div class="chipbox"><div class="chip"><i></i><span></span></div></div></div>
+    <div class="drop" id="d2" style="left:795px;top:580px"><div class="chipbox"><div class="chip"><i></i><span></span></div></div></div>
+    <div class="drop" id="d3" style="left:1105px;top:580px"><div class="chipbox"><div class="chip"><i></i><span></span></div></div></div>
+    <div class="drop" id="d4" style="left:1435px;top:580px"><div class="chipbox"><div class="chip"><i></i><span></span></div></div></div>
+
+    <div id="shelf"></div>
+    <div id="shlab"></div>
+    <div id="tally"></div>
+    <div id="ein"></div>
+
+    <!-- 成片 -->
+    <div id="oph">成片</div>
+    <div id="out">
+      <div id="outbg"></div>
+      <div id="outclip"><img src="../../runtime/assets/clean_frame.png" alt=""></div>
+      <div id="scanline"></div>
+      <div class="frame"></div>
+    </div>
+    <div id="olab"></div>
+
+    <div id="foot">
+      <div class="div"></div>
+      <div class="kick">因此</div>
+      <div id="claimwrap">
+        <div id="claim"></div>
+        <div id="uline"></div>
+      </div>
+    </div>
+
+    <div id="caps"></div>
+    <div id="page"></div>
+  </div>
+
+  <div id="corner"><i></i><i></i><i></i><i></i></div>
+  <div id="post"><div class="vignette"></div><div class="grainA"></div><div class="grainB"></div></div>
+</div>
+
+<script>window.SHOT = {"name":"删到只剩骨架","eyebrow":["01 · 排期","排期 · 四道删减"],"title":["二十四分钟到十八分钟，靠","四道","删减"],"page":"02 / 03","stages":[["删重复","重复的排比"],["删铺垫","三段背景"],["并段落","过渡与承接"],["压语速","停顿与重音"]],"counts":[8,6,4,2,1],"ein":"8 段 · 24 分钟","outLabel":"1 段 · 18 分钟","shelf":"被删掉的","tally":"丢了<b>4</b>类，留下<b>1</b>段","claim":"删到只剩骨架，才装得下","caps":[{"t0":0.9,"t1":3.2,"text":"24 分钟的内容，要过四道删减"},{"t0":3.4,"t1":7.0,"text":"第一道：把重复的排比去掉"},{"t0":7.2,"t1":10.8,"text":"第二道：三段背景压成一句"},{"t0":11.0,"t1":14.6,"text":"第三道：过渡句并进正文"},{"t0":14.8,"t1":18.2,"text":"第四道：停顿和重音也收紧"},{"t0":18.4,"t1":22.6,"text":"四类东西被删掉，剩一条线"},{"t0":22.8,"t1":26.8,"text":"不删，<b>18</b> 分钟装不下"}]};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ===================================================================
+   镜头类型：pipe —— 一束线穿四道工序，每道断掉几根落到同一张台上
+   形状固定 4 道；换场景只换工序名、丢弃物、根数、两头口径。
+   =================================================================== */
+const SHOT = Object.assign({
+  name: '1.3 · 四段转换',
+  eyebrow: ['第一章 · 翻译', '机制示意 · 四道工序'],
+  title: ['四道工序，每道都', '丢下', '一些东西'],
+  page: '03 / 19',
+  stages: [
+    ['读取', '排版 · 空行'],
+    ['转换', '形容词 · 修辞'],
+    ['生成', '多出的 2.2 秒'],
+    ['后处理', '锐度 · 宽容度']
+  ],
+  counts: [8, 6, 4, 2, 1],
+  ein: '1141 字符',
+  outLabel: '1 段 · 5.0 秒',
+  shelf: '被丢下的',
+  tally: '丢了<b>4</b>类，留下<b>1</b>段',
+  claim: '丢下的，比留下的多',
+  caps: [
+    { t0: 0.9,  t1: 3.2,  text: '1141 个字符，要过四道工序' },
+    { t0: 3.4,  t1: 7.0,  text: '读取：先把排版和空行压掉' },
+    { t0: 7.2,  t1: 10.8, text: '转换：形容词换成可以拍的动作' },
+    { t0: 11.0, t1: 14.6, text: '生成：多出来的动作，被时长截掉' },
+    { t0: 14.8, t1: 18.2, text: '后处理：画面再让出一点锐度' },
+    { t0: 18.4, t1: 22.6, text: '四类东西被丢下，一段画面出来' },
+    { t0: 22.8, t1: 26.8, text: '不丢，就装不进那 <b>5</b> 秒' }
+  ]
+}, window.SHOT || {});
+
+(function applyShot(){
+  const $ = id => document.getElementById(id);
+  document.title = SHOT.name;
+  document.getElementById('stage')
+    .setAttribute('data-duration', String(SHOT.dur || 28));
+  $('eyl').textContent = SHOT.eyebrow[0];
+  $('eyr').textContent = SHOT.eyebrow[1];
+  $('h1').innerHTML = SHOT.title[0] + '<em>' + SHOT.title[1] + '</em>' + SHOT.title[2];
+  $('shlab').textContent = SHOT.shelf;
+  $('tally').innerHTML = SHOT.tally;
+  $('ein').textContent = SHOT.ein;
+  $('olab').textContent = SHOT.outLabel;
+  $('claim').textContent = SHOT.claim;
+  $('page').textContent = SHOT.page;
+  SHOT.stages.forEach((st, i) => {
+    document.querySelector('#b' + (i + 1) + ' span').textContent = st[0];
+    document.querySelector('#d' + (i + 1) + ' .chip span').textContent = st[1];
+  });
+})();
+
+BD.splitChars(document.getElementById('h1'));
+BD.dust(document.getElementById('dust'), 32);
+
+/* ---------- 线束：一束进，一根出 ---------- */
+const C = SHOT.counts;
+const SEG_N = { r0: C[0], r1: C[1], r2: C[2], r3: C[3], r4: C[4] };
+const BAND_H = 40, STEP = 5.0;
+
+function mkLines(host, n, from){
+  const total = (n - 1) * STEP, y0 = (BAND_H - total) / 2;
+  for (let i = from || 0; i < n; i++){
+    const d = document.createElement('div');
+    d.className = 'ln' + (n === 1 ? ' solo' : '');
+    d.style.top = (y0 + i * STEP).toFixed(1) + 'px';
+    if (n > 1) d.style.opacity = (0.26 + (i / (n - 1)) * 0.30).toFixed(3);
+    host.appendChild(d);
+  }
+}
+
+Object.keys(SEG_N).forEach(id => mkLines(document.getElementById(id), SEG_N[id]));
+
+/* 断口：只放这一步断掉的那几根，位置与前一段一致 */
+const FALL = [1, 2, 3, 4].map(k => ({
+  id: 'f' + k, prev: C[k - 1], d: C[k - 1] - C[k]
+}));
+FALL.forEach(f => mkLines(document.getElementById(f.id), f.prev, f.prev - f.d));
+
+const CAPLINES = SHOT.caps;
+const caps = CAPS.mount(document.getElementById('caps'), CAPLINES);
+
+const tl = gsap.timeline({ paused: true });
+
+/* 氛围 */
+MO.mountFx(document.getElementById('stage'));
+tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
+  .to('#aur2', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .1)
+  .to('#aur3', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .3)
+  .to('#aur1', { x: 90, y: 46, scale: 1.05, duration: 28, ease: 'none' }, 0)
+  .to('#aur3', { x: -64, y: -34, scale: 1.07, duration: 28, ease: 'none' }, 0)
+  .to('.grid', { opacity: 1, duration: 1.2, ease: 'power2.out' }, .1)
+  .to('#corner', { opacity: 1, duration: .9, ease: 'power2.out' }, .3)
+  .to('#key', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .1)
+  .to('#floor', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .3)
+
+/* 顶栏与标题 */
+  .fromTo('.eyebrow.l', { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: .7, ease: 'power2.out' }, .30)
+  .fromTo('.eyebrow.r', { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: .7, ease: 'power2.out' }, .44)
+  .to('.rule', { width: 132, duration: .6, ease: 'power2.out' }, .55);
+MO.titleIn(tl, document.querySelectorAll('#h1 .ch'), .72);
+
+/* 骨架先立起来：四个工序的轮廓、落物台、成片占位。页面从头就是完整的 */
+tl.fromTo('.box', { clipPath: 'inset(0 100% 0 0)' },
+          { clipPath: 'inset(0 0% 0 0)', duration: .5, stagger: .10, ease: 'power3.out' }, 2.30)
+  .fromTo('#r0', { scaleX: 0 }, { scaleX: 1, duration: .55, ease: 'power2.out' }, 2.35)
+  .fromTo('#ein', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .5, ease: 'power2.out' }, 2.60)
+  .fromTo('#shelf', { opacity: 0 }, { opacity: 1, duration: .7, ease: 'power2.out' }, 2.70)
+  .to('#foot .div', { width: 1680, duration: .9, ease: 'power2.inOut' }, 2.55)
+  .fromTo('#oph', { opacity: 0 }, { opacity: 1, duration: .6, ease: 'power2.out' }, 2.85)
+
+/* 工序 1 · 读取 */
+  .to('#b1 .fill', { opacity: 1, duration: .5, ease: 'power1.out' }, 3.30)
+  .to('#b1', { borderColor: 'var(--acc)', color: 'var(--panel)', duration: .45, ease: 'power1.out' }, 3.30)
+  .fromTo('#b1 .ping', { opacity: .8, scale: 1 }, { opacity: 0, scale: 1.16, duration: .85,
+            immediateRender: false, ease: 'power2.out' }, 3.32)
+
+/* 断口 1：排版与空行 */
+  .to('#f1 .ln', { y: 180, x: -7, opacity: 0, duration: .82, stagger: .07, ease: 'power1.in' }, 5.50)
+  .to('#c1', { opacity: .55, duration: .35 }, 5.50)
+  .fromTo('#d1', { y: -150, opacity: 0 }, { y: 0, opacity: 1, duration: MO.moveDur(.76), ease: MO.moveEase(), force3D: true }, 5.66)
+  .fromTo('#l1', { width: 0, opacity: .9 }, { width: 86, opacity: 0, duration: .72,
+            immediateRender: false, ease: 'power2.out' }, 6.40)
+  .fromTo('#r1', { scaleX: 0 }, { scaleX: 1, duration: .5, ease: 'power2.out' }, 5.82)
+  .fromTo('#shlab', { opacity: 0 }, { opacity: 1, duration: .5 }, 6.10)
+
+/* 工序 2 · 转换 */
+  .to('#b2 .fill', { opacity: 1, duration: .5, ease: 'power1.out' }, 6.85)
+  .to('#b2', { borderColor: 'var(--acc)', color: 'var(--panel)', duration: .45, ease: 'power1.out' }, 6.85)
+  .fromTo('#b2 .ping', { opacity: .8, scale: 1 }, { opacity: 0, scale: 1.16, duration: .85,
+            immediateRender: false, ease: 'power2.out' }, 6.87)
+
+/* 断口 2：形容词与修辞 */
+  .to('#f2 .ln', { y: 180, x: -7, opacity: 0, duration: .82, stagger: .07, ease: 'power1.in' }, 9.15)
+  .to('#c2', { opacity: .55, duration: .35 }, 9.15)
+  .fromTo('#d2', { y: -150, opacity: 0 }, { y: 0, opacity: 1, duration: MO.moveDur(.76), ease: MO.moveEase(), force3D: true }, 9.31)
+  .fromTo('#l2', { width: 0, opacity: .9 }, { width: 86, opacity: 0, duration: .72,
+            immediateRender: false, ease: 'power2.out' }, 10.05)
+  .fromTo('#r2', { scaleX: 0 }, { scaleX: 1, duration: .5, ease: 'power2.out' }, 9.47)
+
+/* 工序 3 · 生成 */
+  .to('#b3 .fill', { opacity: 1, duration: .5, ease: 'power1.out' }, 10.50)
+  .to('#b3', { borderColor: 'var(--acc)', color: 'var(--panel)', duration: .45, ease: 'power1.out' }, 10.50)
+  .fromTo('#b3 .ping', { opacity: .8, scale: 1 }, { opacity: 0, scale: 1.16, duration: .85,
+            immediateRender: false, ease: 'power2.out' }, 10.52)
+
+/* 断口 3：多出来的那 2.2 秒 */
+  .to('#f3 .ln', { y: 180, x: -7, opacity: 0, duration: .82, stagger: .07, ease: 'power1.in' }, 12.80)
+  .to('#c3', { opacity: .55, duration: .35 }, 12.80)
+  .fromTo('#d3', { y: -150, opacity: 0 }, { y: 0, opacity: 1, duration: MO.moveDur(.76), ease: MO.moveEase(), force3D: true }, 12.96)
+  .fromTo('#l3', { width: 0, opacity: .9 }, { width: 86, opacity: 0, duration: .72,
+            immediateRender: false, ease: 'power2.out' }, 13.70)
+  .fromTo('#r3', { scaleX: 0 }, { scaleX: 1, duration: .5, ease: 'power2.out' }, 13.12)
+
+/* 工序 4 · 后处理 */
+  .to('#b4 .fill', { opacity: 1, duration: .5, ease: 'power1.out' }, 14.15)
+  .to('#b4', { borderColor: 'var(--acc)', color: 'var(--panel)', duration: .45, ease: 'power1.out' }, 14.15)
+  .fromTo('#b4 .ping', { opacity: .8, scale: 1 }, { opacity: 0, scale: 1.16, duration: .85,
+            immediateRender: false, ease: 'power2.out' }, 14.17)
+
+/* 断口 4：锐度与宽容度，只剩一根 */
+  .to('#f4 .ln', { y: 180, x: -7, opacity: 0, duration: .82, stagger: .08, ease: 'power1.in' }, 16.45)
+  .to('#c4', { opacity: .55, duration: .35 }, 16.45)
+  .fromTo('#d4', { y: -150, opacity: 0 }, { y: 0, opacity: 1, duration: MO.moveDur(.76), ease: MO.moveEase(), force3D: true }, 16.61)
+  .fromTo('#l4', { width: 0, opacity: .9 }, { width: 86, opacity: 0, duration: .72,
+            immediateRender: false, ease: 'power2.out' }, 17.35)
+  .fromTo('#r4', { scaleX: 0 }, { scaleX: 1, duration: .5, ease: 'power2.out' }, 16.77)
+
+/* 成片：占位换成真画面 */
+  .to('#oph', { opacity: 0, duration: .35, ease: 'power2.in' }, 17.66)
+  .to('#out', { opacity: 1, duration: .3 }, 17.80)
+  .fromTo('#outbg', { opacity: 0 }, { opacity: .52, duration: .7, ease: 'power2.out' }, 17.80)
+  .to('#outclip', { clipPath: 'inset(0 0% 0 0)', duration: .72, ease: 'power3.inOut' }, 17.86)
+  .to('#outclip img', { scale: 1, duration: 1.7, ease: 'power2.out' }, 17.86)
+  .fromTo('#scanline', { opacity: 1, x: 0 }, { x: 277, duration: .72, immediateRender: false,
+            ease: 'power3.inOut' }, 17.86)
+  .to('#scanline', { opacity: 0, duration: .28 }, 18.50)
+  .fromTo('#out .frame', { boxShadow: '0 0 0 var(--sec-0)' },
+          { boxShadow: '0 0 64px var(--sec-13), inset 0 0 30px var(--sec-10)',
+            duration: .8, ease: 'power2.out' }, 18.35)
+  .fromTo('#olab', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .55, ease: 'power2.out' }, 18.65);
+MO.impact(tl, 17.88, 1660, 330);
+MO.sweep(tl, 17.92, { narrow: true });
+
+/* 清场：管道退成底纹，只留四件丢下的和一段成片 */
+tl.to(['#b1', '#b2', '#b3', '#b4', '#r0', '#r1', '#r2', '#r3', '.chute'],
+      { opacity: .07, duration: .9, ease: 'power2.inOut' }, 19.30)
+  .to('#r4', { opacity: .3, duration: .9, ease: 'power2.inOut' }, 19.30)
+  .to('#ein', { opacity: .3, duration: .7, ease: 'power2.inOut' }, 19.30)
+
+/* 四件东西逐一点亮，然后报账 */
+  .to('.chip', { borderColor: 'var(--acc-58)', backgroundColor: 'var(--acc-4)',
+                 color: 'var(--ink)', duration: .45, stagger: .18, ease: 'power2.out' }, 20.05)
+  .to('.chip i', { scaleY: 1, duration: .42, stagger: .18, ease: 'power2.out' }, 20.05)
+  .fromTo('#tally', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .6, ease: 'power2.out' }, 21.05)
+
+/* 收尾 */
+  .to('#foot .kick', { opacity: 1, duration: .45 }, 21.90)
+  .to('#claim', { clipPath: 'inset(0 0% 0 0)', duration: .95, ease: 'power3.inOut' }, 22.30)
+  .fromTo('#uline', { width: 0, opacity: 0 }, { width: 545, opacity: 1, duration: .8,
+            immediateRender: false, ease: 'power2.inOut' }, 24.00)
+  .to('#page', { opacity: 1, duration: .6 }, 24.70)
+  .to({}, { duration: .4 }, 27.50);
+
+tl.eventCallback('onUpdate', () => caps.render(tl.time()));
+caps.render(0);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['L13'] = tl;
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 28.00, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

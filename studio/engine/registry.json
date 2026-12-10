@@ -9,6 +9,7 @@
   "shots": [
     {
       "type": "budget",
+      "genre": "data",
       "title": "预算挤压",
       "file": "shots/budget.html",
       "dur": 26,
@@ -70,6 +71,7 @@
     },
     {
       "type": "pipe",
+      "genre": "explainer",
       "title": "递减管道",
       "file": "shots/pipe.html",
       "src": "../hf/index_L13.html",
@@ -116,6 +118,7 @@
     },
     {
       "type": "card",
+      "genre": "explainer",
       "title": "占位替换",
       "file": "shots/card.html",
       "src": "../hf/index_L14.html",
@@ -156,6 +159,7 @@
     },
     {
       "type": "statement",
+      "genre": "launch",
       "title": "断言卡",
       "src": "../hf/index_s0_fx.html",
       "dur": 7.6,
@@ -190,6 +194,7 @@
     },
     {
       "type": "compare",
+      "genre": "data",
       "title": "双值对比",
       "src": "../hf/index_s4_violet.html",
       "file": "shots/compare.html",
@@ -239,6 +244,7 @@
     },
     {
       "type": "cull",
+      "genre": "explainer",
       "title": "删减筛选",
       "src": "../hf/index_s3_violet.html",
       "file": "shots/cull.html",
@@ -284,7 +290,470 @@
       ]
     },
     {
+      "type": "showcase",
+      "genre": "launch",
+      "title": "发布展板",
+      "file": "shots/showcase.html",
+      "dur": 12,
+      "status": "ready",
+      "mechanism": "居中高能徽章与标题开场，非对称 1+3 Liquid Glass Bento 网格联动演绎：主圆环仪表、动态脉冲折线、进度条与能力标签齐发，配事件撞击环与棱镜扫光。",
+      "slots": {
+        "badge": "顶部脉冲徽章",
+        "title": "[前缀, 高亮段, 后缀]",
+        "sub": "副标题",
+        "hero": "{kicker, value, suffix, unit, desc, sub}",
+        "trend": "{kicker, title, delta, points[], labels[]}",
+        "meter": "{kicker, value, title, pct, note}",
+        "tags": "{kicker, title, items[[文案, 样式]]}",
+        "foot": "[左, 右]",
+        "dur": "时长秒"
+      },
+      "best_for": [
+        "产品发布特性总览",
+        "版本升级亮点展示",
+        "多维度指标一屏高能呈现",
+        "科技宣发主视觉"
+      ],
+      "bad_for": [
+        "单一线性因果推导（用 pipe）",
+        "长段原文拆解（用 card）"
+      ],
+      "examples": [
+        "scenes/showcase__launch.json"
+      ],
+      "relations": [
+        "parallel",
+        "launch-showcase"
+      ]
+    },
+    {
+      "type": "exploded",
+      "genre": "launch",
+      "title": "3D分层炸开",
+      "file": "shots/exploded.html",
+      "dur": 14,
+      "status": "ready",
+      "mechanism": "四块真 3D 透视玻璃板先紧密合体，随后沿 Z 轴弹性炸开露出垂直激光光柱与上升能量光包，右侧引线逐层点亮并同步展开解说卡。",
+      "slots": {
+        "eyebrow": "[左眉, 右眉]",
+        "title": "[前缀, 高亮段, 后缀]",
+        "layers": "[{code, short, name, badge, desc}] 3–4 层",
+        "kick": "底部小标",
+        "claim": "结论",
+        "page": "页码",
+        "dur": "时长秒"
+      },
+      "best_for": [
+        "系统分层架构拆解",
+        "硬件/软件栈层级展开",
+        "多模块解耦关系展示",
+        "产品发布技术架构页"
+      ],
+      "bad_for": [
+        "超过 4 层（立体空间会过挤）",
+        "单纯两个数值对比（用 compare）"
+      ],
+      "examples": [
+        "scenes/exploded__arch.json"
+      ],
+      "relations": [
+        "hierarchy",
+        "detail-scale"
+      ]
+    },
+    {
+      "type": "isometric",
+      "genre": "explainer",
+      "title": "2.5D立体流",
+      "file": "shots/isometric.html",
+      "dur": 15,
+      "status": "ready",
+      "mechanism": "三座等轴测 3D 立体机台从地面弹性升起，中央核心旋转能量环与扫描激光启动，多颗 3D 数据立方体沿立体轨道连续运送并在核心转化变色。",
+      "slots": {
+        "eyebrow": "[左眉, 右眉]",
+        "title": "[前缀, 高亮段, 后缀]",
+        "stations": "[{kicker, title, desc}] 固定 3 座工位",
+        "hud": "底部状态条文案",
+        "kick": "底部小标",
+        "claim": "结论",
+        "page": "页码",
+        "dur": "时长秒"
+      },
+      "best_for": [
+        "端到端生产流水线演示",
+        "输入 → 加工 → 输出转化机制",
+        "系统工程自动化流程",
+        "字段映射与数据加工"
+      ],
+      "bad_for": [
+        "无明显阶段转化的静态列举"
+      ],
+      "examples": [
+        "scenes/isometric__pipeline.json"
+      ],
+      "relations": [
+        "correspondence",
+        "recovery"
+      ]
+    },
+    {
+      "type": "branch",
+      "genre": "explainer",
+      "title": "脉冲决策树",
+      "file": "shots/branch.html",
+      "dur": 14,
+      "status": "ready",
+      "mechanism": "发光信号彗星沿贝塞尔光纤高速穿梭，抵达判断网关后闪烁评估并路由至胜出叶节点，触发撞击光环同时压暗未命中支路。",
+      "slots": {
+        "eyebrow": "[左眉, 右眉]",
+        "title": "[前缀, 高亮段, 后缀]",
+        "root": "{kicker, title, desc}",
+        "gates": "[{kicker, title, desc, edge}] 2 个网关",
+        "leaves": "[{gate, edge, tag, title, desc}] 4 个结果",
+        "winGate": "胜出网关序号 0/1",
+        "winLeaf": "胜出叶节点序号 0–3",
+        "claim": "结论"
+      },
+      "best_for": [
+        "条件分流与规则路由",
+        "决策树与算法判定逻辑",
+        "多选项排他落点说明"
+      ],
+      "bad_for": [
+        "所有分支同时成立（用 showcase）"
+      ],
+      "examples": [
+        "scenes/branch__routing.json"
+      ],
+      "relations": [
+        "conditional"
+      ]
+    },
+    {
+      "type": "morph",
+      "genre": "data",
+      "title": "几何变形",
+      "file": "shots/morph.html",
+      "dur": 14,
+      "status": "ready",
+      "mechanism": "64 顶点闭合 SVG 轮廓在四种几何形态间带弹性过冲平滑变形，伴随旋转卫星轨道与 Google 四色能量流转，联动右侧四步演进轨。",
+      "slots": {
+        "eyebrow": "[左眉, 右眉]",
+        "title": "[前缀, 高亮段, 后缀]",
+        "stages": "[{shape, title, metric, desc}] 4 个演进阶段",
+        "kick": "底部小标",
+        "claim": "结论",
+        "page": "页码",
+        "dur": "时长秒"
+      },
+      "best_for": [
+        "版本与形态连续演进",
+        "概念从混沌到有序的蜕变",
+        "四阶段成长与升级复盘"
+      ],
+      "bad_for": [
+        "需要精确到小数点的数值对比（用 compare / budget）"
+      ],
+      "examples": [
+        "scenes/morph__evolution.json"
+      ],
+      "relations": [
+        "layout-change",
+        "ordered-series",
+        "history"
+      ]
+    },
+    {
+      "type": "v3_hook",
+      "genre": "v3-buck",
+      "title": "V3 几何开场",
+      "file": "shots/v3_hook.html",
+      "dur": 4.6,
+      "status": "ready",
+      "mechanism": "云白纸底 + 四色几何块真实重力挤压落地（Squash & Stretch）→ 磁吸列阵 → 遮罩大字滑出 → 可选蓝色几何球撑满全屏无缝接力转场。",
+      "slots": {
+        "title": "[前缀, 高亮段, 后缀]",
+        "sub": "副标题",
+        "outWipe": "可选：收尾全屏转场色（如 #1a73e8）",
+        "dur": "时长秒"
+      },
+      "best_for": [
+        "品牌片高能开场",
+        "Google 明快风格章节引入",
+        "需要无缝衔接蓝底下一镜的片头"
+      ],
+      "bad_for": [
+        "需要放大量细节表格数据"
+      ],
+      "examples": [
+        "scenes/v3_hook__brand.json"
+      ],
+      "relations": [
+        "assertion",
+        "claim"
+      ]
+    },
+    {
+      "type": "v3_squeeze",
+      "genre": "v3-buck",
+      "title": "V3 蓝底挤压",
+      "file": "shots/v3_squeeze.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "全屏纯净 Google 蓝反差舞台：3–6 根圆润 Material 胶囊块弹性弹出超限，蓄力后同步阻尼弹簧压缩卡入 100% 白线，红块转绿打勾并可径向纯白扩散无缝转场。",
+      "slots": {
+        "title": "[前缀, 高亮段, 后缀]",
+        "items": "[[名称, 数值]] 3–6 条",
+        "cap": "上限值",
+        "unit": "单位",
+        "foot": "底部一句结论",
+        "outWipe": "可选：收尾径向转场色（如 #f8f9fa）"
+      },
+      "best_for": [
+        "容量/时长/预算超限与自动压缩",
+        "明亮风数据可视化主镜",
+        "与云白镜形成强色彩反差"
+      ],
+      "bad_for": [
+        "条目超过 6 条（胶囊会过窄）"
+      ],
+      "examples": [
+        "scenes/v3_squeeze__budget.json"
+      ],
+      "relations": [
+        "magnitude",
+        "waiting"
+      ]
+    },
+    {
+      "type": "v3_compare",
+      "genre": "v3-buck",
+      "title": "V3 撞色对比",
+      "file": "shots/v3_compare.html",
+      "dur": 5.0,
+      "status": "ready",
+      "mechanism": "云白底双色圆润大块对向弹性撞入，中央 Google 黄差值徽章炸开礼花，胜出块微放大突出，底部用黄底高光一句话落锤。",
+      "slots": {
+        "title": "[前缀, 高亮段, 后缀]",
+        "left": "{tag, big, sub}",
+        "right": "{tag, big, sub}",
+        "mid": "{kicker, value}",
+        "foot": "底部结论（支持 em 高亮）",
+        "outWipe": "可选：收尾全屏转场色"
+      },
+      "best_for": [
+        "改前 vs 改后强反差对比",
+        "效率倍率与核心指标胜出",
+        "极简大字冲击对比"
+      ],
+      "bad_for": [
+        "三项以上多方案并列对比"
+      ],
+      "examples": [
+        "scenes/v3_compare__speed.json"
+      ],
+      "relations": [
+        "alternatives",
+        "difference"
+      ]
+    },
+    {
+      "type": "v3_finale",
+      "genre": "v3-buck",
+      "title": "V3 包豪斯落版",
+      "file": "shots/v3_finale.html",
+      "dur": 5.0,
+      "status": "ready",
+      "mechanism": "四枚 Google 包豪斯纯色几何体沿弧线磁吸拼入旋转细轨，右侧大字遮罩滑出配 Google 黄扫笔高光与三枚特征胶囊收束全片。",
+      "slots": {
+        "kicker": "顶部四点徽章文案",
+        "title": "[第一行, 第二行大字, '']",
+        "tags": "[[文案, 颜色]] 2–4 枚",
+        "dur": "时长秒"
+      },
+      "best_for": [
+        "全片品牌收尾落版",
+        "核心价值三点总结",
+        "发布会高质感结语"
+      ],
+      "bad_for": [
+        "复杂步骤流程拆解"
+      ],
+      "examples": [
+        "scenes/v3_finale__stable.json"
+      ],
+      "relations": [
+        "assertion",
+        "launch-showcase"
+      ]
+    },
+    {
+      "type": "v3_chart",
+      "genre": "v3-buck",
+      "title": "V3 数据生长图",
+      "file": "shots/v3_chart.html",
+      "dur": 5.4,
+      "status": "ready",
+      "mechanism": "全屏 Google 绿/自定义撞色世界中的圆润柱图物理弹性生长，叠加平滑趋势曲线与红色参考上限虚线，直观呈现规模定律与趋势跃升。",
+      "slots": {
+        "bg": "撞色底色（默认 #34a853）",
+        "eyebrow": "顶部胶囊",
+        "titleA": "主标题前缀",
+        "titleB": "高亮主标题",
+        "bars": "[{label, val, color}]",
+        "refVal": "参考上限值",
+        "foot": "[前, 高亮, 后]",
+        "outWipe": "可选：收尾径向转场色"
+      },
+      "best_for": [
+        "规模定律与实验指标对比",
+        "增长曲线与上限逼近展示",
+        "绿底/亮色撞色高潮镜"
+      ],
+      "bad_for": [
+        "超过 8 根柱子的高密度时间序列"
+      ],
+      "examples": [
+        "scenes/v3_chart__scaling.json"
+      ],
+      "relations": [
+        "magnitude",
+        "difference"
+      ]
+    },
+    {
+      "type": "v3_steps",
+      "genre": "v3-buck",
+      "title": "V3 三步接力流",
+      "file": "shots/v3_steps.html",
+      "dur": 5.4,
+      "status": "ready",
+      "mechanism": "全屏 Google 蓝/自定义底色上三张大圆角白卡依次弹性弹出，中间由矢量粗箭头接力串联，呈现清晰的三阶段系统架构或分层推理。",
+      "slots": {
+        "bg": "底色（默认 #1a73e8）",
+        "eyebrow": "顶部胶囊",
+        "titleA": "主标题前缀",
+        "titleB": "高亮主标题",
+        "steps": "[{num, title, desc, tag, color}] 3 步",
+        "foot": "[前, 高亮, 后]",
+        "outWipe": "可选：收尾径向转场色"
+      },
+      "best_for": [
+        "模型架构三阶段拆解",
+        "分层推理/系统流水线讲解",
+        "方法论三步走"
+      ],
+      "bad_for": [
+        "4 步以上超长流程"
+      ],
+      "examples": [
+        "scenes/v3_steps__vla.json"
+      ],
+      "relations": [
+        "stage-transition",
+        "handoff"
+      ]
+    },
+    {
+      "type": "v3_metric",
+      "genre": "v3-buck",
+      "title": "V3 大数字爆点",
+      "file": "shots/v3_metric.html",
+      "dur": 4.8,
+      "status": "ready",
+      "mechanism": "全屏 Google 黄/红/蓝高饱和世界，236px 巨型数字高速弹性计数并在定格瞬间炸出几何彩纸与底部 3 枚解释胶囊。",
+      "slots": {
+        "bg": "撞色底色（默认 #fbbc04）",
+        "eyebrow": "顶部胶囊",
+        "value": "目标数字",
+        "unit": "单位",
+        "headline": "大字结论",
+        "sub": "副说明",
+        "chips": "[胶囊文案]",
+        "outWipe": "可选：收尾径向转场色"
+      },
+      "best_for": [
+        "震撼单指标爆点（如 97.6% / 100 户）",
+        "节奏中段提神撞色卡点"
+      ],
+      "bad_for": [
+        "需要多指标并列展示"
+      ],
+      "examples": [
+        "scenes/v3_metric__cotrain.json"
+      ],
+      "relations": [
+        "assertion",
+        "magnitude"
+      ]
+    },
+    {
+      "type": "v3_cull",
+      "genre": "v3-buck",
+      "title": "V3 逐条消去",
+      "file": "shots/v3_cull.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "全屏 Google 红痛点舞台上 4 条方案卡片依次滑入，随后非保留项被鲜红粗线逐条划掉后退，唯独保留项绿框弹升成为破局答案。",
+      "slots": {
+        "bg": "撞色底色（默认 #ea4335）",
+        "eyebrow": "顶部胶囊",
+        "titleA": "主标题前缀",
+        "titleB": "高亮主标题",
+        "items": "[{text, note, keep}]",
+        "foot": "[前, 高亮, 后]",
+        "outWipe": "可选：收尾径向转场色"
+      },
+      "best_for": [
+        "痛点排除与旧范式证伪",
+        "多方案筛选只留唯一正解"
+      ],
+      "bad_for": [
+        "条目超过 5 条"
+      ],
+      "examples": [
+        "scenes/v3_cull__paradigm.json"
+      ],
+      "relations": [
+        "selection",
+        "filter"
+      ]
+    },
+    {
+      "type": "v3_blender",
+      "genre": "v3-buck",
+      "title": "V3 Blender 3D 棚拍",
+      "file": "shots/v3_blender.html",
+      "dur": 5.0,
+      "status": "ready",
+      "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+      "slots": {
+        "framesDir": "assets/ 下的 3D 序列帧目录名",
+        "frameCount": "总帧数（默认 150）",
+        "eyebrow": "顶部四色胶囊",
+        "titleA": "主标题前缀",
+        "titleB": "主标题高亮",
+        "callouts": "[{color, title, sub}]",
+        "outWipe": "可选：收尾径向转场色"
+      },
+      "best_for": [
+        "机械臂/硬件/空间轨迹等真 3D 演示",
+        "论文核心机制的电影感高光镜"
+      ],
+      "bad_for": [
+        "纯文字观点陈述"
+      ],
+      "examples": [
+        "scenes/v3_blender__pi05.json"
+      ],
+      "relations": [
+        "launch-showcase",
+        "decomposition"
+      ]
+    },
+    {
       "type": "source",
+      "genre": "explainer",
       "title": "原文满屏",
       "dur": 24,
       "status": "planned",
@@ -306,6 +775,7 @@
     },
     {
       "type": "stack",
+      "genre": "data",
       "title": "清单堆叠",
       "src": "../hf/index_s6_violet.html",
       "dur": 22,
@@ -326,18 +796,38 @@
       "relations": []
     }
   ],
+  "genres": [
+    { "id": "v3-buck",   "label": "谷歌明快 V3" },
+    { "id": "explainer", "label": "知识讲解" },
+    { "id": "data",      "label": "数据复盘" },
+    { "id": "launch",    "label": "产品发布" }
+  ],
+  "motions": [
+    { "id": "spring",    "label": "弹性活力", "note": "蓄力过冲回弹 back.out，苹果/谷歌发布会感" },
+    { "id": "kinetic",   "label": "高能卡点", "note": "expo.out 凌厉切入、缩放冲击、强光效反馈" },
+    { "id": "playful",   "label": "轻快弹跳", "note": "elastic 弹跳 + 轻盈微倾入场，灵动科普感" },
+    { "id": "editorial", "label": "克制编辑", "note": "沉稳 power2.out，纯信息图解节奏" }
+  ],
+  "fx_modules": [
+    { "id": "aurora",    "label": "极光光场" },
+    { "id": "glass",     "label": "液态玻璃" },
+    { "id": "grid",      "label": "参考网格" },
+    { "id": "particles", "label": "彩色微尘" },
+    { "id": "sweep",     "label": "棱镜扫光" },
+    { "id": "impact",    "label": "撞击波纹" }
+  ],
   "themes": [
     {
       "id": "paper-violet",
-      "label": "紫白纸感",
+      "label": "谷歌浅色",
       "status": "ready",
-      "note": "默认。白纸、紫为主、青绿为第二强调"
+      "note": "Google 浅色风格：白底、Google Blue 主强调、Google Green 对照"
     },
     {
       "id": "dark-2d",
-      "label": "暗色精细二维",
+      "label": "谷歌深色",
       "status": "ready",
-      "note": "近黑纸、亮字、紫青光，适合流程与系统解释"
+      "note": "Google 深色二维：中性炭黑底、Google Blue 300 / Green 300"
     }
   ],
   "relations": {

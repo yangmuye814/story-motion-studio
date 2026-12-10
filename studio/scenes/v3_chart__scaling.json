@@ -1,0 +1,23 @@
+{
+  "shot": "v3_chart",
+  "dur": 5.4,
+  "bg": "#34a853",
+  "eyebrow": "OPEN-WORLD SCALING LAW",
+  "titleA": "训练家庭越多，",
+  "titleB": "陌生环境泛化越强",
+  "sub": "π0.5 在从未见过的真实家庭中测试多步长程家务",
+  "chartTitle": "零样本陌生家庭综合任务表现（随训练家庭数扩展）",
+  "badge": "约 100 户逼近上限",
+  "maxVal": 100,
+  "unit": "%",
+  "refVal": 87,
+  "refLabel": "目标家庭直接训练上限",
+  "bars": [
+    { "label": "3 户", "val": 28, "color": "#d2e3fc" },
+    { "label": "10 户", "val": 46, "color": "#aecbfa" },
+    { "label": "25 户", "val": 64, "color": "#669df6" },
+    { "label": "50 户", "val": 76, "color": "#4285f4" },
+    { "label": "100 户", "val": 85, "color": "#34a853" }
+  ],
+  "foot": ["跨进全新住宅无需重训，连续稳定完成 ", "10–15 分钟", " 长程整理任务"]
+}

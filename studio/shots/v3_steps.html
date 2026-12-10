@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<style>
+  @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--world-bg, #1a73e8);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--world-bg, #1a73e8); color: var(--world-fg, #ffffff); }
+
+  .hdr { position: absolute; left: 160px; right: 160px; top: 94px; text-align: center; z-index: 4; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px; border-radius: 999px;
+    background: var(--pill-bg, rgba(255,255,255,.16)); font-size: 18px; font-weight: 800; letter-spacing: .12em;
+    margin-bottom: 18px; opacity: 0; }
+  .h1 { font-size: 68px; font-weight: 900; letter-spacing: -.025em; line-height: 1.12; }
+  .h1 .hi { color: var(--world-hi, #fbbc04); }
+  .sub { margin-top: 14px; font-size: 25px; font-weight: 600; color: var(--world-sub, rgba(255,255,255,.86)); }
+
+  .track-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 3; pointer-events: none; }
+
+  .cards { position: absolute; left: 130px; top: 368px; width: 1660px; display: grid;
+    grid-template-columns: repeat(3, 1fr); gap: 56px; z-index: 5; }
+  .step-card { position: relative; background: #ffffff; color: #202124; border-radius: 36px;
+    padding: 42px 38px 44px; min-height: 440px; box-shadow: 0 26px 64px rgba(0,0,0,.18);
+    display: flex; flex-direction: column; justify-content: space-between; opacity: 0; }
+  .step-top { display: flex; align-items: center; justify-content: space-between; }
+  .step-num { font-size: 20px; font-weight: 900; letter-spacing: .1em; padding: 8px 18px;
+    border-radius: 999px; color: #ffffff; }
+  .step-icon { width: 64px; height: 64px; border-radius: 20px; display: flex; align-items: center; justify-content: center; }
+  .step-title { font-size: 38px; font-weight: 900; letter-spacing: -.02em; line-height: 1.18; margin-top: 28px; color: #202124; }
+  .step-desc { font-size: 23px; font-weight: 600; line-height: 1.52; color: #5f6368; margin-top: 14px; }
+  .step-tag { margin-top: 26px; display: inline-flex; align-self: flex-start; padding: 8px 16px; border-radius: 12px;
+    font-size: 18px; font-weight: 800; background: #f1f3f4; color: #3c4043; }
+
+  .foot { position: absolute; left: 160px; right: 160px; bottom: 78px; text-align: center;
+    font-size: 26px; font-weight: 700; color: var(--world-sub, rgba(255,255,255,.92)); z-index: 4; }
+  .foot .hl { display: inline-block; padding: 4px 16px; border-radius: 10px;
+    background: var(--hl-bg, #fbbc04); color: var(--hl-fg, #202124); font-weight: 900; margin: 0 6px; }
+
+  #wipe { position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_steps" data-width="1920" data-height="1080" data-duration="5.4">
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+    <div class="sub" id="sub"></div>
+  </div>
+
+  <svg class="track-svg" viewBox="0 0 1920 1080">
+    <path id="arrow1" d="M 642 588 L 704 588" stroke="#fbbc04" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <polygon id="head1" points="704,574 726,588 704,602" fill="#fbbc04" opacity="0"/>
+    <path id="arrow2" d="M 1214 588 L 1276 588" stroke="#34a853" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <polygon id="head2" points="1276,574 1298,588 1276,602" fill="#34a853" opacity="0"/>
+    <circle id="orb" cx="400" cy="588" r="14" fill="#fbbc04" opacity="0"/>
+  </svg>
+
+  <div class="cards" id="cards"></div>
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({ dur: 5.4, bg: '#1a73e8' }, window.SHOT || {});
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.4;
+
+const BG = SHOT.bg || '#1a73e8';
+const isLight = ['#f8f9fa', '#ffffff', '#fbbc04'].indexOf(BG.toLowerCase()) >= 0;
+const stage = $('stage');
+stage.style.setProperty('--world-bg', BG);
+stage.style.setProperty('--world-fg', isLight ? '#202124' : '#ffffff');
+stage.style.setProperty('--world-sub', isLight ? '#5f6368' : 'rgba(255,255,255,.88)');
+stage.style.setProperty('--world-hi', isLight ? '#1a73e8' : '#fbbc04');
+stage.style.setProperty('--pill-bg', isLight ? 'rgba(32,33,36,.08)' : 'rgba(255,255,255,.18)');
+stage.style.setProperty('--hl-bg', BG.toLowerCase() === '#fbbc04' ? '#202124' : '#fbbc04');
+stage.style.setProperty('--hl-fg', BG.toLowerCase() === '#fbbc04' ? '#ffffff' : '#202124');
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || 'HIERARCHICAL VLA ARCHITECTURE';
+$('t0').textContent = SHOT.titleA || '一个统一模型，';
+$('t1').textContent = SHOT.titleB || '三步接力完成长程任务';
+$('sub').textContent = SHOT.sub || '';
+const fParts = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `${fParts[0] || ''}${fParts[1] ? `<span class="hl">${fParts[1]}</span>` : ''}${fParts[2] || ''}`;
+
+const COLORS = ['#4285f4', '#fbbc04', '#34a853'];
+const BG_TINTS = ['#e8f0fe', '#fef7e0', '#e6f4ea'];
+const ICONS = [
+  '<svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="11" fill="none" stroke="#1a73e8" stroke-width="4"/><circle cx="17" cy="17" r="4.5" fill="#1a73e8"/></svg>',
+  '<svg width="34" height="34" viewBox="0 0 34 34"><rect x="4" y="6" width="26" height="8" rx="4" fill="#e37400"/><rect x="4" y="19" width="18" height="8" rx="4" fill="#fbbc04"/></svg>',
+  '<svg width="34" height="34" viewBox="0 0 34 34"><path d="M5 24 C12 8, 22 26, 29 10" fill="none" stroke="#137333" stroke-width="4.5" stroke-linecap="round"/><circle cx="29" cy="10" r="4" fill="#34a853"/></svg>'
+];
+
+const STEPS = (SHOT.steps || [
+  { num: 'STEP 01', title: '多模态视觉理解', desc: '读取陌生家庭画面与自然语言目标', tag: 'PaliGemma 2B 骨干' },
+  { num: 'STEP 02', title: '高层语义拆解', desc: '先像人一样把大任务拆成当前子步骤', tag: 'Subtask 链式推理' },
+  { num: 'STEP 03', title: '连续流匹配控制', desc: '输出高频平滑的关节轨迹直接驱动实机', tag: '300M Flow Matching' }
+]).slice(0, 3);
+
+const host = $('cards');
+const cardEls = STEPS.map((s, i) => {
+  const el = document.createElement('div');
+  el.className = 'step-card';
+  el.id = 'sc' + i;
+  const col = s.color || COLORS[i];
+  const fgNum = col === '#fbbc04' ? '#202124' : '#ffffff';
+  el.innerHTML = `
+    <div>
+      <div class="step-top">
+        <div class="step-num" style="background:${col};color:${fgNum}">${s.num || ('STEP 0' + (i + 1))}</div>
+        <div class="step-icon" style="background:${BG_TINTS[i]}">${ICONS[i]}</div>
+      </div>
+      <div class="step-title">${s.title}</div>
+      <div class="step-desc">${s.desc}</div>
+    </div>
+    <div class="step-tag">${s.tag || ''}</div>
+  `;
+  host.appendChild(el);
+  return el;
+});
+
+['arrow1', 'arrow2'].forEach(id => {
+  const p = $(id);
+  const len = p.getTotalLength ? p.getTotalLength() : 70;
+  p.style.strokeDasharray = len.toFixed(1);
+  p.style.strokeDashoffset = len.toFixed(1);
+});
+
+if (window.MO) MO.mountFx(stage);
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .36, ease: 'power3.out' }, 0.08)
+  .fromTo('#t0', { y: 36, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .50, ease: 'power4.out' }, 0.16)
+  .fromTo('#t1', { y: 36, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .54, ease: 'power4.out' }, 0.28)
+  .fromTo('#sub', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .42, ease: 'power3.out' }, 0.42);
+
+// Relay bounce entry: Card 1 -> Arrow 1 -> Card 2 -> Arrow 2 -> Card 3
+tl.fromTo('#sc0', { y: 76, scale: .9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .62, ease: 'back.out(1.7)', immediateRender: false }, 0.62)
+  .to('#arrow1', { strokeDashoffset: 0, duration: .34, ease: 'power2.out' }, 1.15)
+  .to('#head1', { opacity: 1, duration: .18 }, 1.40)
+  .fromTo('#sc1', { y: 76, scale: .9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .62, ease: 'back.out(1.7)', immediateRender: false }, 1.38)
+  .to('#arrow2', { strokeDashoffset: 0, duration: .34, ease: 'power2.out' }, 1.92)
+  .to('#head2', { opacity: 1, duration: .18 }, 2.18)
+  .fromTo('#sc2', { y: 76, scale: .9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .62, ease: 'back.out(1.7)', immediateRender: false }, 2.15)
+  // Subtle relay pulse on card 3
+  .to('#sc2', { y: -10, duration: .24, ease: 'power2.out' }, 2.95)
+  .to('#sc2', { y: 0, duration: .42, ease: 'elastic.out(1, 0.5)' }, 3.19)
+  .fromTo('#foot', { y: 22, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .52, ease: 'power3.out' }, 2.95);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.85, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_steps'] = tl;
+tl.time(0, false);
+</script>
+</body>
+</html>

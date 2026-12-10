@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>BUCK × Google 明快几何物理风 · 14s 三镜无缝样片</title>
+<style>
+  @font-face {
+    font-family: 'HX';
+    src: url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');
+    font-weight: 100 900;
+    font-display: block;
+  }
+  :root {
+    --cloud: #f8f9fa;
+    --white: #ffffff;
+    --ink: #202124;
+    --ink2: #5f6368;
+    --blue: #4285f4;
+    --blue-d: #1a73e8;
+    --blue-soft: #d2e3fc;
+    --green: #34a853;
+    --green-soft: #ceead6;
+    --yellow: #fbbc04;
+    --yellow-soft: #fef7e0;
+    --red: #ea4335;
+    --red-soft: #fad2cf;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--cloud);
+    font-family: 'HX', 'Google Sans', sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 在浏览器中直接打开时自适应居中等比缩放；CDP 1920x1080 渲染时为 1:1 */
+  body.browser-view {
+    width: 100vw; height: 100vh; background: #181a1f;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--cloud); transform-origin: center center;
+    box-shadow: 0 32px 90px rgba(0, 0, 0, .45);
+  }
+
+  /* 极轻柔纸肌理（Ordinary Folk 纸感，零噪点污染） */
+  #paperGrain {
+    position: absolute; inset: 0; pointer-events: none; z-index: 90;
+    opacity: .028; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' seed='11'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+  }
+
+  /* 通用场景层 */
+  .scene {
+    position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden;
+  }
+
+  /* 遮罩文字行（硬切遮罩滑出，拒绝廉价淡入） */
+  .mask-line { overflow: hidden; display: inline-block; vertical-align: bottom; }
+  .mask-inner { display: inline-block; will-change: transform; }
+
+  /* ================================================================
+     SCENE 1 · 云白纸底：四色几何挤压落地 → 磁吸列阵 → 蓝胶囊撑满转场
+     ================================================================ */
+  #s1 { background: var(--cloud); z-index: 10; }
+  #s1Svg { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+
+  /* 底部极简大字（留白 >= 60%，去框化） */
+  #s1Copy {
+    position: absolute; left: 0; right: 0; top: 690px; text-align: center;
+  }
+  #s1Title {
+    font-size: 98px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15;
+    color: var(--ink);
+  }
+  #s1Title .hl { color: var(--blue-d); }
+  #s1Sub {
+    margin-top: 22px; font-size: 32px; font-weight: 500; color: var(--ink2);
+    letter-spacing: .02em;
+  }
+
+  /* 镜 1 → 镜 2 蓝色几何全屏接力转场体 */
+  #wipeBlue {
+    position: absolute; left: 960px; top: 430px; width: 160px; height: 160px;
+    margin: -80px 0 0 -80px; border-radius: 999px;
+    background: var(--blue-d); z-index: 25;
+    transform: scale(0); opacity: 0; will-change: transform;
+  }
+
+  /* ================================================================
+     SCENE 2 · 全屏纯 Google 蓝反差世界：物理弹簧挤压预算条
+     ================================================================ */
+  #s2 { background: var(--blue-d); z-index: 30; opacity: 0; pointer-events: none; }
+  #s2Head {
+    position: absolute; left: 160px; right: 160px; top: 132px; text-align: center;
+  }
+  #s2Title {
+    font-size: 84px; font-weight: 800; letter-spacing: -.028em; line-height: 1.16;
+    color: var(--white);
+  }
+  #s2Title .yl { color: var(--yellow); }
+
+  /* 舞台中央：5 根厚实圆润 Material 胶囊柱 + 白色虚线限位闸门（超限时不越右界，压缩后居中） */
+  #s2Arena {
+    position: absolute; left: 380px; top: 386px; width: 1480px; height: 340px;
+  }
+  /* 顶部动态大数字（138% → 100%，对齐 1080px 居中槽位） */
+  #s2PctWrap {
+    position: absolute; left: 0; width: 1080px; top: -102px;
+    display: flex; align-items: baseline; justify-content: center; gap: 18px;
+  }
+  #s2PctLab {
+    font-size: 28px; font-weight: 600; color: rgba(255, 255, 255, .78); letter-spacing: .04em;
+  }
+  #s2PctNum {
+    font-size: 72px; font-weight: 800; color: var(--white); line-height: 1;
+    font-variant-numeric: tabular-nums; letter-spacing: -.03em;
+  }
+
+  /* 胶囊底座浅槽 */
+  #s2Rail {
+    position: absolute; left: 0; top: 48px; width: 1080px; height: 204px;
+    border-radius: 36px; border: 3px dashed rgba(255, 255, 255, .42);
+    background: rgba(255, 255, 255, .07); opacity: 0;
+  }
+  #s2RailTag {
+    position: absolute; left: 1080px; top: 274px; transform: translateX(-50%);
+    font-size: 24px; font-weight: 700; color: rgba(255, 255, 255, .86);
+    white-space: nowrap; opacity: 0;
+  }
+
+  /* 5 根胶囊色块 */
+  #s2Pills { position: absolute; left: 16px; top: 64px; height: 172px; width: 1500px; }
+  .pill {
+    position: absolute; left: 0; top: 0; height: 172px; border-radius: 28px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; transform-origin: 50% 100%; opacity: 0; will-change: transform, width;
+    box-shadow: 0 22px 40px -20px rgba(9, 41, 98, .48);
+  }
+  .pill .pn { font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -.01em; }
+  .pill .pv { font-size: 22px; font-weight: 600; opacity: .78; font-variant-numeric: tabular-nums; }
+
+  /* 闸门圆勾徽章（压缩完成时弹性跳出，随后径向放大作为镜 2 → 镜 3 无缝转场！） */
+  #s2Check {
+    position: absolute; left: 1080px; top: 150px; width: 112px; height: 112px;
+    margin: -56px 0 0 -56px; border-radius: 50%; background: var(--green);
+    border: 6px solid var(--white);
+    display: flex; align-items: center; justify-content: center;
+    transform: scale(0); opacity: 0; z-index: 12;
+    box-shadow: 0 18px 40px -12px rgba(10, 48, 22, .45);
+  }
+  #s2Check svg { width: 52px; height: 52px; }
+  #s2Burst { position: absolute; left: 1080px; top: 150px; width: 260px; height: 260px;
+    margin: -130px 0 0 -130px; pointer-events: none; z-index: 11; overflow: visible; }
+
+  /* 底部简洁注脚 */
+  #s2Foot {
+    position: absolute; left: 0; right: 0; bottom: 108px; text-align: center;
+    font-size: 30px; font-weight: 600; color: rgba(255, 255, 255, .88);
+    letter-spacing: .02em; opacity: 0;
+  }
+
+  /* 镜 2 → 镜 3 纯白径向全屏接力转场圆（对齐居中后闸门圆心 380+1080=1460） */
+  #wipeWhite {
+    position: absolute; left: 1460px; top: 536px; width: 120px; height: 120px;
+    margin: -60px 0 0 -60px; border-radius: 50%;
+    background: var(--cloud); z-index: 45;
+    transform: scale(0); opacity: 0; will-change: transform;
+  }
+
+  /* ================================================================
+     SCENE 3 · 明亮云白终幕：Google 包豪斯四色几何雕塑 + 大字落版
+     ================================================================ */
+  #s3 { background: var(--cloud); z-index: 50; opacity: 0; pointer-events: none; }
+  #s3Svg { position: absolute; left: 110px; top: 180px; width: 760px; height: 720px; overflow: visible; }
+
+  #s3Right {
+    position: absolute; left: 930px; top: 280px; width: 880px;
+  }
+  #s3Kicker {
+    display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px;
+    border-radius: 999px; background: var(--white);
+    border: 2px solid #e8eaed;
+    font-size: 21px; font-weight: 700; letter-spacing: .12em; color: var(--blue-d);
+    opacity: 0;
+  }
+  #s3Kicker .dots { display: inline-flex; gap: 6px; }
+  #s3Kicker .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+
+  #s3H1 {
+    margin-top: 34px; font-size: 80px; font-weight: 600; line-height: 1.18;
+    letter-spacing: -.028em; color: var(--ink2);
+  }
+  #s3H2 {
+    margin-top: 6px; font-size: 106px; font-weight: 900; line-height: 1.15;
+    letter-spacing: -.035em; color: var(--ink); position: relative; display: inline-block;
+  }
+  #s3Highlight {
+    position: absolute; left: -12px; right: -14px; bottom: 8px; height: 34px;
+    border-radius: 10px; background: var(--yellow); z-index: -1;
+    transform-origin: left center; transform: scaleX(0); opacity: .78;
+  }
+
+  #s3Tags {
+    margin-top: 52px; display: flex; flex-wrap: wrap; gap: 18px;
+  }
+  .g-tag {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 15px 28px; border-radius: 999px;
+    background: var(--white); border: 2px solid #e8eaed;
+    font-size: 26px; font-weight: 700; color: var(--ink);
+    box-shadow: 0 12px 28px -18px rgba(32, 33, 36, .22);
+    opacity: 0;
+  }
+  .g-tag i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+
+  /* 独立浏览器播放器底条（CDP 无头渲染时自动隐藏） */
+  #playerBar {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+    display: none; align-items: center; gap: 14px; padding: 10px 20px;
+    border-radius: 999px; background: rgba(24, 26, 31, .88); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, .14); color: #f1f3f4; z-index: 999;
+    font-family: system-ui, sans-serif; font-size: 13px;
+  }
+  body.browser-view #playerBar { display: flex; }
+  #playerBar button {
+    border: 0; background: #4285f4; color: #fff; font-weight: 600;
+    padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 13px;
+  }
+  #playerBar button.sec { background: rgba(255,255,255,.12); }
+  #playerBar input[type=range] { width: 260px; accent-color: #4285f4; cursor: pointer; }
+  #playerTime { font-variant-numeric: tabular-nums; color: #bdc1c6; min-width: 82px; text-align: right; }
+</style>
+<script src="../runtime/gsap.min.js"></script>
+</head>
+<body>
+<div id="stage" data-composition-id="buck_v3" data-width="1920" data-height="1080" data-duration="14">
+  <div id="paperGrain"></div>
+
+  <!-- ================= SCENE 1：云白纸底 + 四色几何挤压落地 ================= -->
+  <section class="scene" id="s1">
+    <svg id="s1Svg" viewBox="0 0 1920 1080">
+      <!-- 极轻底影（随每个几何块缩放联动） -->
+      <ellipse id="sh0" cx="630"  cy="550" rx="76" ry="14" fill="#202124" opacity="0"/>
+      <ellipse id="sh1" cx="850"  cy="550" rx="76" ry="14" fill="#202124" opacity="0"/>
+      <ellipse id="sh2" cx="1070" cy="550" rx="76" ry="14" fill="#202124" opacity="0"/>
+      <ellipse id="sh3" cx="1290" cy="550" rx="76" ry="14" fill="#202124" opacity="0"/>
+
+      <!-- 磁吸对齐时的几何礼花微粒（纯平矢量，无发光） -->
+      <g id="s1Burst" transform="translate(960, 430)"></g>
+
+      <!-- 4 个 Google 品牌纯色几何主角（以中心 0,0 绘制，完全由 GSAP GPU x/y/scaleX/scaleY 驱动） -->
+      <g id="gShape0">
+        <circle cx="0" cy="0" r="82" fill="#4285f4"/>
+        <circle cx="-26" cy="-26" r="18" fill="#8ab4f8" opacity="0.65"/>
+      </g>
+      <g id="gShape1">
+        <rect x="-78" y="-78" width="156" height="156" rx="44" fill="#ea4335"/>
+        <circle cx="0" cy="0" r="28" fill="#ffffff"/>
+      </g>
+      <g id="gShape2">
+        <rect x="-86" y="-58" width="172" height="116" rx="58" fill="#fbbc04"/>
+        <rect x="-42" y="-14" width="84" height="28" rx="14" fill="#202124" opacity="0.16"/>
+      </g>
+      <g id="gShape3">
+        <path d="M -82,42 A 82,82 0 1,1 82,42 Z" fill="#34a853"/>
+        <circle cx="0" cy="-6" r="22" fill="#ceead6"/>
+      </g>
+    </svg>
+
+    <div id="s1Copy">
+      <div id="s1Title">
+        <span class="mask-line"><span class="mask-inner" id="s1L1">好动效，</span></span><span class="mask-line"><span class="mask-inner hl" id="s1L2">不靠运气</span></span>
+      </div>
+      <div id="s1Sub">
+        <span class="mask-line"><span class="mask-inner" id="s1L3">把物理弹性与视觉节奏做成固定资产</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 镜 1 → 镜 2 蓝色几何全屏接力转场体 -->
+  <div id="wipeBlue"></div>
+
+  <!-- ================= SCENE 2：全屏纯 Google 蓝反差 + 物理弹性挤压 ================= -->
+  <section class="scene" id="s2">
+    <div id="s2Head">
+      <div id="s2Title">
+        <span class="mask-line"><span class="mask-inner" id="s2L1">内容变了，</span></span><span class="mask-line"><span class="mask-inner yl" id="s2L2">版面自己算</span></span>
+      </div>
+    </div>
+
+    <div id="s2Arena">
+      <div id="s2PctWrap">
+        <span id="s2PctLab">当前画幅占用</span>
+        <span id="s2PctNum">0%</span>
+      </div>
+
+      <div id="s2Rail"></div>
+      <div id="s2RailTag">100% 安全上限</div>
+
+      <div id="s2Pills">
+        <div class="pill" id="p0" style="background:#ffffff;color:#1a73e8"><div class="pn">开场</div><div class="pv">3.0s</div></div>
+        <div class="pill" id="p1" style="background:#d2e3fc;color:#174ea6"><div class="pn">拆解</div><div class="pv">2.6s</div></div>
+        <div class="pill" id="p2" style="background:#fbbc04;color:#202124"><div class="pn">对比</div><div class="pv">3.2s</div></div>
+        <div class="pill" id="p3" style="background:#ceead6;color:#137333"><div class="pn">结论</div><div class="pv">2.2s</div></div>
+        <div class="pill" id="p4" style="background:#ea4335;color:#ffffff"><div class="pn">超限段</div><div class="pv">2.8s</div></div>
+      </div>
+
+      <svg id="s2Burst" viewBox="-130 -130 260 260"></svg>
+      <div id="s2Check">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path id="chkPath" d="M 11 25 L 20 34 L 38 15" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div id="s2Foot">一个条目都不砍，弹簧压缩精确贴合上限</div>
+  </section>
+
+  <!-- 镜 2 → 镜 3 纯白径向全屏接力转场圆 -->
+  <div id="wipeWhite"></div>
+
+  <!-- ================= SCENE 3：云白终幕 + Google 包豪斯四色几何雕塑 ================= -->
+  <section class="scene" id="s3">
+    <svg id="s3Svg" viewBox="0 0 760 720">
+      <!-- 极简旋转细轨道环 -->
+      <circle id="s3Orb" cx="380" cy="360" r="286" fill="none" stroke="#dadce0" stroke-width="2.5" stroke-dasharray="10 14" opacity="0"/>
+      <circle id="s3Orb2" cx="380" cy="360" r="236" fill="none" stroke="#e8eaed" stroke-width="1.8" opacity="0"/>
+
+      <!-- Google Bauhaus 四色几何雕塑（以 0,0 绘制，完全由 GSAP x/y 驱动到轨道中心拼合） -->
+      <g id="bBlue">
+        <circle cx="0" cy="0" r="118" fill="#4285f4"/>
+        <circle cx="-34" cy="-34" r="26" fill="#d2e3fc" opacity="0.55"/>
+      </g>
+      <g id="bRed">
+        <rect x="-86" y="-86" width="172" height="172" rx="48" fill="#ea4335"/>
+        <rect x="-32" y="-32" width="64" height="64" rx="18" fill="#ffffff"/>
+      </g>
+      <g id="bYellow">
+        <rect x="-120" y="-66" width="240" height="132" rx="66" fill="#fbbc04"/>
+        <circle cx="52" cy="0" r="30" fill="#ffffff"/>
+      </g>
+      <g id="bGreen">
+        <path d="M -94,88 A 182,182 0 0,1 88,-94 L 88,88 Z" fill="#34a853"/>
+        <circle cx="26" cy="26" r="24" fill="#ceead6"/>
+      </g>
+      <!-- 中心连接白核 -->
+      <g id="bCore">
+        <circle cx="0" cy="0" r="46" fill="#ffffff" stroke="#e8eaed" stroke-width="4"/>
+        <circle cx="0" cy="0" r="16" fill="#202124"/>
+      </g>
+    </svg>
+
+    <div id="s3Right">
+      <div id="s3Kicker">
+        <span class="dots">
+          <i style="background:#4285f4"></i>
+          <i style="background:#ea4335"></i>
+          <i style="background:#fbbc04"></i>
+          <i style="background:#34a853"></i>
+        </span>
+        <span>EDITORIAL BRIGHT · V3</span>
+      </div>
+
+      <div id="s3H1"><span class="mask-line"><span class="mask-inner" id="s3L1">每一条视频</span></span></div>
+      <div id="s3H2">
+        <div id="s3Highlight"></div>
+        <span class="mask-line"><span class="mask-inner" id="s3L2">都稳定好看</span></span>
+      </div>
+
+      <div id="s3Tags">
+        <div class="g-tag" id="t0"><i style="background:#4285f4"></i>自动匹配版面</div>
+        <div class="g-tag" id="t1"><i style="background:#34a853"></i>物理弹性动画</div>
+        <div class="g-tag" id="t2"><i style="background:#fbbc04"></i>逐帧确定一致</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 独立浏览器控制条（CDP 无头截帧时自动隐藏） -->
+<div id="playerBar">
+  <button id="btnPlay">暂停</button>
+  <button id="btnReplay" class="sec">重播</button>
+  <input id="scrubber" type="range" min="0" max="14" step="0.02" value="0">
+  <span id="playerTime">0.00 / 14.00s</span>
+</div>
+
+<script>
+const DUR = 14.0;
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+
+/* 生成干净矢量几何礼花微粒（Scene 1 磁吸瞬间 & Scene 2 压线打勾瞬间） */
+function buildBurst(parent, count, radius, colors) {
+  const els = [];
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2;
+    const c = document.createElementNS(NS, i % 2 === 0 ? 'circle' : 'rect');
+    if (i % 2 === 0) {
+      c.setAttribute('r', '8');
+    } else {
+      c.setAttribute('x', '-10'); c.setAttribute('y', '-4');
+      c.setAttribute('width', '20'); c.setAttribute('height', '8'); c.setAttribute('rx', '4');
+    }
+    c.setAttribute('fill', colors[i % colors.length]);
+    c.setAttribute('opacity', '0');
+    parent.appendChild(c);
+    els.push({ el: c, a, r: radius });
+  }
+  return els;
+}
+
+const b1 = buildBurst($('s1Burst'), 12, 230, ['#4285f4', '#ea4335', '#fbbc04', '#34a853']);
+const b2 = buildBurst($('s2Burst'), 12, 118, ['#ffffff', '#fbbc04', '#ceead6', '#d2e3fc']);
+
+/* Scene 2 五根胶囊数据（宽合计 138% = 1446px，压回 100% = 1048px） */
+const PILL_RAW = [300, 260, 320, 224, 286]; // 合计 1390+48=1438px，安全不越界，压回 100% = 1048px
+const GAP = 12;
+const TARGET_W = 1048;
+const TOTAL_RAW = PILL_RAW.reduce((a, b) => a + b, 0) + GAP * (PILL_RAW.length - 1); // 1490
+const K_RATIO = (TARGET_W - GAP * (PILL_RAW.length - 1)) / PILL_RAW.reduce((a, b) => a + b, 0);
+const pillEls = PILL_RAW.map((_, i) => $('p' + i));
+
+const chkPath = $('chkPath');
+const chkLen = chkPath.getTotalLength ? chkPath.getTotalLength() : 60;
+chkPath.style.strokeDasharray = chkLen.toFixed(1);
+chkPath.style.strokeDashoffset = chkLen.toFixed(1);
+
+/* ================================================================
+   主时间轴（100% 确定性，全程 pause，由 tl.time(t) 逐帧驱动）
+   ================================================================ */
+const tl = gsap.timeline({ paused: true });
+
+/* ---------- SCENE 1 (0.00s -> 4.45s)：真实重力挤压落地 + 磁吸对齐 + 蓝胶囊接力 ---------- */
+const s1Shapes = [
+  { id: '#gShape0', sh: '#sh0', x0: 540, x1: 630, y0: -220, y1: 430, t: 0.08 },
+  { id: '#gShape1', sh: '#sh1', x0: 810, x1: 850, y0: -260, y1: 430, t: 0.20 },
+  { id: '#gShape2', sh: '#sh2', x0: 1120, x1: 1070, y0: -240, y1: 430, t: 0.32 },
+  { id: '#gShape3', sh: '#sh3', x0: 1380, x1: 1290, y0: -280, y1: 430, t: 0.44 }
+];
+
+s1Shapes.forEach((s, i) => {
+  /* 下落加速 */
+  tl.set(s.id, { x: s.x0, y: s.y0, scaleX: 0.86, scaleY: 1.18, transformOrigin: '50% 80%' }, 0)
+    .to(s.id, { y: s.y1, duration: 0.36, ease: 'power3.in' }, s.t)
+    /* 触地挤压 Squash! */
+    .to(s.id, { scaleX: 1.24, scaleY: 0.76, y: s.y1 + 14, duration: 0.11, ease: 'power2.out' }, s.t + 0.34)
+    .to(s.sh, { opacity: 0.14, scaleX: 1.2, duration: 0.12, transformOrigin: '50% 50%' }, s.t + 0.34)
+    /* 弹性回弹 Stretch -> Rest! */
+    .to(s.id, { scaleX: 0.94, scaleY: 1.08, y: s.y1 - 28, duration: 0.16, ease: 'power2.out' }, s.t + 0.45)
+    .to(s.id, { scaleX: 1, scaleY: 1, y: s.y1, duration: 0.42, ease: 'elastic.out(1, 0.52)' }, s.t + 0.61)
+    .to(s.sh, { opacity: 0.09, scaleX: 1, duration: 0.35 }, s.t + 0.55)
+    /* 磁吸对齐到精确等距阵位（1.28s） */
+    .to(s.id, { x: s.x1, duration: 0.52, ease: 'back.out(1.75)' }, 1.28 + i * 0.04);
+});
+
+/* 磁吸对齐瞬间释放几何礼花微粒 */
+b1.forEach(p => {
+  const tx = Math.cos(p.a) * p.r, ty = Math.sin(p.a) * (p.r * 0.62);
+  tl.fromTo(p.el, { x: 0, y: 0, scale: 0.4, opacity: 0 },
+    { x: tx, y: ty, scale: 1.1, opacity: 0.95, duration: 0.34, ease: 'power3.out' }, 1.56)
+    .to(p.el, { scale: 0, opacity: 0, duration: 0.36, ease: 'power2.in' }, 1.90);
+});
+
+/* 遮罩滑出主副标题（零淡入塑料感） */
+tl.fromTo('#s1L1', { yPercent: 115 }, { yPercent: 0, duration: 0.62, ease: 'power4.out' }, 1.52)
+  .fromTo('#s1L2', { yPercent: 115 }, { yPercent: 0, duration: 0.66, ease: 'power4.out' }, 1.66)
+  .fromTo('#s1L3', { yPercent: 115 }, { yPercent: 0, duration: 0.58, ease: 'power3.out' }, 1.92);
+
+/* 收束聚合：四个几何体向中心聚拢 + 蓝胶囊蓄力 -> 放大 32 倍无缝铺满全屏切入 Scene 2! */
+tl.to(['#s1L1', '#s1L2', '#s1L3'], { yPercent: -115, duration: 0.38, ease: 'power3.in' }, 3.18)
+  .to(['#sh0', '#sh1', '#sh2', '#sh3'], { opacity: 0, duration: 0.25 }, 3.15);
+s1Shapes.forEach(s => {
+  tl.to(s.id, { x: 960, y: 430, scale: 0.55, opacity: 0, duration: 0.42, ease: 'back.in(1.6)' }, 3.22);
+});
+tl.fromTo('#wipeBlue', { opacity: 1, scale: 0.35 }, { scale: 1.0, duration: 0.26, ease: 'back.out(2)', immediateRender: false }, 3.45)
+  .to('#wipeBlue', { scale: 0.84, duration: 0.14, ease: 'power2.in' }, 3.71)
+  .to('#wipeBlue', { scale: 28, duration: 0.62, ease: 'expo.inOut' }, 3.85);
+
+/* ---------- SCENE 2 (4.35s -> 9.25s)：纯 Google 蓝舞台 + 物理弹性挤压预算条 ---------- */
+tl.set('#s2', { opacity: 1 }, 4.35)
+  .set('#s1', { opacity: 0 }, 4.46)
+  .set('#wipeBlue', { opacity: 0 }, 4.48)
+
+  .fromTo('#s2L1', { yPercent: 115 }, { yPercent: 0, duration: 0.58, ease: 'power4.out' }, 4.46)
+  .fromTo('#s2L2', { yPercent: 115 }, { yPercent: 0, duration: 0.62, ease: 'power4.out' }, 4.58)
+  .fromTo('#s2Rail', { opacity: 0, scaleX: 0.92 }, { opacity: 1, scaleX: 1, duration: 0.55, ease: 'back.out(1.4)' }, 4.72)
+  .fromTo('#s2RailTag', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 4.92)
+  .fromTo('#s2PctWrap', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.48, ease: 'power2.out' }, 4.86);
+
+/* 5 根胶囊逐根弹性弹出（自带底部挤压回弹，超限红块晃动示意超载） */
+pillEls.forEach((p, i) => {
+  const t = 5.02 + i * 0.20;
+  tl.fromTo(p, { opacity: 0, y: 64, scaleX: 0.88, scaleY: 0.72 },
+    { opacity: 1, y: 0, scaleX: 1, scaleY: 1, duration: 0.56, ease: 'back.out(1.75)' }, t);
+});
+/* 超限红块俏皮左右微晃（拟人化提示“塞不下啦！”） */
+tl.to('#p4', { rotation: 3.5, duration: 0.11, ease: 'power2.out' }, 6.12)
+  .to('#p4', { rotation: -3.0, duration: 0.12, ease: 'power2.inOut' }, 6.23)
+  .to('#p4', { rotation: 0, duration: 0.22, ease: 'elastic.out(1, 0.5)' }, 6.35);
+
+/* 压缩高潮（6.65s -> 7.60s）：红块丝滑转 Google 绿 + 绿白圆勾弹出 + 礼花爆开 */
+tl.to('#p4', { backgroundColor: '#34a853', duration: 0.45, ease: 'power2.out' }, 6.95)
+  .fromTo('#s2Check', { opacity: 1, scale: 0, rotation: -35 },
+    { scale: 1, rotation: 0, duration: 0.58, ease: 'elastic.out(1, 0.52)', immediateRender: false }, 7.05)
+  .to(chkPath, { strokeDashoffset: 0, duration: 0.36, ease: 'power2.out' }, 7.22)
+  .fromTo('#s2Foot', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.52, ease: 'power2.out', immediateRender: false }, 7.30);
+
+b2.forEach(p => {
+  const tx = Math.cos(p.a) * p.r, ty = Math.sin(p.a) * p.r;
+  tl.fromTo(p.el, { x: 0, y: 0, scale: 0.3, opacity: 0 },
+    { x: tx, y: ty, scale: 1.0, opacity: 0.95, duration: 0.34, ease: 'power3.out', immediateRender: false }, 7.10)
+    .to(p.el, { scale: 0, opacity: 0, duration: 0.34, ease: 'power2.in' }, 7.44);
+});
+
+/* 镜 2 → 镜 3 纯白径向全屏接力转场（从打勾圆心径向扩张！） */
+tl.to('#s2Check', { scale: 0.85, duration: 0.14, ease: 'power2.in' }, 8.48)
+  .fromTo('#wipeWhite', { opacity: 1, scale: 0.4 }, { scale: 38, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, 8.60);
+
+/* ---------- SCENE 3 (9.15s -> 14.00s)：明亮云白终幕 + Google 包豪斯四色几何雕塑 ---------- */
+tl.set('#s3', { opacity: 1 }, 9.15)
+  .set('#s2', { opacity: 0 }, 9.26)
+  .set('#wipeWhite', { opacity: 0 }, 9.30)
+
+  .to(['#s3Orb', '#s3Orb2'], { opacity: 1, duration: 0.7, stagger: 0.12, ease: 'power2.out' }, 9.24)
+  /* 四色包豪斯几何块沿大弧线从外侧弹性磁吸拼合到轨道中心 (380, 360) 四象限 */
+  .fromTo('#bBlue',   { x: 110, y: 130, scale: 0.45, opacity: 0, rotation: -24 },
+    { x: 266, y: 248, scale: 1, opacity: 1, rotation: 0, duration: 0.82, ease: 'back.out(1.6)', immediateRender: false }, 9.28)
+  .fromTo('#bRed',    { x: 640, y: 130, scale: 0.45, opacity: 0, rotation: 28 },
+    { x: 494, y: 248, scale: 1, opacity: 1, rotation: 0, duration: 0.82, ease: 'back.out(1.6)', immediateRender: false }, 9.40)
+  .fromTo('#bYellow', { x: 110, y: 610, scale: 0.45, opacity: 0, rotation: -18 },
+    { x: 266, y: 478, scale: 1, opacity: 1, rotation: 0, duration: 0.82, ease: 'back.out(1.6)', immediateRender: false }, 9.52)
+  .fromTo('#bGreen',  { x: 640, y: 610, scale: 0.45, opacity: 0, rotation: 20 },
+    { x: 494, y: 474, scale: 1, opacity: 1, rotation: 0, duration: 0.82, ease: 'back.out(1.6)', immediateRender: false }, 9.64)
+  .fromTo('#bCore',   { x: 380, y: 364, scale: 0, opacity: 0 },
+    { x: 380, y: 364, scale: 1, opacity: 1, duration: 0.62, ease: 'elastic.out(1, 0.55)', immediateRender: false }, 9.95)
+
+  /* 右侧大字遮罩滑出 + Google 黄扫笔高光底条 */
+  .fromTo('#s3Kicker', { opacity: 0, y: 16, scale: 0.92 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.52, ease: 'back.out(1.6)' }, 9.58)
+  .fromTo('#s3L1', { yPercent: 115 }, { yPercent: 0, duration: 0.62, ease: 'power4.out' }, 9.76)
+  .fromTo('#s3L2', { yPercent: 115 }, { yPercent: 0, duration: 0.68, ease: 'power4.out' }, 9.92)
+  .to('#s3Highlight', { scaleX: 1, duration: 0.65, ease: 'expo.out' }, 10.35)
+
+  /* 3 枚圆润特征胶囊依次弹入 */
+  .fromTo(['#t0', '#t1', '#t2'], { opacity: 0, y: 26, scale: 0.86 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.56, stagger: 0.12, ease: 'back.out(1.75)' }, 10.72)
+  .to({}, { duration: 0.4 }, DUR - 0.4);
+
+/* ================================================================
+   确定性物理帧计算（全由 tl.time() 纯函数推导，seek 任意帧完全一致）
+   ================================================================ */
+const s2PctNum = $('s2PctNum'), s3Orb = $('s3Orb');
+const p4Label = $('p4').querySelector('.pn');
+const clamp01 = x => Math.max(0, Math.min(1, x));
+
+/* 真实弹簧压缩曲线（带蓄力 + 弹性过冲回稳） */
+function squeezeCurve(t) {
+  if (t < 6.50) return 0;
+  if (t < 6.66) {
+    /* 0.16s 蓄力微扩 -0.05 */
+    return -0.05 * Math.sin(((t - 6.50) / 0.16) * Math.PI);
+  }
+  const u = clamp01((t - 6.66) / 0.86);
+  if (u >= 1) return 1;
+  /* 阻尼弹簧过冲 */
+  const c4 = (2 * Math.PI) / 3.1;
+  return 1 + Math.pow(2, -9 * u) * Math.sin((u * 3.6 - 0.75) * c4) * -0.9;
+}
+
+function refresh() {
+  const t = tl.time();
+
+  /* 1. Scene 2 胶囊实时宽度、位置与 138% → 100% 滚动计数 */
+  const sq = squeezeCurve(t);
+  const k = 1 - (1 - K_RATIO) * sq;
+  let x = 0;
+  for (let i = 0; i < PILL_RAW.length; i++) {
+    const w = PILL_RAW[i] * k;
+    gsap.set(pillEls[i], { x: Number(x.toFixed(2)) });
+    pillEls[i].style.width = w.toFixed(1) + 'px';
+    x += w + GAP;
+  }
+
+  /* 累计百分比：随 5 根胶囊弹出升到 138%，压缩瞬间弹性落回 100% */
+  let shownPct = 0;
+  for (let i = 0; i < PILL_RAW.length; i++) {
+    const pIn = clamp01((t - (5.02 + i * 0.20)) / 0.36);
+    shownPct += (PILL_RAW[i] / PILL_RAW.reduce((a, b) => a + b, 0)) * 138 * pIn;
+  }
+  const finalPct = Math.round(shownPct * (1 - (1 - 100 / 138) * Math.max(0, sq)));
+  const pctStr = finalPct + '%';
+  if (s2PctNum.textContent !== pctStr) s2PctNum.textContent = pctStr;
+  p4Label.textContent = t >= 7.0 ? '已贴合' : '超限段';
+
+  /* 2. Scene 3 极细轨道持续缓慢旋转 + 活体呼吸感（零死帧） */
+  if (t >= 9.15) {
+    const deg = (t - 9.15) * 14;
+    s3Orb.setAttribute('transform', `rotate(${deg.toFixed(1)} 380 360)`);
+  }
+}
+
+window.__timelines = window.__timelines || {};
+window.__timelines['buck_v3'] = tl;
+tl.eventCallback('onUpdate', refresh);
+tl.time(0, false);
+refresh();
+
+/* 仅在真实浏览器里直接打开时启用实时播放与进度条；headless CDP 截帧时完全不干扰 */
+const isHeadless = navigator.webdriver || (window.innerWidth === 1920 && window.innerHeight === 1080 && window.location.protocol === 'file:');
+if (!isHeadless && window.parent === window) {
+  document.body.classList.add('browser-view');
+  const stage = $('stage'), scrub = $('scrubber'), btnPlay = $('btnPlay'), btnReplay = $('btnReplay'), pTime = $('playerTime');
+  function fitStage() {
+    const s = Math.min((window.innerWidth - 40) / 1920, (window.innerHeight - 96) / 1080);
+    stage.style.transform = `scale(${s.toFixed(4)})`;
+  }
+  fitStage();
+  window.addEventListener('resize', fitStage);
+
+  let playing = true, curT = 0, lastNow = 0;
+  function tick(now) {
+    if (playing) {
+      if (!lastNow) lastNow = now;
+      curT += Math.min(0.1, (now - lastNow) / 1000);
+      if (curT >= DUR) curT = 0; // 自动循环播放方便反复欣赏
+      tl.time(curT, false);
+      scrub.value = curT.toFixed(2);
+      pTime.textContent = `${curT.toFixed(2)} / ${DUR.toFixed(2)}s`;
+    }
+    lastNow = now;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  btnPlay.onclick = () => { playing = !playing; lastNow = 0; btnPlay.textContent = playing ? '暂停' : '继续'; };
+  btnReplay.onclick = () => { curT = 0; tl.time(0, false); playing = true; lastNow = 0; btnPlay.textContent = '暂停'; };
+  scrub.oninput = () => { playing = false; btnPlay.textContent = '继续'; curT = Number(scrub.value); tl.time(curT, false); pTime.textContent = `${curT.toFixed(2)} / ${DUR.toFixed(2)}s`; };
+}
+</script>
+</body>
+</html>

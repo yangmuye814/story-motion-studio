@@ -1,0 +1,19 @@
+{
+  "shot": "v3_blender",
+  "dur": 5.0,
+  "fps": 30,
+  "frameCount": 150,
+  "framesDir": "pi05_3d",
+  "eyebrow": "3D FLOW MATCHING TRAJECTORY",
+  "titleA": "从语义指令到",
+  "titleB": "连续三维动作",
+  "sub": "300M Flow Matching 动作专家实时生成平滑机械臂轨迹",
+  "callouts": [
+    { "color": "#4285f4", "title": "三维流匹配轨迹", "sub": "连续速度场输出无抖动空间路径" },
+    { "color": "#fbbc04", "title": "语义子任务锚点", "sub": "高层 VLM 零样本锁定陌生目标" },
+    { "color": "#34a853", "title": "多轴柔顺执行", "sub": "端到端协同底座与多关节抓取" }
+  ],
+  "footTag": "Flow Matching",
+  "footTxt": "抛弃离散粗糙步进，直接生成高维连续控制动作块",
+  "renderBadge": "BLENDER 5.3 · BRIGHT STUDIO 3D"
+}

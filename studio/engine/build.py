@@ -33,11 +33,12 @@ BASE_TOKENS = [
     ("ink", "ink"), ("ink-2", "ink2"), ("ink-3", "ink3"),
     ("muted", "muted"), ("muted-2", "muted2"), ("faint", "faint"),
     ("acc", "acc"), ("acc-l", "accL"), ("acc-d", "accD"), ("sec", "sec"),
+    ("warn", "warn"), ("err", "err"),
     ("edge", "edge"), ("hair", "hair"), ("sheen", "sheen"), ("shade", "shade"), ("on-acc", "onAcc"),
     ("glow", "glow"), ("grid", "grid"), ("post", "post"), ("sweep", "sweep"),
 ]
 # 这些基色会被派生出一整套透明度档位：--acc-55 = acc 的 55%
-ALPHA_FAMS = ["acc", "sec", "edge", "hair", "glow", "grid", "post", "sweep", "shade", "panel", "sheen"]
+ALPHA_FAMS = ["acc", "sec", "warn", "err", "edge", "hair", "glow", "grid", "post", "sweep", "shade", "panel", "sheen"]
 
 
 def load_theme(name=None) -> dict:
@@ -58,7 +59,9 @@ def theme_css(html: str, theme: dict) -> str:
         r"var\(--(%s)-(\d{1,3})\)" % "|".join(ALPHA_FAMS), html)))
     out = [":root{"]
     for var, key in BASE_TOKENS:
-        out.append("--%s:%s;" % (var, theme["c"][key]))
+        val = theme["c"].get(key)
+        if val:
+            out.append("--%s:%s;" % (var, val))
     out.append("}")
     if used:
         out.append(":root{")
@@ -89,8 +92,9 @@ def ffmpeg_exe() -> str:
     return "ffmpeg"
 
 
-def build_from_payload(stype: str, payload: dict, name: str, theme_name=None):
-    """类型 + 槽位数据 → hf/_gen_<name>.html。返回 (相对路径, name, 时长)。"""
+def build_from_payload(stype: str, payload: dict, name: str, theme_name=None,
+                       motion_name=None, fx_list=None):
+    """类型 + 槽位数据 → build/_gen_<name>.html。返回 (相对路径, name, 时长)。"""
     if stype not in BY_TYPE:
         raise SystemExit("未知镜头类型: %r，可选: %s" % (stype, ", ".join(BY_TYPE)))
     spec = BY_TYPE[stype]
@@ -111,6 +115,18 @@ def build_from_payload(stype: str, payload: dict, name: str, theme_name=None):
     if html.count(INJECT_AT) != 1:
         raise SystemExit("模板注入点数量异常: %d" % html.count(INJECT_AT))
     theme = load_theme(theme_name or payload.get("theme"))
+    motion_id = (motion_name or payload.get("motion")
+                 or os.environ.get("STUDIO_MOTION") or "spring")
+    if fx_list is None:
+        env_fx = os.environ.get("STUDIO_FX")
+        if env_fx is not None:
+            fx_list = [x.strip() for x in env_fx.split(",") if x.strip()]
+        else:
+            fx_list = payload.get("fx")
+    motion_cfg = {"motion": motion_id}
+    if fx_list is not None:
+        motion_cfg["fx"] = list(fx_list)
+
     html = html.replace(
         INJECT_AT,
         "<script>window.SHOT = "
@@ -118,10 +134,21 @@ def build_from_payload(stype: str, payload: dict, name: str, theme_name=None):
         + ";window.THEME = "
         + json.dumps({"id": theme["id"], "c": theme["c"], "fx": theme.get("fx", {})},
                      ensure_ascii=False, separators=(",", ":"))
+        + ";window.MOTION_CFG = "
+        + json.dumps(motion_cfg, ensure_ascii=False, separators=(",", ":"))
         + ";window.T = k => (window.THEME.c[k] || '');</script>\n"
         + INJECT_AT,
     )
-    html = html.replace("</head>", theme_css(html, theme) + "</head>")
+    extra_head = ""
+    if "fx-pack.css" not in html:
+        extra_head += '<link rel="stylesheet" href="../runtime/fx-pack.css">\n'
+    if "fx.css" not in html:
+        extra_head += '<link rel="stylesheet" href="../runtime/fx.css">\n'
+    if "fx.js" not in html:
+        extra_head += '<script src="../runtime/fx.js"></script>\n'
+    if "motion.js" not in html:
+        extra_head += '<script src="../runtime/motion.js"></script>\n'
+    html = html.replace("</head>", extra_head + theme_css(html, theme) + "</head>")
 
     dur = float(payload.get("dur") or spec["dur"])
     out_html = os.path.join(BUILD, "_gen_%s.html" % name)

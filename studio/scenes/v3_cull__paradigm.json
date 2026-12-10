@@ -1,0 +1,15 @@
+{
+  "shot": "v3_cull",
+  "dur": 5.2,
+  "bg": "#ea4335",
+  "eyebrow": "OPEN-WORLD BOTTLENECK",
+  "titleA": "传统机器人进陌生家，",
+  "titleB": "为什么频频宕机",
+  "items": [
+    { "text": "只在固定实验室桌面采集单一场景", "note": "换屋即失效", "keep": false },
+    { "text": "全靠目标机型人工遥操作堆样本", "note": "成本指数爆炸", "keep": false },
+    { "text": "把精细动作硬切进离散文本词表", "note": "灵巧度受限", "keep": false },
+    { "text": "异构联合训练 + 分层流匹配架构", "note": "π0.5 破局方案", "keep": true }
+  ],
+  "foot": ["不再死记某一张桌子，而是把 ", "通用常识迁移到物理世界", ""]
+}

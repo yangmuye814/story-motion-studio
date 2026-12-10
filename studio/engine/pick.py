@@ -95,6 +95,39 @@ def detect_cull(b):
     return 85, f"{len(it)} 个条目，留 {k} 删 {m}"
 
 
+def detect_showcase(b):
+    if b.get("hero") and (b.get("trend") or b.get("meter") or b.get("tags")):
+        return 89, "包含 Bento 主环 + 趋势/指标/标签模块，适合产品发布展板"
+    return 0, "缺少 hero + Bento 模块槽位"
+
+
+def detect_exploded(b):
+    layers = b.get("layers")
+    if isinstance(layers, list) and 3 <= len(layers) <= 4:
+        return 90, f"{len(layers)} 层立体架构，适合 3D 分层炸开模板"
+    return 0, "缺少 3–4 层 layers 结构"
+
+
+def detect_isometric(b):
+    sts = b.get("stations")
+    if isinstance(sts, list) and len(sts) == 3:
+        return 88, "3 座输入→加工→输出立体工位，适合 2.5D 等轴测流水线"
+    return 0, "缺少 3 座 stations 结构"
+
+
+def detect_branch(b):
+    if b.get("root") and b.get("gates") and b.get("leaves"):
+        return 91, "包含根节点 + 判断网关 + 叶节点，适合脉冲决策树"
+    return 0, "缺少 root / gates / leaves 树形结构"
+
+
+def detect_morph(b):
+    st = b.get("stages")
+    if isinstance(st, list) and len(st) == 4 and isinstance(st[0], dict):
+        return 87, "4 个连续演进形态阶段，适合 SVG 几何变形模板"
+    return 0, "缺少 4 阶段演进 stages 字典数组"
+
+
 def detect_statement(b):
     single = b.get("single") or b.get("claim")
     if not single:
@@ -127,23 +160,24 @@ RELATION = {
     "same-position": "compare",   # 同一位置对比
     "assertion": "statement",     # 没有可比量的断言
     "claim": "statement",
+    "launch-showcase": "showcase",# 产品发布多维亮点展示
+    "parallel": "showcase",       # 多维并行特性展示
+    "hierarchy": "exploded",      # 3D 分层架构展开
+    "detail-scale": "exploded",   # 立体层级钻取
+    "correspondence": "isometric",# 端到端映射转化
+    "recovery": "isometric",      # 工业级闭环处理
+    "conditional": "branch",      # 条件分支路由
+    "layout-change": "morph",     # 几何集合变形
+    "ordered-series": "morph",    # 连续演进序列
+    "history": "morph",           # 版本阶段演进
 }
 
-# 词表里有、但当前六类镜头表达不了的关系。写清楚缺什么，别假装能做。
+# 词表里有、但当前模板还表达不了的关系。写清楚缺什么，别假装能做。
 UNSUPPORTED = {
-    "ordered-series": "需要折线/时间轴模板",
     "frequency": "需要分布直方图模板",
     "ranking": "需要排序重排模板",
-    "history": "需要版本演进模板",
     "reversal": "需要撤销回滚模板",
     "targeted-change": "需要局部更新高亮模板",
-    "conditional": "需要分支路径模板",
-    "recovery": "需要失败重试模板",
-    "parallel": "需要并行汇合模板",
-    "correspondence": "需要字段映射模板",
-    "detail-scale": "需要缩放钻取模板",
-    "layout-change": "需要集合变形模板",
-    "hierarchy": "需要层级展开模板",
 }
 
 
@@ -158,6 +192,11 @@ RULES = [
     ("card", detect_card),
     ("cull", detect_cull),
     ("compare", detect_compare),
+    ("showcase", detect_showcase),
+    ("exploded", detect_exploded),
+    ("isometric", detect_isometric),
+    ("branch", detect_branch),
+    ("morph", detect_morph),
     ("statement", detect_statement),
 ]
 

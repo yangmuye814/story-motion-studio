@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>镜头库 · showcase</title>
+<link rel="stylesheet" href="../runtime/board.css">
+<link rel="stylesheet" href="../runtime/caps.css">
+<style>
+  /* 产品发布 · 高能 Bento 特性展板（完全独立于讲解类板式骨架） */
+  #heroHead{position:absolute;left:120px;right:120px;top:64px;text-align:center;}
+  #badge{display:inline-flex;align-items:center;gap:10px;padding:8px 20px;border-radius:999px;
+    border:1.5px solid var(--acc-55);background:var(--panel-84);
+    box-shadow:0 12px 28px -14px var(--acc-42), inset 0 1px 0 var(--sheen-45);
+    font-size:18px;font-weight:600;letter-spacing:.14em;color:var(--acc);opacity:0;}
+  #badge i{width:9px;height:9px;border-radius:50%;background:var(--sec);
+    box-shadow:0 0 12px var(--sec);}
+
+  #h1{position:relative;left:auto;top:auto;width:auto;margin-top:20px;
+    font-size:74px;font-weight:700;letter-spacing:-.028em;line-height:1.12;color:var(--ink);}
+  #h1 .ch{display:inline-block;opacity:0;}
+  #h1 em{font-style:normal;color:var(--acc);
+    text-shadow:0 0 34px var(--acc-45);}
+
+  #sub{margin-top:16px;font-size:26px;font-weight:400;color:var(--muted);letter-spacing:.01em;opacity:0;}
+
+  /* ---------- 非对称 1 + 3 Liquid Glass Bento 网格 ---------- */
+  #bento{position:absolute;left:120px;top:314px;width:1680px;height:626px;}
+  .bento-card{position:absolute;border-radius:20px;overflow:hidden;opacity:0;
+    border:1.5px solid var(--hair-95);
+    background:linear-gradient(155deg, var(--panel-95), var(--panel-78));
+    box-shadow:0 28px 60px -28px var(--shade-54), inset 0 1px 0 var(--sheen-45);}
+  .bento-card::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;pointer-events:none;}
+
+  /* 左：主指标圆环卡 */
+  #bHero{left:0;top:0;width:650px;height:626px;padding:38px 42px;border-color:var(--acc-55);
+    box-shadow:0 30px 66px -26px var(--shade-55), 0 0 42px -16px var(--acc-36), inset 0 1px 0 var(--sheen-50);}
+  #bHero::before{background:linear-gradient(90deg, var(--acc), var(--sec) 52%, var(--warn) 88%, transparent);}
+  .b-kicker{font-size:19px;font-weight:600;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;}
+  #ringBox{position:relative;width:296px;height:296px;margin:28px auto 18px;}
+  #ringBox svg{width:296px;height:296px;transform:rotate(-90deg);}
+  #ringTrack{fill:none;stroke:var(--hair);stroke-width:16;}
+  #ringArc{fill:none;stroke:url(#ringGrad);stroke-width:16;stroke-linecap:round;
+    filter:drop-shadow(0 0 12px var(--acc-55));}
+  #ringCenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  #heroNum{font-size:80px;font-weight:700;line-height:1;letter-spacing:-.035em;color:var(--ink);
+    font-variant-numeric:tabular-nums;}
+  #heroUnit{margin-top:8px;font-size:21px;font-weight:500;color:var(--sec);}
+  #heroDesc{text-align:center;font-size:25px;font-weight:600;color:var(--ink-2);line-height:1.45;margin-top:16px;}
+  #heroSub{text-align:center;font-size:19px;font-weight:400;color:var(--muted);margin-top:8px;}
+
+  /* 右上：动态脉冲折线趋势卡 */
+  #bTrend{left:678px;top:0;width:1002px;height:300px;padding:24px 38px;border-color:var(--sec-48);
+    box-shadow:0 28px 56px -28px var(--shade-52), 0 0 32px -14px var(--sec-28), inset 0 1px 0 var(--sheen-45);}
+  #bTrend::before{background:linear-gradient(90deg, var(--sec), var(--acc) 68%, transparent);}
+  #trendTop{display:flex;align-items:baseline;justify-content:space-between;}
+  #trendTitle{font-size:28px;font-weight:700;color:var(--ink);margin-top:4px;}
+  #trendDelta{font-size:38px;font-weight:700;color:var(--sec);font-variant-numeric:tabular-nums;
+    text-shadow:0 0 24px var(--sec-32);}
+  #sparkWrap{position:relative;margin-top:12px;width:926px;}
+  #sparkWrap svg{display:block;width:100%;height:118px;overflow:visible;}
+  #sparkArea{fill:url(#sparkFill);opacity:0;}
+  #sparkLine{fill:none;stroke:url(#sparkStroke);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;
+    filter:drop-shadow(0 0 10px var(--acc-55));}
+  #sparkDot{fill:var(--sheen);stroke:var(--sec);stroke-width:4;opacity:0;
+    filter:drop-shadow(0 0 10px var(--sec));}
+  #sparkLabels{display:flex;justify-content:space-between;margin-top:10px;line-height:1.2;
+    font-size:16px;color:var(--muted);font-variant-numeric:tabular-nums;}
+
+  /* 右下左：性能对比进度卡 */
+  #bMeter{left:678px;top:326px;width:486px;height:300px;padding:30px 34px;}
+  #bMeter::before{background:linear-gradient(90deg, var(--warn), var(--err-75) 75%, transparent);}
+  #meterVal{font-size:58px;font-weight:700;color:var(--warn);line-height:1.08;margin-top:16px;
+    font-variant-numeric:tabular-nums;text-shadow:0 0 24px var(--warn-28);}
+  #meterTitle{font-size:23px;font-weight:600;color:var(--ink-2);margin-top:10px;}
+  #meterTrack{position:relative;height:16px;border-radius:8px;margin-top:30px;
+    background:var(--acc-10);box-shadow:inset 0 0 0 1px var(--edge-55);overflow:hidden;}
+  #meterFill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:8px;
+    background:linear-gradient(90deg, var(--acc), var(--sec) 55%, var(--warn));
+    box-shadow:0 0 16px var(--acc-48);}
+  #meterNote{margin-top:14px;font-size:18px;color:var(--muted);}
+
+  /* 右下右：模块化能力标签卡 */
+  #bTags{left:1192px;top:326px;width:488px;height:300px;padding:30px 34px;}
+  #bTags::before{background:linear-gradient(90deg, var(--acc), var(--err-70) 80%, transparent);}
+  #tagsTitle{font-size:25px;font-weight:700;color:var(--ink);margin-top:10px;}
+  #tagGrid{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;}
+  .ftag{padding:11px 18px;border-radius:11px;font-size:20px;font-weight:600;opacity:0;
+    border:1.5px solid var(--acc-42);background:var(--panel-2);color:var(--ink-2);
+    box-shadow:0 10px 22px -14px var(--shade-50), inset 0 1px 0 var(--sheen-28);}
+  .ftag.hi{border-color:var(--sec-65);color:var(--sec);}
+  .ftag.wm{border-color:var(--warn-65);color:var(--warn);}
+
+  #footMeta{position:absolute;left:120px;right:120px;bottom:48px;display:flex;justify-content:space-between;
+    font-size:19px;color:var(--muted);opacity:0;font-variant-numeric:tabular-nums;}
+</style>
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script src="../runtime/caps.js"></script>
+</head>
+<body>
+<div id="stage" class="lf" data-composition-id="showcase" data-width="1920" data-height="1080" data-duration="12">
+  <div id="fx">
+    <div class="aur" id="aur1"></div>
+    <div class="aur" id="aur2"></div>
+    <div class="aur" id="aur3"></div>
+    <div class="grid"></div>
+    <div class="dust" id="dust"></div>
+    <div id="key"></div>
+    <div id="floor"></div>
+  </div>
+
+  <div id="cam">
+    <div id="heroHead">
+      <div id="badge"><i></i><span id="badgeTxt"></span></div>
+      <h1 id="h1"></h1>
+      <div id="sub"></div>
+    </div>
+
+    <div id="bento">
+      <div class="bento-card" id="bHero">
+        <div class="b-kicker" id="heroKicker"></div>
+        <div id="ringBox">
+          <svg viewBox="0 0 296 296">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--acc-l)"/>
+                <stop offset="55%" stop-color="var(--acc)"/>
+                <stop offset="100%" stop-color="var(--sec)"/>
+              </linearGradient>
+            </defs>
+            <circle id="ringTrack" cx="148" cy="148" r="126"/>
+            <circle id="ringArc" cx="148" cy="148" r="126"/>
+          </svg>
+          <div id="ringCenter">
+            <div id="heroNum">0</div>
+            <div id="heroUnit"></div>
+          </div>
+        </div>
+        <div id="heroDesc"></div>
+        <div id="heroSub"></div>
+      </div>
+
+      <div class="bento-card" id="bTrend">
+        <div id="trendTop">
+          <div>
+            <div class="b-kicker" id="trendKicker"></div>
+            <div id="trendTitle"></div>
+          </div>
+          <div id="trendDelta"></div>
+        </div>
+        <div id="sparkWrap">
+          <svg viewBox="0 0 926 130" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="sparkStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--acc)"/>
+                <stop offset="60%" stop-color="var(--sec)"/>
+                <stop offset="100%" stop-color="var(--warn)"/>
+              </linearGradient>
+              <linearGradient id="sparkFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--acc)" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="var(--acc)" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <path id="sparkArea" d=""/>
+            <path id="sparkLine" d=""/>
+            <circle id="sparkDot" cx="0" cy="0" r="8"/>
+          </svg>
+          <div id="sparkLabels"></div>
+        </div>
+      </div>
+
+      <div class="bento-card" id="bMeter">
+        <div class="b-kicker" id="meterKicker"></div>
+        <div id="meterVal"></div>
+        <div id="meterTitle"></div>
+        <div id="meterTrack"><div id="meterFill"></div></div>
+        <div id="meterNote"></div>
+      </div>
+
+      <div class="bento-card" id="bTags">
+        <div class="b-kicker" id="tagsKicker"></div>
+        <div id="tagsTitle"></div>
+        <div id="tagGrid"></div>
+      </div>
+    </div>
+
+    <div id="footMeta"><span id="fl"></span><span id="fr"></span></div>
+    <div id="corner"><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <div id="caps"></div>
+  <div id="post"><div class="vignette"></div><div class="grainA"></div><div class="grainB"></div></div>
+</div>
+
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  name: '产品发布 · 可拼装动效引擎',
+  badge: 'RELEASE · 2026',
+  title: ['动效与视觉，', '自由拆解', '任意拼接'],
+  sub: '同一份脚本，一键切换四大动态气质与六块视觉积木',
+  hero: {
+    kicker: 'CONSISTENCY',
+    value: 100,
+    suffix: '%',
+    unit: '逐帧确定性一致',
+    desc: '同输入两次渲染零漂移',
+    sub: '彻底锁定像素网格，告别字幕与细线抖动'
+  },
+  trend: {
+    kicker: 'EFFICIENCY',
+    title: '单镜装配到质检耗时骤降',
+    delta: '+4.8×',
+    points: [18, 26, 31, 48, 62, 81, 96],
+    labels: ['V1 手排', 'V2 参数', 'V3 令牌', 'V4 质检', 'V5 目录', 'V6 极光', 'V7 拼装']
+  },
+  meter: {
+    kicker: 'COMBINATIONS',
+    value: '256+',
+    title: '动效 × 视觉自由组合',
+    pct: 92,
+    note: '4 套动效配方 × 6 块独立特效积木'
+  },
+  tags: {
+    kicker: 'MODULAR PACK',
+    title: '按视频类型即插即用',
+    items: [
+      ['知识讲解', ''],
+      ['产品发布', 'hi'],
+      ['数据复盘', 'wm'],
+      ['弹性活力', ''],
+      ['高能卡点', 'hi'],
+      ['轻快弹跳', 'wm']
+    ]
+  },
+  foot: ['STORY MOTION STUDIO · LAUNCH BENTO', '1920 × 1080 · 30 FPS'],
+  dur: 12,
+  caps: []
+}, window.SHOT || {});
+
+const DUR = Number(SHOT.dur || 12);
+const $ = id => document.getElementById(id);
+
+/* ================= 回填与几何推导 ================= */
+const H = SHOT.hero || {}, TR = SHOT.trend || {}, MT = SHOT.meter || {}, TG = SHOT.tags || {};
+const RING_C = 2 * Math.PI * 126;
+const HERO_TARGET = Number(H.value || 100);
+const HERO_PCT = Math.max(0.05, Math.min(1, Number(H.pct != null ? H.pct : (HERO_TARGET <= 100 ? HERO_TARGET / 100 : 0.88))));
+
+(function applyShot(){
+  document.title = SHOT.name || 'showcase';
+  $('stage').setAttribute('data-duration', String(DUR));
+  $('badgeTxt').textContent = SHOT.badge || '';
+  const t = Array.isArray(SHOT.title) ? SHOT.title : [String(SHOT.title || ''), '', ''];
+  $('h1').innerHTML = (t[0] || '') + '<em>' + (t[1] || '') + '</em>' + (t[2] || '');
+  $('sub').textContent = SHOT.sub || '';
+
+  $('heroKicker').textContent = H.kicker || '';
+  $('heroUnit').textContent = H.unit || '';
+  $('heroDesc').textContent = H.desc || '';
+  $('heroSub').textContent = H.sub || '';
+
+  $('trendKicker').textContent = TR.kicker || '';
+  $('trendTitle').textContent = TR.title || '';
+  $('trendDelta').textContent = TR.delta || '';
+
+  $('meterKicker').textContent = MT.kicker || '';
+  $('meterVal').textContent = MT.value || '';
+  $('meterTitle').textContent = MT.title || '';
+  $('meterNote').textContent = MT.note || '';
+
+  $('tagsKicker').textContent = TG.kicker || '';
+  $('tagsTitle').textContent = TG.title || '';
+  $('tagGrid').innerHTML = (TG.items || []).map(([txt, cls]) =>
+    '<div class="ftag ' + (cls || '') + '">' + txt + '</div>').join('');
+
+  const ft = SHOT.foot || ['', ''];
+  $('fl').textContent = ft[0] || '';
+  $('fr').textContent = ft[1] || '';
+
+  /* 圆环初始化 */
+  const arc = $('ringArc');
+  arc.style.strokeDasharray = RING_C.toFixed(1);
+  arc.style.strokeDashoffset = RING_C.toFixed(1);
+
+  /* 折线路径推导（平滑 Catmull-Rom 转贝塞尔） */
+  const pts = (TR.points && TR.points.length >= 2) ? TR.points : [20, 40, 65, 92];
+  const mx = Math.max(...pts, 1), mn = Math.min(...pts, 0), span = Math.max(1, mx - mn);
+  const W = 926, HH = 114, PAD = 12;
+  const coords = pts.map((v, i) => [
+    (i / (pts.length - 1)) * W,
+    PAD + (1 - (v - mn) / span) * (HH - PAD)
+  ]);
+  let d = 'M ' + coords[0][0].toFixed(1) + ' ' + coords[0][1].toFixed(1);
+  for (let i = 0; i < coords.length - 1; i++) {
+    const p0 = coords[Math.max(0, i - 1)], p1 = coords[i];
+    const p2 = coords[i + 1], p3 = coords[Math.min(coords.length - 1, i + 2)];
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', '
+       + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', '
+       + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+  }
+  $('sparkLine').setAttribute('d', d);
+  $('sparkArea').setAttribute('d', d + ' L ' + W + ' 130 L 0 130 Z');
+  $('sparkLabels').innerHTML = (TR.labels || []).map(lb => '<span>' + lb + '</span>').join('');
+})();
+
+const chars = BD.splitChars($('h1'));
+function refitTitle(){
+  BD.fit($('h1'), { max: 74, min: 42, h: 92, w: 1640, lineHeight: 1.12 });
+}
+refitTitle();
+document.fonts.ready.then(refitTitle);
+BD.dust($('dust'), 38);
+
+const sparkLine = $('sparkLine');
+const sparkLen = sparkLine.getTotalLength ? sparkLine.getTotalLength() : 1000;
+sparkLine.style.strokeDasharray = sparkLen.toFixed(1);
+sparkLine.style.strokeDashoffset = sparkLen.toFixed(1);
+
+const caps = CAPS.mount($('caps'), SHOT.caps || []);
+caps.render(0);
+
+/* ================= 时间轴：完全响应 MO 动效配方与 FX 积木 ================= */
+MO.mountFx($('stage'));
+const tl = gsap.timeline({ paused: true });
+
+tl.to('#aur1', { opacity: 1, duration: 1.5, ease: 'power2.out' }, 0)
+  .to('#aur2', { opacity: 1, duration: 1.7, ease: 'power2.out' }, .15)
+  .to('#aur3', { opacity: 1, duration: 1.7, ease: 'power2.out' }, .30)
+  .to('#aur1', { x: 96, y: 42, scale: 1.07, duration: DUR, ease: 'none' }, 0)
+  .to('#aur2', { x: -72, y: 48, scale: 1.08, duration: DUR, ease: 'none' }, 0)
+  .to('#aur3', { x: 46, y: -44, scale: 1.06, duration: DUR, ease: 'none' }, 0)
+  .to('.grid', { opacity: 1, duration: 1.0, ease: 'power2.out' }, .10)
+  .to('#corner', { opacity: 1, duration: .8, ease: 'power2.out' }, .20)
+  .to('#key', { opacity: 1, duration: 1.5, ease: 'power2.out' }, .10)
+  .to('#floor', { opacity: 1, duration: 1.5, ease: 'power2.out' }, .25);
+
+/* 1. 居中高能开场：徽章 + 标题弹性跃入 + 副标 */
+MO.pop(tl, '#badge', .16, { y: -16 });
+MO.titleIn(tl, chars, .36);
+tl.fromTo('#sub', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .6, immediateRender: false, ease: 'power2.out' }, 1.15);
+
+/* 2. Bento 卡片级联入场 + 主环撞击波纹 */
+MO.cardIn(tl, '#bHero', 1.48);
+MO.cardIn(tl, '#bTrend', 1.72);
+MO.cardIn(tl, '#bMeter', 1.94);
+MO.cardIn(tl, '#bTags', 2.12);
+MO.impact(tl, 2.05, 445, 558, { scale: 1.2 });
+
+/* 3. 数据生命力：进度条 + 标签波浪弹出 + 棱镜扫光 */
+tl.to('#meterFill', { width: Math.max(8, Math.min(100, Number(MT.pct || 88))) + '%',
+      duration: 1.25, ease: 'back.out(1.25)' }, 2.55)
+  .to('#sparkArea', { opacity: 1, duration: .9, ease: 'power2.out' }, 2.85);
+MO.pop(tl, '.ftag', 2.65, { y: 16, stagger: .09 });
+MO.sweep(tl, 3.85, { dur: 1.05, from: -680, to: 2140 });
+MO.impact(tl, 4.35, 1690, 446, { scale: .95 });
+tl.to('#footMeta', { opacity: 1, duration: .6 }, 3.40)
+  .to({}, { duration: .4 }, Math.max(0.4, DUR - 0.5));
+
+/* seek 确定性驱动：圆环角度、主数字与折线发光头点全部由 tl.time() 精确计算 */
+const heroNum = $('heroNum'), ringArc = $('ringArc'), sparkDot = $('sparkDot');
+const easeOut3 = p => 1 - Math.pow(1 - p, 3);
+const clamp01 = x => Math.max(0, Math.min(1, x));
+
+function refresh(){
+  const t = tl.time();
+  const pr = easeOut3(clamp01((t - 1.95) / 1.55));
+  const val = Math.round(HERO_TARGET * pr);
+  const txt = String(val) + (H.suffix || '');
+  if (heroNum.textContent !== txt) heroNum.textContent = txt;
+  ringArc.style.strokeDashoffset = (RING_C * (1 - HERO_PCT * pr)).toFixed(1);
+
+  const ps = easeOut3(clamp01((t - 2.25) / 1.65));
+  sparkLine.style.strokeDashoffset = (sparkLen * (1 - ps)).toFixed(1);
+  if (ps > 0.02 && sparkLine.getPointAtLength) {
+    const pt = sparkLine.getPointAtLength(sparkLen * ps);
+    sparkDot.setAttribute('cx', pt.x.toFixed(1));
+    sparkDot.setAttribute('cy', pt.y.toFixed(1));
+    sparkDot.style.opacity = '1';
+  } else {
+    sparkDot.style.opacity = '0';
+  }
+}
+
+window.__timelines = window.__timelines || {};
+window.__timelines['showcase'] = tl;
+tl.eventCallback('onUpdate', () => { refresh(); caps.render(tl.time()); });
+tl.time(0, false);
+refresh();
+caps.render(0);
+</script>
+</body>
+</html>

@@ -25,61 +25,78 @@ html,body{
     linear-gradient(104deg, var(--sheen-0) 26%, var(--sheen-50) 45%, var(--sheen-0) 64%),
     linear-gradient(162deg, var(--panel) 0%, var(--panel) 46%, var(--paper-2) 100%);}
 
-/* ---------- 氛围：亮色下靠明度差，不靠发光 ---------- */
-#fx{position:absolute;inset:0;}
-.aur{position:absolute;border-radius:50%;opacity:0;}
-#aur1{left:-360px;top:-420px;width:1560px;height:1240px;
-  background:radial-gradient(circle at 50% 50%, var(--glow-42), var(--glow-18) 44%, transparent 80%);}
-#aur2{right:-460px;top:-200px;width:1320px;height:1320px;
-  background:radial-gradient(circle at 50% 50%, var(--sheen-60), transparent 78%);}
-#aur3{left:460px;bottom:-680px;width:1400px;height:1100px;
-  background:radial-gradient(circle at 50% 50%, var(--glow-34), var(--glow-14) 46%, transparent 78%);}
+/* ---------- 氛围：Google 四色 Aurora 极光光场（融合 12-aurora-glass） ---------- */
+#fx{position:absolute;inset:0;pointer-events:none;}
+.aur{position:absolute;border-radius:50%;opacity:0;will-change:transform,opacity;}
+#aur1{left:-340px;top:-400px;width:1460px;height:1160px;filter:blur(76px);
+  background:radial-gradient(circle at 48% 48%,
+    color-mix(in srgb, var(--acc) 26%, transparent) 0%,
+    color-mix(in srgb, var(--glow) 18%, transparent) 44%,
+    transparent 76%);}
+#aur2{right:-380px;top:-220px;width:1280px;height:1220px;filter:blur(84px);
+  background:radial-gradient(circle at 50% 50%,
+    color-mix(in srgb, var(--sec) 21%, transparent) 0%,
+    color-mix(in srgb, var(--acc) 10%, transparent) 46%,
+    transparent 76%);}
+#aur3{left:420px;bottom:-620px;width:1380px;height:1060px;filter:blur(92px);
+  background:radial-gradient(circle at 50% 50%,
+    color-mix(in srgb, var(--warn) 15%, transparent) 0%,
+    color-mix(in srgb, var(--err) 10%, transparent) 46%,
+    transparent 76%);}
 .grid{position:absolute;inset:-40px;opacity:0;
-  background-image:linear-gradient(to right, var(--grid-18) 1px, transparent 1px),
-                   linear-gradient(to bottom, var(--grid-18) 1px, transparent 1px);
-  background-size:24px 24px;background-position:160px 136px;
-  mask-image:radial-gradient(92% 88% at 58% 48%, #000 0%, rgba(0,0,0,.5) 46%, transparent 80%);}
-.scan{position:absolute;inset:-6px;pointer-events:none;opacity:0;
-  background:repeating-linear-gradient(180deg, var(--post-4) 0 1px, transparent 1px 3px);}
+  background-image:linear-gradient(to right, color-mix(in srgb, var(--grid) 24%, transparent) 1px, transparent 1px),
+                   linear-gradient(to bottom, color-mix(in srgb, var(--grid) 24%, transparent) 1px, transparent 1px);
+  background-size:28px 28px;background-position:160px 136px;
+  mask-image:radial-gradient(92% 88% at 56% 46%, #000 0%, rgba(0,0,0,.55) 48%, transparent 82%);}
+.scan{display:none;}
 .dust{position:absolute;inset:0;pointer-events:none;}
 #key{position:absolute;inset:0;pointer-events:none;opacity:0;
-  background:radial-gradient(62% 56% at 20% 4%, var(--sheen-70), transparent 74%);}
+  background:radial-gradient(58% 48% at 18% 0%, color-mix(in srgb, var(--acc) 11%, transparent), transparent 72%);}
 #floor{position:absolute;left:0;right:0;bottom:0;height:320px;pointer-events:none;opacity:0;
-  background:radial-gradient(72% 100% at 46% 100%, var(--sheen-55), var(--sheen-0) 84%);}
+  background:radial-gradient(70% 100% at 50% 100%, color-mix(in srgb, var(--acc) 9%, transparent), transparent 82%);}
 #cam{position:absolute;inset:0;transform-origin:50% 50%;}
 
-/* ---------- 顶栏 ---------- */
-.eyebrow{position:absolute;top:54px;font-size:24px;font-weight:450;color:var(--muted);letter-spacing:.02em;}
+/* ---------- 顶栏：Google 四色棱镜分割线 ---------- */
+.eyebrow{position:absolute;top:54px;font-size:24px;font-weight:500;color:var(--muted);letter-spacing:.03em;}
 .eyebrow.l{left:120px;}
 .eyebrow.r{right:120px;text-align:right;}
-.rule{position:absolute;left:120px;top:96px;width:0;height:1px;
-  background:linear-gradient(90deg, var(--acc-78), var(--glow-90));}
+.rule{position:absolute;left:120px;top:95px;width:0;height:2px;border-radius:2px;
+  background:linear-gradient(90deg, var(--acc) 0%, var(--sec) 42%, var(--warn) 74%, var(--err) 100%);
+  box-shadow:0 0 14px color-mix(in srgb, var(--acc) 40%, transparent);}
 
 /* ---------- 标题 ---------- */
-.h1t{position:absolute;left:120px;top:104px;width:1680px;font-size:56px;font-weight:700;
-  letter-spacing:-.015em;line-height:1.22;color:var(--ink);}
-.h1t em{font-style:normal;color:var(--acc);}
+.h1t{position:absolute;left:120px;top:106px;width:1680px;font-size:56px;font-weight:700;
+  letter-spacing:-.018em;line-height:1.22;color:var(--ink);}
+.h1t em{font-style:normal;color:var(--acc);
+  text-shadow:0 0 28px color-mix(in srgb, var(--acc) 36%, transparent);}
 
 /* ---------- 收尾三段 ---------- */
 #foot{position:absolute;left:120px;top:812px;width:1680px;}
-#foot .div{height:1px;width:0;
-  background:linear-gradient(90deg, var(--acc-45), var(--acc-12) 46%, var(--acc-3) 82%, transparent);}
-#foot .kick{margin-top:20px;font-size:23px;color:var(--muted);font-weight:400;opacity:0;}
+#foot .div{height:2px;width:0;border-radius:2px;
+  background:linear-gradient(90deg, var(--acc) 0%, var(--sec) 26%, color-mix(in srgb, var(--warn) 75%, transparent) 48%, color-mix(in srgb, var(--err) 45%, transparent) 66%, transparent 92%);}
+#foot .kick{margin-top:20px;font-size:23px;color:var(--muted);font-weight:500;opacity:0;letter-spacing:.04em;}
 #claimwrap{position:relative;margin-top:10px;height:76px;}
 #claimwrap > *{position:absolute;left:0;top:0;white-space:nowrap;}
 #claim{font-size:60px;font-weight:700;letter-spacing:-.022em;line-height:1.16;
-  clip-path:inset(0 100% 0 0);}
-#sweep{position:absolute;left:0;top:-16px;width:150px;height:104px;opacity:0;mix-blend-mode:multiply;
-  background:linear-gradient(100deg, transparent, var(--sweep-16) 50%, transparent);}
+  clip-path:inset(0 100% 0 0);
+  text-shadow:0 12px 34px color-mix(in srgb, var(--acc) 18%, transparent);}
+#sweep{position:absolute;left:0;top:-18px;width:190px;height:110px;opacity:0;filter:blur(6px);
+  background:linear-gradient(104deg,
+    transparent 8%,
+    color-mix(in srgb, var(--acc) 26%, transparent) 36%,
+    color-mix(in srgb, var(--sheen) 52%, transparent) 52%,
+    color-mix(in srgb, var(--sec) 22%, transparent) 68%,
+    transparent 92%);}
 
 /* ---------- 角标 / 页码 ---------- */
-#page{position:absolute;right:120px;bottom:74px;font-size:22px;color:var(--muted);font-weight:400;opacity:0;}
+#page{position:absolute;right:120px;bottom:74px;font-size:22px;color:var(--muted);font-weight:500;opacity:0;
+  font-variant-numeric:tabular-nums;}
 #corner{position:absolute;inset:56px;pointer-events:none;opacity:0;}
-#corner i{position:absolute;width:26px;height:26px;border:1px solid var(--edge-75);}
-#corner i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;}
-#corner i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;}
-#corner i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;}
-#corner i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;}
+#corner i{position:absolute;width:28px;height:28px;border:1.5px solid color-mix(in srgb, var(--acc) 55%, var(--edge));}
+#corner i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:4px;}
+#corner i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:4px;border-color:color-mix(in srgb, var(--sec) 55%, var(--edge));}
+#corner i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:4px;border-color:color-mix(in srgb, var(--warn) 50%, var(--edge));}
+#corner i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:4px;border-color:color-mix(in srgb, var(--err) 50%, var(--edge));}
 
 /* ---------- 后期 ---------- */
 #post{position:absolute;inset:0;pointer-events:none;}
@@ -90,7 +107,15 @@ html,body{
 .grainB{position:absolute;inset:-20px;opacity:.011;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.42' numOctaves='2'/></filter><rect width='220' height='220' filter='url(%23m)'/></svg>");}
 
-/* ---------- 通用件 ---------- */
-.panel{background:linear-gradient(180deg, var(--panel-95), var(--panel-84));
-  border:1px solid var(--hair-95);border-radius:12px;
-  box-shadow:0 20px 44px -30px var(--shade-40), inset 0 1px 0 var(--sheen);}
+/* ---------- 通用件：Liquid Glass 四层玻璃卡片 ---------- */
+.panel{
+  background:linear-gradient(155deg,
+    color-mix(in srgb, var(--panel) 94%, var(--sheen) 6%),
+    color-mix(in srgb, var(--panel) 84%, var(--paper-2) 16%));
+  border:1px solid color-mix(in srgb, var(--sheen) 26%, var(--hair));
+  border-radius:16px;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--sheen) 36%, transparent) inset,
+    0 -1px 0 color-mix(in srgb, var(--acc) 16%, transparent) inset,
+    0 26px 56px -26px color-mix(in srgb, var(--shade) 48%, transparent),
+    0 8px 20px -12px color-mix(in srgb, var(--acc) 16%, transparent);}

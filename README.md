@@ -1,141 +1,124 @@
-# story-motion-studio · 代码讲解视频工坊
+# story-motion-studio · 确定性代码动效视频工坊（V3）
 
-把主题或Markdown资料做成连续动态图解，交付 **MP4＋可修改HTML工程＋文稿分镜与来源**
-默认中文屏幕讲解、无配音、16:9横屏、1080p、30fps，使用HyperFrames本地预览与导出
+写一份结构化 JSON 剧本，自动完成 **参数化装配 → 视觉硬质检 → 无缝几何转场 → 物理 Foley 配乐 → 1080p 30fps MP4 成片**。
+同一份输入重复运行，逐帧完全一致，零抖动、零裁切、不靠临场手调。
 
-> **v2 渲染引擎已上线（`studio/`）**
-> 新的做法是：写内容 → 自动选型 → 装配 → 版面质检 → 成片，六类镜头 × 两套风格，
-> 坐标与时长全部由内容推导，同一份输入逐帧一致。入口见 [SKILL.md](SKILL.md) 与 [studio/SKILL.md](studio/SKILL.md)。
-> 下方 HyperFrames 路线（v7）保留可查、可回滚，**新片不再经过它**。
+- **在线交互动效画廊（25 个实时可调预览）**：[打开在线画廊](https://yangmuye814.github.io/story-motion-studio/)
+- **示范成片下载/观看**：[《$\pi_{0.5}$ 开放世界泛化》40.4s 完整成片](showcase/compose_v3_pi05.mp4)
+- **AI Agent 技能入口**：[SKILL.md](SKILL.md) · [studio/SKILL.md](studio/SKILL.md)
 
+---
 
-[查看风格展示](https://yangmuye814.github.io/story-motion-studio/examples/) · [浏览24项解释动作](https://yangmuye814.github.io/story-motion-studio/examples/motion-library/) · [中文工作台操作手册](docs/chinese-workbench.md)
+## 视觉效果一览（BUCK × Google 明快几何物理风 · V3）
 
-## 有哪些模板，能稳定输出什么
+> 实战样例：Physical Intelligence 论文《$\pi_{0.5}$: Open-World Generalization》八镜无缝连贯可视化（暖云白 / Google 红 / 黄 / 蓝 / 绿五色世界 + 几何铺屏转场 + 36 处物理 Foley 音效）。
 
-| 模板或风格 | 适合内容 | 可复用的表现 |
-|---|---|---|
-| 蓝紫柔光 · 已认可可选亮色 | 文字讲解、柔和科技表达 | 蓝紫柔光、淡弧线、低对比背景，保持清晰动作 |
-| 蓝绿网格 · 已认可可选亮色 | 数据流、机制与系统解释 | 淡网格、蓝绿光晕、深色正文、语义分组 |
-| 暗色精细二维 · 默认工程模板 | 流程教学、机制科普、系统与数据解释 | 固定字体与语义色，点线图解、对象追踪、拆分归并、队列并发、局部更新和对照 |
-| 柔和渐显叙事 · 可选视觉与动作层 | 情感、观点、概念讲解 | 暗色宋体、细线、稳定渐入渐出、轻位移、逐字错峰、阅读停留 |
-| 暗色宋体叙事 · 可选视觉层 | 文字叙事与概念展开 | 冷暖强调、镜内分阶段变化、重点交接与结论汇聚 |
-| 浅色精细二维 · 冻结参考 | 明亮清晰的流程讲解 | 保留原二维参考，选择后另建视觉锁 |
-| 黑金结构粒子 · 历史样板组合 | 空间结构、聚合与状态变化 | 黑金讲解、独立三维结构和粒子，可按内容选用 |
+![π0.5 八镜无缝连贯成片总览](showcase/pi05_8beat_sheet.png)
 
-**稳定复用的是视觉规范、确定性时间线和动作接口，不是任意主题一次出高质量成片**
-可选视觉层由Codex应用到同一工程并重排，不是每种风格都有独立init参数
-新内容仍先做连续样片，检查内容、连续动作、可读性和实际导出
-擅长文字、图表和独立对象解释，不保证逼真实拍、人物舞蹈或动物运动
-默认不生成人物或环境场景，不用图片轮播代替讲解
+### Blender 5.3 明快棚拍 3D 机械臂特效（内置预烘焙帧，不装 Blender 也能直接出片）
 
-[已认可亮色接入规则](references/bright-tech.md) · [风格选择细则](references/approved-styles.md) · [渐显动作参数](references/soft-reveal.md) · [内容选动作规则](references/action-routing.md)
+![Blender 5.3 明快棚拍 3D 机械臂特写](showcase/pi05_blender_3d.png)
 
-## 需要安装什么
+---
 
-| 依赖 | 用途 | 安装方式 |
-|---|---|---|
-| story-motion-studio | 统一分镜、风格、协作和验收 | 下方安装命令 |
-| 七个来源：xilo-opus-video、lemo-opuscar、mg-styles-15、dashi-animationstyle、huashu-art-motion、wtt-code-animation-studio、video-shotcraft | 共同完善同一条视频；mg包含实际动效源码，lemo需实际资料库 | 安装器按锁定提交下载 |
-| hyperframes、hyperframes-cli、hyperframes-registry、media-use | HyperFrames制作规范、命令、组件和素材规则 | 统一安装器下载固定版本 |
-| Git、Python 3.10+、浏览器、基础Python环境与FFmpeg | 下载、绘图和编码 | 第一步安装器准备或定位 |
-| Node.js、HyperFrames 0.8.207、Chrome、FFprobe | 新后端运行、检查与导出 | 统一安装器检查补齐 |
+## 30 秒上手
 
-七个来源是指导资料与代码，不是七个视频模型，不各做一段再拼接
-默认本地免费工具；AI账户和外部素材可能另有费用，涉及收费先说明
+### 1. 环境准备（一次性）
 
-### 新电脑：一键安装完整本地环境
+需要 **Python 3.10+**、**Node.js 18+**、**ffmpeg** 与本地 **Chrome / Edge**（全自动定位，亦可用 `MG_CHROME` / `MG_FFMPEG` 指定）。
 
-Windows PowerShell执行；先查看[安装脚本](install.ps1)，需要可访问GitHub的网络
-
-```powershell
-$setup = Join-Path $env:TEMP ("story-motion-" + [guid]::NewGuid().ToString("N") + ".ps1")
-Invoke-WebRequest "https://raw.githubusercontent.com/yangmuye814/story-motion-studio/main/install.ps1" -OutFile $setup
-powershell -ExecutionPolicy Bypass -File $setup -InstallSystemTools
+```bash
+cd studio/runtime
+npm install
 ```
 
-默认位置：`~/.codex/skills/story-motion-studio`，七个来源在`~/.codex/skills/video`
-缺少Git/Python时尝试winget安装，可能出现系统提示；无winget先手动安装Git和Python
-已有目录或配置时停止防覆盖，**不要当作更新命令重复运行**
-只检查安装计划：`python install.py --check`，不联网、不写文件
+### 2. 打开本地实时混音画廊
 
-### 已有安装：补齐HyperFrames，不覆盖技能
+在浏览器中预览全部 **20 类模板 / 25 个实例**，实时切换「场景分类 × 动效手感 × 特效芯片 × 皮肤」：
 
-在本技能目录执行，缺少Node.js时允许通过winget安装：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -InstallSystemTools -CompleteExisting
+```bash
+cd studio
+python engine/gallery.py
+python -m http.server 8341 --bind 127.0.0.1
+# 浏览器打开 http://127.0.0.1:8341/gallery/index.html
 ```
 
-此模式读取已有配置，保留七个来源和已有官方技能，不自动升级或覆盖技能正文
-已有官方技能与锁定版本不同时会保留并在安装结果中注明，不把它冒充锁定版本
-已有HyperFrames运行时版本不是0.8.207时会停止，需明确处理版本选择
+### 3. 一键编译多镜无缝 V3 正式成片
 
-安装器会准备Node.js 22+、固定HyperFrames、四个官方技能、FFprobe，应用中文补丁，实际导出并解码1秒测试片，再执行中文UI脚本验证
-新电脑的Git/Python/Node缺失安装依赖winget；已有过旧Node版本需明确升级，不自动替换
-网络、磁盘或版本冲突导致失败时停止，不能把下载完成当作完整安装成功
-不安装付费API、语音模型或云渲染服务
-
-默认运行数据位于`~/.codex/story-motion-studio-runtime`，HyperFrames位于其`hyperframes`子目录
-本机配置保存在`~/.codex/story-motion-studio.local.json`，补齐前自动备份，保留自定义字段
-已有运行时路径会复用，因此不要求老电脑和新电脑目录完全相同
-安装回执记录实际路径与测试结果，测试片不是正式作品
-
-只预览补齐计划：`python install.py --check --complete-existing`，不联网、不写文件
-高级路径选项：`python install.py --help`
-
-[运行时配置说明](references/hyperframes.md) · [迁移说明](docs/setup.md)
-
-## 中文工作台怎么打开
-
-仓库已包含 **410项中文词条、界面与报错翻译补丁、中文启动脚本**，运行时另行安装
-这是固定版本的本地中文适配，不是官方全量中文发行版，未覆盖第三方诊断保留原文
-
-在PowerShell执行，工程路径替换为自己的已有HyperFrames工程：
-
-```powershell
-$skill = Join-Path $env:USERPROFILE ".codex\skills\story-motion-studio"
-powershell -ExecutionPolicy Bypass -File "$skill\scripts\preview-zh.ps1" -Project "D:\videos\my-project" -Port 8793
+```bash
+cd studio
+python engine/compose_v3.py content/v3_pi05.json --dry   # 仅查看编排、底色转场与音效计划
+python engine/compose_v3.py content/v3_pi05.json         # 全自动 QA + 渲染 + Foley 配乐 → out/compose_v3_pi05.mp4
 ```
 
-打开终端实际输出的地址，服务保持运行；工作台用于预览和编辑，修改后需重新导出MP4
-仍是英文时按Ctrl+F5，并核对是否打开了另一端口或另一份运行时
-直接npm run dev、其他npx运行时或桌面应用不保证经过本技能汉化入口
+### 4. 单镜调试与硬质检
 
-**详细安装、配置、启动、刷新、英文界面排查与停止服务，见[中文工作台操作手册](docs/chinese-workbench.md)**
+```bash
+cd studio
+python engine/build.py --list                            # 查看全部 20 类模板
+python engine/build.py scenes/v3_chart__scaling.json --qa
+python engine/build.py scenes/v3_chart__scaling.json --render
+```
 
-## 开始制作
+---
 
-把下面提示词发给Codex，填写方括号：
+## 完整模板矩阵（20 类 QA 全过模板）
+
+### 一、谷歌明快几何物理风 V3（9 类 · 推荐主力）
+
+| 模板 | 默认世界色 | 视觉机制与适用场景 |
+| :--- | :--- | :--- |
+| `v3_hook` | 暖云白 `#f8f9fa` | 4 枚 Google 几何角色落弹挤压 + 遮罩大字开场，末尾聚合成圆球铺满全屏转场 |
+| `v3_cull` | Google 红 `#ea4335` | 4 条卡片滑入，鲜红粗线逐条划掉淘汰项，唯一正解绿框弹升 |
+| `v3_metric` | Google 黄 `#fbbc04` | 巨型数字弹性计数爆点 + 礼花炸开 + 底部 3 枚解释胶囊 |
+| `v3_steps` | Google 蓝 `#1a73e8` | 三张圆角大白卡依次弹性弹出，粗箭头接力串联系统架构/三阶段流程 |
+| `v3_blender` | 棚拍白 `#f8f9fa` | 帧级同步 Blender 5.3 明快棚拍 3D 序列帧 + 编辑风大字与右侧标注卡 |
+| `v3_chart` | Google 绿 `#34a853` | 圆润柱图弹性生长 + 平滑趋势线 + 红色参考上限虚线 |
+| `v3_squeeze` | Google 蓝 `#1a73e8` | 超限胶囊块蓄力后弹簧压缩精确贴合 `100%` 虚线框 + 绿勾撒花 |
+| `v3_compare` | 暖云白 `#f8f9fa` | 双大块正反撞色对比 + 中央 Google 黄差值徽章 + 底部黄底高光落锤 |
+| `v3_finale` | 暖云白 `#f8f9fa` | 包豪斯四象限几何旋入 + 主结论大字与特性标签定格收尾 |
+
+### 二、精细二维 & 立体动态模板 V2（11 类 · 支持 4 轴自由混搭）
+
+| 类别 | 模板 | 说明 |
+| :--- | :--- | :--- |
+| 产品与立体演示 | `showcase`、`exploded`、`isometric`、`branch`、`morph` | 3D 玻璃分层炸开、2.5D 等距流程、脉冲决策树、几何形变演进、发布会大卡 |
+| 经典图解与数据 | `budget`、`pipe`、`card`、`cull`、`compare`、`statement` | 预算挤压、递减管道、原文拆卡、列表筛选、同构对比、全屏观点 |
+
+所有 V2 模板与部分 V3 参数支持 **4 轴自由组合**：
+- **动效手感（`runtime/motion.js`）**：`spring`（弹性活力） / `kinetic`（高能卡点） / `playful`（轻快弹跳） / `editorial`（克制编辑）
+- **视觉特效芯片（`runtime/fx-pack.css`）**：`aurora` / `glass` / `grid` / `particles` / `sweep` / `impact`
+- **双色皮肤（`themes/`）**：`paper-violet`（谷歌浅色） / `dark-2d`（谷歌深色）
+
+---
+
+## 核心工程特性
+
+1. **零抖动确定性渲染**：所有动画注册到暂停的 `window.__timelines`，由无头 Chrome 通过 `render_cdp.mjs` 按精确时刻 `tl.time(t)` 逐帧截屏，全链路 GPU `transform` 驱动，彻底消除微抖动。
+2. **出片前自动硬质检（`engine/qa.mjs`）**：自动在 8 个关键时刻采样检测文字着墨边界，拦截出画、裁切、文字重叠、字幕区冲突与空白页。
+3. **物理 Foley 音效引擎（`engine/score_v3.py`）**：纯 NumPy 确定性合成 112 BPM 暖木琴律动 + 6 种物理 Foley 音效（`boing` / `pop` / `strike` / `ding` / `whoosh` / `tick`），自动与每镜关键动作和几何转场精准卡点。
+4. **不装 Blender 也能跨电脑出片**：仓库已内置 150 帧预烘焙 3D 机械臂序列帧（`studio/assets/pi05_3d/`），另一台电脑改文案、换标注、改转场与重渲整片均无需安装 Blender；如需重塑新 3D 模型与运镜，可运行 `blender --background --python studio/engine/blender_pi05.py`。
+
+---
+
+## 仓库目录
 
 ```text
-使用story-motion-studio制作视频
-主题或MD完整路径：[内容]
-观众：[谁来看]
-看完能够：[理解什么]
-重点回答：[核心问题]
-时长与画幅：[例如90秒、16:9]
-风格：[暗色精细二维／柔和渐显叙事／其他可选风格]
-声音：无配音，用中文屏幕文字讲解
-BGM：[真实音频或视频路径，没有则先不加]
-
-实际读取七个必需来源，共同完善唯一分镜
-按内容选动作，保留跨镜对象与来源，不为特效数量堆动作
-通过HyperFrames中文工作台实现、预览与导出
-画面文字不加句号，保证阅读时间
-先给讲稿、分镜和包含核心动作的10秒连续样片，确认后制作整片
-交付MP4、素材齐全HTML工程、文稿分镜、来源和七项实际贡献说明
-只使用免费工具，涉及收费先说明
+story-motion-studio/
+├── README.md                  # 项目总览与快速开始
+├── SKILL.md                   # AI Agent 顶层技能说明
+├── NOTICE.md                  # 第三方字体与运行时归属说明
+├── index.html                 # GitHub Pages 入口（直达交互画廊）
+├── showcase/                  # 示范预览图与 π0.5 完整成片 MP4
+└── studio/                    # 确定性代码动效核心引擎
+    ├── SKILL.md               # 引擎规范与开发细则
+    ├── engine/                # build / compose / compose_v3 / gallery / pick / qa / score_v3 / blender_pi05 / registry.json
+    ├── shots/                 # 20 个参数化 HTML 模板（9 V3 + 11 V2）
+    ├── scenes/                # 25 个开箱即用单镜 JSON 实例
+    ├── content/               # 完整多镜剧本（含 v3_pi05.json / v3_showcase.json）
+    ├── themes/                # 谷歌浅色与深色令牌
+    ├── runtime/               # GSAP、motion.js、fx-pack.css、NotoSansSC-VF.ttf 与 CDP 渲染器
+    ├── assets/pi05_3d/        # 预烘焙 150 帧 Blender 5.3 明快棚拍 3D 序列帧
+    ├── gallery/               # 静态交互画廊（可直接本地或 GitHub Pages 访问）
+    └── references/            # 模板扩展、质检标准与路由规则
 ```
-
-流程：资料→讲稿与唯一分镜→HTML与暂停时间线→连续样片→确认扩展→四项检查→MP4和工程
-动作依据内容自动选用，缺少容量、数值或比较前提时先补信息，不虚构结论
-音乐按本次提供素材使用，不继承参考片音轨，JPG缩略图没有音轨
-
-修改时指出时间段、问题和保留部分，例如：`第20到35秒增加阅读停留，保留其他镜头和BGM，先给局部预览`
-[修改工程](docs/editing.md) · [制作与验收规范](references/shared-production.md) · [AI执行入口](SKILL.md)
-
-## 可选配音
-
-默认无配音不变。已有技能入口与开源中文语音模型的区别、Windows适配限制见[中文配音候选](references/voice-options.md)
-模型需用户选择后单独安装试听，不包含在基础一键安装中

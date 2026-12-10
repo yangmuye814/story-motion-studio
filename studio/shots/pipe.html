@@ -8,26 +8,28 @@
 <style>
   .h1t .ch{display:inline-block;opacity:0;}
 
-  /* ---------- 管道：4 个工序 ---------- */
-  .box{position:absolute;top:230px;width:180px;height:200px;border-radius:14px;
-    background:linear-gradient(180deg, var(--acc-5), var(--acc-2));
-    border:1.5px solid var(--hair-95);
+  /* ---------- 管道：4 个 Liquid Glass 工序 ---------- */
+  .box{position:absolute;top:230px;width:180px;height:200px;border-radius:16px;
+    background:linear-gradient(160deg, var(--panel-90), var(--panel-72));
+    border:1.5px solid var(--edge-65);
     display:flex;align-items:center;justify-content:center;
     font-size:30px;font-weight:600;color:var(--muted);letter-spacing:.04em;
     clip-path:inset(0 100% 0 0);
-    box-shadow:0 16px 34px -26px var(--shade-42), inset 0 1px 0 var(--sheen);}
-  .box .fill{position:absolute;inset:0;border-radius:13px;opacity:0;
-    background:linear-gradient(180deg, var(--acc-l), var(--acc-d));}
+    box-shadow:0 22px 44px -26px var(--shade-50), inset 0 1px 0 var(--sheen-42);}
+  .box .fill{position:absolute;inset:0;border-radius:15px;opacity:0;
+    background:linear-gradient(160deg, var(--acc-l) 0%, var(--acc) 55%, var(--acc-d) 100%);
+    box-shadow:inset 0 1px 0 var(--sheen-55), 0 14px 36px -12px var(--acc-55);}
   .box span{position:relative;}
-  .box .ping{position:absolute;inset:0;border-radius:14px;border:1px solid var(--acc-50);
-    opacity:0;pointer-events:none;}
+  .box .ping{position:absolute;inset:0;border-radius:16px;border:2px solid var(--acc-80);
+    box-shadow:0 0 24px var(--acc-55);opacity:0;pointer-events:none;}
 
-  /* ---------- 线束 ---------- */
+  /* ---------- 光纤线束 ---------- */
   .rib{position:absolute;top:310px;height:40px;transform-origin:left center;transform:scaleX(0);}
-  .rib .ln{position:absolute;left:0;right:0;height:1.5px;border-radius:1px;
-    background:var(--acc);}
-  .rib .ln.solo{height:2.5px;border-radius:2px;opacity:1 !important;
-    background:linear-gradient(90deg, var(--acc-92), var(--acc-60));}
+  .rib .ln{position:absolute;left:0;right:0;height:1.8px;border-radius:2px;
+    background:var(--acc);box-shadow:0 0 8px var(--acc-55);}
+  .rib .ln.solo{height:3px;border-radius:2px;opacity:1 !important;
+    background:linear-gradient(90deg, var(--acc), var(--sec));
+    box-shadow:0 0 14px var(--sec-65);}
 
   .fall{position:absolute;top:310px;width:26px;height:40px;}
   .fall .ln{position:absolute;left:0;width:26px;height:1.6px;border-radius:1px;
@@ -45,12 +47,13 @@
   .drop{position:absolute;width:0;height:60px;opacity:0;}
   .chipbox{position:absolute;left:0;top:0;transform:translateX(-50%);}
   .chip{position:relative;height:60px;display:flex;align-items:center;
-    padding:0 24px 0 26px;white-space:nowrap;border-radius:9px;
-    border:1.5px dashed var(--edge-85);background:var(--panel);
-    font-size:24px;font-weight:400;color:var(--ink-3);
-    box-shadow:0 12px 26px -22px var(--shade-60);}
-  .chip i{position:absolute;left:-1.5px;top:12px;width:2.5px;height:36px;border-radius:1px;
-    background:var(--acc);transform:scaleY(0);transform-origin:50% 0;}
+    padding:0 24px 0 26px;white-space:nowrap;border-radius:11px;
+    border:1.5px dashed var(--err-55);
+    background:linear-gradient(155deg, var(--panel-92), var(--panel-78));
+    font-size:24px;font-weight:450;color:var(--ink-3);
+    box-shadow:0 16px 32px -20px var(--shade-58), inset 0 1px 0 var(--sheen-30);}
+  .chip i{position:absolute;left:-1.5px;top:12px;width:3px;height:36px;border-radius:2px;
+    background:var(--err);box-shadow:0 0 10px var(--err-55);transform:scaleY(0);transform-origin:50% 0;}
 
   .land{position:absolute;top:639px;height:2px;width:0;opacity:0;
     transform:translateX(-50%);
@@ -266,30 +269,27 @@ const caps = CAPS.mount(document.getElementById('caps'), CAPLINES);
 const tl = gsap.timeline({ paused: true });
 
 /* 氛围 */
+MO.mountFx(document.getElementById('stage'));
 tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
   .to('#aur2', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .1)
   .to('#aur3', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .3)
   .to('#aur1', { x: 90, y: 46, scale: 1.05, duration: 28, ease: 'none' }, 0)
   .to('#aur3', { x: -64, y: -34, scale: 1.07, duration: 28, ease: 'none' }, 0)
   .to('.grid', { opacity: 1, duration: 1.2, ease: 'power2.out' }, .1)
-  .to('.grid', { x: -30, y: -14, duration: 28, ease: 'none' }, 0)
-  .to('.scan', { opacity: 1, duration: 1.2, ease: 'power2.out' }, .2)
-  .to('.scan', { y: 26, duration: 28, ease: 'none' }, 0)
   .to('#corner', { opacity: 1, duration: .9, ease: 'power2.out' }, .3)
   .to('#key', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .1)
   .to('#floor', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .3)
-  .to('#cam', { scale: 1.012, x: -5, y: -3, duration: 28, ease: 'power1.out' }, 0)
 
 /* 顶栏与标题 */
-  .fromTo('.eyebrow.l', { y: 12, opacity: 0, filter: 'blur(4px)' },
-          { y: 0, opacity: 1, filter: 'blur(0px)', duration: .7, ease: 'power2.out' }, .30)
-  .fromTo('.eyebrow.r', { y: 12, opacity: 0, filter: 'blur(4px)' },
-          { y: 0, opacity: 1, filter: 'blur(0px)', duration: .7, ease: 'power2.out' }, .44)
-  .to('.rule', { width: 132, duration: .6, ease: 'power2.out' }, .55)
-  .to('#h1 .ch', { opacity: 1, y: 0, duration: .5, stagger: .04, ease: 'power2.out' }, .80)
+  .fromTo('.eyebrow.l', { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: .7, ease: 'power2.out' }, .30)
+  .fromTo('.eyebrow.r', { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: .7, ease: 'power2.out' }, .44)
+  .to('.rule', { width: 132, duration: .6, ease: 'power2.out' }, .55);
+MO.titleIn(tl, document.querySelectorAll('#h1 .ch'), .72);
 
 /* 骨架先立起来：四个工序的轮廓、落物台、成片占位。页面从头就是完整的 */
-  .fromTo('.box', { clipPath: 'inset(0 100% 0 0)' },
+tl.fromTo('.box', { clipPath: 'inset(0 100% 0 0)' },
           { clipPath: 'inset(0 0% 0 0)', duration: .5, stagger: .10, ease: 'power3.out' }, 2.30)
   .fromTo('#r0', { scaleX: 0 }, { scaleX: 1, duration: .55, ease: 'power2.out' }, 2.35)
   .fromTo('#ein', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .5, ease: 'power2.out' }, 2.60)
@@ -306,7 +306,7 @@ tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
 /* 断口 1：排版与空行 */
   .to('#f1 .ln', { y: 180, x: -7, opacity: 0, duration: .82, stagger: .07, ease: 'power1.in' }, 5.50)
   .to('#c1', { opacity: .55, duration: .35 }, 5.50)
-  .fromTo('#d1', { y: -150, opacity: 0 }, { y: 0, opacity: 1, duration: .78, ease: 'power2.out' }, 5.66)
+  .fromTo('#d1', { y: -150, opacity: 0 }, { y: 0, opacity: 1, duration: MO.moveDur(.76), ease: MO.moveEase(), force3D: true }, 5.66)
   .fromTo('#l1', { width: 0, opacity: .9 }, { width: 86, opacity: 0, duration: .72,
             immediateRender: false, ease: 'power2.out' }, 6.40)
   .fromTo('#r1', { scaleX: 0 }, { scaleX: 1, duration: .5, ease: 'power2.out' }, 5.82)
@@ -321,7 +321,7 @@ tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
 /* 断口 2：形容词与修辞 */
   .to('#f2 .ln', { y: 180, x: -7, opacity: 0, duration: .82, stagger: .07, ease: 'power1.in' }, 9.15)
   .to('#c2', { opacity: .55, duration: .35 }, 9.15)
-  .fromTo('#d2', { y: -150, opacity: 0 }, { y: 0, opacity: 1, duration: .78, ease: 'power2.out' }, 9.31)
+  .fromTo('#d2', { y: -150, opacity: 0 }, { y: 0, opacity: 1, duration: MO.moveDur(.76), ease: MO.moveEase(), force3D: true }, 9.31)
   .fromTo('#l2', { width: 0, opacity: .9 }, { width: 86, opacity: 0, duration: .72,
             immediateRender: false, ease: 'power2.out' }, 10.05)
   .fromTo('#r2', { scaleX: 0 }, { scaleX: 1, duration: .5, ease: 'power2.out' }, 9.47)
@@ -335,7 +335,7 @@ tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
 /* 断口 3：多出来的那 2.2 秒 */
   .to('#f3 .ln', { y: 180, x: -7, opacity: 0, duration: .82, stagger: .07, ease: 'power1.in' }, 12.80)
   .to('#c3', { opacity: .55, duration: .35 }, 12.80)
-  .fromTo('#d3', { y: -150, opacity: 0 }, { y: 0, opacity: 1, duration: .78, ease: 'power2.out' }, 12.96)
+  .fromTo('#d3', { y: -150, opacity: 0 }, { y: 0, opacity: 1, duration: MO.moveDur(.76), ease: MO.moveEase(), force3D: true }, 12.96)
   .fromTo('#l3', { width: 0, opacity: .9 }, { width: 86, opacity: 0, duration: .72,
             immediateRender: false, ease: 'power2.out' }, 13.70)
   .fromTo('#r3', { scaleX: 0 }, { scaleX: 1, duration: .5, ease: 'power2.out' }, 13.12)
@@ -349,7 +349,7 @@ tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
 /* 断口 4：锐度与宽容度，只剩一根 */
   .to('#f4 .ln', { y: 180, x: -7, opacity: 0, duration: .82, stagger: .08, ease: 'power1.in' }, 16.45)
   .to('#c4', { opacity: .55, duration: .35 }, 16.45)
-  .fromTo('#d4', { y: -150, opacity: 0 }, { y: 0, opacity: 1, duration: .78, ease: 'power2.out' }, 16.61)
+  .fromTo('#d4', { y: -150, opacity: 0 }, { y: 0, opacity: 1, duration: MO.moveDur(.76), ease: MO.moveEase(), force3D: true }, 16.61)
   .fromTo('#l4', { width: 0, opacity: .9 }, { width: 86, opacity: 0, duration: .72,
             immediateRender: false, ease: 'power2.out' }, 17.35)
   .fromTo('#r4', { scaleX: 0 }, { scaleX: 1, duration: .5, ease: 'power2.out' }, 16.77)
@@ -366,10 +366,12 @@ tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
   .fromTo('#out .frame', { boxShadow: '0 0 0 var(--sec-0)' },
           { boxShadow: '0 0 64px var(--sec-13), inset 0 0 30px var(--sec-10)',
             duration: .8, ease: 'power2.out' }, 18.35)
-  .fromTo('#olab', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .55, ease: 'power2.out' }, 18.65)
+  .fromTo('#olab', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .55, ease: 'power2.out' }, 18.65);
+MO.impact(tl, 17.88, 1660, 330);
+MO.sweep(tl, 17.92, { narrow: true });
 
 /* 清场：管道退成底纹，只留四件丢下的和一段成片 */
-  .to(['#b1', '#b2', '#b3', '#b4', '#r0', '#r1', '#r2', '#r3', '.chute'],
+tl.to(['#b1', '#b2', '#b3', '#b4', '#r0', '#r1', '#r2', '#r3', '.chute'],
       { opacity: .07, duration: .9, ease: 'power2.inOut' }, 19.30)
   .to('#r4', { opacity: .3, duration: .9, ease: 'power2.inOut' }, 19.30)
   .to('#ein', { opacity: .3, duration: .7, ease: 'power2.inOut' }, 19.30)

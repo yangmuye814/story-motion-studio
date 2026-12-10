@@ -3,19 +3,21 @@ window.BD = {
   dust(host, n = 34, seed = 20261207) {
     if (!host) return;
     const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+    const pal = ['var(--acc)', 'var(--acc-l)', 'var(--sec)', 'var(--warn)', 'var(--err)'];
     for (let i = 0; i < n; i++) {
       const d = document.createElement('div');
-      const sz = 1.5 + rnd() * 2.4, depth = rnd();
+      const sz = 2.0 + rnd() * 3.4, depth = rnd();
+      const col = pal[i % pal.length];
       d.style.cssText = 'position:absolute;border-radius:50%;'
-        + 'width:' + sz + 'px;height:' + sz + 'px;'
+        + 'width:' + sz.toFixed(1) + 'px;height:' + sz.toFixed(1) + 'px;'
         + 'left:' + (rnd() * 1920).toFixed(1) + 'px;top:' + (rnd() * 1080).toFixed(1) + 'px;'
-        + 'background:rgba(140,110,196,' + (0.18 + depth * 0.3).toFixed(3) + ');'
-        + 'box-shadow:0 0 ' + (2 + depth * 5).toFixed(1) + 'px rgba(140,110,196,'
-        + (0.08 + depth * 0.16).toFixed(3) + ');opacity:0;';
+        + 'background:color-mix(in srgb,' + col + ' ' + Math.round(32 + depth * 40) + '%,transparent);'
+        + 'box-shadow:0 0 ' + (4 + depth * 10).toFixed(1) + 'px color-mix(in srgb,' + col + ' '
+        + Math.round(24 + depth * 32) + '%,transparent);opacity:0;';
       host.appendChild(d);
       const dur = 9 + rnd() * 3;
-      gsap.to(d, { opacity: 0.18 + depth * 0.34, duration: 1.4, delay: rnd() * 1.8 }, 0);
-      gsap.to(d, { y: -(26 + depth * 70), x: (rnd() - 0.5) * 22, duration: dur, ease: 'none' }, 0);
+      gsap.to(d, { opacity: 0.24 + depth * 0.42, duration: 1.4, delay: rnd() * 1.8 }, 0);
+      gsap.to(d, { y: -(32 + depth * 82), x: (rnd() - 0.5) * 28, duration: dur, ease: 'none' }, 0);
     }
   },
 

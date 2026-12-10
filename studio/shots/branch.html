@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>镜头库 · branch</title>
+<link rel="stylesheet" href="../runtime/board.css">
+<link rel="stylesheet" href="../runtime/caps.css">
+<style>
+  .h1t .ch{display:inline-block;opacity:0;}
+
+  /* ---------- 动态节点脉冲决策树全宽舞台 ---------- */
+  #graph{position:absolute;left:120px;top:224px;width:1680px;height:576px;}
+  #wireSvg{position:absolute;inset:0;width:1680px;height:576px;overflow:visible;pointer-events:none;z-index:2;}
+
+  .wire-bg{fill:none;stroke:var(--edge-50);stroke-width:3;stroke-linecap:round;opacity:0;}
+  .wire-hi{fill:none;stroke:url(#wireGrad);stroke-width:5;stroke-linecap:round;
+    filter:drop-shadow(0 0 10px var(--sec-65));opacity:0;}
+  .comet{fill:var(--sheen);stroke:var(--sec);stroke-width:3.5;opacity:0;
+    filter:drop-shadow(0 0 12px var(--acc));}
+  .comet-tail{fill:var(--acc-l);opacity:0;filter:blur(2px);}
+
+  /* 节点通用玻璃外观 */
+  .node{position:absolute;border-radius:16px;overflow:hidden;opacity:0;z-index:5;
+    border:1.5px solid var(--hair-95);
+    background:linear-gradient(155deg, var(--panel-95), var(--panel-80));
+    box-shadow:0 22px 46px -26px var(--shade-52), inset 0 1px 0 var(--sheen-42);}
+  .node::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;pointer-events:none;}
+
+  /* 列 1：根节点 */
+  #nRoot{left:0;top:212px;width:330px;height:152px;padding:22px 26px;border-color:var(--acc-65);
+    box-shadow:0 24px 52px -24px var(--shade-54), 0 0 34px -14px var(--acc-36), inset 0 1px 0 var(--sheen-48);}
+  #nRoot::before{background:linear-gradient(90deg, var(--acc), var(--sec) 72%, transparent);}
+
+  /* 列 2：判断网关节点 */
+  .gate{left:510px;width:390px;height:142px;padding:20px 24px;border-color:var(--warn-55);}
+  .gate::before{background:linear-gradient(90deg, var(--warn), var(--acc-60) 76%, transparent);}
+  #g0{top:74px;}
+  #g1{top:360px;}
+
+  /* 列 3：结果叶节点 */
+  .leaf{left:1120px;width:560px;height:118px;padding:18px 24px;}
+  .leaf::before{background:linear-gradient(90deg, var(--edge-75), transparent);}
+  .leaf.win-on{border-color:var(--sec)!important;
+    box-shadow:0 26px 56px -24px var(--shade-55), 0 0 38px -10px var(--sec-48), inset 0 1px 0 var(--sheen-52)!important;}
+  .leaf.win-on::before{background:linear-gradient(90deg, var(--sec), var(--acc) 72%, transparent)!important;}
+
+  .n-k{font-size:15px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;}
+  #nRoot .n-k{color:var(--acc);}
+  .gate .n-k{color:var(--warn);}
+  .n-t{font-size:24px;font-weight:700;color:var(--ink);margin-top:6px;line-height:1.25;}
+  .n-d{font-size:17px;font-weight:400;color:var(--muted);margin-top:6px;line-height:1.35;}
+  .leaf-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+  .leaf-tag{font-size:15px;font-weight:700;padding:3px 11px;border-radius:999px;white-space:nowrap;
+    border:1px solid var(--edge-60);color:var(--muted);background:var(--panel-2);}
+  .leaf.win-on .leaf-tag{border-color:var(--sec-70);color:var(--sec);background:color-mix(in srgb, var(--sec) 14%, transparent);}
+
+  /* 路径上的分支标签胶囊 */
+  .wtag{position:absolute;transform:translate(-50%,-50%);padding:4px 12px;border-radius:999px;
+    font-size:15px;font-weight:700;letter-spacing:.04em;opacity:0;z-index:8;white-space:nowrap;
+    border:1px solid var(--edge-65);background:var(--panel);color:var(--ink-2);
+    box-shadow:0 8px 20px -10px var(--shade-55);}
+  .wtag.yes{border-color:var(--sec-65);color:var(--sec);}
+  .wtag.no{border-color:var(--err-55);color:var(--err);}
+
+  #foot{top:850px;}
+  #claim{font-size:52px;}
+  #page{bottom:54px;}
+</style>
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script src="../runtime/caps.js"></script>
+</head>
+<body>
+<div id="stage" class="lf" data-composition-id="branch" data-width="1920" data-height="1080" data-duration="14">
+  <div id="fx">
+    <div class="aur" id="aur1"></div>
+    <div class="aur" id="aur2"></div>
+    <div class="aur" id="aur3"></div>
+    <div class="grid"></div>
+    <div class="dust" id="dust"></div>
+    <div id="key"></div>
+    <div id="floor"></div>
+  </div>
+
+  <div id="cam">
+    <div class="eyebrow l" id="eyl"></div>
+    <div class="eyebrow r" id="eyr"></div>
+    <div class="rule"></div>
+    <h1 class="h1t" id="h1"></h1>
+
+    <div id="graph">
+      <svg id="wireSvg" viewBox="0 0 1680 576">
+        <defs>
+          <linearGradient id="wireGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="var(--acc)"/>
+            <stop offset="50%" stop-color="var(--warn)"/>
+            <stop offset="100%" stop-color="var(--sec)"/>
+          </linearGradient>
+        </defs>
+        <g id="wiresBg"></g>
+        <g id="wiresHi"></g>
+        <circle class="comet-tail" id="cmT2" cx="0" cy="0" r="6"/>
+        <circle class="comet-tail" id="cmT1" cx="0" cy="0" r="8"/>
+        <circle class="comet" id="cmHead" cx="0" cy="0" r="8.5"/>
+      </svg>
+
+      <div class="node" id="nRoot"><div class="n-k"></div><div class="n-t"></div><div class="n-d"></div></div>
+      <div class="node gate" id="g0"><div class="n-k"></div><div class="n-t"></div><div class="n-d"></div></div>
+      <div class="node gate" id="g1"><div class="n-k"></div><div class="n-t"></div><div class="n-d"></div></div>
+      <div id="leavesHost"></div>
+      <div id="wtagsHost"></div>
+    </div>
+
+    <div id="foot">
+      <div class="div"></div>
+      <div class="kick" id="kick"></div>
+      <div id="claimwrap"><div id="claim"></div><div id="sweep"></div></div>
+    </div>
+    <div id="page"></div>
+    <div id="corner"><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <div id="caps"></div>
+  <div id="post"><div class="vignette"></div><div class="grainA"></div><div class="grainB"></div></div>
+</div>
+
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  name: '动态决策树 · 语义选型如何精准命中镜头',
+  eyebrow: ['条件路由 · 决策树', '信号追踪 · 宁缺毋滥'],
+  title: ['一条内容进来，', '两道判定', '精确落到最对的镜头'],
+  kick: '决策透明',
+  claim: '不做糊弄的万能卡片，能表达就命中，缺模板就明说',
+  page: '03 / 04',
+  dur: 14,
+  winGate: 0,
+  winLeaf: 0,
+  root: { kicker: 'INPUT BEAT', title: '结构化内容输入', desc: '携带语义关系与数值槽位进入路由器' },
+  gates: [
+    { kicker: 'GATE A · 有量化数值', title: '总量超上限还是双值对比', desc: '检测 cap 配额与 a/b 差值结构', edge: '有数据' },
+    { kicker: 'GATE B · 偏结构表达', title: '是流程分流还是关系缺口', desc: '检查是否在已就绪模板词表内', edge: '偏结构' }
+  ],
+  leaves: [
+    { gate: 0, edge: '超上限', tag: 'MATCH · 92分', title: 'budget · 预算挤压', desc: '逐条长出超上限再同步压缩，比例即结论' },
+    { gate: 0, edge: '双值差', tag: 'MATCH · 84分', title: 'compare · 双值对比', desc: '同构双牌并置，当场算出误差刻度' },
+    { gate: 1, edge: '已支持', tag: 'MATCH · 88分', title: 'pipe / branch · 流程分流', desc: '用连线与动态脉冲表达因果去向' },
+    { gate: 1, edge: '缺模板', tag: 'REJECT',       title: '明确拒绝 · 附缺口说明', desc: '不硬套卡片，提示应补哪种新模板' }
+  ],
+  caps: []
+}, window.SHOT || {});
+
+const DUR = Number(SHOT.dur || 14);
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+
+const WIN_G = Math.max(0, Math.min(1, Number(SHOT.winGate || 0)));
+const WIN_L = Math.max(0, Math.min(3, Number(SHOT.winLeaf || 0)));
+
+const ROOT_OUT = { x: 330, y: 288 };
+const GATE_IN  = [{ x: 510, y: 145 }, { x: 510, y: 431 }];
+const GATE_OUT = [{ x: 900, y: 145 }, { x: 900, y: 431 }];
+const LEAF_Y   = [12, 154, 296, 438];
+const LEAF_IN  = LEAF_Y.map(y => ({ x: 1120, y: y + 59 }));
+
+function bez(a, b) {
+  const dx = (b.x - a.x) * 0.52;
+  return `M ${a.x} ${a.y} C ${(a.x + dx).toFixed(1)} ${a.y}, ${(b.x - dx).toFixed(1)} ${b.y}, ${b.x} ${b.y}`;
+}
+
+let hiPath1 = null, hiPath2 = null, len1 = 200, len2 = 240;
+const leafEls = [];
+
+(function applyShot(){
+  document.title = SHOT.name || 'branch';
+  $('stage').setAttribute('data-duration', String(DUR));
+  $('eyl').textContent = (SHOT.eyebrow && SHOT.eyebrow[0]) || '';
+  $('eyr').textContent = (SHOT.eyebrow && SHOT.eyebrow[1]) || '';
+  const t = Array.isArray(SHOT.title) ? SHOT.title : [String(SHOT.title || ''), '', ''];
+  $('h1').innerHTML = (t[0] || '') + '<em>' + (t[1] || '') + '</em>' + (t[2] || '');
+  $('kick').textContent = SHOT.kick || '';
+  $('claim').textContent = SHOT.claim || '';
+  $('page').textContent = SHOT.page || '';
+
+  const R = SHOT.root || {};
+  $('nRoot').querySelector('.n-k').textContent = R.kicker || '';
+  $('nRoot').querySelector('.n-t').textContent = R.title || '';
+  $('nRoot').querySelector('.n-d').textContent = R.desc || '';
+
+  const wBg = $('wiresBg'), wHi = $('wiresHi'), wtHost = $('wtagsHost'), lHost = $('leavesHost');
+  const mkPath = (d, cls, parent) => {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', d); p.setAttribute('class', cls);
+    parent.appendChild(p);
+    return p;
+  };
+  const mkTag = (txt, x, y, cls) => {
+    const d = document.createElement('div');
+    d.className = 'wtag ' + (cls || '');
+    d.style.left = x + 'px'; d.style.top = y + 'px';
+    d.textContent = txt;
+    wtHost.appendChild(d);
+    return d;
+  };
+
+  (SHOT.gates || []).slice(0, 2).forEach((g, i) => {
+    const el = $('g' + i);
+    el.querySelector('.n-k').textContent = g.kicker || '';
+    el.querySelector('.n-t').textContent = g.title || '';
+    el.querySelector('.n-d').textContent = g.desc || '';
+    const d = bez(ROOT_OUT, GATE_IN[i]);
+    mkPath(d, 'wire-bg', wBg);
+    if (i === WIN_G) {
+      hiPath1 = mkPath(d, 'wire-hi', wHi);
+    }
+    mkTag(g.edge || '', 420, i === 0 ? 196 : 380, i === WIN_G ? 'yes' : '');
+  });
+
+  (SHOT.leaves || []).slice(0, 4).forEach((lf, i) => {
+    const gi = lf.gate != null ? lf.gate : (i < 2 ? 0 : 1);
+    const el = document.createElement('div');
+    el.className = 'node leaf';
+    el.id = 'lf' + i;
+    el.style.top = LEAF_Y[i] + 'px';
+    el.innerHTML = '<div class="leaf-top"><div class="n-t" style="margin-top:0">' + (lf.title || '') + '</div>'
+      + '<span class="leaf-tag">' + (lf.tag || '') + '</span></div>'
+      + '<div class="n-d">' + (lf.desc || '') + '</div>';
+    lHost.appendChild(el);
+    leafEls.push(el);
+
+    const d = bez(GATE_OUT[gi], LEAF_IN[i]);
+    mkPath(d, 'wire-bg', wBg);
+    if (i === WIN_L) {
+      hiPath2 = mkPath(d, 'wire-hi', wHi);
+    }
+    const ty = (GATE_OUT[gi].y + LEAF_IN[i].y) / 2;
+    mkTag(lf.edge || '', 1010, ty, i === WIN_L ? 'yes' : (lf.tag === 'REJECT' ? 'no' : ''));
+  });
+
+  if (hiPath1) {
+    len1 = hiPath1.getTotalLength ? hiPath1.getTotalLength() : 240;
+    hiPath1.style.strokeDasharray = len1.toFixed(1);
+    hiPath1.style.strokeDashoffset = len1.toFixed(1);
+  }
+  if (hiPath2) {
+    len2 = hiPath2.getTotalLength ? hiPath2.getTotalLength() : 260;
+    hiPath2.style.strokeDasharray = len2.toFixed(1);
+    hiPath2.style.strokeDashoffset = len2.toFixed(1);
+  }
+})();
+
+const chars = BD.splitChars($('h1'));
+function refitTitle(){
+  BD.fit($('h1'), { max: 56, min: 34, h: 74, w: 1660, lineHeight: 1.2 });
+}
+refitTitle();
+document.fonts.ready.then(refitTitle);
+BD.dust($('dust'), 34);
+
+const caps = CAPS.mount($('caps'), SHOT.caps || []);
+caps.render(0);
+
+/* ================= 时间轴：建树 -> 彗星脉冲跑向网关 -> 网关评估 -> 命中叶节点高亮 ================= */
+MO.mountFx($('stage'));
+const tl = gsap.timeline({ paused: true });
+
+tl.to('#aur1', { opacity: 1, duration: 1.5, ease: 'power2.out' }, 0)
+  .to('#aur2', { opacity: 1, duration: 1.7, ease: 'power2.out' }, .15)
+  .to('#aur3', { opacity: 1, duration: 1.7, ease: 'power2.out' }, .30)
+  .to('#aur1', { x: 92, y: 40, scale: 1.06, duration: DUR, ease: 'none' }, 0)
+  .to('#aur2', { x: -64, y: 46, scale: 1.08, duration: DUR, ease: 'none' }, 0)
+  .to('#aur3', { x: 42, y: -42, scale: 1.06, duration: DUR, ease: 'none' }, 0)
+  .to('.grid', { opacity: 1, duration: 1.1, ease: 'power2.out' }, .1)
+  .to('#corner', { opacity: 1, duration: .9, ease: 'power2.out' }, .22)
+  .to('#key', { opacity: 1, duration: 1.6, ease: 'power2.out' }, .1)
+  .to('#floor', { opacity: 1, duration: 1.6, ease: 'power2.out' }, .25)
+
+  .fromTo('.eyebrow.l', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power2.out' }, .06)
+  .fromTo('.eyebrow.r', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power2.out' }, .18)
+  .to('.rule', { width: 132, duration: .6, ease: 'power2.out' }, .28);
+MO.titleIn(tl, chars, .36);
+
+/* 1. 节点三列级联弹性亮相 + 光纤连线显现 */
+MO.cardIn(tl, '#nRoot', .85);
+MO.cardIn(tl, '.gate', 1.25, { stagger: .16 });
+MO.cardIn(tl, '.leaf', 1.72, { stagger: .11 });
+tl.to('.wire-bg', { opacity: .75, duration: .65, stagger: .06, ease: 'power2.out' }, 1.15)
+  .to('.wtag', { opacity: 1, duration: .45, stagger: .06, ease: 'back.out(1.6)' }, 2.15);
+
+/* 2. 第一段信号彗星：Root -> 胜出 Gate + 网关脉冲评估 */
+const T_P1 = 2.85, D_P1 = 1.15;
+const T_P2 = 4.55, D_P2 = 1.20;
+const T_WIN = T_P2 + D_P2;
+
+if (hiPath1) {
+  tl.set(hiPath1, { opacity: 1 }, T_P1)
+    .to(hiPath1, { strokeDashoffset: 0, duration: D_P1, ease: 'power2.inOut' }, T_P1);
+}
+MO.impact(tl, T_P1 + D_P1, 120 + GATE_IN[WIN_G].x + 80, 224 + GATE_IN[WIN_G].y, { scale: 1.05 });
+tl.to('#g' + WIN_G, { scale: 1.03, borderColor: 'var(--warn)', duration: .28, ease: 'back.out(2)', force3D: true }, T_P1 + D_P1)
+  .to('#g' + WIN_G, { scale: 1, duration: .34, ease: 'power2.out', force3D: true }, T_P1 + D_P1 + .28);
+
+/* 3. 第二段信号彗星：胜出 Gate -> 胜出 Leaf + 撞击波纹 + 其余支路压暗 */
+if (hiPath2) {
+  tl.set(hiPath2, { opacity: 1 }, T_P2)
+    .to(hiPath2, { strokeDashoffset: 0, duration: D_P2, ease: 'power2.inOut' }, T_P2);
+}
+MO.impact(tl, T_WIN, 120 + LEAF_IN[WIN_L].x + 120, 224 + LEAF_IN[WIN_L].y, { scale: 1.3 });
+tl.to('#g' + (1 - WIN_G), { opacity: .34, duration: .55, ease: 'power2.out' }, T_P1 + D_P1 + .15);
+leafEls.forEach((lf, i) => {
+  if (i === WIN_L) {
+    tl.to(lf, { scale: 1.028, duration: .30, ease: 'back.out(2.2)', force3D: true }, T_WIN)
+      .to(lf, { scale: 1, duration: .36, ease: 'power2.out', force3D: true }, T_WIN + .30);
+  } else {
+    tl.to(lf, { opacity: .34, duration: .55, ease: 'power2.out' }, T_WIN - .08);
+  }
+});
+
+/* 4. 棱镜扫光 + 底栏结论 */
+MO.sweep(tl, T_WIN + .55, { dur: 1.0, from: -680, to: 2140 });
+tl.to('#foot .div', { width: 1680, duration: .8, ease: 'power2.inOut' }, 6.75)
+  .to('#foot .kick', { opacity: 1, duration: .45 }, 7.05)
+  .to('#claim', { clipPath: 'inset(0 0% 0 0)', duration: .95, ease: 'power3.inOut' }, 7.30)
+  .fromTo('#sweep', { opacity: 0, x: -150 }, { opacity: .9, duration: .1, immediateRender: false }, 7.70)
+  .to('#sweep', { x: 1120, duration: .95, ease: 'power2.inOut' }, 7.70)
+  .to('#sweep', { opacity: 0, duration: .3 }, 8.55)
+  .to('#page', { opacity: 1, duration: .6 }, 8.20)
+  .to({}, { duration: .4 }, Math.max(0.4, DUR - 0.5));
+
+/* 确定性信号彗星与拖尾计算（全由 tl.time() 算出） */
+const cmHead = $('cmHead'), cmT1 = $('cmT1'), cmT2 = $('cmT2');
+const easeInOut2 = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+
+function placeComet(path, len, u) {
+  if (!path || !path.getPointAtLength) return;
+  const p0 = path.getPointAtLength(len * Math.max(0, Math.min(1, u)));
+  const p1 = path.getPointAtLength(len * Math.max(0, u - 0.06));
+  const p2 = path.getPointAtLength(len * Math.max(0, u - 0.12));
+  cmHead.setAttribute('cx', p0.x.toFixed(1)); cmHead.setAttribute('cy', p0.y.toFixed(1));
+  cmT1.setAttribute('cx', p1.x.toFixed(1));   cmT1.setAttribute('cy', p1.y.toFixed(1));
+  cmT2.setAttribute('cx', p2.x.toFixed(1));   cmT2.setAttribute('cy', p2.y.toFixed(1));
+  cmHead.style.opacity = '1'; cmT1.style.opacity = '0.58'; cmT2.style.opacity = '0.28';
+}
+
+function refresh(){
+  const t = tl.time();
+  if (leafEls[WIN_L]) leafEls[WIN_L].classList.toggle('win-on', t >= T_WIN - 0.02);
+
+  if (t >= T_P1 && t <= T_P1 + D_P1) {
+    placeComet(hiPath1, len1, easeInOut2((t - T_P1) / D_P1));
+  } else if (t >= T_P2 && t <= T_P2 + D_P2) {
+    placeComet(hiPath2, len2, easeInOut2((t - T_P2) / D_P2));
+  } else if (t > T_WIN + 0.6) {
+    /* 命中后持续在胜出通路上发送周期性脉冲光点，保持画面鲜活 */
+    const cyc = ((t - (T_WIN + 0.6)) % 2.2) / 2.2;
+    if (cyc < 0.45) placeComet(hiPath1, len1, cyc / 0.45);
+    else if (cyc < 0.90) placeComet(hiPath2, len2, (cyc - 0.45) / 0.45);
+    else { cmHead.style.opacity = '0'; cmT1.style.opacity = '0'; cmT2.style.opacity = '0'; }
+  } else {
+    cmHead.style.opacity = '0'; cmT1.style.opacity = '0'; cmT2.style.opacity = '0';
+  }
+}
+
+window.__timelines = window.__timelines || {};
+window.__timelines['branch'] = tl;
+tl.eventCallback('onUpdate', () => { refresh(); caps.render(tl.time()); });
+tl.time(0, false);
+refresh();
+caps.render(0);
+</script>
+</body>
+</html>

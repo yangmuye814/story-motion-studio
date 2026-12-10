@@ -22,30 +22,35 @@
     display:flex;align-items:center;gap:12px;padding:0 16px;white-space:nowrap;
     font-size:22px;font-weight:600;color:var(--ink);
     background:var(--panel);border:1.5px solid var(--acc-42);
-    box-shadow:0 10px 20px -16px var(--shade-75);opacity:0;overflow:hidden;}
+    box-shadow:0 10px 20px -16px var(--shade-75);opacity:0;overflow:hidden;will-change:transform;}
   .chip i{font-style:normal;font-weight:500;font-size:19px;width:24px;flex:none;
     color:var(--acc);font-variant-numeric:tabular-nums;}
   .chip .ht{position:absolute;inset:0;opacity:0;pointer-events:none;border-radius:9px;
-    background:repeating-linear-gradient(135deg, var(--sheen-46) 0 6px, var(--sheen-0) 6px 14px);}
+    background:repeating-linear-gradient(135deg, var(--err-24) 0 5px, transparent 5px 13px);
+    box-shadow:inset 0 0 0 1px var(--err-48);}
 
-  /* ---------- 两个面板：高度按条目数算 ---------- */
-  .pn{position:absolute;opacity:0;border-radius:14px;}
-  #pK{left:580px;border:1.5px solid var(--sec-50);
-    background:linear-gradient(180deg, var(--panel-80), var(--panel-92));}
-  #pD{left:1180px;border:1.5px solid rgba(196,182,224,.85);
-    background:linear-gradient(180deg, var(--panel-92), var(--panel-92));}
+  /* ---------- 两个面板：Liquid Glass 磨砂面板 ---------- */
+  .pn{position:absolute;opacity:0;border-radius:16px;
+    box-shadow:0 24px 52px -28px var(--shade-48), inset 0 1px 0 var(--sheen-30);}
+  #pK{left:580px;border:1.5px solid var(--sec-65);
+    background:linear-gradient(160deg, var(--panel-88), var(--panel-72));
+    box-shadow:0 24px 52px -28px var(--shade-48), 0 0 28px -12px var(--sec-32), inset 0 1px 0 var(--sheen-38);}
+  #pD{left:1180px;border:1.5px solid var(--err-38);
+    background:linear-gradient(160deg, var(--panel-86), var(--panel-70));}
   .pn .hd{position:absolute;left:22px;top:20px;font-size:22px;font-weight:600;letter-spacing:.01em;}
   #pK .hd{color:var(--sec);}
-  #pD .hd{color:var(--muted);}
+  #pD .hd{color:var(--err);}
   .pn .sub{position:absolute;left:22px;top:50px;font-size:17px;font-weight:400;color:var(--muted);}
 
   /* ---------- 右：留几个 ---------- */
   #stat{position:absolute;left:1180px;width:560px;opacity:0;}
-  #stat .ln{position:absolute;left:-28px;top:6px;width:2px;height:172px;
+  #stat .ln{position:absolute;left:-28px;top:6px;width:3px;height:172px;border-radius:2px;
     transform-origin:top center;
-    background:linear-gradient(180deg, var(--acc-50), var(--acc-6));}
+    background:linear-gradient(180deg, var(--sec), var(--acc-50) 58%, var(--acc-6));
+    box-shadow:0 0 14px var(--sec-40);}
   #stat .big{font-size:96px;font-weight:700;line-height:1;letter-spacing:-.04em;
-    color:var(--sec);font-variant-numeric:tabular-nums;}
+    color:var(--sec);font-variant-numeric:tabular-nums;
+    text-shadow:0 0 28px var(--sec-32);}
   #stat .big .of{font-size:42px;font-weight:500;color:var(--faint);margin-left:8px;letter-spacing:0;}
   #stat .lab{margin-top:12px;font-size:22px;font-weight:400;color:var(--muted);}
   #stat .eq{margin-top:14px;font-size:20px;font-weight:450;color:var(--ink-3);
@@ -236,6 +241,7 @@ const DSTEP = M > 1 ? (T_D_END - T_D0) / (M - 1) : 0;
 const caps = CAPS.mount($('caps'), SHOT.caps || []);
 caps.render(0);
 
+MO.mountFx(document.getElementById('stage'));
 const tl = gsap.timeline({ paused: true });
 
 tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
@@ -245,54 +251,52 @@ tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
   .to('#aur2', { x: -64, y: 52, scale: 1.08, duration: 15, ease: 'none' }, 0)
   .to('#aur3', { x: 44, y: -48, scale: 1.06, duration: 15, ease: 'none' }, 0)
   .to('.grid', { opacity: 1, duration: 1.1, ease: 'power2.out' }, .1)
-  .to('.grid', { x: -26, y: -12, duration: 15, ease: 'none' }, 0)
-  .to('.scan', { opacity: 1, duration: 1.2, ease: 'power2.out' }, .2)
   .to('#corner', { opacity: 1, duration: .9, ease: 'power2.out' }, .25)
   .to('#key', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .1)
   .to('#floor', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .3)
-  .to('#cam', { scale: 1.014, x: -5, y: -3, duration: 15, ease: 'power1.out' }, 0)
 
-  .fromTo('.eyebrow.l', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'power2.out' }, .05)
-  .fromTo('.eyebrow.r', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'power2.out' }, .18)
-  .to('.rule', { width: 132, duration: .6, ease: 'power2.out' }, .30)
-  .to(chars, { opacity: 1, duration: .5, stagger: .018, ease: 'power2.out' }, .40)
+  .fromTo('.eyebrow.l', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .65, ease: 'power2.out' }, .05)
+  .fromTo('.eyebrow.r', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .65, ease: 'power2.out' }, .18)
+  .to('.rule', { width: 132, duration: .6, ease: 'power2.out' }, .30);
+MO.titleIn(tl, chars, .38);
 
 /* 骨架先摆好：条目列 + 两个空面板。之后只做"空槽变实" */
-  .to('#gtop', { opacity: 1, duration: .5 }, .95)
-  .to(chips.map(c => c.el), { opacity: 1, duration: .45, stagger: .06, ease: 'power2.out' }, 1.20)
-  .fromTo('#pK', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6, immediateRender: false, ease: 'power3.out' }, 2.26)
-  .fromTo('#pD', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6, immediateRender: false, ease: 'power3.out' }, 2.40);
+tl.to('#gtop', { opacity: 1, duration: .5 }, .95);
+MO.cardIn(tl, chips.map(c => c.el), 1.18, { y: 18, dur: .52, stagger: .055 });
+MO.cardIn(tl, '#pK', 2.22);
+MO.cardIn(tl, '#pD', 2.38);
 
-/* 留下的：移到青绿面板，变实心紫 */
+/* 留下的：GPU 弹性平移至绿色面板并点亮为 Google 蓝 */
 chips.filter(c => c.keep).forEach((c, k) => {
   const t = T_K0 + k * KSTEP;
-  tl.to(c.el, { left: PKX + PIN, top: slotK(k), width: PCHW,
-                duration: .55, ease: 'power2.inOut' }, t)
+  tl.to(c.el, { x: (PKX + PIN) - CX, y: slotK(k) - yOf(c.i), width: PCHW,
+                duration: MO.moveDur(.56), ease: MO.moveEase(), force3D: true }, t)
     .to(c.el, { backgroundColor: 'var(--acc)', borderColor: 'var(--acc)', color: 'var(--on-acc)',
-                duration: .4, ease: 'power1.out' }, t + .30)
-    .to(c.el.querySelector('i'), { color: 'var(--panel-82)', duration: .4 }, t + .30)
-    .to(c.el, { boxShadow: '0 12px 24px -16px var(--shade-90)', duration: .4 }, t + .30)
+                duration: .36, ease: 'power1.out' }, t + .28)
+    .to(c.el.querySelector('i'), { color: 'var(--panel-82)', duration: .36 }, t + .28)
+    .to(c.el, { boxShadow: '0 14px 28px -12px var(--acc-55), inset 0 1px 0 var(--sheen-48)', duration: .36 }, t + .28)
     /* 原位留痕：片子走了，编号才露出来 */
     .to(c.gh, { opacity: 1, duration: .4, ease: 'power2.out' }, t + .06);
 });
 
-/* 删掉的：移到灰紫面板，降饱和 + 斜纹 */
+/* 删掉的：GPU 弹性平移至删减面板，降饱和 + 珊瑚红斜纹 */
 chips.filter(c => !c.keep).forEach((c, d) => {
   const t = T_D0 + d * DSTEP;
-  tl.to(c.el, { left: PDX + PIN, top: slotD(d), width: PCHW,
-                duration: .52, ease: 'power2.inOut' }, t)
+  tl.to(c.el, { x: (PDX + PIN) - CX, y: slotD(d) - yOf(c.i), width: PCHW,
+                duration: MO.moveDur(.54), ease: MO.moveEase(), force3D: true }, t)
     .to(c.el, { backgroundColor: 'var(--panel-2)', borderColor: 'var(--hair)', color: 'var(--ink-3)',
-                duration: .4, ease: 'power1.out' }, t + .26)
-    .to(c.el.querySelector('i'), { color: 'var(--muted-2)', duration: .4 }, t + .26)
-    .to(c.el.querySelector('.ht'), { opacity: 1, duration: .45 }, t + .28)
-    .to(c.el, { boxShadow: '0 0 0 var(--shade-0)', duration: .4 }, t + .26)
+                duration: .38, ease: 'power1.out' }, t + .26)
+    .to(c.el.querySelector('i'), { color: 'var(--muted-2)', duration: .38 }, t + .26)
+    .to(c.el.querySelector('.ht'), { opacity: 1, duration: .42 }, t + .28)
+    .to(c.el, { boxShadow: '0 0 0 var(--shade-0)', duration: .38 }, t + .26)
     .to(c.gh, { opacity: 1, duration: .4, ease: 'power2.out' }, t + .06);
 });
 
-/* 计数 */
-tl.fromTo('#stat', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .7,
-      immediateRender: false, ease: 'power3.out' }, 7.90)
-  .fromTo('#stat .ln', { scaleY: 0 }, { scaleY: 1, duration: .6,
+/* 计数弹出 + 撞击波纹 */
+MO.pop(tl, '#stat', 7.88);
+MO.impact(tl, 7.98, 1245, STAT_Y + 46);
+MO.sweep(tl, 9.78, { narrow: true });
+tl.fromTo('#stat .ln', { scaleY: 0 }, { scaleY: 1, duration: .6,
       immediateRender: false, ease: 'power2.out' }, 7.94)
   .to('#stat .eq', { opacity: 1, duration: .5, ease: 'power2.out' }, 8.42)
 

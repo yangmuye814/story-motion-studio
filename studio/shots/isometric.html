@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>镜头库 · isometric</title>
+<link rel="stylesheet" href="../runtime/board.css">
+<link rel="stylesheet" href="../runtime/caps.css">
+<style>
+  .h1t .ch{display:inline-block;opacity:0;}
+
+  /* ---------- 2.5D 等轴测立体工厂全宽舞台 ---------- */
+  #isoWrap{position:absolute;left:120px;top:216px;width:1680px;height:600px;}
+  #isoSvg{width:1680px;height:600px;overflow:visible;display:block;}
+
+  .iso-grid-ln{stroke:var(--edge-35);stroke-width:1;opacity:0;}
+  .track-base{fill:none;stroke:var(--edge-55);stroke-width:22;stroke-linecap:round;stroke-linejoin:round;opacity:0;}
+  .track-core{fill:none;stroke:url(#trackGrad);stroke-width:4;stroke-dasharray:10 10;opacity:0;}
+  .station{opacity:0;will-change:transform,opacity;}
+  .st-shadow{fill:var(--shade-45);filter:blur(10px);}
+  .st-top{stroke-width:1.8;}
+  .st-left{stroke-width:1.4;}
+  .st-right{stroke-width:1.4;}
+  .gear-ring{fill:none;stroke:var(--warn);stroke-width:3.5;stroke-dasharray:14 10;
+    filter:drop-shadow(0 0 8px var(--warn-55));opacity:0;}
+  .scanner-beam{fill:url(#scanGrad);opacity:0;}
+  .cube-g{opacity:0;}
+
+  /* 站点上方悬浮 2.5D 说明牌（绝对不压立体模型） */
+  .st-card{position:absolute;width:390px;padding:14px 20px;border-radius:14px;opacity:0;
+    border:1.5px solid var(--hair-95);
+    background:linear-gradient(155deg, var(--panel-95), var(--panel-80));
+    box-shadow:0 20px 44px -24px var(--shade-52), inset 0 1px 0 var(--sheen-42);
+    overflow:hidden;}
+  .st-card::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;}
+  #sc0{left:40px;top:16px;border-color:var(--acc-55);}
+  #sc0::before{background:linear-gradient(90deg, var(--acc), var(--acc-25));}
+  #sc1{left:645px;top:16px;border-color:var(--warn-65);}
+  #sc1::before{background:linear-gradient(90deg, var(--warn), var(--err-60));}
+  #sc2{left:1250px;top:16px;border-color:var(--sec-60);}
+  #sc2::before{background:linear-gradient(90deg, var(--sec), var(--acc-40));}
+
+  .sc-k{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+  #sc0 .sc-k{color:var(--acc);}
+  #sc1 .sc-k{color:var(--warn);}
+  #sc2 .sc-k{color:var(--sec);}
+  .sc-t{font-size:24px;font-weight:700;color:var(--ink);margin-top:4px;line-height:1.25;}
+  .sc-d{font-size:17px;color:var(--muted);margin-top:5px;line-height:1.35;}
+
+  /* 底部流转计数器 */
+  #flowHud{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
+    display:flex;align-items:center;gap:28px;padding:10px 26px;border-radius:999px;opacity:0;
+    border:1.5px solid var(--hair-95);background:var(--panel-88);
+    box-shadow:0 16px 36px -20px var(--shade-50), inset 0 1px 0 var(--sheen-35);
+    font-size:18px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;}
+  #flowHud b{color:var(--sec);font-size:22px;margin-left:6px;}
+  #flowHud i{width:8px;height:8px;border-radius:50%;background:var(--sec);box-shadow:0 0 10px var(--sec);}
+
+  #foot{top:850px;}
+  #claim{font-size:52px;}
+  #page{bottom:54px;}
+</style>
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script src="../runtime/caps.js"></script>
+</head>
+<body>
+<div id="stage" class="lf" data-composition-id="isometric" data-width="1920" data-height="1080" data-duration="15">
+  <div id="fx">
+    <div class="aur" id="aur1"></div>
+    <div class="aur" id="aur2"></div>
+    <div class="aur" id="aur3"></div>
+    <div class="grid"></div>
+    <div class="dust" id="dust"></div>
+    <div id="key"></div>
+    <div id="floor"></div>
+  </div>
+
+  <div id="cam">
+    <div class="eyebrow l" id="eyl"></div>
+    <div class="eyebrow r" id="eyr"></div>
+    <div class="rule"></div>
+    <h1 class="h1t" id="h1"></h1>
+
+    <div id="isoWrap">
+      <div class="st-card" id="sc0"><div class="sc-k"></div><div class="sc-t"></div><div class="sc-d"></div></div>
+      <div class="st-card" id="sc1"><div class="sc-k"></div><div class="sc-t"></div><div class="sc-d"></div></div>
+      <div class="st-card" id="sc2"><div class="sc-k"></div><div class="sc-t"></div><div class="sc-d"></div></div>
+
+      <svg id="isoSvg" viewBox="0 0 1680 600">
+        <defs>
+          <linearGradient id="trackGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="var(--acc)"/>
+            <stop offset="50%" stop-color="var(--warn)"/>
+            <stop offset="100%" stop-color="var(--sec)"/>
+          </linearGradient>
+          <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="var(--warn)" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="var(--warn)" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- 等轴测地坪参考菱形网格 -->
+        <g id="isoFloor"></g>
+
+        <!-- 立体传送轨道：输入塔 -> 处理核心 -> 成品库 -->
+        <path class="track-base" id="trk1b" d="M 335 376 L 540 462 L 735 376"/>
+        <path class="track-core" id="trk1"  d="M 335 376 L 540 462 L 735 376"/>
+        <path class="track-base" id="trk2b" d="M 945 376 L 1140 462 L 1345 376"/>
+        <path class="track-core" id="trk2"  d="M 945 376 L 1140 462 L 1345 376"/>
+
+        <!-- 3 座立体挤出机台（由 JS 精确投影生成） -->
+        <g id="stationsLayer"></g>
+
+        <!-- 中央核心旋转能量环与扫描光幕 -->
+        <g id="coreFx" transform="translate(840, 278)">
+          <ellipse class="gear-ring" id="gearOuter" cx="0" cy="0" rx="88" ry="44"/>
+          <ellipse class="gear-ring" id="gearInner" cx="0" cy="0" rx="54" ry="27" style="stroke:var(--acc);"/>
+          <polygon class="scanner-beam" id="scanBeam" points="-48,-4 48,-4 72,82 -72,82"/>
+        </g>
+
+        <!-- 沿轨道流动的 3D 等轴测数据立方体 -->
+        <g id="cubesLayer"></g>
+      </svg>
+
+      <div id="flowHud">
+        <i></i>
+        <span id="hudTxt"></span>
+        <span>已处理任务<b id="hudCnt">0</b></span>
+      </div>
+    </div>
+
+    <div id="foot">
+      <div class="div"></div>
+      <div class="kick" id="kick"></div>
+      <div id="claimwrap"><div id="claim"></div><div id="sweep"></div></div>
+    </div>
+    <div id="page"></div>
+    <div id="corner"><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <div id="caps"></div>
+  <div id="post"><div class="vignette"></div><div class="grainA"></div><div class="grainB"></div></div>
+</div>
+
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  name: '2.5D 等轴测流水线 · 内容自动变视频',
+  eyebrow: ['生产管线 · 2.5D 等轴测', '自动装配 · 确定性流转'],
+  title: ['一份结构化脚本，', '穿过三座工位', '自动变成成片'],
+  kick: '工业化出片',
+  claim: '手工作坊靠运气，流水线靠每一步确定性约束',
+  page: '02 / 04',
+  hud: '确定性渲染管道实时运行中',
+  dur: 15,
+  stations: [
+    { kicker: 'STAGE 01 · INPUT', title: '结构化内容塔', desc: '输入 beat 与语义关系，不写一行像素坐标' },
+    { kicker: 'STAGE 02 · CORE',  title: '选型 · 装配 · 质检核', desc: '自动匹配模板、注入 Google 令牌并拦截硬缺陷' },
+    { kicker: 'STAGE 03 · OUTPUT', title: '逐帧确定性成片库', desc: '多镜叠化拼接配乐，跑两遍 MD5 逐帧一致' }
+  ],
+  caps: []
+}, window.SHOT || {});
+
+const DUR = Number(SHOT.dur || 15);
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+
+function el(tag, attrs, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+/* 生成一座精确投影的等轴测 3D 立方柱（底面中心 cx, cy；半径 rx, ry；高度 h） */
+function makeIsoPrism(parent, cx, cy, rx, ry, h, tone, id) {
+  const g = el('g', { class: 'station', id }, parent);
+  /* 柔和底影 */
+  el('ellipse', { class: 'st-shadow', cx, cy: cy + 16, rx: rx * 1.08, ry: ry * 1.15 }, g);
+  /* 左立面 */
+  const leftPts = [
+    [cx - rx, cy - h], [cx, cy + ry - h], [cx, cy + ry], [cx - rx, cy]
+  ].map(p => p.join(',')).join(' ');
+  el('polygon', {
+    class: 'st-left', points: leftPts,
+    fill: 'color-mix(in srgb, ' + tone + ' 26%, var(--panel))',
+    stroke: 'color-mix(in srgb, ' + tone + ' 65%, transparent)'
+  }, g);
+  /* 右立面 */
+  const rightPts = [
+    [cx, cy + ry - h], [cx + rx, cy - h], [cx + rx, cy], [cx, cy + ry]
+  ].map(p => p.join(',')).join(' ');
+  el('polygon', {
+    class: 'st-right', points: rightPts,
+    fill: 'color-mix(in srgb, ' + tone + ' 14%, var(--panel-2))',
+    stroke: 'color-mix(in srgb, ' + tone + ' 50%, transparent)'
+  }, g);
+  /* 顶面（带高光内框） */
+  const topPts = [
+    [cx, cy - ry - h], [cx + rx, cy - h], [cx, cy + ry - h], [cx - rx, cy - h]
+  ].map(p => p.join(',')).join(' ');
+  el('polygon', {
+    class: 'st-top', points: topPts,
+    fill: 'color-mix(in srgb, ' + tone + ' 34%, var(--panel))',
+    stroke: tone
+  }, g);
+  /* 顶面发光装饰内菱形 */
+  const irx = rx * 0.56, iry = ry * 0.56;
+  const inPts = [
+    [cx, cy - iry - h], [cx + irx, cy - h], [cx, cy + iry - h], [cx - irx, cy - h]
+  ].map(p => p.join(',')).join(' ');
+  el('polygon', {
+    points: inPts, fill: 'color-mix(in srgb, ' + tone + ' 22%, transparent)',
+    stroke: 'var(--sheen-55)', 'stroke-width': '1.2'
+  }, g);
+  return g;
+}
+
+/* 生成一颗沿轨道滑行的 3D 小数据立方体 */
+function makeCube(parent, tone) {
+  const g = el('g', { class: 'cube-g' }, parent);
+  const r = 18, ry = 10, h = 20;
+  el('polygon', {
+    points: `${-r},${-h} 0,${ry-h} 0,${ry} ${-r},0`,
+    fill: `color-mix(in srgb, ${tone} 78%, var(--panel))`, stroke: 'var(--sheen-45)', 'stroke-width': '1'
+  }, g);
+  el('polygon', {
+    points: `0,${ry-h} ${r},${-h} ${r},0 0,${ry}`,
+    fill: `color-mix(in srgb, ${tone} 52%, var(--panel))`, stroke: 'var(--sheen-35)', 'stroke-width': '1'
+  }, g);
+  el('polygon', {
+    points: `0,${-ry-h} ${r},${-h} 0,${ry-h} ${-r},${-h}`,
+    fill: tone, stroke: 'var(--sheen-80)', 'stroke-width': '1.2'
+  }, g);
+  return g;
+}
+
+const cubes1 = [], cubes2 = [];
+
+(function applyShot(){
+  document.title = SHOT.name || 'isometric';
+  $('stage').setAttribute('data-duration', String(DUR));
+  $('eyl').textContent = (SHOT.eyebrow && SHOT.eyebrow[0]) || '';
+  $('eyr').textContent = (SHOT.eyebrow && SHOT.eyebrow[1]) || '';
+  const t = Array.isArray(SHOT.title) ? SHOT.title : [String(SHOT.title || ''), '', ''];
+  $('h1').innerHTML = (t[0] || '') + '<em>' + (t[1] || '') + '</em>' + (t[2] || '');
+  $('kick').textContent = SHOT.kick || '';
+  $('claim').textContent = SHOT.claim || '';
+  $('page').textContent = SHOT.page || '';
+  $('hudTxt').textContent = SHOT.hud || '';
+
+  const sts = SHOT.stations || [];
+  for (let i = 0; i < 3; i++) {
+    const s = sts[i] || {}, card = $('sc' + i);
+    card.querySelector('.sc-k').textContent = s.kicker || '';
+    card.querySelector('.sc-t').textContent = s.title || '';
+    card.querySelector('.sc-d').textContent = s.desc || '';
+  }
+
+  /* 轻柔等轴测地坪网格线 */
+  const fl = $('isoFloor');
+  for (let k = -5; k <= 5; k++) {
+    el('line', { class: 'iso-grid-ln', x1: 840 + k * 130 - 380, y1: 250, x2: 840 + k * 130 + 380, y2: 560 }, fl);
+    el('line', { class: 'iso-grid-ln', x1: 840 + k * 130 + 380, y1: 250, x2: 840 + k * 130 - 380, y2: 560 }, fl);
+  }
+
+  /* 3 座等轴测机台 */
+  const sl = $('stationsLayer');
+  makeIsoPrism(sl, 240, 396, 118, 60, 108, 'var(--acc)',  'st0');
+  makeIsoPrism(sl, 840, 404, 144, 72, 138, 'var(--warn)', 'st1');
+  makeIsoPrism(sl, 1440, 396, 118, 60, 118, 'var(--sec)', 'st2');
+
+  /* 两段传送轨上的 3D 立方体（左轨蓝色原材料 -> 经过核心 -> 右轨绿色成品！） */
+  const cl = $('cubesLayer');
+  for (let i = 0; i < 4; i++) cubes1.push(makeCube(cl, 'var(--acc)'));
+  for (let i = 0; i < 4; i++) cubes2.push(makeCube(cl, 'var(--sec)'));
+})();
+
+const chars = BD.splitChars($('h1'));
+function refitTitle(){
+  BD.fit($('h1'), { max: 56, min: 34, h: 74, w: 1660, lineHeight: 1.2 });
+}
+refitTitle();
+document.fonts.ready.then(refitTitle);
+BD.dust($('dust'), 34);
+
+const trk1 = $('trk1'), trk2 = $('trk2');
+const len1 = trk1.getTotalLength ? trk1.getTotalLength() : 460;
+const len2 = trk2.getTotalLength ? trk2.getTotalLength() : 460;
+
+const caps = CAPS.mount($('caps'), SHOT.caps || []);
+caps.render(0);
+
+/* ================= 时间轴 ================= */
+MO.mountFx($('stage'));
+const tl = gsap.timeline({ paused: true });
+
+tl.to('#aur1', { opacity: 1, duration: 1.5, ease: 'power2.out' }, 0)
+  .to('#aur2', { opacity: 1, duration: 1.7, ease: 'power2.out' }, .15)
+  .to('#aur3', { opacity: 1, duration: 1.7, ease: 'power2.out' }, .30)
+  .to('#aur1', { x: 90, y: 40, scale: 1.06, duration: DUR, ease: 'none' }, 0)
+  .to('#aur2', { x: -64, y: 46, scale: 1.08, duration: DUR, ease: 'none' }, 0)
+  .to('#aur3', { x: 42, y: -42, scale: 1.06, duration: DUR, ease: 'none' }, 0)
+  .to('.grid', { opacity: 1, duration: 1.1, ease: 'power2.out' }, .1)
+  .to('#corner', { opacity: 1, duration: .9, ease: 'power2.out' }, .22)
+  .to('#key', { opacity: 1, duration: 1.6, ease: 'power2.out' }, .1)
+  .to('#floor', { opacity: 1, duration: 1.6, ease: 'power2.out' }, .25)
+
+  .fromTo('.eyebrow.l', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power2.out' }, .06)
+  .fromTo('.eyebrow.r', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power2.out' }, .18)
+  .to('.rule', { width: 132, duration: .6, ease: 'power2.out' }, .28);
+MO.titleIn(tl, chars, .36);
+
+/* 1. 地坪与立体轨道显现 */
+tl.to('.iso-grid-ln', { opacity: .45, duration: .8, stagger: .02, ease: 'power2.out' }, .72)
+  .to(['#trk1b', '#trk2b'], { opacity: .65, duration: .7, stagger: .18, ease: 'power2.out' }, 1.10)
+  .to(['#trk1', '#trk2'], { opacity: 1, duration: .6, stagger: .18, ease: 'power2.out' }, 1.25);
+
+/* 2. 三座立体等轴测机台破土弹性升起 + 撞击波纹 */
+['#st0', '#st1', '#st2'].forEach((id, i) => {
+  const t = 1.45 + i * 0.42;
+  tl.fromTo(id, { opacity: 0, y: 86 },
+    { opacity: 1, y: 0, duration: MO.moveDur(.78), ease: MO.moveEase(), force3D: true }, t);
+  MO.cardIn(tl, '#sc' + i, t + 0.16, { y: 18, dur: .58 });
+});
+MO.impact(tl, 2.02, 960, 505, { scale: 1.3 });
+
+/* 3. 中央核心旋转环与激光扫描幕点亮 */
+tl.to('.gear-ring', { opacity: 1, duration: .6, stagger: .14, ease: 'power2.out' }, 2.35)
+  .to('#scanBeam', { opacity: .72, duration: .6, ease: 'power2.out' }, 2.55);
+MO.pop(tl, '#flowHud', 2.95, { y: 14 });
+
+/* 4. 高潮扫光 + 底栏结论 */
+MO.impact(tl, 5.15, 1560, 560, { scale: 1.1 });
+MO.sweep(tl, 6.20, { dur: 1.05, from: -680, to: 2140 });
+tl.to('#foot .div', { width: 1680, duration: .8, ease: 'power2.inOut' }, 7.20)
+  .to('#foot .kick', { opacity: 1, duration: .45 }, 7.50)
+  .to('#claim', { clipPath: 'inset(0 0% 0 0)', duration: .95, ease: 'power3.inOut' }, 7.76)
+  .fromTo('#sweep', { opacity: 0, x: -150 }, { opacity: .9, duration: .1, immediateRender: false }, 8.15)
+  .to('#sweep', { x: 1120, duration: .95, ease: 'power2.inOut' }, 8.15)
+  .to('#sweep', { opacity: 0, duration: .3 }, 9.00)
+  .to('#page', { opacity: 1, duration: .6 }, 8.65)
+  .to({}, { duration: .4 }, Math.max(0.4, DUR - 0.5));
+
+/* 确定性 2.5D 流水线驱动：轨道流光、旋转能量环、3D 立方体传送全部由 tl.time() 纯函数计算 */
+const gearOuter = $('gearOuter'), gearInner = $('gearInner'), scanBeam = $('scanBeam'), hudCnt = $('hudCnt');
+const T_FLOW = 2.60;
+
+function refresh(){
+  const t = tl.time();
+  /* 传送带虚线流动 */
+  trk1.style.strokeDashoffset = (-t * 48).toFixed(1);
+  trk2.style.strokeDashoffset = (-t * 48).toFixed(1);
+
+  /* 中央能量环旋转 + 扫描光呼吸 */
+  gearOuter.style.strokeDashoffset = (t * 44).toFixed(1);
+  gearInner.style.strokeDashoffset = (-t * 62).toFixed(1);
+  if (t >= 2.55) {
+    const pulse = 0.52 + 0.28 * Math.sin(t * 4.2);
+    scanBeam.style.opacity = pulse.toFixed(3);
+  }
+
+  /* 3D 立方体沿两段立体轨道连续运送 */
+  const active = t >= T_FLOW;
+  const elapsed = Math.max(0, t - T_FLOW);
+  const period = 2.6;
+
+  cubes1.forEach((c, i) => {
+    if (!active) { c.style.opacity = '0'; return; }
+    const u = ((elapsed + i * (period / cubes1.length)) % period) / period;
+    const pt = trk1.getPointAtLength(len1 * u);
+    const bob = Math.sin(u * Math.PI * 2) * 3;
+    c.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${(pt.y - 8 + bob).toFixed(1)})`);
+    c.style.opacity = Math.min(1, Math.sin(u * Math.PI) * 3.2).toFixed(3);
+  });
+
+  cubes2.forEach((c, i) => {
+    if (!active || elapsed < 0.75) { c.style.opacity = '0'; return; }
+    const u = (((elapsed - 0.75) + i * (period / cubes2.length)) % period) / period;
+    const pt = trk2.getPointAtLength(len2 * u);
+    const bob = Math.sin(u * Math.PI * 2) * 3;
+    c.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${(pt.y - 8 + bob).toFixed(1)})`);
+    c.style.opacity = Math.min(1, Math.sin(u * Math.PI) * 3.2).toFixed(3);
+  });
+
+  const cnt = active ? Math.floor(elapsed * 2.4) : 0;
+  const s = String(cnt);
+  if (hudCnt.textContent !== s) hudCnt.textContent = s;
+}
+
+window.__timelines = window.__timelines || {};
+window.__timelines['isometric'] = tl;
+tl.eventCallback('onUpdate', () => { refresh(); caps.render(tl.time()); });
+tl.time(0, false);
+refresh();
+caps.render(0);
+</script>
+</body>
+</html>

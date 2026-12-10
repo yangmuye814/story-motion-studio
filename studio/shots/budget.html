@@ -31,34 +31,43 @@
   #t0{position:absolute;left:0;top:222px;font-size:19px;font-weight:450;color:var(--muted);
     opacity:0;font-variant-numeric:tabular-nums;}
 
-  /* 需求条 */
-  .seg{position:absolute;top:0;height:190px;overflow:hidden;clip-path:inset(0 100% 0 0);}
-  .seg .in{position:absolute;inset:0;border-radius:3px;
-    background:linear-gradient(180deg, var(--acc-l), var(--acc-d));
-    box-shadow:inset 0 1px 0 var(--sheen-40);}
+  /* 需求条：Liquid Glass 蓝柱 + 生长前沿光 + 珊瑚红超限警示 */
+  .seg{position:absolute;left:0;top:0;height:190px;overflow:hidden;clip-path:inset(0 100% 0 0);border-radius:6px;will-change:transform;}
+  .seg .in{position:absolute;inset:0;border-radius:6px;
+    background:linear-gradient(168deg, var(--acc-l) 0%, var(--acc) 52%, var(--acc-d) 100%);
+    box-shadow:inset 0 1px 0 var(--sheen-55), inset 0 -1px 0 var(--shade-25);}
+  .seg .in::after{content:'';position:absolute;right:0;top:0;bottom:0;width:2px;pointer-events:none;
+    background:linear-gradient(180deg, var(--sheen-90), var(--sheen-35) 55%, var(--sheen-85));
+    box-shadow:0 0 10px var(--acc-l);}
   .seg .tx{position:absolute;inset:0;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:8px;transform-origin:50% 50%;}
   .seg .nm{font-size:var(--fs,28px);font-weight:600;color:var(--on-acc);line-height:1;letter-spacing:.01em;}
-  .seg .du{font-size:var(--dfs,18px);font-weight:500;color:var(--panel-80);
+  .seg .du{font-size:var(--dfs,18px);font-weight:500;color:var(--on-acc);opacity:.82;
     line-height:1;font-variant-numeric:tabular-nums;}
-  .hatch{position:absolute;inset:0;border-radius:3px;opacity:0;
-    background:repeating-linear-gradient(135deg, var(--panel-36) 0 6px, var(--panel-0) 6px 14px);}
+  .hatch{position:absolute;inset:0;border-radius:6px;opacity:0;
+    background:
+      repeating-linear-gradient(135deg, var(--err-55) 0 5px, transparent 5px 13px),
+      linear-gradient(180deg, var(--err-24), var(--err-32));
+    box-shadow:inset 0 0 0 1.5px var(--err-85);}
 
-  /* 预算线 */
+  /* 预算线：Google Green 发光激光标尺 */
   #budget{position:absolute;left:960px;top:-42px;width:0;height:256px;}
   #budline{position:absolute;left:0;top:0;width:3px;height:100%;transform-origin:top center;
-    background:repeating-linear-gradient(180deg, var(--sec-90) 0 9px, var(--sec-14) 9px 15px);}
+    background:repeating-linear-gradient(180deg, var(--sec-95) 0 9px, var(--sec-14) 9px 15px);
+    box-shadow:0 0 16px var(--sec-55);}
   #budtag{position:absolute;left:0;top:-66px;transform:translateX(-50%);white-space:nowrap;
-    font-size:21px;font-weight:600;color:var(--sec);opacity:0;}
+    font-size:21px;font-weight:600;color:var(--sec);opacity:0;
+    text-shadow:0 0 18px var(--sec-35);}
 
-  /* 缺口标注 */
-  #gap{position:absolute;left:960px;top:214px;width:0;height:1px;opacity:0;
-    background:linear-gradient(90deg, var(--acc-88), var(--acc-55));}
-  #gap i{position:absolute;top:-4px;width:1px;height:9px;background:var(--acc-85);}
+  /* 缺口标注：Google Coral 警示色 */
+  #gap{position:absolute;left:960px;top:214px;width:0;height:2px;opacity:0;
+    background:linear-gradient(90deg, var(--err-95), var(--warn-80));
+    box-shadow:0 0 10px var(--err-40);}
+  #gap i{position:absolute;top:-4px;width:1.5px;height:10px;background:var(--err-90);}
   #gap i:first-child{left:0;}
   #gap i:last-child{right:0;}
   #gaptag{position:absolute;left:1170px;top:222px;transform:translateX(-50%);white-space:nowrap;
-    font-size:20px;font-weight:600;color:var(--acc);opacity:0;}
+    font-size:20px;font-weight:600;color:var(--err);opacity:0;}
 
   /* 压缩后的读数：放在腾空出来的区域里 */
   #snote{position:absolute;left:1000px;top:16px;width:420px;opacity:0;}
@@ -376,13 +385,13 @@ function refresh(){
 
     const w = sg.wFull * keep;
     const left = sg.acc * PPS * keep;
-    const l = left.toFixed(1), ww = (w - 3).toFixed(1);
+    const l = left.toFixed(2), ww = (w - 3).toFixed(1);
     const cp = 'inset(0 ' + (100 * (1 - pIn)).toFixed(2) + '% 0 0)';
     const sc = (1 - 0.26 * ps).toFixed(3);
     const du = (sg.dur * pIn).toFixed(1) + SHOT.unitShort;
 
-    /* 只在值真的变了才写样式：非压缩段的几何一帧都不用重算 */
-    if (c.l !== l) { sg.el.style.left = l + 'px'; c.l = l; }
+    /* 位移走 GPU translate3d，消除布局属性抖动 */
+    if (c.l !== l) { sg.el.style.transform = 'translate3d(' + l + 'px,0,0)'; c.l = l; }
     if (c.w !== ww) { sg.el.style.width = ww + 'px'; c.w = ww; }
     if (c.cp !== cp) { sg.el.style.clipPath = cp; c.cp = cp; }
     if (c.sc !== sc) { sg.tx.style.transform = 'scale(' + sc + ')'; c.sc = sc; }
@@ -406,6 +415,7 @@ const CAPLINES = SHOT.caps;
 const caps = CAPS.mount(document.getElementById('caps'), CAPLINES);
 
 /* ================= 时间轴 ================= */
+MO.mountFx(document.getElementById('stage'));
 const tl = gsap.timeline({ paused: true });
 
 tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
@@ -415,20 +425,17 @@ tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
   .to('#aur2', { x: -70, y: 60, scale: 1.1, duration: 26, ease: 'none' }, 0)
   .to('#aur3', { x: 46, y: -52, scale: 1.08, duration: 26, ease: 'none' }, 0)
   .to('.grid', { opacity: 1, duration: 1.1, ease: 'power2.out' }, .1)
-  .to('.grid', { x: -32, y: -14, duration: 26, ease: 'none' }, 0)
-  .to('.scan', { opacity: 1, duration: 1.2, ease: 'power2.out' }, .2)
   .to('#corner', { opacity: 1, duration: .9, ease: 'power2.out' }, .25)
   .to('#key', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .1)
   .to('#floor', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .3)
-  .to('#cam', { scale: 1.016, x: -6, y: -5, duration: 26, ease: 'power1.out' }, 0)
 
-  .fromTo('.eyebrow.l', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'power2.out' }, .05)
-  .fromTo('.eyebrow.r', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'power2.out' }, .18)
-  .to('.rule', { width: 132, duration: .6, ease: 'power2.out' }, .30)
-  .to(chars, { opacity: 1, duration: .5, stagger: .018, ease: 'power2.out' }, .40)
+  .fromTo('.eyebrow.l', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .65, ease: 'power2.out' }, .05)
+  .fromTo('.eyebrow.r', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .65, ease: 'power2.out' }, .18)
+  .to('.rule', { width: 132, duration: .6, ease: 'power2.out' }, .30);
+MO.titleIn(tl, chars, .38);
 
 /* A：轴建立 */
-  .fromTo('#baseline', { scaleX: 0 }, { scaleX: 1, duration: .9, ease: 'power2.inOut' }, .62)
+tl.fromTo('#baseline', { scaleX: 0 }, { scaleX: 1, duration: .85, ease: 'power2.inOut' }, .62)
   .to('.tick', { opacity: 1, duration: .3, stagger: .032, ease: 'power1.out' }, .84)
   .to('#tip', { opacity: 1, duration: .5, ease: 'power2.out' }, 1.00)
 
@@ -439,23 +446,25 @@ tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
   .to('#measure .c.r', { opacity: 1, duration: .01 }, 5.88)
   .fromTo('#mtag', { opacity: 0, y: 5 }, { opacity: 1, y: 0, duration: .55, immediateRender: false, ease: 'power2.out' }, 5.55)
 
-/* B：预算线落下 */
+/* B：预算线落下 + 撞击波纹 */
   .to('#budget', { width: 2, duration: .01 }, 6.90)
-  .fromTo('#budline', { scaleY: 0 }, { scaleY: 1, duration: .62, immediateRender: false, ease: 'power2.out' }, 6.90)
-  .fromTo('#budtag', { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: .5, immediateRender: false, ease: 'power2.out' }, 7.12)
+  .fromTo('#budline', { scaleY: 0 }, { scaleY: 1, duration: .52, immediateRender: false, ease: 'power3.out' }, 6.90)
+  .fromTo('#budtag', { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: .5, immediateRender: false, ease: 'back.out(1.7)' }, 7.12);
+MO.impact(tl, 7.05, 150 + BX, 395);
 
-/* 碰撞：越界段降饱和 + 斜纹 + 缺口 */
-  .fromTo('.seg.ov .in', { filter: 'saturate(1) brightness(1)' },
-          { filter: 'saturate(.2) brightness(.92)', duration: .7, immediateRender: false, ease: 'power2.inOut' }, 7.50)
+/* 碰撞：越界段压低饱和 + 珊瑚红警示斜纹 + 缺口 */
+tl.fromTo('.seg.ov .in', { filter: 'saturate(1) brightness(1)' },
+          { filter: 'saturate(.38) brightness(.86)', duration: .7, immediateRender: false, ease: 'power2.inOut' }, 7.50)
   .to('.seg.ov .hatch', { opacity: 1, duration: .55, stagger: .1, ease: 'power2.out' }, 7.50)
   .fromTo('#gap', { opacity: 0, width: 0 }, { opacity: 1, width: (1382 - BX), duration: .72, immediateRender: false, ease: 'power2.inOut' }, 8.10)
-  .fromTo('#gaptag', { opacity: 0, y: 7 }, { opacity: 1, y: 0, duration: .5, immediateRender: false, ease: 'power2.out' }, 8.45)
+  .fromTo('#gaptag', { opacity: 0, y: 7 }, { opacity: 1, y: 0, duration: .5, immediateRender: false, ease: 'back.out(1.6)' }, 8.45)
 
 /* C：八段当场压缩，右边腾空 —— 位置与宽度在 refresh 里 */
   .to('#gaptag', { opacity: 0, duration: .45, ease: 'power2.inOut' }, 9.60)
-  .to('#gap', { opacity: 0, duration: .55, ease: 'power2.inOut' }, 11.10)
-  .fromTo('#snote', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .7, immediateRender: false, ease: 'power2.out' }, 11.28)
-  .fromTo('#unitz', { opacity: 0 }, { opacity: 1, duration: .45, immediateRender: false, ease: 'power2.out' }, 12.10)
+  .to('#gap', { opacity: 0, duration: .55, ease: 'power2.inOut' }, 11.10);
+MO.pop(tl, '#snote', 11.24);
+MO.sweep(tl, 11.30, { narrow: true });
+tl.fromTo('#unitz', { opacity: 0 }, { opacity: 1, duration: .45, immediateRender: false, ease: 'power2.out' }, 12.10)
 
 /* 1 秒格子 + 探出 */
   .fromTo('#uedge', { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, 13.10)

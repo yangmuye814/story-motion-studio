@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动效目录 · story-motion-studio</title>
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../README.md">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14h8l3-9 4 18 3-9h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>STORY MOTION STUDIO</span>
+  </a>
+  <nav class="top-r">
+    <span class="dim">动效目录</span>
+    <span class="dim">/</span>
+    <span class="num" id="topCount">00</span>
+    <a class="gh" href="https://github.com/yangmuye814/story-motion-studio" target="_blank" rel="noopener">GitHub <i>↗</i></a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-l">
+    <div class="kicker">同一套版面 · 不同的解释方式</div>
+    <h1>内容先被分型<br><em>版面</em>再出场</h1>
+  </div>
+  <div class="hero-r">
+    <div class="stats">
+      <div class="stat"><b id="sTypes">7</b><span>种版面已就绪</span></div>
+      <div class="stat"><b id="sItems">12</b><span>个实例可播放</span></div>
+      <div class="stat"><b>4×6</b><span>动效 × 视觉积木</span></div>
+    </div>
+    <p class="hero-note">页面里放的<b>不是录好的视频</b>，是 <code>build.py</code> 现装的整页模板。现在支持按视频类型筛选，并实时拆解拼接 <b>4 套动效配方 × 6 块视觉积木 × 2 套色板</b>。</p>
+  </div>
+</section>
+
+<main class="app">
+  <aside class="side">
+    <div class="search">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <input id="q" placeholder="搜索标题、版面" autocomplete="off">
+    </div>
+
+    <div class="side-h">视频类型</div>
+    <div class="genres" id="genres"></div>
+
+    <div class="side-h">版面分类</div>
+    <div class="cats" id="cats"></div>
+
+    <div class="side-h" id="hItems">本类实例</div>
+    <div class="items" id="items"></div>
+
+    <div class="side-foot">
+      <div>1920 × 1080 · 30 fps</div>
+      <div>与出片同源，非录屏</div>
+    </div>
+  </aside>
+
+  <section class="board">
+    <div class="board-h">
+      <span class="idx" id="idx">01</span>
+      <span class="cat" id="cat">—</span>
+      <h2 id="title">载入中</h2>
+      <div class="seg skin" id="skin"></div>
+      <span class="badge">模板 · 可拼装</span>
+    </div>
+
+    <div class="mixer" id="mixer">
+      <div class="mix-g">
+        <span class="mix-l">动效气质</span>
+        <div class="seg sm" id="motionBar"></div>
+      </div>
+      <div class="mix-g mix-fx">
+        <span class="mix-l">视觉积木</span>
+        <div class="fx-chips" id="fxBar"></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="frame" id="frame">
+        <iframe id="ifr" title="动效预览" scrolling="no"></iframe>
+        <div class="veil" id="veil"><span>装配中</span></div>
+      </div>
+    </div>
+
+    <div class="ctrl">
+      <button id="replay" class="btn" title="从头播">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 3.2V6h2.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        重播
+      </button>
+      <button id="play" class="btn primary" title="暂停 / 继续">
+        <svg viewBox="0 0 16 16" aria-hidden="true" id="icPlay"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        暂停
+      </button>
+      <div class="track" id="track">
+        <div class="fill" id="fill"></div>
+        <div class="knob" id="knob"></div>
+      </div>
+      <span class="time" id="time">0.0 / 0.0</span>
+      <div class="seg sm" id="speed"></div>
+      <button id="zen" class="btn" title="只看画面（F）">放大</button>
+    </div>
+
+    <div class="meta">
+      <div class="m">
+        <h3>这段在讲什么</h3>
+        <p id="m1">—</p>
+      </div>
+      <div class="m">
+        <h3>适合放什么</h3>
+        <ul id="m2"></ul>
+      </div>
+      <div class="m">
+        <h3>别这样用</h3>
+        <ul id="m3"></ul>
+      </div>
+    </div>
+
+    <div class="src">
+      参数来源 <code id="src">scenes/</code>
+      <span class="dot">·</span> 关系类型 <span id="rel">—</span>
+      <span class="dot">·</span> 时长 <span id="dur">0s</span>
+      <span class="dot">·</span> 拼装配方 <code id="recipe">motion=spring</code>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

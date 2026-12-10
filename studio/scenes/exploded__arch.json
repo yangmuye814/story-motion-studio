@@ -1,0 +1,41 @@
+{
+  "shot": "exploded",
+  "name": "3D 架构炸开 · 四层可拼装引擎",
+  "eyebrow": ["系统架构 · 3D 分层炸开", "立体解耦 · 独立演进"],
+  "title": ["四层独立解耦，", "像硬件一样", "严丝合缝"],
+  "kick": "结构决定上限",
+  "claim": "拆得清层，才能把好效果稳定复用到每一条片",
+  "page": "01 / 04",
+  "dur": 14,
+  "layers": [
+    {
+      "code": "L4",
+      "short": "版面模板",
+      "name": "版面骨架层 · Shot Templates",
+      "badge": "CONTENT → LAYOUT",
+      "desc": "按视频类型与语义关系推导坐标，换内容绝不穿帮"
+    },
+    {
+      "code": "L3",
+      "short": "动效物理",
+      "name": "动效气质层 · Motion Presets",
+      "badge": "4 PRESETS",
+      "desc": "弹性活力、高能卡点、轻快弹跳、克制编辑一键切换"
+    },
+    {
+      "code": "L2",
+      "short": "视觉积木",
+      "name": "视觉特效层 · FX Modules",
+      "badge": "6 MODULES",
+      "desc": "极光、液态玻璃、网格、光尘、扫光与撞击环自由拼装"
+    },
+    {
+      "code": "L1",
+      "short": "语义色板",
+      "name": "主题令牌层 · Color Tokens",
+      "badge": "GOOGLE PALETTE",
+      "desc": "全模板只认语义令牌，一套引擎秒切浅色与深色皮肤"
+    }
+  ],
+  "caps": []
+}

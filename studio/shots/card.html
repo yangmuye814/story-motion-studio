@@ -8,11 +8,13 @@
 <style>
   .h1t .ch{display:inline-block;opacity:0;}
 
-  /* ---------- 左：原文卡 ---------- */
-  #pcard{position:absolute;left:120px;top:248px;width:690px;height:404px;opacity:0;
-    background:linear-gradient(180deg, var(--panel-96), var(--panel-86));
-    border:1px solid var(--hair-95);border-radius:14px;
-    box-shadow:0 24px 52px -34px var(--shade-42), inset 0 1px 0 var(--sheen);}
+  /* ---------- 左：Liquid Glass 原文卡 ---------- */
+  #pcard{position:absolute;left:120px;top:248px;width:690px;height:404px;opacity:0;overflow:hidden;
+    background:linear-gradient(155deg, var(--panel-96), var(--panel-82));
+    border:1.5px solid var(--hair-95);border-radius:16px;
+    box-shadow:0 26px 56px -28px var(--shade-50), 0 0 28px -14px var(--acc-22), inset 0 1px 0 var(--sheen-42);}
+  #pcard::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg, var(--acc), var(--sec) 48%, var(--warn) 82%, transparent);}
   #pcard .lab{position:absolute;left:32px;top:30px;font-size:22px;font-weight:450;
     color:var(--muted);letter-spacing:.02em;}
   #pcard .lab::after{content:'';position:absolute;left:0;top:34px;width:44px;height:1px;
@@ -25,14 +27,15 @@
 
   .kw{display:inline-block;position:relative;font-style:normal;color:var(--acc);}
   .kw .bx{position:absolute;left:-8px;right:-11px;top:-6px;bottom:-5px;
-    border:1.6px solid var(--acc-62);border-radius:5px;
-    background:var(--acc-4);
+    border:1.6px solid var(--warn-85);border-radius:6px;
+    background:var(--warn-14);box-shadow:0 0 18px var(--warn-28);
     transform:scaleX(.12);opacity:0;transform-origin:50% 50%;}
 
-  /* ---------- 中：断口 ---------- */
+  /* ---------- 中：发光断口 ---------- */
   #alink{position:absolute;left:826px;top:452px;width:296px;height:2px;}
   #alink .lg{position:absolute;top:0;height:2px;width:0;
-    background:linear-gradient(90deg, var(--acc-74), var(--acc-44));}
+    background:linear-gradient(90deg, var(--acc-88), var(--sec-65));
+    box-shadow:0 0 10px var(--acc-42);}
   #alink .lg.l{left:0;}
   #alink .lg.r{left:148px;
     background:linear-gradient(90deg, var(--acc-44), var(--acc-74));}
@@ -55,9 +58,9 @@
   #rlab{position:absolute;left:1140px;font-size:22px;font-weight:450;
     color:var(--muted);letter-spacing:.02em;opacity:0;}
   .chip{position:absolute;left:1140px;width:660px;height:var(--ch,104px);opacity:0;
-    background:linear-gradient(180deg, var(--panel), var(--panel));
-    border:1px solid var(--hair-95);border-radius:12px;
-    box-shadow:0 16px 36px -28px var(--shade-40), inset 0 1px 0 var(--sheen);}
+    background:linear-gradient(155deg, var(--panel-95), var(--panel-84));
+    border:1.5px solid var(--hair-95);border-radius:14px;
+    box-shadow:0 20px 42px -24px var(--shade-48), inset 0 1px 0 var(--sheen-38);}
   .chip .nm{position:absolute;left:26px;top:11px;font-size:34px;font-weight:600;
     color:var(--ink);letter-spacing:.01em;max-width:400px;}
   .chip .du{position:absolute;right:26px;top:17px;font-size:30px;font-weight:500;
@@ -278,6 +281,7 @@ document.fonts.ready.then(refitChips);
 const CAPLINES = SHOT.caps;
 const caps = CAPS.mount(document.getElementById('caps'), CAPLINES);
 
+MO.mountFx(document.getElementById('stage'));
 const tl = gsap.timeline({ paused: true });
 
 tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
@@ -285,20 +289,17 @@ tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
   .to('#aur1', { x: 90, y: 40, scale: 1.05, duration: END, ease: 'none' }, 0)
   .to('#aur3', { x: -60, y: -36, scale: 1.07, duration: END, ease: 'none' }, 0)
   .to('.grid', { opacity: 1, duration: 1.1, ease: 'power2.out' }, .1)
-  .to('.grid', { x: -30, y: -14, duration: END, ease: 'none' }, 0)
-  .to('.scan', { opacity: 1, duration: 1.2, ease: 'power2.out' }, .2)
   .to('#corner', { opacity: 1, duration: .9, ease: 'power2.out' }, .25)
   .to('#key', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .1)
   .to('#floor', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .3)
-  .to('#cam', { scale: 1.014, x: -5, y: -4, duration: END, ease: 'power1.out' }, 0)
 
-  .fromTo('.eyebrow.l', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'power2.out' }, .05)
-  .fromTo('.eyebrow.r', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'power2.out' }, .18)
-  .to('.rule', { width: 132, duration: .6, ease: 'power2.out' }, .30)
-  .to('#h1 .ch', { opacity: 1, duration: .5, stagger: .016, ease: 'power2.out' }, .40)
+  .fromTo('.eyebrow.l', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .65, ease: 'power2.out' }, .05)
+  .fromTo('.eyebrow.r', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .65, ease: 'power2.out' }, .18)
+  .to('.rule', { width: 132, duration: .6, ease: 'power2.out' }, .30);
+MO.titleIn(tl, document.querySelectorAll('#h1 .ch'), .38);
 
-  .fromTo('#pcard', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .8, immediateRender: false, ease: 'power3.out' }, T.card)
-  .fromTo('#pcard .lab', { opacity: 0 }, { opacity: 1, duration: .5, immediateRender: false }, T.lab)
+MO.cardIn(tl, '#pcard', T.card);
+tl.fromTo('#pcard .lab', { opacity: 0 }, { opacity: 1, duration: .5, immediateRender: false }, T.lab)
   .to('.ln', { opacity: 1, duration: .55, stagger: .28, ease: 'power2.out' }, T.lines)
   .fromTo('#cnt', { opacity: 0 }, { opacity: 1, duration: .5, immediateRender: false }, T.lab + 1.26)
 
@@ -312,14 +313,14 @@ tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
   .to('#slots', { opacity: 1, duration: .6, ease: 'power2.out' }, T.slots)
   .fromTo('#rlab', { opacity: 0 }, { opacity: 1, duration: .5, immediateRender: false }, T.rlab);
 
-/* 候选逐个落位：槽灭、卡亮、条长 */
+/* 候选逐个落位：槽灭、卡弹性跃入、条长 */
 SHOT.candidates.forEach((c, i) => {
   const id = '#c' + (i + 1);
   const t = T.chip(i);
   tl.to('#slots .slot:nth-child(' + (i + 1) + ')', { opacity: 0, duration: .34, ease: 'power2.inOut' }, t - 0.04)
-    .fromTo(id, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: .6, immediateRender: false, ease: 'power3.out' }, t)
+    .fromTo(id, { opacity: 0, x: 34, scale: .95 }, { opacity: 1, x: 0, scale: 1, duration: MO.moveDur(.58), immediateRender: false, ease: MO.moveEase(), force3D: true }, t)
     .to(id + ' .tk i', { width: (c.dur / Math.max(...SHOT.candidates.map(k => k.dur)) * 100).toFixed(1) + '%',
-      duration: .5, ease: 'power2.out' }, t + 0.40);
+      duration: .52, ease: 'back.out(1.2)' }, t + 0.38);
 });
 
 tl.fromTo('#sum', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .55, immediateRender: false, ease: 'power2.out' }, T.sum)
@@ -330,17 +331,22 @@ tl.fromTo('#sum', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .55, immed
   .to('#claim', { clipPath: 'inset(0 0% 0 0)', duration: 1.0, ease: 'power3.inOut' }, T.foot + 0.56)
   .fromTo('#uline', { width: 0, opacity: 0 }, { width: 774, opacity: 1, duration: .85, immediateRender: false, ease: 'power2.inOut' }, T.uline);
 
-/* 落点：只有一个被留下，其余降为备选 */
+/* 落点：只有一个被留下并触发脉冲撞击，其余降为备选 */
 const win = Math.min(Math.max(1, SHOT.win || 1), N);
 SHOT.candidates.forEach((c, i) => {
   const id = '#c' + (i + 1);
   if (i + 1 === win) {
-    tl.to(id, { borderColor: 'var(--acc-50)', duration: .6, ease: 'power2.inOut' }, T.cull)
+    const winEl = document.querySelector(id);
+    const winY = winEl ? (parseFloat(winEl.style.top) || 320) + 52 : 380;
+    tl.to(id, { borderColor: 'var(--acc)', scale: 1.025, duration: .32, ease: 'back.out(2)', force3D: true }, T.cull)
+      .to(id, { scale: 1, duration: .36, ease: 'power2.out', force3D: true }, T.cull + 0.32)
       .to(id + ' .bar', { opacity: 1, duration: .5, ease: 'power2.out' }, T.cull + 0.06);
+    MO.impact(tl, T.cull + 0.06, 1470, winY);
   } else {
     tl.to(id, { opacity: .42, duration: .6, ease: 'power2.inOut' }, T.cull);
   }
 });
+MO.sweep(tl, T.foot + 0.65, { narrow: true });
 tl.to('#page', { opacity: 1, duration: .6 }, T.cull - 0.10)
   .to({}, { duration: .4 }, END - 0.4);
 

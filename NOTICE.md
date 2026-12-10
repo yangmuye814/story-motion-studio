@@ -1,13 +1,12 @@
-# 来源与发布范围
+# 第三方组件与归属说明
 
 维护者：yangmuye814
 
-总技能组织本地代码动画流程，七个上游保留原作者归属，来源和固定提交见upstreams.lock.json，安装时从原作者仓库获取
+本仓库包含以下第三方运行时组件与字体，均保留原项目归属与许可条款：
 
-本仓库没有为七个上游授予统一许可，使用、修改和分发须按各来源自己的条款处理，不能把整套依赖统称为MIT或无条件商用
+- **GSAP**（`studio/runtime/gsap.min.js`）：GreenSock Animation Platform，遵循 GSAP 标准许可条款。
+- **Noto Sans SC Variable Font**（`studio/runtime/fonts/NotoSansSC-VF.ttf`）：Google Fonts 思源黑体可变字体，遵循 SIL Open Font License (OFL) 1.1。
+- **Puppeteer Core**（通过 `studio/runtime/package.json` 本地安装）：Apache-2.0 License。
+- **Blender 脚本**（`studio/engine/blender_pi05.py`）：可选本地 3D 渲染脚本，仅调用用户本机安装的 Blender Python API (`bpy`)。
 
-本地代码所采用的mg方法保留 references/licenses/mg-styles-15-LICENSE.txt，字体与vendor保留对应许可文件
-
-本发布候选尚未选择自有代码的对外开源许可，公开前由维护者决定，不自动把第三方素材或代码重新许可
-
-公开样片为去音轨副本，排除参考原片、原曲、个人配置、录音、模型权重及历史生产报告
+示范成片《$\pi_{0.5}$ 开放世界泛化》（`showcase/compose_v3_pi05.mp4`）为基于公开论文信息制作的独立可视化科普演示，配乐由仓库内置 `score_v3.py` 纯数学合成，不含第三方版权音轨。

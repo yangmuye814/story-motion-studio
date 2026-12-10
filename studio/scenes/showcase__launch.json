@@ -1,0 +1,44 @@
+{
+  "shot": "showcase",
+  "name": "产品发布 · 四层可拼装动效引擎",
+  "badge": "LAUNCH · STUDIO V2",
+  "title": ["动效与视觉，", "自由拆解", "任意拼接"],
+  "sub": "不同视频类型配专属模板，四套动态气质与六块视觉积木一键混搭",
+  "hero": {
+    "kicker": "DETERMINISM",
+    "value": 100,
+    "suffix": "%",
+    "unit": "逐帧确定性一致",
+    "desc": "同内容渲染两次逐帧无漂移",
+    "sub": "像素网格全锁定，消除字体与边框抖动"
+  },
+  "trend": {
+    "kicker": "WORKFLOW SPEED",
+    "title": "单镜装配到质检出片效率跃升",
+    "delta": "+4.8×",
+    "points": [16, 24, 33, 51, 66, 84, 98],
+    "labels": ["手排", "参数", "令牌", "质检", "目录", "极光", "拼装"]
+  },
+  "meter": {
+    "kicker": "MODULAR MATRIX",
+    "value": "256+",
+    "title": "动效 × 视觉自由组合",
+    "pct": 92,
+    "note": "4 套动态气质 × 6 块可开关视觉积木"
+  },
+  "tags": {
+    "kicker": "GENRE READY",
+    "title": "三大视频类型全覆盖",
+    "items": [
+      ["知识讲解", ""],
+      ["产品发布", "hi"],
+      ["数据复盘", "wm"],
+      ["弹性活力", ""],
+      ["高能卡点", "hi"],
+      ["轻快弹跳", "wm"]
+    ]
+  },
+  "foot": ["STORY MOTION STUDIO · LAUNCH BENTO", "1920 × 1080 · 30 FPS"],
+  "dur": 12,
+  "caps": []
+}

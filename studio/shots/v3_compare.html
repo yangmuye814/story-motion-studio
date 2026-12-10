@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>V3 · 撞色双块对照</title>
+<style>
+  @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');
+    font-weight:100 900;font-display:block;}
+  :root{
+    --cloud:#f8f9fa; --white:#ffffff; --ink:#202124; --ink2:#5f6368;
+    --blue:#4285f4; --blue-d:#1a73e8; --green:#34a853; --yellow:#fbbc04; --red:#ea4335;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--cloud);
+    font-family:'HX',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--cloud);}
+  #paperGrain{position:absolute;inset:0;pointer-events:none;z-index:40;opacity:.026;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' seed='11'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");}
+  .mask-line{display:inline-block;vertical-align:bottom;}
+  .mask-inner{display:inline-block;will-change:transform,clip-path;}
+
+  #head{position:absolute;left:140px;right:140px;top:116px;text-align:center;}
+  #title{font-size:80px;font-weight:800;letter-spacing:-.028em;line-height:1.16;color:var(--ink);}
+  #title em{font-style:normal;color:var(--blue-d);}
+
+  /* 中央双色圆润大块：完全去细框、纯 BUCK 实色几何撞击 */
+  #arena{position:absolute;left:180px;top:292px;width:1560px;height:496px;}
+  .blk{position:absolute;top:0;width:710px;height:496px;border-radius:42px;padding:48px 54px;
+    display:flex;flex-direction:column;justify-content:space-between;opacity:0;overflow:hidden;
+    will-change:transform,opacity;box-shadow:0 28px 60px -30px rgba(32,33,36,.22);}
+  #blkL{left:0;background:var(--white);color:var(--ink);border:2px solid #e8eaed;}
+  #blkR{right:0;background:var(--blue-d);color:var(--white);}
+
+  .b-tag{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;
+    padding:10px 22px;border-radius:999px;font-size:22px;font-weight:700;letter-spacing:.04em;}
+  #blkL .b-tag{background:#f1f3f4;color:var(--ink2);}
+  #blkR .b-tag{background:rgba(255,255,255,.18);color:var(--white);}
+
+  .b-big{font-size:132px;font-weight:900;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;}
+  #blkL .b-big{color:var(--ink2);}
+  #blkR .b-big{color:var(--white);}
+
+  .b-sub{font-size:28px;font-weight:600;line-height:1.35;}
+  #blkL .b-sub{color:var(--ink2);}
+  #blkR .b-sub{color:rgba(255,255,255,.88);}
+
+  /* 右块装饰大几何底纹（增加 BUCK 趣味，不抢文字） */
+  #blkR::after{content:'';position:absolute;right:-70px;bottom:-80px;width:280px;height:280px;
+    border-radius:50%;background:rgba(255,255,255,.10);pointer-events:none;}
+
+  /* 居中弹性差值徽章（撞击在两块之间） */
+  #midBadge{position:absolute;left:780px;top:248px;width:184px;height:184px;margin:-92px 0 0 -92px;
+    border-radius:50%;background:var(--yellow);color:var(--ink);border:8px solid var(--cloud);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    transform:scale(0);opacity:0;z-index:12;
+    box-shadow:0 22px 44px -16px rgba(32,33,36,.28);}
+  #midK{font-size:21px;font-weight:700;opacity:.75;}
+  #midV{font-size:44px;font-weight:900;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;}
+  #burst{position:absolute;left:780px;top:248px;width:300px;height:300px;margin:-150px 0 0 -150px;
+    pointer-events:none;z-index:11;overflow:visible;}
+
+  #foot{position:absolute;left:140px;right:140px;bottom:108px;text-align:center;
+    font-size:36px;font-weight:700;color:var(--ink);letter-spacing:-.01em;opacity:0;}
+  #foot em{font-style:normal;background:var(--yellow);padding:2px 14px;border-radius:10px;margin:0 6px;}
+
+  #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin:-70px 0 0 -70px;
+    border-radius:50%;background:var(--cloud);z-index:35;transform:scale(0);opacity:0;will-change:transform;}
+</style>
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_compare" data-width="1920" data-height="1080" data-duration="5.0">
+  <div id="paperGrain"></div>
+  <div id="head">
+    <div id="title">
+      <span class="mask-line"><span class="mask-inner" id="t0"></span></span><span class="mask-line"><span class="mask-inner"><em id="t1"></em></span></span><span class="mask-line"><span class="mask-inner" id="t2"></span></span>
+    </div>
+  </div>
+  <div id="arena">
+    <div class="blk" id="blkL">
+      <div class="b-tag" id="lTag"></div>
+      <div class="b-big" id="lBig"></div>
+      <div class="b-sub" id="lSub"></div>
+    </div>
+    <div class="blk" id="blkR">
+      <div class="b-tag" id="rTag"></div>
+      <div class="b-big" id="rBig"></div>
+      <div class="b-sub" id="rSub"></div>
+    </div>
+    <svg id="burst" viewBox="-150 -150 300 300"></svg>
+    <div id="midBadge"><div id="midK"></div><div id="midV"></div></div>
+  </div>
+  <div id="foot"></div>
+  <div id="wipe"></div>
+</div>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  name: 'V3 撞色对比 · 旧手排 vs 新流水线',
+  title: ['换一段文案，', '差距一眼见底', ''],
+  left:  { tag: '过去 · 临场手排', big: '45 分钟', sub: '换字就错位，每镜重新调坐标' },
+  right: { tag: '现在 · 参数化引擎', big: '12 秒',  sub: '自动选型质检，逐帧稳定一致' },
+  mid:   { kicker: '提速', value: '225×' },
+  foot:  '不是把图画慢一点，而是把<em>好效果固定下来</em>',
+  outWipe: '',
+  dur: 5.0
+}, window.SHOT || {});
+
+const DUR = Number(SHOT.dur || 5.0);
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+
+(function applyShot(){
+  document.title = SHOT.name || 'v3_compare';
+  $('stage').setAttribute('data-duration', String(DUR));
+  const t = Array.isArray(SHOT.title) ? SHOT.title : [String(SHOT.title || ''), '', ''];
+  $('t0').textContent = t[0] || '';
+  $('t1').textContent = t[1] || '';
+  $('t2').textContent = t[2] || '';
+  const L = SHOT.left || {}, R = SHOT.right || {}, M = SHOT.mid || {};
+  $('lTag').textContent = L.tag || '';
+  $('lBig').textContent = L.big || '';
+  $('lSub').textContent = L.sub || '';
+  $('rTag').textContent = R.tag || '';
+  $('rBig').textContent = R.big || '';
+  $('rSub').textContent = R.sub || '';
+  $('midK').textContent = M.kicker || '';
+  $('midV').textContent = M.value || '';
+  $('foot').innerHTML = SHOT.foot || '';
+  if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+})();
+
+const burst = $('burst'), bEls = [];
+const bCols = ['#4285f4', '#ea4335', '#fbbc04', '#34a853'];
+for (let i = 0; i < 12; i++) {
+  const a = (i / 12) * Math.PI * 2;
+  const c = document.createElementNS(NS, i % 2 === 0 ? 'circle' : 'rect');
+  if (i % 2 === 0) c.setAttribute('r', '8');
+  else { c.setAttribute('x', '-10'); c.setAttribute('y', '-4'); c.setAttribute('width', '20'); c.setAttribute('height', '8'); c.setAttribute('rx', '4'); }
+  c.setAttribute('fill', bCols[i % 4]); c.setAttribute('opacity', '0');
+  burst.appendChild(c);
+  bEls.push({ el: c, a });
+}
+
+if (window.MO) MO.mountFx($('stage'));
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#t0', { y: 42, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .55, ease: 'power4.out' }, 0.08)
+  .fromTo('#t1', { y: 42, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .60, ease: 'power4.out' }, 0.18)
+  .fromTo('#t2', { y: 42, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .60, ease: 'power4.out' }, 0.26)
+
+  /* 左右大色块带弹性对向撞入 */
+  .fromTo('#blkL', { x: -160, scaleX: .92, scaleY: 1.04, opacity: 0 },
+    { x: 0, scaleX: 1, scaleY: 1, opacity: 1, duration: .72, ease: 'back.out(1.55)', immediateRender: false }, 0.56)
+  .fromTo('#blkR', { x: 160, scaleX: .92, scaleY: 1.04, opacity: 0 },
+    { x: 0, scaleX: 1, scaleY: 1, opacity: 1, duration: .72, ease: 'back.out(1.55)', immediateRender: false }, 0.72)
+
+  /* 中央黄色差值圆徽章弹性炸出 + 礼花 + 右侧胜出块微微突出 */
+  .fromTo('#midBadge', { opacity: 1, scale: 0, rotation: -30 },
+    { scale: 1, rotation: 0, duration: .68, ease: 'elastic.out(1, 0.5)', immediateRender: false }, 1.48)
+  .to('#blkR', { scale: 1.028, duration: .42, ease: 'back.out(1.8)' }, 1.56)
+  .to('#blkL', { opacity: .72, scale: .98, duration: .42, ease: 'power2.out' }, 1.56)
+  .fromTo('#foot', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .54, ease: 'power3.out', immediateRender: false }, 2.10);
+
+bEls.forEach(p => {
+  tl.fromTo(p.el, { x: 0, y: 0, scale: .3, opacity: 0 },
+    { x: Math.cos(p.a) * 145, y: Math.sin(p.a) * 145, scale: 1.05, opacity: .95, duration: .34, ease: 'power3.out', immediateRender: false }, 1.52)
+    .to(p.el, { scale: 0, opacity: 0, duration: .34, ease: 'power2.in' }, 1.86);
+});
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.85);
+  tl.fromTo('#wipe', { opacity: 1, scale: .3 }, { scale: 34, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_compare'] = tl;
+tl.time(0, false);
+</script>
+</body>
+</html>

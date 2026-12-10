@@ -1,0 +1,150 @@
+{
+  "slug": "v3_pi05",
+  "title": "π0.5 论文可视化 · 开放世界具身视觉-语言-动作大模型",
+  "theme": "paper-violet",
+  "motion": "spring",
+  "beats": [
+    {
+      "shot": "v3_hook",
+      "name": "开场 · π0.5 走进陌生家庭",
+      "title": ["π0.5：", "走进陌生家庭", ""],
+      "sub": "Physical Intelligence 开放世界视觉-语言-动作大模型",
+      "dur": 4.6
+    },
+    {
+      "shot": "v3_cull",
+      "bg": "#ea4335",
+      "eyebrow": "OPEN-WORLD BOTTLENECK",
+      "titleA": "传统机器人进陌生家，",
+      "titleB": "为什么频频宕机",
+      "items": [
+        { "text": "只在固定实验室桌面采集单一场景", "note": "换屋即失效", "keep": false },
+        { "text": "全靠目标机型人工遥操作堆样本", "note": "成本指数爆炸", "keep": false },
+        { "text": "把精细动作硬切进离散文本词表", "note": "灵巧度受限", "keep": false },
+        { "text": "异构联合训练 + 分层流匹配架构", "note": "π0.5 破局方案", "keep": true }
+      ],
+      "foot": ["不再死记某一张桌子，而是把 ", "通用常识迁移到物理世界", ""],
+      "dur": 5.2
+    },
+    {
+      "shot": "v3_metric",
+      "bg": "#fbbc04",
+      "eyebrow": "HETEROGENEOUS CO-TRAINING",
+      "value": 97.6,
+      "decimals": 1,
+      "unit": "%",
+      "headline": "训练数据并非来自目标移动机器人",
+      "sub": "仅靠 2.4% 目标实机家庭采集，其余全由跨构型与互联网多模态联合迁移",
+      "chips": ["跨构型固定双臂", "高层语义子任务标注", "互联网视觉语言问答"],
+      "dur": 4.8
+    },
+    {
+      "shot": "v3_steps",
+      "bg": "#1a73e8",
+      "eyebrow": "HIERARCHICAL VLA ARCHITECTURE",
+      "titleA": "一个统一模型，",
+      "titleB": "三步接力完成长程家务",
+      "sub": "System 2 语义规划与 System 1 连续控制同框协作",
+      "steps": [
+        {
+          "num": "STEP 01",
+          "title": "视觉语言感知",
+          "desc": "读取多视角相机画面与人类自然语言指令，识别陌生家居物品",
+          "tag": "PaliGemma 2B 骨干",
+          "color": "#4285f4"
+        },
+        {
+          "num": "STEP 02",
+          "title": "高层子任务拆解",
+          "desc": "先像人类一样推理当前第一步，输出清晰的子任务语言指令",
+          "tag": "Semantic Subtask CoT",
+          "color": "#fbbc04"
+        },
+        {
+          "num": "STEP 03",
+          "title": "流匹配连续控制",
+          "desc": "将语义意图翻译成高频平滑机械臂轨迹，精准抓放叠衣清理",
+          "tag": "300M Flow Matching",
+          "color": "#34a853"
+        }
+      ],
+      "foot": ["通过 ", "Knowledge Insulation 梯度隔离", " 同时保住常识与灵巧度"],
+      "dur": 5.4
+    },
+    {
+      "shot": "v3_blender",
+      "dur": 5.0,
+      "fps": 30,
+      "frameCount": 150,
+      "framesDir": "pi05_3d",
+      "eyebrow": "3D FLOW MATCHING TRAJECTORY",
+      "titleA": "从语义指令到",
+      "titleB": "连续三维动作",
+      "sub": "300M Flow Matching 动作专家实时生成平滑机械臂轨迹",
+      "callouts": [
+        { "color": "#4285f4", "title": "三维流匹配轨迹", "sub": "连续速度场输出无抖动空间路径" },
+        { "color": "#fbbc04", "title": "语义子任务锚点", "sub": "高层 VLM 零样本锁定陌生目标" },
+        { "color": "#34a853", "title": "多轴柔顺执行", "sub": "端到端协同关节完成精准抓放" }
+      ],
+      "footTag": "Flow Matching",
+      "footTxt": "抛弃离散粗糙步进，直接生成高维连续控制动作块",
+      "renderBadge": "BLENDER 5.3 · BRIGHT STUDIO 3D"
+    },
+    {
+      "shot": "v3_chart",
+      "bg": "#34a853",
+      "eyebrow": "OPEN-WORLD SCALING LAW",
+      "titleA": "训练家庭越多，",
+      "titleB": "陌生环境泛化越强",
+      "sub": "π0.5 在从未见过的真实家庭中测试多步长程家务",
+      "chartTitle": "零样本陌生家庭综合任务表现（随训练家庭数扩展）",
+      "badge": "约 100 户逼近上限",
+      "maxVal": 100,
+      "unit": "%",
+      "refVal": 87,
+      "refLabel": "目标家庭直接训练上限",
+      "bars": [
+        { "label": "3 户", "val": 28, "color": "#d2e3fc" },
+        { "label": "10 户", "val": 46, "color": "#aecbfa" },
+        { "label": "25 户", "val": 64, "color": "#669df6" },
+        { "label": "50 户", "val": 76, "color": "#4285f4" },
+        { "label": "100 户", "val": 85, "color": "#34a853" }
+      ],
+      "foot": ["零样本跨进全新住宅，连续稳定完成 ", "10–15 分钟", " 厨房与卧室整理"],
+      "dur": 5.4
+    },
+    {
+      "shot": "v3_compare",
+      "name": "对比 · 传统单机策略 vs π0.5",
+      "title": ["走进一间从未见过的", "陌生家庭", ""],
+      "left": {
+        "tag": "传统 · 单一环境策略",
+        "big": "换屋失效",
+        "sub": "强依赖固定桌面布局，新物体泛化受限"
+      },
+      "right": {
+        "tag": "π0.5 · 开放世界 VLA",
+        "big": "~85%",
+        "sub": "100 户跨场景迁移，零样本长程家务成功率"
+      },
+      "mid": {
+        "kicker": "目标实机",
+        "value": "仅 2.4%"
+      },
+      "foot": "不是把同一间屋子采到极致，而是让模型带着<em>通用常识走进物理世界</em>",
+      "dur": 5.0
+    },
+    {
+      "shot": "v3_finale",
+      "name": "落版 · π0.5 开放世界泛化",
+      "kicker": "PHYSICAL INTELLIGENCE · π0.5",
+      "title": ["通用具身智能", "真正推开家门", ""],
+      "tags": [
+        ["97.6% 异构迁移", "#4285f4"],
+        ["分层流匹配", "#fbbc04"],
+        ["100 户开放泛化", "#34a853"]
+      ],
+      "dur": 5.0
+    }
+  ]
+}

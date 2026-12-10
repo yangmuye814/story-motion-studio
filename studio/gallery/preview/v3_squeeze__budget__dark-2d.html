@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>V3 · 蓝底弹簧挤压</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');
+    font-weight:100 900;font-display:block;}
+  :root{
+    --blue-d:#1a73e8; --white:#ffffff; --yellow:#fbbc04; --green:#34a853; --red:#ea4335;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--blue-d);
+    font-family:'HX',sans-serif;color:var(--white);-webkit-font-smoothing:antialiased;}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--blue-d);}
+  #paperGrain{position:absolute;inset:0;pointer-events:none;z-index:40;opacity:.022;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' seed='11'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");}
+  .mask-line{display:inline-block;vertical-align:bottom;}
+  .mask-inner{display:inline-block;will-change:transform,clip-path;}
+
+  #head{position:absolute;left:140px;right:140px;top:128px;text-align:center;}
+  #title{font-size:84px;font-weight:800;letter-spacing:-.028em;line-height:1.16;color:var(--white);}
+  #title em{font-style:normal;color:var(--yellow);}
+
+  #arena{position:absolute;left:380px;top:386px;width:1480px;height:340px;}
+  #pctWrap{position:absolute;left:0;width:1080px;top:-102px;display:flex;align-items:baseline;justify-content:center;gap:18px;opacity:0;}
+  #pctLab{font-size:28px;font-weight:600;color:rgba(255,255,255,.8);letter-spacing:.04em;}
+  #pctNum{font-size:72px;font-weight:800;color:var(--white);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em;}
+
+  #rail{position:absolute;left:0;top:48px;width:1080px;height:204px;border-radius:36px;
+    border:3px dashed rgba(255,255,255,.45);background:rgba(255,255,255,.08);opacity:0;}
+  #railTag{position:absolute;left:1080px;top:274px;transform:translateX(-50%);
+    font-size:24px;font-weight:700;color:rgba(255,255,255,.9);white-space:nowrap;opacity:0;}
+
+  #pills{position:absolute;left:16px;top:64px;height:172px;width:1460px;}
+  .pill{position:absolute;left:0;top:0;height:172px;border-radius:28px;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 10px;
+    transform-origin:50% 100%;opacity:0;will-change:transform,width;
+    box-shadow:0 22px 40px -20px rgba(9,41,98,.48);}
+  .pill .pn{font-size:30px;font-weight:800;line-height:1.1;white-space:nowrap;}
+  .pill .pv{font-size:21px;font-weight:600;opacity:.8;font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+  #check{position:absolute;left:1080px;top:150px;width:112px;height:112px;margin:-56px 0 0 -56px;
+    border-radius:50%;background:var(--green);border:6px solid var(--white);
+    display:flex;align-items:center;justify-content:center;transform:scale(0);opacity:0;z-index:12;
+    box-shadow:0 18px 40px -12px rgba(10,48,22,.45);}
+  #check svg{width:52px;height:52px;}
+  #burst{position:absolute;left:1080px;top:150px;width:260px;height:260px;margin:-130px 0 0 -130px;
+    pointer-events:none;z-index:11;overflow:visible;}
+
+  #foot{position:absolute;left:120px;right:120px;bottom:106px;text-align:center;
+    font-size:30px;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:.02em;opacity:0;}
+
+  #wipe{position:absolute;left:1460px;top:536px;width:120px;height:120px;margin:-60px 0 0 -60px;
+    border-radius:50%;background:#f8f9fa;z-index:35;transform:scale(0);opacity:0;will-change:transform;}
+</style>
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_squeeze" data-width="1920" data-height="1080" data-duration="5.2">
+  <div id="paperGrain"></div>
+  <div id="head">
+    <div id="title">
+      <span class="mask-line"><span class="mask-inner" id="t0"></span></span><span class="mask-line"><span class="mask-inner"><em id="t1"></em></span></span><span class="mask-line"><span class="mask-inner" id="t2"></span></span>
+    </div>
+  </div>
+  <div id="arena">
+    <div id="pctWrap"><span id="pctLab"></span><span id="pctNum">0%</span></div>
+    <div id="rail"></div>
+    <div id="railTag"></div>
+    <div id="pills"></div>
+    <svg id="burst" viewBox="-130 -130 260 260"></svg>
+    <div id="check">
+      <svg viewBox="0 0 48 48" fill="none">
+        <path id="chkPath" d="M 11 25 L 20 34 L 38 15" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div id="foot"></div>
+  <div id="wipe"></div>
+</div>
+<script>window.SHOT = {"name":"V3 弹簧挤压 · 内容变了版面自己算","title":["内容变了，","版面自己算",""],"pctLabel":"当前画幅占用","capLabel":"100% 安全上限","foot":"一个条目都不砍，弹簧压缩精确贴合上限","unit":"s","cap":10.0,"items":[["开场",3.0],["拆解",2.6],["对比",3.2],["结论",2.2],["超限段",2.8]],"fitLabel":"已贴合","outWipe":"","dur":5.2};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  name: 'V3 弹簧挤压 · 内容变了版面自己算',
+  title: ['内容变了，', '版面自己算', ''],
+  pctLabel: '当前画幅占用',
+  capLabel: '100% 安全上限',
+  foot: '一个条目都不砍，弹簧压缩精确贴合上限',
+  unit: 's',
+  cap: 10.0,
+  items: [['开场', 3.0], ['拆解', 2.6], ['对比', 3.2], ['结论', 2.2], ['超限段', 2.8]],
+  fitLabel: '已贴合',
+  outWipe: '',
+  dur: 5.2
+}, window.SHOT || {});
+
+const DUR = Number(SHOT.dur || 5.2);
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const ITEMS = (SHOT.items || []).slice(0, 6);
+const CAP = Math.max(1, Number(SHOT.cap || 10));
+const TOTAL = ITEMS.reduce((a, b) => a + Number(b[1] || 0), 0);
+const OVER_PCT = Math.max(108, Math.round((TOTAL / CAP) * 100));
+
+const GAP = 12;
+const TARGET_W = 1048; // 1080 槽内扣除左右各 16px
+const MAX_RAW_W = Math.min(1440, Math.round(TARGET_W * Math.min(1.38, TOTAL / CAP)));
+const RAW_SUM = MAX_RAW_W - GAP * (ITEMS.length - 1);
+const PILL_RAW = ITEMS.map(([, v]) => Math.max(110, (Number(v) / TOTAL) * RAW_SUM));
+const K_RATIO = (TARGET_W - GAP * (ITEMS.length - 1)) / PILL_RAW.reduce((a, b) => a + b, 0);
+
+const STYLES = [
+  ['#ffffff', '#1a73e8'],
+  ['#d2e3fc', '#174ea6'],
+  ['#fbbc04', '#202124'],
+  ['#ceead6', '#137333'],
+  ['#ffffff', '#1a73e8']
+];
+
+const pillEls = [];
+(function applyShot(){
+  document.title = SHOT.name || 'v3_squeeze';
+  $('stage').setAttribute('data-duration', String(DUR));
+  const t = Array.isArray(SHOT.title) ? SHOT.title : [String(SHOT.title || ''), '', ''];
+  $('t0').textContent = t[0] || '';
+  $('t1').textContent = t[1] || '';
+  $('t2').textContent = t[2] || '';
+  $('pctLab').textContent = SHOT.pctLabel || '当前占用';
+  $('railTag').textContent = SHOT.capLabel || '100% 上限';
+  $('foot').textContent = SHOT.foot || '';
+  if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+  const host = $('pills');
+  ITEMS.forEach(([nm, val], i) => {
+    const isLast = i === ITEMS.length - 1;
+    const [bg, fg] = isLast ? ['#ea4335', '#ffffff'] : STYLES[i % STYLES.length];
+    const d = document.createElement('div');
+    d.className = 'pill';
+    d.id = 'p' + i;
+    d.style.background = bg;
+    d.style.color = fg;
+    d.innerHTML = `<div class="pn">${nm}</div><div class="pv">${val}${SHOT.unit || ''}</div>`;
+    host.appendChild(d);
+    pillEls.push(d);
+  });
+})();
+
+const burst = $('burst'), bEls = [];
+const bCols = ['#ffffff', '#fbbc04', '#ceead6', '#d2e3fc'];
+for (let i = 0; i < 12; i++) {
+  const a = (i / 12) * Math.PI * 2;
+  const c = document.createElementNS(NS, i % 2 === 0 ? 'circle' : 'rect');
+  if (i % 2 === 0) c.setAttribute('r', '7');
+  else { c.setAttribute('x', '-9'); c.setAttribute('y', '-4'); c.setAttribute('width', '18'); c.setAttribute('height', '8'); c.setAttribute('rx', '4'); }
+  c.setAttribute('fill', bCols[i % 4]); c.setAttribute('opacity', '0');
+  burst.appendChild(c);
+  bEls.push({ el: c, a });
+}
+
+const chkPath = $('chkPath');
+const chkLen = chkPath.getTotalLength ? chkPath.getTotalLength() : 60;
+chkPath.style.strokeDasharray = chkLen.toFixed(1);
+chkPath.style.strokeDashoffset = chkLen.toFixed(1);
+
+if (window.MO) MO.mountFx($('stage'));
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#t0', { y: 42, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .54, ease: 'power4.out' }, 0.08)
+  .fromTo('#t1', { y: 42, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .58, ease: 'power4.out' }, 0.18)
+  .fromTo('#t2', { y: 42, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .58, ease: 'power4.out' }, 0.26)
+  .fromTo('#rail', { opacity: 0, scaleX: .92 }, { opacity: 1, scaleX: 1, duration: .5, ease: 'back.out(1.4)', immediateRender: false }, 0.34)
+  .fromTo('#railTag', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .42, ease: 'power2.out', immediateRender: false }, 0.50)
+  .fromTo('#pctWrap', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .44, ease: 'power2.out', immediateRender: false }, 0.44);
+
+pillEls.forEach((p, i) => {
+  tl.fromTo(p, { opacity: 0, y: 60, scaleX: .88, scaleY: .72 },
+    { opacity: 1, y: 0, scaleX: 1, scaleY: 1, duration: .52, ease: 'back.out(1.75)', immediateRender: false },
+    0.58 + i * 0.18);
+});
+
+const lastPill = pillEls[pillEls.length - 1];
+const lastName = lastPill ? lastPill.querySelector('.pn') : null;
+const origLastName = ITEMS.length ? ITEMS[ITEMS.length - 1][0] : '';
+const T_WOB = 0.58 + ITEMS.length * 0.18 + 0.18;
+const T_SQ  = T_WOB + 0.42;
+
+if (lastPill) {
+  tl.to(lastPill, { rotation: 3.5, duration: .10, ease: 'power2.out' }, T_WOB)
+    .to(lastPill, { rotation: -3.0, duration: .11, ease: 'power2.inOut' }, T_WOB + .10)
+    .to(lastPill, { rotation: 0, duration: .20, ease: 'elastic.out(1, 0.5)' }, T_WOB + .21)
+    .to(lastPill, { backgroundColor: '#34a853', duration: .42, ease: 'power2.out' }, T_SQ + .45);
+}
+
+tl.fromTo('#check', { opacity: 1, scale: 0, rotation: -35 },
+    { scale: 1, rotation: 0, duration: .56, ease: 'elastic.out(1, 0.52)', immediateRender: false }, T_SQ + .52)
+  .to(chkPath, { strokeDashoffset: 0, duration: .34, ease: 'power2.out' }, T_SQ + .68)
+  .fromTo('#foot', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .48, ease: 'power2.out', immediateRender: false }, T_SQ + .76);
+
+bEls.forEach(p => {
+  tl.fromTo(p.el, { x: 0, y: 0, scale: .3, opacity: 0 },
+    { x: Math.cos(p.a) * 116, y: Math.sin(p.a) * 116, scale: 1, opacity: .95, duration: .32, ease: 'power3.out', immediateRender: false }, T_SQ + .56)
+    .to(p.el, { scale: 0, opacity: 0, duration: .32, ease: 'power2.in' }, T_SQ + .88);
+});
+
+if (SHOT.outWipe) {
+  const tw = Math.max(T_SQ + 1.85, DUR - 0.85);
+  tl.to('#check', { scale: .85, duration: .12, ease: 'power2.in' }, tw - .12)
+    .fromTo('#wipe', { opacity: 1, scale: .4 }, { scale: 38, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+const pctNum = $('pctNum');
+const clamp01 = x => Math.max(0, Math.min(1, x));
+function sqCurve(t) {
+  if (t < T_SQ) return 0;
+  if (t < T_SQ + 0.16) return -0.05 * Math.sin(((t - T_SQ) / 0.16) * Math.PI);
+  const u = clamp01((t - (T_SQ + 0.16)) / 0.82);
+  if (u >= 1) return 1;
+  const c4 = (2 * Math.PI) / 3.1;
+  return 1 + Math.pow(2, -9 * u) * Math.sin((u * 3.6 - 0.75) * c4) * -0.9;
+}
+
+function refresh() {
+  const t = tl.time();
+  const sq = sqCurve(t);
+  const k = 1 - (1 - K_RATIO) * sq;
+  let x = 0;
+  for (let i = 0; i < pillEls.length; i++) {
+    const w = PILL_RAW[i] * k;
+    gsap.set(pillEls[i], { x: Number(x.toFixed(2)) });
+    pillEls[i].style.width = w.toFixed(1) + 'px';
+    x += w + GAP;
+  }
+  let shown = 0;
+  for (let i = 0; i < ITEMS.length; i++) {
+    const pIn = clamp01((t - (0.58 + i * 0.18)) / 0.32);
+    shown += (Number(ITEMS[i][1]) / TOTAL) * OVER_PCT * pIn;
+  }
+  const val = Math.round(shown * (1 - (1 - 100 / OVER_PCT) * Math.max(0, sq)));
+  const str = val + '%';
+  if (pctNum.textContent !== str) pctNum.textContent = str;
+  if (lastName) lastName.textContent = (t >= T_SQ + 0.5 && SHOT.fitLabel) ? SHOT.fitLabel : origLastName;
+}
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_squeeze'] = tl;
+tl.eventCallback('onUpdate', refresh);
+tl.time(0, false);
+refresh();
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

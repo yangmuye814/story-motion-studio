@@ -1,0 +1,82 @@
+/* ============================================================
+   fx-pack.css — 可自由开关拼接的 6 块「视觉特效积木」控制层
+   通过 html[data-fx-<name>="off"] 精准剥离对应视觉效果，零侵入、零崩版：
+     1. aurora    四色极光光场（#aur1~3 / #key / #floor）
+     2. glass     Liquid Glass 磨砂玻璃高光、顶边流光、多层景深投影
+     3. grid      建筑参考网格与四角取景框（.grid / #corner）
+     4. particles Google 四色微尘光点（#dust）
+     5. sweep     棱镜扫光光束（#sweep / .fx-beam）
+     6. impact    事件撞击双环波纹与高光闪（.fx-ring / .fx-spark）
+   ============================================================ */
+
+/* 确保 em 关键词支持平滑弹性缩放而不影响换行 */
+.h1t em, #title em { display: inline-block; transform-origin: 50% 60%; }
+
+/* 1. 关闭极光光场 */
+html[data-fx-aurora="off"] .aur,
+html[data-fx-aurora="off"] #bg,
+html[data-fx-aurora="off"] #key,
+html[data-fx-aurora="off"] #floor {
+  display: none !important;
+}
+html[data-fx-aurora="off"] #stage {
+  background: var(--paper) !important;
+}
+
+/* 2. 关闭 Liquid Glass 玻璃质感 → 切换为纯净扁平线框卡片 */
+html[data-fx-glass="off"] .panel,
+html[data-fx-glass="off"] .cd,
+html[data-fx-glass="off"] #pcard,
+html[data-fx-glass="off"] .pn,
+html[data-fx-glass="off"] .box,
+html[data-fx-glass="off"] .st,
+html[data-fx-glass="off"] .bento-card,
+html[data-fx-glass="off"] .co,
+html[data-fx-glass="off"] .st-card,
+html[data-fx-glass="off"] .node,
+html[data-fx-glass="off"] .step,
+html[data-fx-glass="off"] #portal {
+  background: var(--panel) !important;
+  box-shadow: none !important;
+}
+html[data-fx-glass="off"] .cd::before,
+html[data-fx-glass="off"] #pcard::before,
+html[data-fx-glass="off"] .st::before,
+html[data-fx-glass="off"] .bento-card::before,
+html[data-fx-glass="off"] .st-card::before,
+html[data-fx-glass="off"] .node::before,
+html[data-fx-glass="off"] #portal::before,
+html[data-fx-glass="off"] .seg .in::after {
+  display: none !important;
+}
+html[data-fx-glass="off"] .h1t em,
+html[data-fx-glass="off"] #title em,
+html[data-fx-glass="off"] #claim,
+html[data-fx-glass="off"] #stat .big,
+html[data-fx-glass="off"] .st b {
+  text-shadow: none !important;
+}
+
+/* 3. 关闭网格与取景角标 */
+html[data-fx-grid="off"] .grid,
+html[data-fx-grid="off"] #corner {
+  display: none !important;
+}
+
+/* 4. 关闭漂浮光尘 */
+html[data-fx-particles="off"] #dust,
+html[data-fx-particles="off"] .dust {
+  display: none !important;
+}
+
+/* 5. 关闭棱镜扫光 */
+html[data-fx-sweep="off"] #sweep,
+html[data-fx-sweep="off"] .fx-beam {
+  display: none !important;
+}
+
+/* 6. 关闭撞击波纹 */
+html[data-fx-impact="off"] .fx-ring,
+html[data-fx-impact="off"] .fx-spark {
+  display: none !important;
+}

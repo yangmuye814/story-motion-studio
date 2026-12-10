@@ -1,0 +1,33 @@
+{
+  "shot": "v3_steps",
+  "dur": 5.4,
+  "bg": "#1a73e8",
+  "eyebrow": "HIERARCHICAL VLA ARCHITECTURE",
+  "titleA": "一个统一模型，",
+  "titleB": "三步接力完成长程任务",
+  "sub": "System 2 语义规划与 System 1 连续控制同框协作",
+  "steps": [
+    {
+      "num": "STEP 01",
+      "title": "视觉语言感知",
+      "desc": "读取多视角相机画面与人类自然语言指令，识别陌生家居物品",
+      "tag": "PaliGemma 2B 骨干",
+      "color": "#4285f4"
+    },
+    {
+      "num": "STEP 02",
+      "title": "高层子任务拆解",
+      "desc": "先像人类一样推理当前第一步，输出清晰的子任务语言指令",
+      "tag": "Semantic Subtask CoT",
+      "color": "#fbbc04"
+    },
+    {
+      "num": "STEP 03",
+      "title": "流匹配连续控制",
+      "desc": "将语义意图翻译成高频平滑机械臂轨迹，精准抓放叠衣清理",
+      "tag": "300M Flow Matching",
+      "color": "#34a853"
+    }
+  ],
+  "foot": ["用 ", "Knowledge Insulation 梯度隔离", " 兼顾大模型常识与高频控制"]
+}

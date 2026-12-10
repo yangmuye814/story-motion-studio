@@ -1,16 +1,27 @@
-name: Publish sample gallery
+name: Deploy Interactive Gallery
+
 on:
   push:
     branches: [main]
-    paths: ['examples/**', 'assets/templates/**', '.github/workflows/pages.yml']
+    paths:
+      - 'index.html'
+      - 'studio/gallery/**'
+      - 'studio/runtime/**'
+      - 'studio/assets/**'
+      - 'studio/demos/**'
+      - 'showcase/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: true
+
 jobs:
   deploy:
     environment:
@@ -20,18 +31,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Prepare public samples
+      - name: Assemble static gallery site
         run: |
-          mkdir -p _site
-          cp -R examples _site/
+          mkdir -p _site/studio
           cp index.html .nojekyll _site/
-          mkdir -p _site/examples/engineering-2d
-          cp assets/templates/engineering-2d-v1/{demo.html,modules-demo.mp4,preview.mp4,poster.png} _site/examples/engineering-2d/
-          mkdir -p _site/assets/templates/engineering-2d-v1/assets/fonts
-          cp assets/templates/engineering-2d-v1/assets/fonts/{StudioSans.ttf,OFL.txt} _site/assets/templates/engineering-2d-v1/assets/fonts/
+          cp -R showcase _site/
+          cp -R studio/gallery _site/studio/
+          cp -R studio/assets _site/studio/
+          cp -R studio/demos _site/studio/
+          mkdir -p _site/studio/runtime
+          rsync -a --exclude='node_modules' studio/runtime/ _site/studio/runtime/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      - name: Deploy gallery
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

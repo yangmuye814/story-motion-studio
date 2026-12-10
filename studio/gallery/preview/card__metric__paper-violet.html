@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>镜头库 · card</title>
+<link rel="stylesheet" href="../../runtime/board.css">
+<link rel="stylesheet" href="../../runtime/caps.css">
+<style>
+  .h1t .ch{display:inline-block;opacity:0;}
+
+  /* ---------- 左：Liquid Glass 原文卡 ---------- */
+  #pcard{position:absolute;left:120px;top:248px;width:690px;height:404px;opacity:0;overflow:hidden;
+    background:linear-gradient(155deg, var(--panel-96), var(--panel-82));
+    border:1.5px solid var(--hair-95);border-radius:16px;
+    box-shadow:0 26px 56px -28px var(--shade-50), 0 0 28px -14px var(--acc-22), inset 0 1px 0 var(--sheen-42);}
+  #pcard::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg, var(--acc), var(--sec) 48%, var(--warn) 82%, transparent);}
+  #pcard .lab{position:absolute;left:32px;top:30px;font-size:22px;font-weight:450;
+    color:var(--muted);letter-spacing:.02em;}
+  #pcard .lab::after{content:'';position:absolute;left:0;top:34px;width:44px;height:1px;
+    background:var(--acc-40);}
+  .ln{position:absolute;left:32px;width:626px;font-size:27px;line-height:1.18;
+    color:var(--ink);opacity:0;}
+  #cnt{position:absolute;right:30px;bottom:20px;font-size:19px;font-weight:400;
+    color:var(--muted-2);opacity:0;font-variant-numeric:tabular-nums;}
+  #cnt b{font-weight:500;color:var(--muted);}
+
+  .kw{display:inline-block;position:relative;font-style:normal;color:var(--acc);}
+  .kw .bx{position:absolute;left:-8px;right:-11px;top:-6px;bottom:-5px;
+    border:1.6px solid var(--warn-85);border-radius:6px;
+    background:var(--warn-14);box-shadow:0 0 18px var(--warn-28);
+    transform:scaleX(.12);opacity:0;transform-origin:50% 50%;}
+
+  /* ---------- 中：发光断口 ---------- */
+  #alink{position:absolute;left:826px;top:452px;width:296px;height:2px;}
+  #alink .lg{position:absolute;top:0;height:2px;width:0;
+    background:linear-gradient(90deg, var(--acc-88), var(--sec-65));
+    box-shadow:0 0 10px var(--acc-42);}
+  #alink .lg.l{left:0;}
+  #alink .lg.r{left:148px;
+    background:linear-gradient(90deg, var(--acc-44), var(--acc-74));}
+  #alink .brk{position:absolute;left:124px;top:-7px;width:18px;height:16px;opacity:0;}
+  #alink .brk i{position:absolute;top:0;width:1.5px;height:14px;
+    background:var(--acc-90);}
+  #alink .brk i:nth-child(1){left:0;}
+  #alink .brk i:nth-child(2){right:0;}
+  #alink .lb{position:absolute;left:0;top:-48px;width:296px;font-size:21px;
+    font-weight:500;color:var(--acc);letter-spacing:.02em;opacity:0;}
+  #alink .nt{position:absolute;left:0;top:24px;width:296px;font-size:19px;
+    font-weight:400;color:var(--muted);opacity:0;}
+
+  /* ---------- 右：候选 ---------- */
+  #slots{position:absolute;left:1140px;top:0;width:660px;height:1080px;opacity:0;pointer-events:none;}
+  .slot{position:absolute;left:0;width:660px;height:var(--ch,104px);border-radius:12px;
+    border:1px dashed var(--edge-60);background:var(--sheen-34);}
+  .slot span{position:absolute;left:28px;top:34px;font-size:24px;font-weight:400;
+    color:var(--faint);letter-spacing:.08em;font-variant-numeric:tabular-nums;}
+  #rlab{position:absolute;left:1140px;font-size:22px;font-weight:450;
+    color:var(--muted);letter-spacing:.02em;opacity:0;}
+  .chip{position:absolute;left:1140px;width:660px;height:var(--ch,104px);opacity:0;
+    background:linear-gradient(155deg, var(--panel-95), var(--panel-84));
+    border:1.5px solid var(--hair-95);border-radius:14px;
+    box-shadow:0 20px 42px -24px var(--shade-48), inset 0 1px 0 var(--sheen-38);}
+  .chip .nm{position:absolute;left:26px;top:11px;font-size:34px;font-weight:600;
+    color:var(--ink);letter-spacing:.01em;max-width:400px;}
+  .chip .du{position:absolute;right:26px;top:17px;font-size:30px;font-weight:500;
+    color:var(--acc);font-variant-numeric:tabular-nums;}
+  /* 权重条要像"尺"，不能像下划线：给一条可见的轨，条只在轨里长 */
+  .chip .tk{position:absolute;left:26px;right:26px;bottom:var(--tkb,18px);height:6px;
+    background:var(--acc-15);border-radius:3px;overflow:hidden;}
+  .chip .bar{position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:2px;
+    background:var(--acc);opacity:0;}
+  .chip .tk i{display:block;height:100%;width:0;border-radius:2px;
+    background:linear-gradient(90deg, var(--acc-l), var(--acc-d));}
+
+  #uline{position:absolute;left:0;top:auto;bottom:-8px;height:2px;width:0;opacity:0;
+    background:linear-gradient(90deg, var(--acc-85), var(--acc-22));}
+  #sum{position:absolute;left:1140px;font-size:24px;font-weight:400;
+    color:var(--muted);opacity:0;font-variant-numeric:tabular-nums;}
+  #sum b{font-weight:600;color:var(--acc);margin:0 4px;}
+  #sum u{text-decoration:none;color:var(--sec);font-weight:600;margin:0 4px;}
+  #sum s{text-decoration:none;color:var(--faint);margin:0 8px;}
+</style>
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script src="../../runtime/caps.js"></script>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}:root{--acc-15:color-mix(in srgb, var(--acc) 15%, transparent);--acc-22:color-mix(in srgb, var(--acc) 22%, transparent);--acc-40:color-mix(in srgb, var(--acc) 40%, transparent);--acc-42:color-mix(in srgb, var(--acc) 42%, transparent);--acc-44:color-mix(in srgb, var(--acc) 44%, transparent);--acc-74:color-mix(in srgb, var(--acc) 74%, transparent);--acc-85:color-mix(in srgb, var(--acc) 85%, transparent);--acc-88:color-mix(in srgb, var(--acc) 88%, transparent);--acc-90:color-mix(in srgb, var(--acc) 90%, transparent);--edge-60:color-mix(in srgb, var(--edge) 60%, transparent);--hair-95:color-mix(in srgb, var(--hair) 95%, transparent);--panel-82:color-mix(in srgb, var(--panel) 82%, transparent);--panel-84:color-mix(in srgb, var(--panel) 84%, transparent);--panel-95:color-mix(in srgb, var(--panel) 95%, transparent);--panel-96:color-mix(in srgb, var(--panel) 96%, transparent);--sec-65:color-mix(in srgb, var(--sec) 65%, transparent);--shade-48:color-mix(in srgb, var(--shade) 48%, transparent);--shade-50:color-mix(in srgb, var(--shade) 50%, transparent);--sheen-34:color-mix(in srgb, var(--sheen) 34%, transparent);--sheen-38:color-mix(in srgb, var(--sheen) 38%, transparent);--sheen-42:color-mix(in srgb, var(--sheen) 42%, transparent);--warn-14:color-mix(in srgb, var(--warn) 14%, transparent);--warn-28:color-mix(in srgb, var(--warn) 28%, transparent);--warn-85:color-mix(in srgb, var(--warn) 85%, transparent);}</style>
+</head>
+<body>
+<div id="stage" class="lf" data-composition-id="CARD" data-width="1920" data-height="1080" data-duration="24">
+
+  <div id="fx">
+    <div class="aur" id="aur1"></div><div class="aur" id="aur2"></div><div class="aur" id="aur3"></div>
+    <div class="grid"></div><div id="key"></div><div id="floor"></div>
+    <div class="scan"></div><div class="dust" id="dust"></div>
+  </div>
+
+  <div id="cam">
+    <div class="eyebrow l" id="eyl"></div>
+    <div class="eyebrow r" id="eyr"></div>
+    <div class="rule"></div>
+
+    <h1 class="h1t" id="h1"></h1>
+
+    <div id="pcard">
+      <div class="lab" id="plab"></div>
+      <div id="lines"></div>
+      <div id="cnt"></div>
+    </div>
+
+    <div id="alink">
+      <div class="lg l"></div>
+      <div class="lg r"></div>
+      <div class="brk"><i></i><i></i></div>
+      <div class="lb" id="alb"></div>
+      <div class="nt" id="ant"></div>
+    </div>
+
+    <div id="slots"></div>
+    <div id="rlab"></div>
+
+    <div id="sum"></div>
+
+    <div id="foot">
+      <div class="div"></div>
+      <div class="kick" id="kick"></div>
+      <div id="claimwrap">
+        <div id="claim"></div>
+        <div id="uline"></div>
+      </div>
+    </div>
+
+    <div id="caps"></div>
+    <div id="page"></div>
+  </div>
+
+  <div id="corner"><i></i><i></i><i></i><i></i></div>
+  <div id="post"><div class="vignette"></div><div class="grainA"></div><div class="grainB"></div></div>
+</div>
+
+<script>window.SHOT = {"name":"把「体验差」换成三个可测的数","eyebrow":["02 · 度量","度量 · 形容词落地"],"title":["「体验差」这三个字，落不到","指标","上"],"page":"07 / 19","source":{"label":"用户反馈 · 原文","lines":["打开就卡，滑动一顿一顿的，","点一下要等半天才有反应，","整体感觉非常[[难用]]。","客服也说不清问题在哪。"],"count":"全长 <b>312</b> 字符"},"mid":{"label":"不能直接排期","note":"先换成可测量的量"},"rlab":"团队最终采纳的指标","candidates":[{"name":"首屏耗时","dur":2.1},{"name":"滑动掉帧率","dur":3.4},{"name":"点击响应","dur":1.6},{"name":"崩溃率","dur":0.8}],"win":2,"sum":"四项合计<b>{total}</b>{unit}<s>·</s>本季可投入<u>{cap}</u>{unit}","cap":6.0,"unit":"人周","kick":"因此","claim":"形容词要变成数，才能被安排","caps":[{"t0":0.8,"t1":4.6,"text":"用户说的「难用」，是一句感受"},{"t0":4.8,"t1":8.4,"text":"感受不能排期，也不能验收"},{"t0":8.6,"t1":13.0,"text":"要换成四个能测的量"},{"t0":13.2,"t1":17.6,"text":"首屏、掉帧、响应、崩溃"},{"t0":17.8,"t1":21.4,"text":"本季只够做两项"},{"t0":21.6,"t1":25.0,"text":"被选中的那项，才是这一季的目标"}],"dur":25};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ===================================================================
+   镜头类型：card —— 一段原文 → 中间断一次 → 若干候选，最后只有一个被选中
+   形状随候选数量变化：2–4 个。位置与时间轴全部由数量算出，不写死。
+   =================================================================== */
+const SHOT = Object.assign({
+  name: '1.4 · 形容词无法量化',
+  eyebrow: ['第一章 · 翻译', '翻译 · 第一次丢失'],
+  title: ['越具体的形容，越落不到 ', '参数', ' 上'],
+  page: '04 / 19',
+  source: {
+    label: '提示词 · 片段',
+    lines: ['一个 30 岁的人独坐在', '空荡的厅堂中央，', '袖口垂着，很[[孤寂]]。', '他起身，转身，抬眼——'],
+    count: '全长 <b>1141</b> 字符'
+  },
+  mid: { label: '不能直接转换', note: '先换候选，再由人挑' },
+  rlab: '模型最终给出的可拍动作',
+  candidates: [
+    { name: '侧身', dur: 0.4 },
+    { name: '回望', dur: 1.2 },
+    { name: '落座', dur: 1.0 }
+  ],
+  win: 2,
+  sum: '三个动作合计<b>{total}</b>{unit}<s>·</s>可用预算<u>{cap}</u>{unit}',
+  cap: 5.0,
+  unit: '秒',
+  kick: '因此',
+  claim: '形容词不是被压缩，是被替换',
+  caps: [
+    { t0: 0.8,  t1: 4.2,  text: '提示词里最动人的词，往往最不可拍' },
+    { t0: 4.4,  t1: 8.0,  text: '「<b>孤寂</b>」这两个字，模型读得懂，但算不出' },
+    { t0: 8.2,  t1: 12.2, text: '它能做的，是把它换成可以拍的动作' },
+    { t0: 12.4, t1: 16.4, text: '侧身零点四秒，回望一点二秒，落座一秒' },
+    { t0: 16.6, t1: 20.4, text: '中间这一步没有公式，也没有标准答案' },
+    { t0: 20.6, t1: 23.4, text: '是<b>人挑</b>的，不是模型算的' }
+  ]
+}, window.SHOT || {});
+
+/* ---------------- 几何：由候选数量算出来 ---------------- */
+const N = SHOT.candidates.length;
+/* 格子高度与间距随数量收一点，4 个也留得出下面合计行的位置，
+   否则会顶到 #foot 的分隔线（.lf 下 foot 在 740） */
+const CHIP_H = N >= 4 ? 96 : 104;
+const PITCH  = N >= 4 ? 112 : 124;
+const MID_Y  = N >= 4 ? 456 : 476;
+const topOf = i => MID_Y - CHIP_H / 2 + (i - (N - 1) / 2) * PITCH;
+const FIRST = topOf(0), LAST = topOf(N - 1);
+const SUM_Y = Math.min(LAST + CHIP_H + 30, 704);
+
+/* ---------------- 时间：同样由数量推 ---------------- */
+const T = {
+  card: 0.95, lab: 1.20, lines: 1.15, kw: 4.30,
+  lgL: 5.10, lgR: 6.05, brk: 6.55, lb: 6.85,
+  slots: 1.70, rlab: 7.70,
+  chip: i => 7.90 + i * 1.20,
+  sum: 0, nt: 0, foot: 0, cull: 0, uline: 0
+};
+T.sum  = T.chip(N - 1) + 1.50;
+T.nt   = T.sum + 1.10;
+T.foot = T.sum + 2.80;
+T.cull = T.foot + 2.70;
+T.uline = T.foot + 4.80;
+const END = +(Math.max(T.uline + 4.4, SHOT.dur || 0)).toFixed(1);
+
+/* ---------------- 回填 ---------------- */
+(function applyShot(){
+  const $ = id => document.getElementById(id);
+  document.title = SHOT.name;
+  $('stage').setAttribute('data-duration', END);
+  document.getElementById('stage').style.setProperty('--ch', CHIP_H + 'px');
+  document.getElementById('stage').style.setProperty('--tkb', (N >= 4 ? 11 : 18) + 'px');
+  $('page').textContent = SHOT.page;
+  $('eyl').textContent = SHOT.eyebrow[0];
+  $('eyr').textContent = SHOT.eyebrow[1];
+  $('h1').innerHTML = SHOT.title[0] + '<em>' + SHOT.title[1] + '</em>' + SHOT.title[2];
+  $('plab').textContent = SHOT.source.label;
+  $('cnt').innerHTML = SHOT.source.count;
+  $('alb').textContent = SHOT.mid.label;
+  $('ant').textContent = SHOT.mid.note;
+  $('rlab').textContent = SHOT.rlab;
+  $('rlab').style.top = (FIRST - 50) + 'px';
+  $('kick').textContent = SHOT.kick;
+  $('claim').textContent = SHOT.claim;
+
+  /* 原文行：[[词]] 变成被框出的关键词；行数变化时整块重新居中 */
+  const lines = SHOT.source.lines;
+  const host = $('lines');
+  const blockH = (lines.length - 1) * 72;
+  const y0 = 104 + Math.max(0, (260 - blockH) / 2);
+  lines.forEach((raw, i) => {
+    const p = document.createElement('p');
+    p.className = 'ln';
+    p.style.top = (y0 + i * 72) + 'px';
+    p.innerHTML = raw.replace(/\[\[(.+?)\]\]/g,
+      (_, w) => '<em class="kw">' + w + '<i class="bx"></i></em>');
+    host.appendChild(p);
+  });
+
+  /* 候选：虚线槽 + 实心卡，位置按数量分布 */
+  const slots = $('slots'), cam = $('cam');
+  const maxDur = Math.max(...SHOT.candidates.map(c => c.dur));
+  SHOT.candidates.forEach((c, i) => {
+    const s = document.createElement('div');
+    s.className = 'slot';
+    s.style.top = topOf(i) + 'px';
+    s.innerHTML = '<span>' + String(i + 1).padStart(2, '0') + '</span>';
+    slots.appendChild(s);
+
+    const chip = document.createElement('div');
+    chip.className = 'chip';
+    chip.id = 'c' + (i + 1);
+    chip.style.top = topOf(i) + 'px';
+    chip.innerHTML =
+      '<span class="nm">' + c.name + '</span>'
+      + '<span class="du">' + c.dur + ' ' + SHOT.unit + '</span>'
+      + '<div class="tk"><i style="--w:' + (c.dur / maxDur * 100).toFixed(1) + '%"></i></div>';
+    cam.appendChild(chip);
+  });
+
+  const total = SHOT.candidates.reduce((s, c) => s + c.dur, 0);
+  $('sum').style.top = SUM_Y + 'px';
+  $('sum').innerHTML = SHOT.sum
+    .replace(/\{total\}/g, String(Math.round(total * 10) / 10))
+    .replace(/\{cap\}/g, String(SHOT.cap))
+    .replace(/\{unit\}/g, SHOT.unit);
+})();
+
+BD.splitChars(document.getElementById('h1'));
+BD.dust(document.getElementById('dust'), 30);
+
+/* 卡内文字按框自适应：名称最多占 420px，时长靠右，谁都不许压到对方 */
+function refitChips(){
+  document.querySelectorAll('.chip').forEach(ch => {
+    const nm = ch.querySelector('.nm'), du = ch.querySelector('.du');
+    BD.fit(nm, { max: 34, min: 17, w: 380, h: 42 });
+    BD.fit(du, { max: 30, min: 17, w: 150, h: 40 });
+  });
+}
+refitChips();
+document.fonts.ready.then(refitChips);
+
+const CAPLINES = SHOT.caps;
+const caps = CAPS.mount(document.getElementById('caps'), CAPLINES);
+
+MO.mountFx(document.getElementById('stage'));
+const tl = gsap.timeline({ paused: true });
+
+tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
+  .to('#aur3', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .3)
+  .to('#aur1', { x: 90, y: 40, scale: 1.05, duration: END, ease: 'none' }, 0)
+  .to('#aur3', { x: -60, y: -36, scale: 1.07, duration: END, ease: 'none' }, 0)
+  .to('.grid', { opacity: 1, duration: 1.1, ease: 'power2.out' }, .1)
+  .to('#corner', { opacity: 1, duration: .9, ease: 'power2.out' }, .25)
+  .to('#key', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .1)
+  .to('#floor', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .3)
+
+  .fromTo('.eyebrow.l', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .65, ease: 'power2.out' }, .05)
+  .fromTo('.eyebrow.r', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .65, ease: 'power2.out' }, .18)
+  .to('.rule', { width: 132, duration: .6, ease: 'power2.out' }, .30);
+MO.titleIn(tl, document.querySelectorAll('#h1 .ch'), .38);
+
+MO.cardIn(tl, '#pcard', T.card);
+tl.fromTo('#pcard .lab', { opacity: 0 }, { opacity: 1, duration: .5, immediateRender: false }, T.lab)
+  .to('.ln', { opacity: 1, duration: .55, stagger: .28, ease: 'power2.out' }, T.lines)
+  .fromTo('#cnt', { opacity: 0 }, { opacity: 1, duration: .5, immediateRender: false }, T.lab + 1.26)
+
+  .fromTo('.kw .bx', { opacity: 0, scaleX: .12 }, { opacity: 1, scaleX: 1, duration: .62, immediateRender: false, ease: 'power3.out' }, T.kw)
+
+  .to('#alink .lg.l', { width: 122, duration: .62, ease: 'power2.inOut' }, T.lgL)
+  .to('#alink .lg.r', { width: 148, duration: .5, ease: 'power2.inOut' }, T.lgR)
+  .fromTo('#alink .brk', { opacity: 0 }, { opacity: 1, duration: .4, immediateRender: false, ease: 'power2.out' }, T.brk)
+  .fromTo('#alb', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .5, immediateRender: false, ease: 'power2.out' }, T.lb)
+
+  .to('#slots', { opacity: 1, duration: .6, ease: 'power2.out' }, T.slots)
+  .fromTo('#rlab', { opacity: 0 }, { opacity: 1, duration: .5, immediateRender: false }, T.rlab);
+
+/* 候选逐个落位：槽灭、卡弹性跃入、条长 */
+SHOT.candidates.forEach((c, i) => {
+  const id = '#c' + (i + 1);
+  const t = T.chip(i);
+  tl.to('#slots .slot:nth-child(' + (i + 1) + ')', { opacity: 0, duration: .34, ease: 'power2.inOut' }, t - 0.04)
+    .fromTo(id, { opacity: 0, x: 34, scale: .95 }, { opacity: 1, x: 0, scale: 1, duration: MO.moveDur(.58), immediateRender: false, ease: MO.moveEase(), force3D: true }, t)
+    .to(id + ' .tk i', { width: (c.dur / Math.max(...SHOT.candidates.map(k => k.dur)) * 100).toFixed(1) + '%',
+      duration: .52, ease: 'back.out(1.2)' }, t + 0.38);
+});
+
+tl.fromTo('#sum', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .55, immediateRender: false, ease: 'power2.out' }, T.sum)
+  .fromTo('#ant', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .5, immediateRender: false, ease: 'power2.out' }, T.nt)
+
+  .to('#foot .div', { width: 1680, duration: .8, ease: 'power2.inOut' }, T.foot)
+  .to('#foot .kick', { opacity: 1, duration: .45 }, T.foot + 0.32)
+  .to('#claim', { clipPath: 'inset(0 0% 0 0)', duration: 1.0, ease: 'power3.inOut' }, T.foot + 0.56)
+  .fromTo('#uline', { width: 0, opacity: 0 }, { width: 774, opacity: 1, duration: .85, immediateRender: false, ease: 'power2.inOut' }, T.uline);
+
+/* 落点：只有一个被留下并触发脉冲撞击，其余降为备选 */
+const win = Math.min(Math.max(1, SHOT.win || 1), N);
+SHOT.candidates.forEach((c, i) => {
+  const id = '#c' + (i + 1);
+  if (i + 1 === win) {
+    const winEl = document.querySelector(id);
+    const winY = winEl ? (parseFloat(winEl.style.top) || 320) + 52 : 380;
+    tl.to(id, { borderColor: 'var(--acc)', scale: 1.025, duration: .32, ease: 'back.out(2)', force3D: true }, T.cull)
+      .to(id, { scale: 1, duration: .36, ease: 'power2.out', force3D: true }, T.cull + 0.32)
+      .to(id + ' .bar', { opacity: 1, duration: .5, ease: 'power2.out' }, T.cull + 0.06);
+    MO.impact(tl, T.cull + 0.06, 1470, winY);
+  } else {
+    tl.to(id, { opacity: .42, duration: .6, ease: 'power2.inOut' }, T.cull);
+  }
+});
+MO.sweep(tl, T.foot + 0.65, { narrow: true });
+tl.to('#page', { opacity: 1, duration: .6 }, T.cull - 0.10)
+  .to({}, { duration: .4 }, END - 0.4);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['CARD'] = tl;
+tl.eventCallback('onUpdate', () => caps.render(tl.time()));
+tl.time(0, false);
+caps.render(0);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 25.00, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

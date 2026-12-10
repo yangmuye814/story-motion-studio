@@ -1,105 +1,63 @@
 ---
 name: story-motion-studio
-description: 输入内容即出片的动效视频引擎。内容 → 自动选型 → 装配 → 版面质检 → 成片；六类镜头 × 两套视觉风格，坐标与时长全部由内容推导，同样输入永远出同样的片子。
+description: 确定性中文代码动效视频引擎（V3）。写 JSON 剧本即出 1080p30 MP4：支持 BUCK × Google 明快几何物理风（9 个 V3 模板 + 5 色无缝铺屏转场 + 物理 Foley 配乐 + Blender 棚拍 3D）与 11 个可自由混搭的 V2 动效模板，内置硬质检门禁，同输入逐帧一致。
 ---
 
-# 故事动效工坊 · 引擎版
+# story-motion-studio · 代码动效视频工坊（V3）
 
-**新片一律走 `studio/`。** 这条路径不需要挑模板、不需要调版式，只写内容。
+所有新片统一走 `studio/` 确定性渲染引擎。只写内容 JSON，不手调坐标像素；同一份剧本重复渲染永远逐帧一致。
 
-旧 HyperFrames 流程（v7）已停用，见文末「旧流程」一节。
-
-## 一、跑起来
+## 一、常用命令（在 `studio/` 目录下执行）
 
 ```bash
-cd studio
-python engine/build.py --list                   # 有哪些镜头类型
-python engine/compose.py content/x.json --dry    # 只看选型结果，不出片
-python engine/compose.py content/x.json          # 出片 → out/compose_x.mp4
-STUDIO_THEME=dark-2d python engine/compose.py content/x.json   # 换风格
+# 1. V3 多镜无缝连贯出片（推荐主力：自动匹配下一镜底色转场 + 物理 Foley 音效）
+python engine/compose_v3.py content/v3_pi05.json --dry
+python engine/compose_v3.py content/v3_pi05.json
+
+# 2. V2 自动选型多镜出片
+python engine/compose.py content/mix6.json --dry
+python engine/compose.py content/mix6.json
+
+# 3. 单镜装配、硬质检与单独渲染
+python engine/build.py --list
+python engine/build.py scenes/v3_chart__scaling.json --qa
+python engine/build.py scenes/v3_chart__scaling.json --render
+
+# 4. 重建交互动效画廊（25 实例 × 2 皮肤）
+python engine/gallery.py
+python -m http.server 8341 --bind 127.0.0.1
 ```
 
-单镜调试：
+首次在新机器运行需安装一次 `puppeteer-core`：`cd studio/runtime && npm install`。
 
-```bash
-python engine/build.py scenes/budget__opex.json --qa      # 装配 + 质检
-python engine/build.py scenes/budget__opex.json --render  # 再渲成 mp4
-```
+## 二、V3 镜头库（9 类 · BUCK × Google 明快几何物理风）
 
-依赖：Python 3.10+、Node 18+、ffmpeg、一个 Chrome / Edge。
-四样都自动找：`runtime/bin/` → 常见安装位置 → `MG_FFMPEG` / `MG_CHROME` 环境变量 → PATH。
-`puppeteer-core` 需要装一次：`cd studio/runtime && npm install`。
+| 模板 | 默认世界色 | 作用 |
+| :--- | :--- | :--- |
+| `v3_hook` | `#f8f9fa` | 4 枚几何角色弹跳开场 + 遮罩大字 + 圆球铺屏转场 |
+| `v3_cull` | `#ea4335` | 痛点列表逐条划掉淘汰，保留唯一正解 |
+| `v3_metric` | `#fbbc04` | 巨型数字弹性计数爆点 + 礼花 + 解释胶囊 |
+| `v3_steps` | `#1a73e8` | 三张大白卡 + 粗箭头接力串联三阶段架构 |
+| `v3_blender` | `#f8f9fa` | 逐帧同步 Blender 棚拍 3D 序列帧 + 编辑风标题与标注卡 |
+| `v3_chart` | `#34a853` | 柱图弹性生长 + 趋势曲线 + 红色参考上限虚线 |
+| `v3_squeeze` | `#1a73e8` | 超限条目弹簧压缩精确贴合 `100%` 上限 + 绿勾撒花 |
+| `v3_compare` | `#f8f9fa` | 双大块正反对比 + 中央黄底差值徽章 |
+| `v3_finale` | `#f8f9fa` | 包豪斯四象限几何旋入 + 主结论与标签落版 |
 
-## 二、内容长什么样
+`compose_v3.py` 会自动根据下一镜 `bg` 注入无缝几何转场色 `outWipe`，并调用 `score_v3.py` 合成 112 BPM 暖木琴 + 物理 Foley 卡点音轨。
 
-`content/*.json` 里一条 beat 就是一段要讲的事，**只写内容，不写坐标、不写像素**：
+## 三、V2 镜头库（11 类 · 4 轴自由混搭）
 
-```json
-{
-  "title": "把 24 分钟的演讲压到 18 分钟",
-  "theme": "paper-violet",
-  "beats": [
-    { "say": "先看一个数字。", "single": "上一版 24 分钟，观众在第 9 分钟开始看手机", "dur": 8 },
-    { "relation": "magnitude", "cap": 18,
-      "items": [["开场", 3.2], ["背景", 4.0], ["案例一", 5.1], ["案例二", 3.4], ["演示", 4.6], ["答疑", 3.7]],
-      "say": "六段加起来 24 分钟，超了 6 分钟。", "dur": 26 },
-    { "single": "删掉的不是内容，是没有画面的那 6 分钟", "dur": 8 }
-  ]
-}
-```
+- **产品/立体**：`showcase`、`exploded`、`isometric`、`branch`、`morph`
+- **图解/数据**：`budget`、`pipe`、`card`、`cull`、`compare`、`statement`
+- 支持 `?motion=spring|kinetic|playful|editorial` 与 `?fx=aurora,glass,grid,particles,sweep,impact` 自由拆解拼接。
 
-`relation` 可选，写这条内容的关系（词表见 `studio/references/routing.md`）。
-写了就按关系选型；写了引擎做不到的关系，**它直接拒绝并说明缺哪块模板**，不硬套。
+## 四、硬性工程与风格红线
 
-## 三、六类镜头
+1. **中文屏幕讲解默认约定**：无旁白配音、16:9（`1920×1080`）、`30fps`、**画面文字不加末尾句号（`。`）**。
+2. **100% 确定性时间线**：所有动画注册到暂停的 `window.__timelines`，严禁 `Math.random()` 或依赖真实时钟的循环；`fromTo` 转场/礼花必须带 `immediateRender: false`。
+3. **遮罩与防抖动规范**：文字遮罩显隐用 `clip-path: inset(...)` + `opacity`（避免 `overflow: hidden` 触发 `qa.mjs` 裁切误报）；禁止静态画面微缩放抖动与文字 `filter: blur()` 弹窗。
+4. **质检不过不出片**：`qa.mjs` 检出出画、裁切、文字压叠或异常空白时必须修正版式后再渲 MP4。
+5. **跨机兼容**：复用 `studio/assets/` 已烘焙 3D 序列帧时无需安装 Blender；如需新烘 3D 帧，参考 `studio/engine/blender_pi05.py`（采用 `AgX` 明快棚拍布光，禁止廉价暗黑发光玻璃风）。
 
-| 类型 | 机制 | 认什么内容 |
-|---|---|---|
-| `budget` | 条目逐条长出、累计超上限，再全部收窄精确压回上限线 | 总量 vs 配额、超时、超支、容量溢出 |
-| `pipe` | 一束线穿四道工序，每道断几根落到台上，最后 1 根接成品 | 流程损耗、漏斗、信息衰减 |
-| `card` | 一段原文 → 拆一次 → 若干候选，最后只留一个 | 抽象词落地、方案选择、模板填充 |
-| `cull` | N 条逐个判定，留下的归入一栏、删掉的打斜纹留痕 | 名单筛选、取舍、合规剔除 |
-| `compare` | 两个值并置成同构的牌，差值当场算出来并标尺 | 两个规格、两个方案、误差量级 |
-| `statement` | 一句话占满一屏，靠排版不靠插图 | 章节开场、落点、单独结论 |
-
-`source`（原文满屏）与 `stack`（清单堆叠）在登记表里是 `planned`，没有模板，选型不会选中。
-
-## 四、两套风格
-
-风格是一层令牌（`studio/themes/*.json`），镜头模板只认 `--acc / --ink / --edge / --panel`
-这些名字，不认具体色值。所以同一套版式换主题不会崩：
-
-| id | 观感 | 适合 |
-|---|---|---|
-| `paper-violet` | 白纸、紫为主、青绿第二强调，纸纹与斜光极轻 | 通用、讲解、汇报 |
-| `dark-2d` | 近黑纸、亮字、紫青光晕 + 细网格 | 流程与系统解释、技术内容 |
-
-一镜可单独指定主题（beat 里写 `"theme": "dark-2d"`），但一条片里别超过一种，除非是刻意的章节切换。
-
-## 五、四条硬规矩
-
-1. **时长归页面所有**：模板在 `applyShot` 里设 `data-duration`，编排器渲完实测，不传 `--to`。
-2. **所有位置从内容推导**：模板里出现"恰好等于当前内容"的常量，就是换内容必崩的信号。
-3. **质检不过不出片**：`qa.mjs` 采样量的是**文字着墨范围**不是元素盒子，出画、被裁、文字压叠 >38%、撞字幕带都拦渲染。
-4. **宁可小，不可裁**：标题、条目名、标签一律过 `BD.fit` 自适应字号。
-
-细则见 `studio/SKILL.md`，加模板清单见 `studio/references/extending.md`，质检规则见 `studio/references/quality.md`。
-
-## 六、用户偏好（先于其余约定）
-
-- 默认中文屏幕讲解、无旁白、16:9 横屏、1080p、30fps；画面文字不加句号
-- 优先精细二维图解、文字、图表与独立对象；不新造人物或环境场景，不追求三维材质
-- 本地免费工具；涉及收费服务先说明
-- 只做分析、文稿或局部修改时完成指定范围，不自动重做整片、不自动发布或上传
-- 未请求时不更新 GitHub
-
-## 七、旧流程（已停用，仅作历史参考）
-
-此前版本基于 HyperFrames 运行时 + 七个来源技能协同 + `assets/templates/engineering-2d-v1`
-暗色模板，流程见 `references/hyperframes.md` 与 `references/shared-production.md`。
-
-停用原因就一条：**它没有确定性版面**。视觉由现场排版生成，同一个主题两次出片版式不同，
-也没有出片前的量化校验，所以"效果不稳定"不是配色问题，是缺少版面机制。
-
-旧目录（`assets/`、`examples/`、`scripts/`、`install_hyperframes.py`、`docs/chinese-workbench.md`）
-保留可查、可回滚，但**新片不再经过它们**。两套渲染后端不并存，避免出现两套"什么算对的片子"。
+详细架构与扩展规范见 [studio/SKILL.md](studio/SKILL.md) 与 `studio/references/`。

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>镜头库 · budget</title>
+<link rel="stylesheet" href="../../runtime/board.css">
+<link rel="stylesheet" href="../../runtime/caps.css">
+<style>
+  .h1t .ch{display:inline-block;opacity:0;}
+
+  /* ---------- 主轴：脚本要求 7.2 秒 ---------- */
+  #axis{position:absolute;left:150px;top:300px;width:1440px;height:200px;}
+
+  /* 一行三个读数：累计 / 脚本要求 / 模型能给 */
+  #tip{position:absolute;left:0;top:-66px;font-size:21px;font-weight:450;color:var(--muted);
+    font-variant-numeric:tabular-nums;letter-spacing:.01em;opacity:0;white-space:nowrap;}
+  #tip b{font-weight:700;color:var(--acc);font-size:27px;}
+
+  #measure{position:absolute;left:0;top:-40px;width:1382px;height:14px;opacity:0;}
+  #measure .h{position:absolute;left:0;top:0;height:1px;width:0;background:var(--acc-55);}
+  #measure .c{position:absolute;top:0;width:1px;height:8px;background:var(--acc-70);opacity:0;}
+  #measure .c.l{left:0;}
+  #measure .c.r{right:0;}
+  #mtag{position:absolute;left:691px;top:-66px;transform:translateX(-50%);white-space:nowrap;
+    font-size:20px;font-weight:600;color:var(--acc);opacity:0;letter-spacing:.01em;}
+
+  #baseline{position:absolute;left:0;top:198px;width:1440px;height:1px;transform-origin:left center;
+    background:linear-gradient(90deg, var(--edge-95), var(--edge-40) 88%, var(--edge-0));}
+  .tick{position:absolute;top:198px;width:1px;height:11px;background:var(--edge-50);opacity:0;}
+  .tick.maj{height:11px;background:var(--edge-50);}
+  #t0{position:absolute;left:0;top:222px;font-size:19px;font-weight:450;color:var(--muted);
+    opacity:0;font-variant-numeric:tabular-nums;}
+
+  /* 需求条：Liquid Glass 蓝柱 + 生长前沿光 + 珊瑚红超限警示 */
+  .seg{position:absolute;left:0;top:0;height:190px;overflow:hidden;clip-path:inset(0 100% 0 0);border-radius:6px;will-change:transform;}
+  .seg .in{position:absolute;inset:0;border-radius:6px;
+    background:linear-gradient(168deg, var(--acc-l) 0%, var(--acc) 52%, var(--acc-d) 100%);
+    box-shadow:inset 0 1px 0 var(--sheen-55), inset 0 -1px 0 var(--shade-25);}
+  .seg .in::after{content:'';position:absolute;right:0;top:0;bottom:0;width:2px;pointer-events:none;
+    background:linear-gradient(180deg, var(--sheen-90), var(--sheen-35) 55%, var(--sheen-85));
+    box-shadow:0 0 10px var(--acc-l);}
+  .seg .tx{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:8px;transform-origin:50% 50%;}
+  .seg .nm{font-size:var(--fs,28px);font-weight:600;color:var(--on-acc);line-height:1;letter-spacing:.01em;}
+  .seg .du{font-size:var(--dfs,18px);font-weight:500;color:var(--on-acc);opacity:.82;
+    line-height:1;font-variant-numeric:tabular-nums;}
+  .hatch{position:absolute;inset:0;border-radius:6px;opacity:0;
+    background:
+      repeating-linear-gradient(135deg, var(--err-55) 0 5px, transparent 5px 13px),
+      linear-gradient(180deg, var(--err-24), var(--err-32));
+    box-shadow:inset 0 0 0 1.5px var(--err-85);}
+
+  /* 预算线：Google Green 发光激光标尺 */
+  #budget{position:absolute;left:960px;top:-42px;width:0;height:256px;}
+  #budline{position:absolute;left:0;top:0;width:3px;height:100%;transform-origin:top center;
+    background:repeating-linear-gradient(180deg, var(--sec-95) 0 9px, var(--sec-14) 9px 15px);
+    box-shadow:0 0 16px var(--sec-55);}
+  #budtag{position:absolute;left:0;top:-66px;transform:translateX(-50%);white-space:nowrap;
+    font-size:21px;font-weight:600;color:var(--sec);opacity:0;
+    text-shadow:0 0 18px var(--sec-35);}
+
+  /* 缺口标注：Google Coral 警示色 */
+  #gap{position:absolute;left:960px;top:214px;width:0;height:2px;opacity:0;
+    background:linear-gradient(90deg, var(--err-95), var(--warn-80));
+    box-shadow:0 0 10px var(--err-40);}
+  #gap i{position:absolute;top:-4px;width:1.5px;height:10px;background:var(--err-90);}
+  #gap i:first-child{left:0;}
+  #gap i:last-child{right:0;}
+  #gaptag{position:absolute;left:1170px;top:222px;transform:translateX(-50%);white-space:nowrap;
+    font-size:20px;font-weight:600;color:var(--err);opacity:0;}
+
+  /* 压缩后的读数：放在腾空出来的区域里 */
+  #snote{position:absolute;left:1000px;top:16px;width:420px;opacity:0;}
+  #snote .big{font-size:40px;font-weight:700;color:var(--acc);
+    font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+    display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px;}
+  #snote .big i{font-style:normal;font-size:22px;font-weight:500;color:var(--muted);
+    margin-left:0;letter-spacing:0;}
+  #snote .sub{margin-top:12px;font-size:19px;font-weight:400;color:var(--muted);line-height:1.5;}
+
+  /* ---------- 1 秒格子 ---------- */
+  #ratio{position:absolute;left:150px;top:606px;width:1500px;height:210px;}
+  /* 1 秒是框，超出的是框外那截深紫 */
+  #unitz{position:absolute;left:0;top:0;width:192px;height:80px;opacity:0;z-index:3;
+    border:1.5px dashed var(--edge-95);border-radius:3px;}
+  #unitz span{position:absolute;left:0;top:-26px;font-size:16px;font-weight:450;color:var(--muted);
+    letter-spacing:.04em;}
+  #ubarA{position:absolute;left:0;top:0;width:192px;height:80px;border-radius:2px;z-index:1;
+    transform-origin:left center;transform:scaleX(0);
+    background:linear-gradient(180deg, var(--edge-58), var(--acc-66));}
+  #ubarB{position:absolute;left:192px;top:0;width:84px;height:80px;border-radius:2px;z-index:1;
+    transform-origin:left center;transform:scaleX(0);
+    background:linear-gradient(180deg, var(--acc-90), var(--shade-94));}
+  #uedge{position:absolute;left:192px;top:-9px;width:2px;height:98px;opacity:0;z-index:2;
+    background:var(--shade-80);}
+  #utag{position:absolute;left:284px;top:26px;white-space:nowrap;
+    font-size:36px;font-weight:700;color:var(--acc);opacity:0;
+    font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+  #utag i{margin-left:10px;font-style:normal;font-size:19px;font-weight:400;color:var(--muted);letter-spacing:0;}
+
+  #rline{position:absolute;left:672px;top:14px;white-space:nowrap;opacity:0;}
+  #rline .a,#rline .b{font-size:42px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
+  #rline .eq{font-size:34px;font-weight:400;color:var(--muted);margin:0 16px;}
+  #rline .x{position:relative;font-size:52px;font-weight:700;color:var(--acc);
+    font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-left:6px;}
+  #rline .x i.bx{position:absolute;left:-8px;right:-10px;top:-6px;bottom:-3px;
+    border:1.6px solid var(--acc-58);border-radius:4px;
+    background:var(--acc-4);transform:scaleX(.08);opacity:0;transform-origin:0 50%;}
+
+  /* ---------- 收尾 ---------- */
+  #uline{position:absolute;left:0;top:auto;bottom:-8px;height:2px;width:0;opacity:0;
+    background:linear-gradient(90deg, var(--acc-85), var(--acc-22));}
+  /* 注释和「因此」同处一行：左标题、右注释，各占一头，不再挤成一句 */
+  #note{position:absolute;left:auto;right:0;top:13px;white-space:nowrap;text-align:right;
+    font-size:21px;font-weight:400;color:var(--muted-2);opacity:0;}
+</style>
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script src="../../runtime/caps.js"></script>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}:root{--acc-22:color-mix(in srgb, var(--acc) 22%, transparent);--acc-4:color-mix(in srgb, var(--acc) 4%, transparent);--acc-55:color-mix(in srgb, var(--acc) 55%, transparent);--acc-58:color-mix(in srgb, var(--acc) 58%, transparent);--acc-66:color-mix(in srgb, var(--acc) 66%, transparent);--acc-70:color-mix(in srgb, var(--acc) 70%, transparent);--acc-85:color-mix(in srgb, var(--acc) 85%, transparent);--acc-90:color-mix(in srgb, var(--acc) 90%, transparent);--edge-0:color-mix(in srgb, var(--edge) 0%, transparent);--edge-40:color-mix(in srgb, var(--edge) 40%, transparent);--edge-50:color-mix(in srgb, var(--edge) 50%, transparent);--edge-58:color-mix(in srgb, var(--edge) 58%, transparent);--edge-95:color-mix(in srgb, var(--edge) 95%, transparent);--err-24:color-mix(in srgb, var(--err) 24%, transparent);--err-32:color-mix(in srgb, var(--err) 32%, transparent);--err-40:color-mix(in srgb, var(--err) 40%, transparent);--err-55:color-mix(in srgb, var(--err) 55%, transparent);--err-85:color-mix(in srgb, var(--err) 85%, transparent);--err-90:color-mix(in srgb, var(--err) 90%, transparent);--err-95:color-mix(in srgb, var(--err) 95%, transparent);--sec-14:color-mix(in srgb, var(--sec) 14%, transparent);--sec-35:color-mix(in srgb, var(--sec) 35%, transparent);--sec-55:color-mix(in srgb, var(--sec) 55%, transparent);--sec-95:color-mix(in srgb, var(--sec) 95%, transparent);--shade-25:color-mix(in srgb, var(--shade) 25%, transparent);--shade-80:color-mix(in srgb, var(--shade) 80%, transparent);--shade-94:color-mix(in srgb, var(--shade) 94%, transparent);--sheen-35:color-mix(in srgb, var(--sheen) 35%, transparent);--sheen-55:color-mix(in srgb, var(--sheen) 55%, transparent);--sheen-85:color-mix(in srgb, var(--sheen) 85%, transparent);--sheen-90:color-mix(in srgb, var(--sheen) 90%, transparent);--warn-80:color-mix(in srgb, var(--warn) 80%, transparent);}</style>
+</head>
+<body>
+<div id="stage" class="lf" data-composition-id="L15" data-width="1920" data-height="1080" data-duration="26">
+
+  <div id="fx">
+    <div class="aur" id="aur1"></div><div class="aur" id="aur2"></div><div class="aur" id="aur3"></div>
+    <div class="grid"></div><div id="key"></div><div id="floor"></div>
+    <div class="scan"></div><div class="dust" id="dust"></div>
+  </div>
+
+  <div id="cam">
+    <div class="eyebrow l" id="eyl"></div>
+    <div class="eyebrow r" id="eyr"></div>
+    <div class="rule"></div>
+
+    <h1 class="h1t" id="h1"></h1>
+
+    <div id="axis">
+      <div id="tip"><span id="tipl"></span> <b id="tv">0.0</b> <span id="tipu"></span></div>
+      <div id="mtag"></div>
+      <div id="measure"><div class="h"></div><i class="c l"></i><i class="c r"></i></div>
+      <div id="baseline"></div>
+      <div id="segbar"></div>
+      <div id="budget">
+        <div id="budline"></div>
+        <div id="budtag"></div>
+      </div>
+      <div id="gap"><i></i><i></i></div>
+      <div id="gaptag"></div>
+      <div id="snote">
+        <div class="big">×<span id="keepn"></span><i id="keepnote"></i></div>
+        <div class="sub" id="ssub"></div>
+      </div>
+    </div>
+
+    <div id="ratio">
+      <div id="unitz"><span id="uzlab"></span></div>
+      <div id="ubarA"></div>
+      <div id="ubarB"></div>
+      <div id="uedge"></div>
+      <div id="utag"><span id="utagn"></span><i id="utagi"></i></div>
+      <div id="rline">
+        <span class="a" id="ra"></span><span class="eq">÷</span><span class="b" id="rb"></span>
+        <span class="eq">=</span><span class="x"><span id="rx"></span><i class="bx"></i></span>
+      </div>
+    </div>
+
+    <div id="foot">
+      <div class="div"></div>
+      <div class="kick">因此</div>
+      <div id="note"></div>
+      <div id="claimwrap">
+        <div id="claim"></div>
+        <div id="uline"></div>
+      </div>
+    </div>
+
+    <div id="caps"></div>
+    <div id="page"></div>
+  </div>
+
+  <div id="corner"><i></i><i></i><i></i><i></i></div>
+  <div id="post"><div class="vignette"></div><div class="grainA"></div><div class="grainB"></div></div>
+</div>
+
+<script>window.SHOT = {"name":"2.3 · 月度预算：12.6 万对 9.0 万","eyebrow":["第二章 · 容器","容器 · 一张预算表"],"title":["这个月要做的事一共 ","12.6 万","，账上只有 9.0 万"],"page":"07 / 19","items":[["房租",2.4],["人力",3.6],["投放",1.8],["服务器",1.2],["差旅",0.9],["软件",0.8],["外包",1.1],["杂项",0.8]],"cap":9.0,"unit":"万元","unitShort":"万","labels":{"act":"项开支","accum":"合计","req":"要做的事","capLabel":"账上只有","gap":"缺口","unitBox":"1 万","over":"在框外","keepNote":"每项只剩七成","sub":["{n} 项开支一项没砍","只是每项都缩了"],"note":"每一份 {cap} 万的预算，都在做同一道除法","claim":"限制来自现金流，不是愿望清单"},"caps":[{"t0":0.9,"t1":4.7,"text":"这个月要做的事，一共 <b>8</b> 项"},{"t0":4.9,"t1":8.2,"text":"一项一项加起来，合计 <b>12.6</b> 万"},{"t0":8.4,"t1":10.9,"text":"账上只有 <b>9.0</b> 万"},{"t0":11.0,"t1":12.9,"text":"这 <b>3.6</b> 万，没有位置"},{"t0":13.0,"t1":15.6,"text":"只能让每一项都缩一点"},{"t0":15.8,"t1":19.0,"text":"每项缩三成，比例 <b>1.4</b> 倍"},{"t0":19.2,"t1":23.6,"text":"9 万不是额度，是<b>上限</b>"}]};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ===================================================================
+   镜头类型：budget —— 一堆有数值的条目，总和超过一个上限，当场压到上限
+   唯一可变的是 SHOT；机制、版面、时间轴全部固定。
+   换场景 = 换 SHOT（见 kit/scenes/*.json），不改这个文件。
+   =================================================================== */
+const SHOT = Object.assign({
+  name: '1.5 · 第一次预算冲突',
+  eyebrow: ['第一章 · 翻译', '翻译 · 第一次预算冲突'],
+  title: ['脚本要 ', '7.2 秒', '，模型只给 5.0 秒'],
+  page: '05 / 19',
+  items: [
+    ['起身', 1.0], ['转身', 0.9], ['抬眼', 0.7], ['抬手', 1.1],
+    ['拂袖', 0.9], ['侧身', 0.4], ['回望', 1.2], ['落座', 1.0]
+  ],
+  cap: 5.0,
+  unit: '秒',
+  unitShort: 's',
+  labels: {
+    act: '个动作',
+    accum: '累计',
+    req: '脚本要求',
+    capLabel: '模型能给',
+    gap: '缺口',
+    unitBox: '1 秒',
+    over: '在框外',
+    keepNote: '每段只剩七成',
+    sub: ['{n} 个动作一个没少', '只是每段都短了'],
+    note: '每一条 {cap} 秒的片，都在做同一道除法',
+    claim: '限制来自每秒信息量，不是字符数'
+  },
+  caps: [
+    { t0: 0.90,  t1: 4.70,  text: '这 5 秒的画面里，脚本写了 8 个动作' },
+    { t0: 4.90,  t1: 8.20,  text: '一个动作一个动作估下来，合计 <b>7.2</b> 秒' },
+    { t0: 8.40,  t1: 10.90, text: '模型一次只能给 <b>5.0</b> 秒' },
+    { t0: 11.00, t1: 12.90, text: '这 <b>2.2</b> 秒，没有位置' },
+    { t0: 13.00, t1: 15.60, text: '只能让每一段都变短' },
+    { t0: 15.80, t1: 19.00, text: '每段砍掉三成，比例 <b>1.44</b> 倍' },
+    { t0: 19.20, t1: 23.60, text: '5 秒不是长度，是<b>容量</b>' }
+  ]
+}, window.SHOT || {});
+
+const ACTS   = SHOT.items;
+const TOTAL  = ACTS.reduce((s, a) => s + a[1], 0);
+const BUDGET = SHOT.cap;
+const GAPV   = TOTAL - BUDGET;
+const RATIO  = TOTAL / BUDGET;
+const K      = BUDGET / TOTAL;
+
+const TMAX = TOTAL + 0.3;
+const PPS  = 1440 / TMAX;                            // 192 px / 秒
+const BX   = BUDGET * PPS;                           // 960 —— 预算线位置
+
+const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
+const easeOut2  = p => 1 - (1 - p) * (1 - p);
+const easeInOut = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+
+/* ================= 回填：把 SHOT 写进版面 ================= */
+(function applyShot(){
+  const L = SHOT.labels;
+  const n2 = v => String(Math.round(v * 100) / 100);
+  const fill = (t, m) => t.replace(/\{(\w+)\}/g, (x, k) => (k in m ? m[k] : x));
+  const M = {
+    n: ACTS.length, cap: n2(BUDGET), total: n2(TOTAL),
+    gap: n2(GAPV), ratio: n2(RATIO), unit: SHOT.unit
+  };
+  const $ = id => document.getElementById(id);
+
+  document.title = SHOT.name;
+  document.getElementById('stage')
+    .setAttribute('data-duration', String(SHOT.dur || 26));
+  $('eyl').textContent = SHOT.eyebrow[0];
+  $('eyr').textContent = SHOT.eyebrow[1];
+  $('h1').innerHTML = SHOT.title[0] + '<em>' + SHOT.title[1] + '</em>' + SHOT.title[2];
+
+  $('tipl').textContent = L.accum;
+  $('tipu').textContent = SHOT.unit;
+  $('mtag').textContent = L.req + ' ' + n2(TOTAL) + ' ' + SHOT.unit;
+  $('budtag').textContent = L.capLabel + ' ' + n2(BUDGET) + ' ' + SHOT.unit;
+  $('gaptag').textContent = L.gap + ' ' + n2(GAPV) + ' ' + SHOT.unit;
+  $('keepn').textContent = K.toFixed(3);
+  $('keepnote').textContent = L.keepNote;
+  $('ssub').innerHTML = L.sub.map(x => fill(x, M)).join('<br>');
+  $('uzlab').textContent = L.unitBox;
+  $('utagn').textContent = n2(RATIO - 1);
+  $('utagi').textContent = SHOT.unit + L.over;
+  $('ra').textContent = n2(TOTAL);
+  $('rb').textContent = n2(BUDGET);
+  $('rx').textContent = n2(RATIO);
+  $('note').textContent = fill(L.note, M);
+  $('claim').textContent = L.claim;
+  $('page').textContent = SHOT.page;
+
+  /* 预算线 / 缺口 / 注释块跟着上限走（模板里这三处原本写死 960，
+     那是 7.2/5.0 场景的巧合值，换数值就会错位） */
+  $('measure').style.width = (TOTAL * PPS).toFixed(1) + 'px';
+  $('budget').style.left = BX.toFixed(1) + 'px';
+  $('gap').style.left = BX.toFixed(1) + 'px';
+  const sn = $('snote');
+  sn.style.left = (BX + 30).toFixed(1) + 'px';
+  sn.style.width = Math.max(280, 1440 - BX - 30).toFixed(1) + 'px';
+
+  /* 「1 单位」示意框跟着轴的尺度走（原本写死 192px） */
+  const UW = Math.max(90, PPS);
+  $('unitz').style.width = UW.toFixed(1) + 'px';
+  $('ubarA').style.width = UW.toFixed(1) + 'px';
+  const ub = $('ubarB');
+  ub.style.left = UW.toFixed(1) + 'px';
+  ub.style.width = ((RATIO - 1) * UW).toFixed(1) + 'px';
+  $('uedge').style.left = UW.toFixed(1) + 'px';
+  $('utag').style.left = (UW + 92).toFixed(1) + 'px';
+
+  /* 两个标注跟着数值走位，居中于它所标的那一段 */
+  const mt = $('mtag');
+  mt.style.left = (TOTAL * PPS / 2).toFixed(1) + 'px';
+  mt.style.transform = 'translateX(-50%)';
+  const gt = $('gaptag');
+  gt.style.left = ((BUDGET + TOTAL) / 2 * PPS).toFixed(1) + 'px';
+  gt.style.transform = 'translateX(-50%)';
+})();
+
+/* ================= 标题 / 尘埃 ================= */
+const chars = BD.splitChars(document.getElementById('h1'));
+
+/* 标题按"最多两行、不越过 234px"压字号，标题再长也只是变小，不会压到轴上 */
+function refitTitle(){
+  BD.fit(document.getElementById('h1'),
+    { max: 56, min: 34, h: 132, w: 1650, lineHeight: 1.22 });
+}
+refitTitle();
+document.fonts.ready.then(refitTitle);
+BD.dust(document.getElementById('dust'), 32);
+
+/* ================= 刻度 ================= */
+const axis = document.getElementById('axis');
+for (let s = 0; s <= TMAX + 1e-6; s += 1){
+  const t = document.createElement('div');
+  t.className = 'tick maj';
+  t.style.left = (s * PPS).toFixed(1) + 'px';
+  axis.appendChild(t);
+}
+
+/* ================= 残影 + 需求条 ================= */
+const segBar = document.getElementById('segbar');
+const segs = [];
+
+let acc = 0;
+ACTS.forEach(([name, dur]) => {
+  const wFull = dur * PPS;
+
+  const el = document.createElement('div');
+  el.className = 'seg';
+  if (acc > BUDGET - 1e-6) el.classList.add('ov');
+  el.innerHTML = '<div class="in"></div><div class="hatch"></div>'
+    + '<div class="tx"><div class="nm">' + name + '</div>'
+    + '<div class="du">0.0s</div></div>';
+  segBar.appendChild(el);
+
+  segs.push({
+    el, dur, acc, wFull,
+    tx: el.querySelector('.tx'),
+    nm: el.querySelector('.nm'),
+    du: el.querySelector('.du')
+  });
+  acc += dur;
+});
+
+/* 段内文字按各自宽度自适应：先放时长，再放名称，两者都不许溢出格子的裁切框。
+   名称过长时会被压成竖排逐字（中文在自己列里换行），这比截断可读。 */
+function refitSegs(){
+  for (const sg of segs){
+    const pad = Math.max(8, sg.wFull - 4);   // 真实可用宽度，不设下限以免窄格假通过
+    BD.fit(sg.du, { max: 18, min: 8, h: 30, w: pad });
+    const duH = sg.du.getBoundingClientRect().height || 18;
+    BD.fit(sg.nm, { max: 28, min: 9, h: 168 - duH - 8, w: pad });
+  }
+}
+refitSegs();
+document.fonts.ready.then(refitSegs);
+
+/* ================= seek 安全：位置 / 宽度 / 读数全由时间算出 ================= */
+const tv = document.getElementById('tv');
+const ubarA = document.getElementById('ubarA');
+const ubarB = document.getElementById('ubarB');
+
+const SEG_T0 = 1.10, SEG_STEP = 0.42, SEG_DUR = 0.44;
+const SHRINK_T0 = 9.20, SHRINK_DUR = 1.90;
+const UB_T0 = 12.60;
+
+function refresh(){
+  const t = tl.time();
+
+  const ps = easeInOut(clamp01((t - SHRINK_T0) / SHRINK_DUR));
+  const keep = 1 - (1 - K) * ps;          // 1 → 0.694，当前总长比例
+
+  let shown = 0;                          // 画面上的累计秒数
+  for (let i = 0; i < segs.length; i++){
+    const sg = segs[i];
+    const c = sg.c || (sg.c = { l: null, w: null, cp: null, sc: null, du: null });
+    const pIn = easeOut2(clamp01((t - (SEG_T0 + i * SEG_STEP)) / SEG_DUR));
+
+    const w = sg.wFull * keep;
+    const left = sg.acc * PPS * keep;
+    const l = left.toFixed(2), ww = (w - 3).toFixed(1);
+    const cp = 'inset(0 ' + (100 * (1 - pIn)).toFixed(2) + '% 0 0)';
+    const sc = (1 - 0.26 * ps).toFixed(3);
+    const du = (sg.dur * pIn).toFixed(1) + SHOT.unitShort;
+
+    /* 位移走 GPU translate3d，消除布局属性抖动 */
+    if (c.l !== l) { sg.el.style.transform = 'translate3d(' + l + 'px,0,0)'; c.l = l; }
+    if (c.w !== ww) { sg.el.style.width = ww + 'px'; c.w = ww; }
+    if (c.cp !== cp) { sg.el.style.clipPath = cp; c.cp = cp; }
+    if (c.sc !== sc) { sg.tx.style.transform = 'scale(' + sc + ')'; c.sc = sc; }
+    if (c.du !== du) { sg.du.textContent = du; c.du = du; }
+
+    shown += sg.dur * pIn * keep;
+  }
+  const tvs = shown.toFixed(1);
+  if (tv.textContent !== tvs) tv.textContent = tvs;
+
+  /* 先长出框内的那 1 秒，再多长出 0.44 秒 */
+  const pA = easeOut2(clamp01((t - UB_T0) / 0.55));
+  const pB = easeOut2(clamp01((t - UB_T0 - 0.55) / 0.50));
+  const sa = pA.toFixed(4), sb = pB.toFixed(4);
+  if (ubarA._s !== sa) { ubarA.style.transform = 'scaleX(' + sa + ')'; ubarA._s = sa; }
+  if (ubarB._s !== sb) { ubarB.style.transform = 'scaleX(' + sb + ')'; ubarB._s = sb; }
+}
+
+/* ================= 字幕 ================= */
+const CAPLINES = SHOT.caps;
+const caps = CAPS.mount(document.getElementById('caps'), CAPLINES);
+
+/* ================= 时间轴 ================= */
+MO.mountFx(document.getElementById('stage'));
+const tl = gsap.timeline({ paused: true });
+
+tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
+  .to('#aur2', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .2)
+  .to('#aur3', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .4)
+  .to('#aur1', { x: 100, y: 46, scale: 1.06, duration: 26, ease: 'none' }, 0)
+  .to('#aur2', { x: -70, y: 60, scale: 1.1, duration: 26, ease: 'none' }, 0)
+  .to('#aur3', { x: 46, y: -52, scale: 1.08, duration: 26, ease: 'none' }, 0)
+  .to('.grid', { opacity: 1, duration: 1.1, ease: 'power2.out' }, .1)
+  .to('#corner', { opacity: 1, duration: .9, ease: 'power2.out' }, .25)
+  .to('#key', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .1)
+  .to('#floor', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .3)
+
+  .fromTo('.eyebrow.l', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .65, ease: 'power2.out' }, .05)
+  .fromTo('.eyebrow.r', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .65, ease: 'power2.out' }, .18)
+  .to('.rule', { width: 132, duration: .6, ease: 'power2.out' }, .30);
+MO.titleIn(tl, chars, .38);
+
+/* A：轴建立 */
+tl.fromTo('#baseline', { scaleX: 0 }, { scaleX: 1, duration: .85, ease: 'power2.inOut' }, .62)
+  .to('.tick', { opacity: 1, duration: .3, stagger: .032, ease: 'power1.out' }, .84)
+  .to('#tip', { opacity: 1, duration: .5, ease: 'power2.out' }, 1.00)
+
+/* 测量括号 */
+  .to('#measure', { opacity: 1, duration: .01 }, 4.86)
+  .to('#measure .c.l', { opacity: 1, duration: .01 }, 4.86)
+  .to('#measure .h', { width: 1382, duration: 1.0, ease: 'power2.inOut' }, 4.90)
+  .to('#measure .c.r', { opacity: 1, duration: .01 }, 5.88)
+  .fromTo('#mtag', { opacity: 0, y: 5 }, { opacity: 1, y: 0, duration: .55, immediateRender: false, ease: 'power2.out' }, 5.55)
+
+/* B：预算线落下 + 撞击波纹 */
+  .to('#budget', { width: 2, duration: .01 }, 6.90)
+  .fromTo('#budline', { scaleY: 0 }, { scaleY: 1, duration: .52, immediateRender: false, ease: 'power3.out' }, 6.90)
+  .fromTo('#budtag', { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: .5, immediateRender: false, ease: 'back.out(1.7)' }, 7.12);
+MO.impact(tl, 7.05, 150 + BX, 395);
+
+/* 碰撞：越界段压低饱和 + 珊瑚红警示斜纹 + 缺口 */
+tl.fromTo('.seg.ov .in', { filter: 'saturate(1) brightness(1)' },
+          { filter: 'saturate(.38) brightness(.86)', duration: .7, immediateRender: false, ease: 'power2.inOut' }, 7.50)
+  .to('.seg.ov .hatch', { opacity: 1, duration: .55, stagger: .1, ease: 'power2.out' }, 7.50)
+  .fromTo('#gap', { opacity: 0, width: 0 }, { opacity: 1, width: (1382 - BX), duration: .72, immediateRender: false, ease: 'power2.inOut' }, 8.10)
+  .fromTo('#gaptag', { opacity: 0, y: 7 }, { opacity: 1, y: 0, duration: .5, immediateRender: false, ease: 'back.out(1.6)' }, 8.45)
+
+/* C：八段当场压缩，右边腾空 —— 位置与宽度在 refresh 里 */
+  .to('#gaptag', { opacity: 0, duration: .45, ease: 'power2.inOut' }, 9.60)
+  .to('#gap', { opacity: 0, duration: .55, ease: 'power2.inOut' }, 11.10);
+MO.pop(tl, '#snote', 11.24);
+MO.sweep(tl, 11.30, { narrow: true });
+tl.fromTo('#unitz', { opacity: 0 }, { opacity: 1, duration: .45, immediateRender: false, ease: 'power2.out' }, 12.10)
+
+/* 1 秒格子 + 探出 */
+  .fromTo('#uedge', { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, 13.10)
+  .fromTo('#utag', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: .5, immediateRender: false, ease: 'power2.out' }, 13.78)
+
+/* 式子 + 框出 1.44 */
+  .fromTo('#rline', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .6, immediateRender: false, ease: 'power2.out' }, 15.00)
+  .fromTo('#rline .x i.bx', { opacity: 0, scaleX: .08 }, { opacity: 1, scaleX: 1, duration: .62, immediateRender: false, ease: 'power3.out' }, 16.30)
+
+/* D：清场 */
+  .to(['#axis', '#ratio'], { opacity: .1, duration: .9, ease: 'power2.inOut' }, 18.00)
+  .to(['#axis', '#ratio'], { y: -20, duration: .9, ease: 'power2.inOut' }, 18.00)
+  .to('#foot .div', { width: 1680, duration: .8, ease: 'power2.inOut' }, 18.40)
+  .to('#foot .kick', { opacity: 1, duration: .45 }, 18.75)
+  .to('#claim', { clipPath: 'inset(0 0% 0 0)', duration: 1.05, ease: 'power3.inOut' }, 19.05)
+  .fromTo('#uline', { width: 0, opacity: 0 }, { width: 920, opacity: 1, duration: .85, immediateRender: false, ease: 'power2.inOut' }, 21.15)
+  .fromTo('#note', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .6, immediateRender: false, ease: 'power2.out' }, 22.20)
+  .to('#page', { opacity: 1, duration: .6 }, 22.60)
+  .to({}, { duration: .4 }, 25.60);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['L15'] = tl;
+tl.eventCallback('onUpdate', () => { refresh(); caps.render(tl.time()); });
+tl.time(0, false);
+refresh();
+caps.render(0);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 26.00, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

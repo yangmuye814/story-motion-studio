@@ -8,14 +8,19 @@
 <style>
   .h1t .ch{display:inline-block;opacity:0;}
 
-  /* ---------- 两张牌：同一套内部坐标，只有值不同 ---------- */
-  .cd{position:absolute;top:250px;width:770px;height:238px;opacity:0;
-    padding:22px 30px;border-radius:14px;
+  /* ---------- 两张牌：Liquid Glass 玻璃对牌 ---------- */
+  .cd{position:absolute;top:250px;width:770px;height:238px;opacity:0;overflow:hidden;
+    padding:22px 30px;border-radius:16px;
     border:1.5px solid var(--hair-95);
-    background:linear-gradient(180deg, var(--panel-96), var(--panel-88));
-    box-shadow:0 22px 46px -34px var(--shade-45), inset 0 1px 0 var(--sheen);}
-  #cdA{left:150px;}
-  #cdB{left:1000px;border-color:var(--acc-55);}
+    background:linear-gradient(155deg, var(--panel-96), var(--panel-82));
+    box-shadow:0 26px 56px -28px var(--shade-52), inset 0 1px 0 var(--sheen-40);}
+  .cd::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;pointer-events:none;}
+  #cdA{left:150px;border-color:var(--sec-45);
+    box-shadow:0 26px 56px -28px var(--shade-52), 0 0 30px -14px var(--sec-28), inset 0 1px 0 var(--sheen-42);}
+  #cdA::before{background:linear-gradient(90deg, var(--sec), var(--sec-35) 70%, transparent);}
+  #cdB{left:1000px;border-color:var(--acc-65);
+    box-shadow:0 26px 60px -26px var(--shade-52), 0 0 36px -12px var(--acc-38), inset 0 1px 0 var(--sheen-48);}
+  #cdB::before{background:linear-gradient(90deg, var(--acc), var(--warn-75) 68%, transparent);}
 
   /* 小标与读数同一行：读数靠右，底下就不会剩一块空 */
   .cd .hd{display:flex;align-items:baseline;justify-content:space-between;}
@@ -47,16 +52,17 @@
   #eq .x{position:relative;font-size:52px;font-weight:700;color:var(--acc);
     letter-spacing:-.01em;margin-left:6px;}
   #eq .x i.bx{position:absolute;left:-8px;right:-12px;top:-10px;bottom:-6px;
-    border:1.6px solid var(--acc-58);border-radius:5px;
-    background:var(--acc-4);transform:scaleX(.08);opacity:0;transform-origin:0 50%;}
+    border:1.6px solid var(--acc-70);border-radius:7px;
+    background:var(--acc-10);box-shadow:0 0 20px var(--acc-24);
+    transform:scaleX(.08);opacity:0;transform-origin:0 50%;}
 
-  /* ---------- 尺：基准值的 100%，差值只占其中一截 ---------- */
+  /* ---------- 尺：Google 棱镜发光标尺 ---------- */
   #track{position:absolute;left:150px;top:628px;width:1620px;height:14px;opacity:0;
     border-radius:7px;background:var(--acc-10);
     box-shadow:inset 0 0 0 1px var(--edge-55);}
   #dseg{position:absolute;left:150px;top:628px;height:14px;width:0;border-radius:7px;
-    background:linear-gradient(90deg, var(--acc-96), var(--acc-66));
-    box-shadow:0 0 0 1px var(--acc-35);}
+    background:linear-gradient(90deg, var(--acc) 0%, var(--warn) 62%, var(--err) 100%);
+    box-shadow:0 0 18px var(--acc-48), 0 0 0 1px var(--acc-40);}
   #dblab{position:absolute;top:600px;font-size:20px;font-weight:600;color:var(--acc);
     opacity:0;white-space:nowrap;font-variant-numeric:tabular-nums;}
   #zl{position:absolute;left:150px;top:648px;font-size:19px;font-weight:450;color:var(--muted-2);
@@ -259,6 +265,7 @@ const caps = CAPS.mount($('caps'), SHOT.caps || []);
 caps.render(0);
 
 /* ================= 时间轴 ================= */
+MO.mountFx(document.getElementById('stage'));
 const tl = gsap.timeline({ paused: true });
 
 tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
@@ -268,33 +275,32 @@ tl.to('#aur1', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
   .to('#aur2', { x: -64, y: 52, scale: 1.08, duration: 14, ease: 'none' }, 0)
   .to('#aur3', { x: 44, y: -48, scale: 1.06, duration: 14, ease: 'none' }, 0)
   .to('.grid', { opacity: 1, duration: 1.1, ease: 'power2.out' }, .1)
-  .to('.grid', { x: -26, y: -12, duration: 14, ease: 'none' }, 0)
-  .to('.scan', { opacity: 1, duration: 1.2, ease: 'power2.out' }, .2)
   .to('#corner', { opacity: 1, duration: .9, ease: 'power2.out' }, .25)
   .to('#key', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .1)
   .to('#floor', { opacity: 1, duration: 1.8, ease: 'power2.out' }, .3)
-  .to('#cam', { scale: 1.014, x: -5, y: -3, duration: 14, ease: 'power1.out' }, 0)
 
-  .fromTo('.eyebrow.l', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'power2.out' }, .05)
-  .fromTo('.eyebrow.r', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'power2.out' }, .18)
-  .to('.rule', { width: 132, duration: .6, ease: 'power2.out' }, .30)
-  .to(chars, { opacity: 1, duration: .5, stagger: .018, ease: 'power2.out' }, .40)
+  .fromTo('.eyebrow.l', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .65, ease: 'power2.out' }, .05)
+  .fromTo('.eyebrow.r', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .65, ease: 'power2.out' }, .18)
+  .to('.rule', { width: 132, duration: .6, ease: 'power2.out' }, .30);
+MO.titleIn(tl, chars, .38);
 
-/* 两张牌落位 */
-  .fromTo('#cdA', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .75, immediateRender: false, ease: 'power3.out' }, 1.05)
-  .fromTo('#cdB', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .75, immediateRender: false, ease: 'power3.out' }, 1.24)
+/* 两张牌弹性落位 */
+MO.cardIn(tl, '#cdA', 1.02);
+MO.cardIn(tl, '#cdB', 1.22);
 
-/* 一条竖线把两个值拉到一起比 */
-  .fromTo('#vline', { opacity: 0, height: 0 }, { opacity: 1, height: 214, duration: .55, immediateRender: false, ease: 'power2.out' }, 2.02)
-  .fromTo('#vtag', { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: .5, immediateRender: false, ease: 'power2.out' }, 2.44)
+/* 一条竖线把两个值拉到一起比 + 撞击波纹 */
+tl.fromTo('#vline', { opacity: 0, height: 0 }, { opacity: 1, height: 214, duration: .52, immediateRender: false, ease: 'power2.out' }, 2.02)
+  .fromTo('#vtag', { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: .5, immediateRender: false, ease: 'back.out(1.7)' }, 2.42);
+MO.impact(tl, 2.25, 960, 369);
 
-/* 差值：数字滚出来，框再套上 */
-  .fromTo('#eq', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .55, immediateRender: false, ease: 'power2.out' }, 3.10)
-  .fromTo('#eq .x i.bx', { opacity: 0, scaleX: .08 }, { opacity: 1, scaleX: 1, duration: .62, immediateRender: false, ease: 'power3.out' }, 4.56)
+/* 差值：数字滚出来，框再套上 + 扫光 */
+MO.pop(tl, '#eq', 3.08, { y: 12 });
+tl.fromTo('#eq .x i.bx', { opacity: 0, scaleX: .08 }, { opacity: 1, scaleX: 1, duration: .58, immediateRender: false, ease: 'back.out(1.6)' }, 4.54);
+MO.sweep(tl, 4.72, { narrow: true });
 
 /* 尺：0 → 基准 100%，差值只占其中一截 */
-  .fromTo('#track', { opacity: 0 }, { opacity: 1, duration: .5, immediateRender: false, ease: 'power2.out' }, 4.70)
-  .to('#dseg', { width: DSEG_W, duration: .85, ease: 'power2.inOut' }, 4.86)
+tl.fromTo('#track', { opacity: 0 }, { opacity: 1, duration: .5, immediateRender: false, ease: 'power2.out' }, 4.70)
+  .to('#dseg', { width: DSEG_W, duration: .82, ease: 'back.out(1.3)' }, 4.86)
   .to('#zl', { opacity: 1, duration: .4 }, 4.96)
   .to('#zr', { opacity: 1, duration: .4 }, 5.10)
   .fromTo('#dblab', { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .5, immediateRender: false, ease: 'power2.out' }, 5.30)

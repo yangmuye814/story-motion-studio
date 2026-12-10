@@ -25,7 +25,7 @@
 .fx-fiber{
   position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:multiply;
   background-image:repeating-linear-gradient(90deg,
-    rgba(132,112,176,.016) 0 1px, rgba(132,112,176,0) 1px 5px);
+    color-mix(in srgb, var(--acc) 3%, transparent) 0 1px, transparent 1px 5px);
 }
 /* 斜向纸光：亮色版面靠明度差分层，不能靠加色发光 */
 .fx-sheen{
@@ -60,10 +60,10 @@
     rgba(255,255,255,.92) 0%, rgba(255,255,255,.34) 26%,
     rgba(255,255,255,0) 46%);
 }
-/* 底缘反射：一条极淡的紫，玻璃才不像纸片 */
+/* 底缘反射：Google 蓝绿微光，玻璃更有通透感 */
 .fx-glass::after{
   content:'';position:absolute;left:6%;right:6%;bottom:-1px;height:2px;border-radius:2px;
-  background:linear-gradient(90deg, rgba(123,87,204,0), rgba(123,87,204,.22), rgba(47,143,158,.14), rgba(123,87,204,0));
+  background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--acc) 38%, transparent), color-mix(in srgb, var(--sec) 30%, transparent), transparent);
   filter:blur(1px);pointer-events:none;
 }
 /* 玻璃的一段边被光擦亮（镜面棱），放在左上角做「厚度」 */
@@ -72,22 +72,28 @@
   background:linear-gradient(90deg, rgba(255,255,255,1), rgba(255,255,255,.1));
 }
 
-/* ---------- 3. 斜光：两道，一道宽一道窄 ---------- */
+/* ---------- 3. 斜光：Google 棱镜双光束 ---------- */
 .fx-beam{
-  position:absolute;top:-40%;left:0;width:360px;height:180%;
+  position:absolute;top:-40%;left:0;width:380px;height:180%;
   pointer-events:none;opacity:0;
   background:linear-gradient(96deg,
-    rgba(255,255,255,0) 0%, rgba(255,255,255,.86) 40%,
-    rgba(226,214,252,.62) 54%, rgba(255,255,255,0) 82%);
-  filter:blur(3px);
+    transparent 0%,
+    color-mix(in srgb, var(--sheen) 58%, transparent) 38%,
+    color-mix(in srgb, var(--acc) 36%, transparent) 54%,
+    color-mix(in srgb, var(--sec) 22%, transparent) 68%,
+    transparent 88%);
+  filter:blur(5px);
   transform:rotate(7deg);
   will-change:transform,opacity;
 }
 .fx-beam.narrow{
-  width:150px;
+  width:160px;
   background:linear-gradient(96deg,
-    rgba(255,255,255,0) 0%, rgba(255,255,255,.92) 48%, rgba(226,214,252,.5) 62%, rgba(255,255,255,0) 92%);
-  filter:blur(1.4px);
+    transparent 0%,
+    color-mix(in srgb, var(--sheen) 72%, transparent) 46%,
+    color-mix(in srgb, var(--acc-l) 42%, transparent) 62%,
+    transparent 92%);
+  filter:blur(2px);
 }
 
 /* ---------- 4. 色散脉冲环：事件点用，不循环 ---------- */
@@ -96,17 +102,17 @@
   border-radius:50%;pointer-events:none;opacity:0;
 }
 .fx-ring.violet{
-  border:1.5px solid rgba(123,87,204,.85);
-  box-shadow:0 0 24px 2px rgba(160,126,232,.45);
+  border:1.5px solid color-mix(in srgb, var(--acc) 85%, transparent);
+  box-shadow:0 0 26px 2px color-mix(in srgb, var(--acc) 45%, transparent);
 }
 .fx-ring.teal{
-  border:1.5px solid rgba(47,143,158,.7);
-  box-shadow:0 0 20px 2px rgba(47,143,158,.3);
+  border:1.5px solid color-mix(in srgb, var(--sec) 75%, transparent);
+  box-shadow:0 0 22px 2px color-mix(in srgb, var(--sec) 35%, transparent);
 }
 /* 撞点上的横向亮闪：一条被压扁的高光，读作「触碰」 */
 .fx-spark{
   position:absolute;width:220px;height:3px;margin:-1.5px 0 0 -110px;opacity:0;
-  background:linear-gradient(90deg, rgba(123,87,204,0), rgba(255,255,255,.95) 42%, rgba(123,87,204,.75) 62%, rgba(123,87,204,0));
+  background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--sheen) 95%, transparent) 42%, color-mix(in srgb, var(--acc) 78%, transparent) 62%, transparent);
   filter:blur(1px);
 }
 
@@ -117,7 +123,7 @@
 .fx-lead::after{
   content:'';position:absolute;right:0;top:0;bottom:0;width:2px;pointer-events:none;
   background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(255,255,255,.55) 50%, rgba(255,255,255,.9));
-  box-shadow:0 0 10px 1px rgba(206,182,250,.95), 0 0 26px 3px rgba(180,150,240,.35);
+  box-shadow:0 0 12px 2px color-mix(in srgb, var(--acc-l) 90%, transparent), 0 0 28px 4px color-mix(in srgb, var(--acc) 40%, transparent);
 }
 
 /* ---------- 6. 景深：背景虚化，中景微虚，前景锐 ---------- */

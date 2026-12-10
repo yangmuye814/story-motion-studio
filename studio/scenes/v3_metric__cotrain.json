@@ -1,0 +1,12 @@
+{
+  "shot": "v3_metric",
+  "dur": 4.8,
+  "bg": "#fbbc04",
+  "eyebrow": "HETEROGENEOUS CO-TRAINING",
+  "value": 97.6,
+  "decimals": 1,
+  "unit": "%",
+  "headline": "训练数据并非来自目标移动机器人",
+  "sub": "仅靠 2.4% 目标实机家庭采集，其余全由异构跨构型与互联网多模态联合迁移",
+  "chips": ["跨构型固定双臂", "多机种灵巧操作", "互联网视觉语言问答"]
+}

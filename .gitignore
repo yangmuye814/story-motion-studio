@@ -3,14 +3,12 @@ __pycache__/
 .venv/
 .env*
 *.local.json
-*.wav
-*.mp3
-examples/references/
-.asset-history/
-.releases/
+.DS_Store
+Thumbs.db
 
-# studio/ 生成物与本地依赖
+# studio/ 生成产物与本地依赖
 studio/build/
 studio/out/
 studio/runtime/node_modules/
 studio/engine/__pycache__/
+*.wav
