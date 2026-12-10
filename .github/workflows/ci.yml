@@ -1,0 +1,51 @@
+name: Visual QA & Schema CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-v3-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Python, Node & Chromium dependencies
+        run: |
+          pip install -r requirements.txt
+          cd studio/runtime && npm install
+          sudo apt-get update && sudo apt-get install -y chromium-browser ffmpeg
+
+      - name: Locate Chromium for headless QA
+        run: |
+          CHROME=$(which google-chrome || which chromium-browser || which chromium)
+          echo "MG_CHROME=$CHROME" >> $GITHUB_ENV
+          echo "Using Chrome: $CHROME"
+
+      - name: Run environment doctor & script schema validation
+        run: |
+          python studio/engine/doctor.py
+          cd studio
+          python engine/validate.py content/v3_*.json
+          python engine/build.py --list
+          python engine/compose_v3.py content/v3_pi05.json --dry
+          python engine/gallery.py
+
+      - name: Run headless Chromium visual QA on all 9 V3 scenes
+        run: |
+          cd studio
+          for f in scenes/v3_*.json; do
+            echo "=== QA $f ==="
+            python engine/build.py "$f" --qa
+          done

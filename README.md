@@ -5,7 +5,8 @@
 
 - **在线交互动效画廊（25 个实时可调预览）**：[打开在线画廊](https://yangmuye814.github.io/story-motion-studio/)
 - **示范成片下载/观看**：[《$\pi_{0.5}$ 开放世界泛化》40.4s 完整成片](showcase/compose_v3_pi05.mp4)
-- **AI Agent 技能入口**：[SKILL.md](SKILL.md) · [studio/SKILL.md](studio/SKILL.md)
+- **任意大模型零门槛出片**：[通用提示词模板](docs/PROMPT_FOR_ANY_MODEL.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [SKILL.md](SKILL.md)
+- **完整数据流与跨机复刻指南**：[docs/DATAFLOW.md](docs/DATAFLOW.md)
 
 ---
 
@@ -21,15 +22,16 @@
 
 ---
 
-## 30 秒上手
+## 30 秒在新电脑直接上手（Windows / macOS / Linux）
 
-### 1. 环境准备（一次性）
+### 1. 一键安装依赖与环境体检
 
-需要 **Python 3.10+**、**Node.js 18+**、**ffmpeg** 与本地 **Chrome / Edge**（全自动定位，亦可用 `MG_CHROME` / `MG_FFMPEG` 指定）。
+需要 **Python 3.10+**、**Node.js 18+** 与本地 **Chrome / Edge**（`ffmpeg` 会随 `requirements.txt` 中的 `imageio-ffmpeg` 自动补齐，无需手动配环境变量）：
 
 ```bash
-cd studio/runtime
-npm install
+git clone https://github.com/yangmuye814/story-motion-studio.git
+cd story-motion-studio
+python studio/engine/doctor.py --install   # 自动安装 Python + Node 依赖并做全项体检
 ```
 
 ### 2. 打开本地实时混音画廊
@@ -43,15 +45,24 @@ python -m http.server 8341 --bind 127.0.0.1
 # 浏览器打开 http://127.0.0.1:8341/gallery/index.html
 ```
 
-### 3. 一键编译多镜无缝 V3 正式成片
+### 3. 一键复刻或生成自己的多镜无缝 V3 正式成片
 
 ```bash
 cd studio
-python engine/compose_v3.py content/v3_pi05.json --dry   # 仅查看编排、底色转场与音效计划
-python engine/compose_v3.py content/v3_pi05.json         # 全自动 QA + 渲染 + Foley 配乐 → out/compose_v3_pi05.mp4
+python engine/validate.py content/v3_pi05.json           # 1. 严格校验结构、字数与红线
+python engine/compose_v3.py content/v3_pi05.json --dry   # 2. 预览编排、转场色与音效计划
+python engine/compose_v3.py content/v3_pi05.json         # 3. 逐镜 QA + 渲染 + Foley 配乐 + 自动抽帧拼图
+# 产出：
+#   studio/out/compose_v3_pi05.mp4       （1080p 30fps 成片）
+#   studio/out/compose_v3_pi05_sheet.png （每镜高光拼图，用于人或 AI 闭环终审）
 ```
 
-### 4. 单镜调试与硬质检
+### 4. 用任意其他大模型出同款高品质视频
+
+- **本地代码 Agent（Claude Code / Codex / Cursor / Antigravity / Windsurf）**：直接打开本仓库即可自动读取 [AGENTS.md](AGENTS.md) / [CLAUDE.md](CLAUDE.md) / [SKILL.md](SKILL.md)，严格走「写 JSON → `validate.py` → `compose_v3.py` → 看 `*_sheet.png`」闭环。
+- **网页版大模型（ChatGPT / DeepSeek / Claude / Gemini / Kimi）**：复制 [docs/PROMPT_FOR_ANY_MODEL.md](docs/PROMPT_FOR_ANY_MODEL.md) 连同你的资料发给模型，把输出的 JSON 存为 `studio/content/my_topic.json`，跑 `compose_v3.py` 即可得到完全同水准的成片。
+
+### 5. 单镜调试与硬质检
 
 ```bash
 cd studio
@@ -105,19 +116,25 @@ python engine/build.py scenes/v3_chart__scaling.json --render
 
 ```text
 story-motion-studio/
-├── README.md                  # 项目总览与快速开始
+├── README.md                  # 项目总览与 30 秒跨机上手指南
+├── AGENTS.md / CLAUDE.md      # 跨模型统一制片铁律（Codex / Cursor / Claude Code / Antigravity）
 ├── SKILL.md                   # AI Agent 顶层技能说明
+├── requirements.txt           # Python 依赖（numpy + imageio-ffmpeg）
 ├── NOTICE.md                  # 第三方字体与运行时归属说明
 ├── index.html                 # GitHub Pages 入口（直达交互画廊）
+├── docs/
+│   ├── DATAFLOW.md            # 7 阶段完整确定性数据流、跨机复刻与维护 SOP
+│   └── PROMPT_FOR_ANY_MODEL.md # 给任意网页大模型即贴即用的单次制片提示词
 ├── showcase/                  # 示范预览图与 π0.5 完整成片 MP4
 └── studio/                    # 确定性代码动效核心引擎
     ├── SKILL.md               # 引擎规范与开发细则
-    ├── engine/                # build / compose / compose_v3 / gallery / pick / qa / score_v3 / blender_pi05 / registry.json
+    ├── schema/                # v3_film.schema.json 严格剧本契约
+    ├── engine/                # doctor / validate / build / compose_v3 / contact_sheet / gallery / qa / score_v3 / blender_pi05
     ├── shots/                 # 20 个参数化 HTML 模板（9 V3 + 11 V2）
     ├── scenes/                # 25 个开箱即用单镜 JSON 实例
     ├── content/               # 完整多镜剧本（含 v3_pi05.json / v3_showcase.json）
     ├── themes/                # 谷歌浅色与深色令牌
-    ├── runtime/               # GSAP、motion.js、fx-pack.css、NotoSansSC-VF.ttf 与 CDP 渲染器
+    ├── runtime/               # GSAP、motion.js、fx-pack.css、NotoSansSC-VF.ttf 与跨平台 CDP 渲染器
     ├── assets/pi05_3d/        # 预烘焙 150 帧 Blender 5.3 明快棚拍 3D 序列帧
     ├── gallery/               # 静态交互画廊（可直接本地或 GitHub Pages 访问）
     └── references/            # 模板扩展、质检标准与路由规则

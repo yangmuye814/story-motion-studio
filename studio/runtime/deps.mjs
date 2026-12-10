@@ -24,13 +24,28 @@ const EXE = IS_WIN ? '.exe' : '';
 /* Python 的 imageio-ffmpeg 附带一份 ffmpeg，本机多半已装（pip 装过绘图/视频库就有）。
    这里顺手找一下，省掉用户配环境变量。 */
 function imageioFFmpeg() {
+  const home = process.env.USERPROFILE || process.env.HOME || '';
   const roots = [
+    process.env.VIRTUAL_ENV ? path.join(process.env.VIRTUAL_ENV, 'Lib') : '',
+    process.env.VIRTUAL_ENV ? path.join(process.env.VIRTUAL_ENV, 'lib') : '',
+    process.env.CONDA_PREFIX ? path.join(process.env.CONDA_PREFIX, 'Lib') : '',
+    process.env.CONDA_PREFIX ? path.join(process.env.CONDA_PREFIX, 'lib') : '',
     (process.env.APPDATA || '') + '/Python',
     (process.env.LOCALAPPDATA || '') + '/Programs/Python',
-    (process.env.USERPROFILE || '') + '/AppData/Roaming/Python',
+    home + '/AppData/Roaming/Python',
+    home + '/Library/Python',
+    home + '/.local/lib',
+    '/opt/homebrew/lib',
     '/usr/local/lib', '/usr/lib/python3/dist-packages',
   ].filter(Boolean);
   for (const r of roots) {
+    const direct = path.join(r, 'site-packages/imageio_ffmpeg/binaries');
+    for (const dir of [direct]) {
+      try {
+        const hit = fs.readdirSync(dir).find(f => f.startsWith('ffmpeg') && (IS_WIN ? f.endsWith('.exe') : true));
+        if (hit) return path.join(dir, hit);
+      } catch { /* next */ }
+    }
     let subs = [];
     try { subs = fs.readdirSync(r); } catch { continue; }
     for (const s of subs) {
@@ -46,7 +61,9 @@ function imageioFFmpeg() {
 
 export const FF = process.env.MG_FFMPEG || firstExisting([
   path.join(BIN, 'ffmpeg' + EXE),
-  IS_WIN ? 'C:/Program Files/ffmpeg/bin/ffmpeg.exe' : '/usr/local/bin/ffmpeg',
+  IS_WIN ? 'C:/Program Files/ffmpeg/bin/ffmpeg.exe' : '/opt/homebrew/bin/ffmpeg',
+  IS_WIN ? null : '/usr/local/bin/ffmpeg',
+  IS_WIN ? null : '/usr/bin/ffmpeg',
 ]) || imageioFFmpeg() || 'ffmpeg';
 
 export const FFPROBE = process.env.MG_FFPROBE || firstExisting([
@@ -76,7 +93,9 @@ export const CHROME = process.env.MG_CHROME || headlessShell() || firstExisting(
   IS_WIN ? 'C:/Program Files/Microsoft/Edge/Application/msedge.exe' : null,
   IS_WIN ? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' : null,
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+  '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
+  '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser',
 ]) || 'chrome';
 
 /* puppeteer-core 装在 runtime/node_modules；按顺序兜底，允许外置安装 */

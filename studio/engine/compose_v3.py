@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V3 无缝几何接力编排器（BUCK × Google 明快几何物理风 + 多色撞色世界 + Foley 音效 + Blender 3D 支持）
+"""V3 无缝几何接力编排器（校验 → 装配 → 质检 → 渲染 → Foley 配乐 → 封装 → 自动拼图）
 
 用法：
     python engine/compose_v3.py content/v3_pi05.json
@@ -14,6 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import build as B  # noqa: E402
+import contact_sheet as CS  # noqa: E402
+import validate as V  # noqa: E402
 
 DEFAULT_BG = {
     "v3_hook": "#f8f9fa",
@@ -57,11 +59,22 @@ def beat_foley_events(stype, t0, dur, has_wipe):
 def main():
     args = sys.argv[1:]
     if not args:
-        raise SystemExit("用法: python engine/compose_v3.py content/v3_pi05.json [--dry]")
+        raise SystemExit("用法: python engine/compose_v3.py content/v3_pi05.json [--dry] [--skip-validate]")
     dry = "--dry" in args
+    skip_val = "--skip-validate" in args
     src = [a for a in args if not a.startswith("-")][0]
     if not os.path.exists(src):
         src = os.path.join(ROOT, src)
+
+    # 1. 前置严格剧本校验（拦截非法字段、超长孤字换行、末尾句号、缺失 3D 帧）
+    if not skip_val:
+        errs, warns = V.validate_file(src)
+        for w in warns:
+            print(f"  [WARN] {w}")
+        if errs:
+            for e in errs:
+                print(f"  [ERR ] {e}")
+            raise SystemExit("剧本校验未过，已拦下渲染（请修正 JSON 后重试，或加 --skip-validate）")
 
     with open(src, encoding="utf-8") as f:
         doc = json.load(f)
@@ -76,6 +89,7 @@ def main():
     print(f"V3 编排  {doc.get('title', slug)}  ({len(beats)} 镜 / motion={motion})")
     plan = []
     foley = []
+    durs = []
     cur_t = 0.0
 
     for i, b in enumerate(beats):
@@ -83,7 +97,7 @@ def main():
         if stype not in B.BY_TYPE:
             raise SystemExit(f"未知 V3 镜头类型: {stype}")
         payload = {k: v for k, v in b.items() if k != "shot"}
-        # 自动根据下一镜底色（优先读下一镜自定义 bg，其次默认底色）注入无缝几何转场色
+        # 自动根据下一镜底色注入无缝几何转场色（最后一镜不转场）
         if i < len(beats) - 1 and not payload.get("outWipe"):
             nxt = beats[i + 1]
             next_bg = nxt.get("bg") or DEFAULT_BG.get(nxt.get("shot"), "#f8f9fa")
@@ -93,6 +107,7 @@ def main():
         print(f"  [{i+1:02d}] {stype:<11s} {dur:4.1f}s  bg={this_bg}  wipe→{payload.get('outWipe') or 'none'}")
         foley.extend(beat_foley_events(stype, cur_t, dur, bool(payload.get("outWipe"))))
         plan.append((stype, payload, f"{slug}_{i+1:02d}", dur))
+        durs.append(dur)
         cur_t += dur
 
     if dry:
@@ -133,7 +148,12 @@ def main():
     ]
     print("成片封装 ", out_mp4)
     subprocess.run(cmd, check=True)
+
+    # 自动生成 4xN 视觉自检总览拼图，供人工或任意大模型闭环复核
+    sheet_png = os.path.join(out_dir, f"compose_{slug}_sheet.png")
+    CS.make_sheet(out_mp4, sheet_png, durs=durs, fps=30, cols=4)
     print(f"DONE  {out_mp4}  ({cur_t:.1f}s)")
+    print(f"SHEET {sheet_png}")
 
 
 if __name__ == "__main__":

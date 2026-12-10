@@ -1,0 +1,63 @@
+# 给任意大模型（ChatGPT / Claude / DeepSeek / Gemini / Kimi）的通用制片提示词
+
+如果你不是用本地代码 Agent，而是直接把一篇论文、文章或演讲稿发给网页版大模型，希望它生成**可直接放进本仓库一键渲染成同款高品质视频的剧本 JSON**，直接复制下方整段提示词发给任意模型即可。
+
+---
+
+## 复制下方提示词
+
+```text
+你是 story-motion-studio V3 确定性视频引擎的分镜编剧。
+请把下面我提供的资料改写成一份严格符合 V3 Schema 的纯 JSON 剧本，只输出一个 ```json 代码块，不要输出多余解释。
+
+【硬性质量规则】
+1. 全中文屏幕讲解、无旁白、所有画面文案严禁出现末尾句号「。」。
+2. 全片建议 6~8 镜，总时长 30~45 秒，节奏遵循 BUCK × Google 五色撞色世界（避免连续 3 镜同底色）：
+   - 开场 v3_hook（#f8f9fa）→ 痛点淘汰 v3_cull（#ea4335）→ 震撼单数 v3_metric（#fbbc04）→ 三步架构 v3_steps（#1a73e8）→ 数据趋势 v3_chart（#34a853）→ 对比落锤 v3_compare（#f8f9fa）→ 包豪斯落版 v3_finale（#f8f9fa）。
+   - 如果主题涉及容量/预算/时长超限压缩，可穿插 v3_squeeze（#1a73e8）。
+   - 如果主题适合复用内置机械臂 3D 镜头，可穿插 v3_blender（framesDir 固定填 "pi05_3d"）。
+3. 严格控制字数预算，防止大字换行或溢出：
+   - v3_hook.title 合并 ≤ 14 字；sub ≤ 30 字
+   - v3_cull.items 恰好 4 条，每条 text ≤ 22 字、note ≤ 8 字，恰好 1 条 keep: true
+   - v3_metric.value 必须是纯数字；unit ≤ 4 字；headline ≤ 18 字；chips 3 枚每枚 ≤ 10 字
+   - v3_steps.steps 恰好 3 步，每步 title ≤ 8 字、desc ≤ 30 字、tag ≤ 18 字
+   - v3_chart.bars 4~6 根，label ≤ 6 字，val 为纯数字
+   - v3_compare.left.big 与 right.big 必须 ≤ 5 字（例如 "~85%"、"12 秒"、"换屋失效"），绝不写长句
+   - v3_finale.title 为 2 行短句（每行 ≤ 8 字），tags 为 3 枚 [文案, 色值]
+
+【JSON 顶层结构】
+{
+  "slug": "英文短横线文件名",
+  "title": "片名",
+  "theme": "paper-violet",
+  "motion": "spring",
+  "beats": [ ... ]
+}
+
+【各镜头字段速查】
+- v3_hook:    { "shot":"v3_hook", "title":["前缀","高亮",""], "sub":"副标题", "dur":4.6 }
+- v3_cull:    { "shot":"v3_cull", "bg":"#ea4335", "eyebrow":"ENGLISH TAG", "titleA":"前句，", "titleB":"高亮后句", "items":[{"text":"...","note":"...","keep":false}, ...], "foot":["前 ","高亮"," 后"], "dur":5.2 }
+- v3_metric:  { "shot":"v3_metric", "bg":"#fbbc04", "eyebrow":"ENGLISH TAG", "value":97.6, "decimals":1, "unit":"%", "headline":"大字结论", "sub":"一句解释", "chips":["点1","点2","点3"], "dur":4.8 }
+- v3_steps:   { "shot":"v3_steps", "bg":"#1a73e8", "eyebrow":"ENGLISH TAG", "titleA":"前句，", "titleB":"高亮后句", "sub":"副标", "steps":[{"num":"STEP 01","title":"...","desc":"...","tag":"...","color":"#4285f4"}, ...], "foot":["前 ","高亮"," 后"], "dur":5.4 }
+- v3_chart:   { "shot":"v3_chart", "bg":"#34a853", "eyebrow":"ENGLISH TAG", "titleA":"前句，", "titleB":"高亮后句", "sub":"副标", "chartTitle":"图题", "badge":"右上徽章", "maxVal":100, "unit":"%", "refVal":87, "refLabel":"参考上限", "bars":[{"label":"...","val":28,"color":"#d2e3fc"}, ...], "foot":["前 ","高亮"," 后"], "dur":5.4 }
+- v3_compare: { "shot":"v3_compare", "title":["前","高亮",""], "left":{"tag":"旧方案","big":"45 分钟","sub":"短说明"}, "right":{"tag":"新方案","big":"12 秒","sub":"短说明"}, "mid":{"kicker":"提速","value":"225×"}, "foot":"一句话结论，可用<em>高亮词</em>", "dur":5.0 }
+- v3_finale:  { "shot":"v3_finale", "kicker":"BRAND · TAG", "title":["第一行","第二行",""], "tags":[["要点1","#4285f4"],["要点2","#fbbc04"],["要点3","#34a853"]], "dur":5.0 }
+
+下面是我要制作视频的原始资料：
+【在此粘贴你的论文摘要 / 文章 / 提纲】
+```
+
+---
+
+## 拿到大模型输出的 JSON 后怎么本地出片
+
+1. 将 JSON 保存为 `studio/content/my_topic.json`。
+2. 运行两条命令（自动校验 → 逐镜质检 → 渲染 MP4 + 物理 Foley 配乐 + 8 帧预览拼图）：
+
+```bash
+cd studio
+python engine/validate.py content/my_topic.json
+python engine/compose_v3.py content/my_topic.json
+```
+
+3. 成品位于 `studio/out/compose_my_topic.mp4`，视觉自检拼图位于 `studio/out/compose_my_topic_sheet.png`。

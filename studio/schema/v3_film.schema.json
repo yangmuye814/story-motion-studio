@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yangmuye814/story-motion-studio/studio/schema/v3_film.schema.json",
+  "title": "Story Motion Studio V3 Film Script",
+  "description": "确定性 V3 多镜无缝编排剧本契约（供任意大模型与 compose_v3.py 共同遵守）",
+  "type": "object",
+  "required": ["slug", "title", "beats"],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "description": "输出文件名标识（产出 out/compose_<slug>.mp4 与 out/compose_<slug>_sheet.png）"
+    },
+    "title": { "type": "string", "minLength": 2, "maxLength": 60 },
+    "theme": { "type": "string", "enum": ["paper-violet", "dark-2d"], "default": "paper-violet" },
+    "motion": { "type": "string", "enum": ["spring", "kinetic", "playful", "editorial"], "default": "spring" },
+    "beats": {
+      "type": "array",
+      "minLength": 2,
+      "maxLength": 16,
+      "items": {
+        "type": "object",
+        "required": ["shot"],
+        "properties": {
+          "shot": {
+            "type": "string",
+            "enum": [
+              "v3_hook",
+              "v3_cull",
+              "v3_metric",
+              "v3_steps",
+              "v3_blender",
+              "v3_chart",
+              "v3_squeeze",
+              "v3_compare",
+              "v3_finale"
+            ]
+          },
+          "dur": { "type": "number", "minimum": 3.5, "maximum": 12.0 },
+          "bg": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+          "outWipe": { "type": "string", "pattern": "^(|#[0-9a-fA-F]{6})$" }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "shot": { "const": "v3_hook" } } },
+            "then": {
+              "required": ["title"],
+              "properties": {
+                "title": { "type": "array", "minItems": 2, "maxItems": 3, "items": { "type": "string" } },
+                "sub": { "type": "string", "maxLength": 36 }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "shot": { "const": "v3_cull" } } },
+            "then": {
+              "required": ["titleA", "titleB", "items"],
+              "properties": {
+                "eyebrow": { "type": "string", "maxLength": 36 },
+                "titleA": { "type": "string", "maxLength": 14 },
+                "titleB": { "type": "string", "maxLength": 12 },
+                "items": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "required": ["text", "keep"],
+                    "properties": {
+                      "text": { "type": "string", "maxLength": 24 },
+                      "note": { "type": "string", "maxLength": 12 },
+                      "keep": { "type": "boolean" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "shot": { "const": "v3_metric" } } },
+            "then": {
+              "required": ["value", "headline"],
+              "properties": {
+                "eyebrow": { "type": "string", "maxLength": 36 },
+                "value": { "type": "number" },
+                "decimals": { "type": "integer", "minimum": 0, "maximum": 2 },
+                "unit": { "type": "string", "maxLength": 6 },
+                "headline": { "type": "string", "maxLength": 22 },
+                "sub": { "type": "string", "maxLength": 48 },
+                "chips": { "type": "array", "maxItems": 4, "items": { "type": "string", "maxLength": 14 } }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "shot": { "const": "v3_steps" } } },
+            "then": {
+              "required": ["titleA", "titleB", "steps"],
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "required": ["title", "desc"],
+                    "properties": {
+                      "num": { "type": "string", "maxLength": 12 },
+                      "title": { "type": "string", "maxLength": 10 },
+                      "desc": { "type": "string", "maxLength": 34 },
+                      "tag": { "type": "string", "maxLength": 24 },
+                      "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "shot": { "const": "v3_chart" } } },
+            "then": {
+              "required": ["titleA", "titleB", "bars"],
+              "properties": {
+                "bars": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 7,
+                  "items": {
+                    "type": "object",
+                    "required": ["label", "val"],
+                    "properties": {
+                      "label": { "type": "string", "maxLength": 8 },
+                      "val": { "type": "number" },
+                      "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "shot": { "const": "v3_compare" } } },
+            "then": {
+              "required": ["title", "left", "right", "mid"],
+              "properties": {
+                "left": {
+                  "type": "object",
+                  "required": ["tag", "big", "sub"],
+                  "properties": {
+                    "tag": { "type": "string", "maxLength": 16 },
+                    "big": { "type": "string", "maxLength": 7 },
+                    "sub": { "type": "string", "maxLength": 24 }
+                  }
+                },
+                "right": {
+                  "type": "object",
+                  "required": ["tag", "big", "sub"],
+                  "properties": {
+                    "tag": { "type": "string", "maxLength": 16 },
+                    "big": { "type": "string", "maxLength": 7 },
+                    "sub": { "type": "string", "maxLength": 24 }
+                  }
+                },
+                "mid": {
+                  "type": "object",
+                  "required": ["kicker", "value"],
+                  "properties": {
+                    "kicker": { "type": "string", "maxLength": 8 },
+                    "value": { "type": "string", "maxLength": 8 }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "shot": { "const": "v3_squeeze" } } },
+            "then": {
+              "required": ["title", "items", "cap"],
+              "properties": {
+                "items": { "type": "array", "minItems": 3, "maxItems": 6 },
+                "cap": { "type": "number", "exclusiveMinimum": 0 }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "shot": { "const": "v3_blender" } } },
+            "then": {
+              "required": ["framesDir", "titleA", "titleB"],
+              "properties": {
+                "framesDir": { "type": "string", "minLength": 1 },
+                "frameCount": { "type": "integer", "minimum": 30, "maximum": 600 },
+                "titleA": { "type": "string", "maxLength": 10 },
+                "titleB": { "type": "string", "maxLength": 10 }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "shot": { "const": "v3_finale" } } },
+            "then": {
+              "required": ["title"],
+              "properties": {
+                "kicker": { "type": "string", "maxLength": 36 },
+                "title": { "type": "array", "minItems": 2, "maxItems": 3, "items": { "type": "string" } },
+                "tags": { "type": "array", "minItems": 2, "maxItems": 4 }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
