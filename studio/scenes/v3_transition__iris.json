@@ -1,0 +1,63 @@
+{
+  "shot": "v3_transition",
+  "dur": 4.6,
+  "transition": "iris",
+  "from": {
+    "bg": "#f8f9fa",
+    "fg": "#202124",
+    "hiBg": "#34a853",
+    "hiFg": "#ffffff",
+    "pillBg": "#ffffff",
+    "pillFg": "#5f6368",
+    "cardBg": "#ffffff",
+    "cardFg": "#202124",
+    "eyebrow": "TRANSITION 06 · TRIPLE IRIS BLOOM",
+    "titleA": "三环弹性圆球，",
+    "titleB": "经典升级铺屏",
+    "sub": "升级版 BUCK 圆球转场：黄/蓝双层同心光晕圆环先炸开，主色圆球紧随铺满",
+    "specs": [
+      {
+        "color": "#fbbc04",
+        "text": "三层同心层次"
+      },
+      {
+        "color": "#4285f4",
+        "text": "柔和几何曲线"
+      },
+      {
+        "color": "#34a853",
+        "text": "百搭万能转场"
+      }
+    ],
+    "code": "outWipeType: \"iris\""
+  },
+  "to": {
+    "bg": "#fbbc04",
+    "fg": "#202124",
+    "hiBg": "#1a73e8",
+    "hiFg": "#ffffff",
+    "pillBg": "rgba(32,33,36,.10)",
+    "pillFg": "#202124",
+    "cardBg": "#ffffff",
+    "cardFg": "#202124",
+    "eyebrow": "NEXT BEAT · CLASSIC BUCK",
+    "titleA": "圆润收束，",
+    "titleB": "百搭任意镜头",
+    "sub": "从任意云白/彩色镜头自然过渡到总结、落版或大数字爆点，永不出错",
+    "specs": [
+      {
+        "color": "#1a73e8",
+        "text": "全片收尾首选"
+      },
+      {
+        "color": "#ea4335",
+        "text": "经典耐看"
+      },
+      {
+        "color": "#34a853",
+        "text": "丝滑无缝衔接"
+      }
+    ],
+    "code": "outWipeType: \"iris\""
+  }
+}

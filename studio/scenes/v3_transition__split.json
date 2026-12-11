@@ -1,0 +1,63 @@
+{
+  "shot": "v3_transition",
+  "dur": 4.6,
+  "transition": "split",
+  "from": {
+    "bg": "#202124",
+    "fg": "#ffffff",
+    "hiBg": "#ea4335",
+    "hiFg": "#ffffff",
+    "pillBg": "rgba(255,255,255,.14)",
+    "pillFg": "#e8eaed",
+    "cardBg": "#2d2f34",
+    "cardFg": "#ffffff",
+    "eyebrow": "TRANSITION 04 · STAGE SPLIT DOORS",
+    "titleA": "双开舞台推门，",
+    "titleB": "高速合拢撞击",
+    "sub": "借鉴 Apple Keynote 与 Linear 发布片：左右亮色镶边巨门合拢闪出中缝白光",
+    "specs": [
+      {
+        "color": "#fbbc04",
+        "text": "双门对称合拢"
+      },
+      {
+        "color": "#ea4335",
+        "text": "中缝高光闪击"
+      },
+      {
+        "color": "#4285f4",
+        "text": "干脆利落切幕"
+      }
+    ],
+    "code": "outWipeType: \"split\""
+  },
+  "to": {
+    "bg": "#f8f9fa",
+    "fg": "#202124",
+    "hiBg": "#ea4335",
+    "hiFg": "#ffffff",
+    "pillBg": "#ffffff",
+    "pillFg": "#5f6368",
+    "cardBg": "#ffffff",
+    "cardFg": "#202124",
+    "eyebrow": "NEXT BEAT · CHAPTER REVEAL",
+    "titleA": "推门揭幕，",
+    "titleB": "开启全新章节",
+    "sub": "特别适合章节切换、正反对比揭晓与痛点转折点的高张力瞬间",
+    "specs": [
+      {
+        "color": "#34a853",
+        "text": "章节分隔利器"
+      },
+      {
+        "color": "#1a73e8",
+        "text": "对比揭晓专属"
+      },
+      {
+        "color": "#fbbc04",
+        "text": "极具仪式感"
+      }
+    ],
+    "code": "outWipeType: \"split\""
+  }
+}

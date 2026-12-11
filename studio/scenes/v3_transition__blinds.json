@@ -1,0 +1,63 @@
+{
+  "shot": "v3_transition",
+  "dur": 4.6,
+  "transition": "blinds",
+  "from": {
+    "bg": "#1a73e8",
+    "fg": "#ffffff",
+    "hiBg": "#fbbc04",
+    "hiFg": "#202124",
+    "pillBg": "rgba(255,255,255,.18)",
+    "pillFg": "#ffffff",
+    "cardBg": "#ffffff",
+    "cardFg": "#202124",
+    "eyebrow": "TRANSITION 02 · SKEW BLINDS",
+    "titleA": "四色百叶斜切，",
+    "titleB": "节奏波浪闭合",
+    "sub": "借鉴 Google Material Motion 爆款切场：6 条 14° 斜切几何彩带错峰扫屏",
+    "specs": [
+      {
+        "color": "#ea4335",
+        "text": "6 轨错峰节奏"
+      },
+      {
+        "color": "#fbbc04",
+        "text": "14° 动感斜切"
+      },
+      {
+        "color": "#34a853",
+        "text": "强律动卡点"
+      }
+    ],
+    "code": "outWipeType: \"blinds\""
+  },
+  "to": {
+    "bg": "#34a853",
+    "fg": "#ffffff",
+    "hiBg": "#202124",
+    "hiFg": "#fbbc04",
+    "pillBg": "rgba(255,255,255,.20)",
+    "pillFg": "#ffffff",
+    "cardBg": "#ffffff",
+    "cardFg": "#202124",
+    "eyebrow": "NEXT BEAT · DATA WORLD",
+    "titleA": "高饱和撞色，",
+    "titleB": "瞬间提神醒脑",
+    "sub": "特别适合从开场或流程页切入数据图表、趋势跃升与高潮结论镜",
+    "specs": [
+      {
+        "color": "#4285f4",
+        "text": "适配数据高潮"
+      },
+      {
+        "color": "#fbbc04",
+        "text": "零视觉割裂"
+      },
+      {
+        "color": "#ea4335",
+        "text": "节奏更紧凑"
+      }
+    ],
+    "code": "outWipeType: \"blinds\""
+  }
+}

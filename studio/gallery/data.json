@@ -667,6 +667,14 @@
    "name": "V3 中心放射生态",
    "status": "ready",
    "dur": 5.2
+  },
+  {
+   "type": "v3_transition",
+   "genre": "opening",
+   "engine": "non-blender",
+   "name": "V3 几何物理转场",
+   "status": "ready",
+   "dur": 4.6
   }
  ],
  "items": [
@@ -3498,6 +3506,252 @@
    "variants": {
     "paper-violet": "preview/v3_steps__vla__paper-violet.html",
     "dark-2d": "preview/v3_steps__vla__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_transition__blinds",
+   "type": "v3_transition",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "process",
+   "label": "转场 · 四色百叶斜切",
+   "tag": "V3转场",
+   "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 几何物理转场",
+   "title": "四色百叶斜切，节奏波浪闭合",
+   "titleParts": [
+    "四色百叶斜切，",
+    "节奏波浪闭合",
+    ""
+   ],
+   "mechanism": "内置 6 套 BUCK × Google 高热度几何物理转场（超级胶囊 pill / 百叶斜切 blinds / 积木矩阵 blocks / 双开推门 split / 星芒绽放 star / 三环圆球 iris），既可作独立幕间转场镜，也可通过 outWipeType 直接注入任意 V3 镜头末尾无缝衔接下一镜",
+   "bestFor": [
+    "双镜无缝衔接与章节切幕",
+    "在画廊直接试看 6 套转场动态手感",
+    "用 outWipeType 注入任意 V3 剧本末尾"
+   ],
+   "badFor": [
+    "需要展示大段密集数据表格"
+   ],
+   "relations": [
+    "stage-transition",
+    "handoff"
+   ],
+   "dur": 4.6,
+   "source": "scenes/v3_transition__blinds.json",
+   "variants": {
+    "paper-violet": "preview/v3_transition__blinds__paper-violet.html",
+    "dark-2d": "preview/v3_transition__blinds__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_transition__blocks",
+   "type": "v3_transition",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "process",
+   "label": "转场 · 积木矩阵翻面",
+   "tag": "V3转场",
+   "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 几何物理转场",
+   "title": "包豪斯积木矩阵，对角波浪翻面",
+   "titleParts": [
+    "包豪斯积木矩阵，",
+    "对角波浪翻面",
+    ""
+   ],
+   "mechanism": "内置 6 套 BUCK × Google 高热度几何物理转场（超级胶囊 pill / 百叶斜切 blinds / 积木矩阵 blocks / 双开推门 split / 星芒绽放 star / 三环圆球 iris），既可作独立幕间转场镜，也可通过 outWipeType 直接注入任意 V3 镜头末尾无缝衔接下一镜",
+   "bestFor": [
+    "双镜无缝衔接与章节切幕",
+    "在画廊直接试看 6 套转场动态手感",
+    "用 outWipeType 注入任意 V3 剧本末尾"
+   ],
+   "badFor": [
+    "需要展示大段密集数据表格"
+   ],
+   "relations": [
+    "stage-transition",
+    "handoff"
+   ],
+   "dur": 4.6,
+   "source": "scenes/v3_transition__blocks.json",
+   "variants": {
+    "paper-violet": "preview/v3_transition__blocks__paper-violet.html",
+    "dark-2d": "preview/v3_transition__blocks__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_transition__iris",
+   "type": "v3_transition",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "process",
+   "label": "转场 · 三环弹性圆球",
+   "tag": "V3转场",
+   "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 几何物理转场",
+   "title": "三环弹性圆球，经典升级铺屏",
+   "titleParts": [
+    "三环弹性圆球，",
+    "经典升级铺屏",
+    ""
+   ],
+   "mechanism": "内置 6 套 BUCK × Google 高热度几何物理转场（超级胶囊 pill / 百叶斜切 blinds / 积木矩阵 blocks / 双开推门 split / 星芒绽放 star / 三环圆球 iris），既可作独立幕间转场镜，也可通过 outWipeType 直接注入任意 V3 镜头末尾无缝衔接下一镜",
+   "bestFor": [
+    "双镜无缝衔接与章节切幕",
+    "在画廊直接试看 6 套转场动态手感",
+    "用 outWipeType 注入任意 V3 剧本末尾"
+   ],
+   "badFor": [
+    "需要展示大段密集数据表格"
+   ],
+   "relations": [
+    "stage-transition",
+    "handoff"
+   ],
+   "dur": 4.6,
+   "source": "scenes/v3_transition__iris.json",
+   "variants": {
+    "paper-violet": "preview/v3_transition__iris__paper-violet.html",
+    "dark-2d": "preview/v3_transition__iris__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_transition__pill",
+   "type": "v3_transition",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "process",
+   "label": "转场 · 超级胶囊横扫",
+   "tag": "V3转场",
+   "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 几何物理转场",
+   "title": "超级胶囊弹射，高速横扫清场",
+   "titleParts": [
+    "超级胶囊弹射，",
+    "高速横扫清场",
+    ""
+   ],
+   "mechanism": "内置 6 套 BUCK × Google 高热度几何物理转场（超级胶囊 pill / 百叶斜切 blinds / 积木矩阵 blocks / 双开推门 split / 星芒绽放 star / 三环圆球 iris），既可作独立幕间转场镜，也可通过 outWipeType 直接注入任意 V3 镜头末尾无缝衔接下一镜",
+   "bestFor": [
+    "双镜无缝衔接与章节切幕",
+    "在画廊直接试看 6 套转场动态手感",
+    "用 outWipeType 注入任意 V3 剧本末尾"
+   ],
+   "badFor": [
+    "需要展示大段密集数据表格"
+   ],
+   "relations": [
+    "stage-transition",
+    "handoff"
+   ],
+   "dur": 4.6,
+   "source": "scenes/v3_transition__pill.json",
+   "variants": {
+    "paper-violet": "preview/v3_transition__pill__paper-violet.html",
+    "dark-2d": "preview/v3_transition__pill__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_transition__split",
+   "type": "v3_transition",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "process",
+   "label": "转场 · 双开舞台推门",
+   "tag": "V3转场",
+   "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 几何物理转场",
+   "title": "双开舞台推门，高速合拢撞击",
+   "titleParts": [
+    "双开舞台推门，",
+    "高速合拢撞击",
+    ""
+   ],
+   "mechanism": "内置 6 套 BUCK × Google 高热度几何物理转场（超级胶囊 pill / 百叶斜切 blinds / 积木矩阵 blocks / 双开推门 split / 星芒绽放 star / 三环圆球 iris），既可作独立幕间转场镜，也可通过 outWipeType 直接注入任意 V3 镜头末尾无缝衔接下一镜",
+   "bestFor": [
+    "双镜无缝衔接与章节切幕",
+    "在画廊直接试看 6 套转场动态手感",
+    "用 outWipeType 注入任意 V3 剧本末尾"
+   ],
+   "badFor": [
+    "需要展示大段密集数据表格"
+   ],
+   "relations": [
+    "stage-transition",
+    "handoff"
+   ],
+   "dur": 4.6,
+   "source": "scenes/v3_transition__split.json",
+   "variants": {
+    "paper-violet": "preview/v3_transition__split__paper-violet.html",
+    "dark-2d": "preview/v3_transition__split__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_transition__star",
+   "type": "v3_transition",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "process",
+   "label": "转场 · 星芒花瓣绽放",
+   "tag": "V3转场",
+   "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 几何物理转场",
+   "title": "八瓣星芒绽放，中心旋转爆发",
+   "titleParts": [
+    "八瓣星芒绽放，",
+    "中心旋转爆发",
+    ""
+   ],
+   "mechanism": "内置 6 套 BUCK × Google 高热度几何物理转场（超级胶囊 pill / 百叶斜切 blinds / 积木矩阵 blocks / 双开推门 split / 星芒绽放 star / 三环圆球 iris），既可作独立幕间转场镜，也可通过 outWipeType 直接注入任意 V3 镜头末尾无缝衔接下一镜",
+   "bestFor": [
+    "双镜无缝衔接与章节切幕",
+    "在画廊直接试看 6 套转场动态手感",
+    "用 outWipeType 注入任意 V3 剧本末尾"
+   ],
+   "badFor": [
+    "需要展示大段密集数据表格"
+   ],
+   "relations": [
+    "stage-transition",
+    "handoff"
+   ],
+   "dur": 4.6,
+   "source": "scenes/v3_transition__star.json",
+   "variants": {
+    "paper-violet": "preview/v3_transition__star__paper-violet.html",
+    "dark-2d": "preview/v3_transition__star__dark-2d.html"
    }
   },
   {

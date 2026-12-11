@@ -148,6 +148,8 @@ def build_from_payload(stype: str, payload: dict, name: str, theme_name=None,
         extra_head += '<script src="../runtime/fx.js"></script>\n'
     if "motion.js" not in html:
         extra_head += '<script src="../runtime/motion.js"></script>\n'
+    if stype.startswith("v3_") and "v3_transitions.js" not in html:
+        extra_head += '<script src="../runtime/v3_transitions.js"></script>\n'
     html = html.replace("</head>", extra_head + theme_css(html, theme) + "</head>")
 
     dur = float(payload.get("dur") or spec["dur"])

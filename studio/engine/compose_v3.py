@@ -139,11 +139,15 @@ def main():
         if stype not in B.BY_TYPE:
             raise SystemExit(f"未知 V3 镜头类型: {stype}")
         payload = {k: v for k, v in b.items() if k != "shot"}
-        # 自动根据下一镜底色注入无缝几何转场色（最后一镜不转场）
-        if i < len(beats) - 1 and not payload.get("outWipe"):
+        # 自动根据下一镜底色注入无缝几何转场色与多风格转场形态（最后一镜不转场）
+        WIPE_CYCLE = ["pill", "blinds", "blocks", "split", "star", "iris"]
+        if i < len(beats) - 1:
             nxt = beats[i + 1]
             next_bg = nxt.get("bg") or DEFAULT_BG.get(nxt.get("shot"), "#f8f9fa")
-            payload["outWipe"] = next_bg
+            if not payload.get("outWipe"):
+                payload["outWipe"] = next_bg
+            if not payload.get("outWipeType"):
+                payload["outWipeType"] = WIPE_CYCLE[i % len(WIPE_CYCLE)]
         dur = float(payload.get("dur") or B.BY_TYPE[stype]["dur"])
         this_bg = payload.get("bg") or DEFAULT_BG.get(stype, "#f8f9fa")
         print(f"  [{i+1:02d}] {stype:<11s} {dur:4.1f}s  bg={this_bg}  wipe→{payload.get('outWipe') or 'none'}")

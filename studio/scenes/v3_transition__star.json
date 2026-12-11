@@ -1,0 +1,63 @@
+{
+  "shot": "v3_transition",
+  "dur": 4.6,
+  "transition": "star",
+  "from": {
+    "bg": "#ea4335",
+    "fg": "#ffffff",
+    "hiBg": "#fbbc04",
+    "hiFg": "#202124",
+    "pillBg": "rgba(255,255,255,.20)",
+    "pillFg": "#ffffff",
+    "cardBg": "#ffffff",
+    "cardFg": "#202124",
+    "eyebrow": "TRANSITION 05 · ROTATING STARBURST",
+    "titleA": "八瓣星芒绽放，",
+    "titleB": "中心旋转爆发",
+    "sub": "借鉴 Kurzgesagt 与 Google Doodle 爆款转场：三层撞色八角星芒边旋边撑满",
+    "specs": [
+      {
+        "color": "#fbbc04",
+        "text": "三层花瓣叠加"
+      },
+      {
+        "color": "#4285f4",
+        "text": "旋转中心爆发"
+      },
+      {
+        "color": "#34a853",
+        "text": "极强趣味张力"
+      }
+    ],
+    "code": "outWipeType: \"star\""
+  },
+  "to": {
+    "bg": "#f8f9fa",
+    "fg": "#202124",
+    "hiBg": "#34a853",
+    "hiFg": "#ffffff",
+    "pillBg": "#ffffff",
+    "pillFg": "#5f6368",
+    "cardBg": "#ffffff",
+    "cardFg": "#202124",
+    "eyebrow": "NEXT BEAT · PLAYFUL SCIENCE",
+    "titleA": "灵动科普风，",
+    "titleB": "瞬间点燃情绪",
+    "sub": "适合大数字爆点后、悬念提问揭晓答案或轻快科普段落的高能切镜",
+    "specs": [
+      {
+        "color": "#ea4335",
+        "text": "悬念揭晓神器"
+      },
+      {
+        "color": "#fbbc04",
+        "text": "灵动不呆板"
+      },
+      {
+        "color": "#1a73e8",
+        "text": "SVG 矢量锐利"
+      }
+    ],
+    "code": "outWipeType: \"star\""
+  }
+}

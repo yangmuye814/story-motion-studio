@@ -41,6 +41,15 @@
     "v3_loop",
     "v3_relay",
     "v3_layers",
-    "v3_hub"
+    "v3_hub",
+    "v3_transition"
+  ],
+  "transitions": [
+    "pill",
+    "blinds",
+    "blocks",
+    "split",
+    "star",
+    "iris"
   ]
 }

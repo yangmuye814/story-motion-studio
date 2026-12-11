@@ -2222,6 +2222,37 @@
       "relations": [
         "assertion"
       ]
+    },
+    {
+      "type": "v3_transition",
+      "genre": "opening",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 几何物理转场",
+      "file": "shots/v3_transition.html",
+      "dur": 4.6,
+      "status": "ready",
+      "mechanism": "内置 6 套 BUCK × Google 高热度几何物理转场（超级胶囊 pill / 百叶斜切 blinds / 积木矩阵 blocks / 双开推门 split / 星芒绽放 star / 三环圆球 iris），既可作独立幕间转场镜，也可通过 outWipeType 直接注入任意 V3 镜头末尾无缝衔接下一镜",
+      "best_for": [
+        "双镜无缝衔接与章节切幕",
+        "在画廊直接试看 6 套转场动态手感",
+        "用 outWipeType 注入任意 V3 剧本末尾"
+      ],
+      "bad_for": [
+        "需要展示大段密集数据表格"
+      ],
+      "examples": [
+        "scenes/v3_transition__pill.json",
+        "scenes/v3_transition__blinds.json",
+        "scenes/v3_transition__blocks.json",
+        "scenes/v3_transition__split.json",
+        "scenes/v3_transition__star.json",
+        "scenes/v3_transition__iris.json"
+      ],
+      "relations": [
+        "stage-transition",
+        "handoff"
+      ]
     }
   ],
   "genres": [

@@ -214,6 +214,12 @@ SCENE_META = {
     "v3_relay__stages": {"genre": "process", "label": "四阶弹跳接力", "tag": "积木V3", "order": 3},
     "v3_layers__stack": {"genre": "arch", "label": "四层积木叠塔", "tag": "积木V3", "order": 3},
     "v3_hub__ecosystem": {"genre": "arch", "label": "中心放射生态", "tag": "积木V3", "order": 3},
+    "v3_transition__pill":   {"genre": "process", "label": "转场 · 超级胶囊横扫", "tag": "V3转场", "order": 1},
+    "v3_transition__blinds": {"genre": "process", "label": "转场 · 四色百叶斜切", "tag": "V3转场", "order": 1},
+    "v3_transition__blocks": {"genre": "process", "label": "转场 · 积木矩阵翻面", "tag": "V3转场", "order": 1},
+    "v3_transition__split":  {"genre": "process", "label": "转场 · 双开舞台推门", "tag": "V3转场", "order": 1},
+    "v3_transition__star":   {"genre": "process", "label": "转场 · 星芒花瓣绽放", "tag": "V3转场", "order": 1},
+    "v3_transition__iris":   {"genre": "process", "label": "转场 · 三环弹性圆球", "tag": "V3转场", "order": 1},
 }
 
 # 独立模块定义：积木物理 V3（BUCK × Google 明快几何物理风）
@@ -224,7 +230,7 @@ BRIK_V3_TYPES = {
     "v3_steps", "v3_timeline", "v3_checklist",
     "v3_bento", "v3_code", "v3_equation", "v3_three",
     "v3_question", "v3_myth", "v3_progress", "v3_delta", "v3_vs",
-    "v3_spectrum", "v3_loop", "v3_relay", "v3_layers", "v3_hub",
+    "v3_spectrum", "v3_loop", "v3_relay", "v3_layers", "v3_hub", "v3_transition",
 }
 
 
@@ -234,6 +240,8 @@ def extract_title_parts(payload, fallback=""):
         return (list(t) + ["", "", ""])[:3]
     if isinstance(t, str) and t.strip():
         return [t.strip(), "", ""]
+    if isinstance(payload.get("from"), dict) and payload["from"].get("titleA"):
+        return [str(payload["from"].get("titleA") or ""), str(payload["from"].get("titleB") or ""), ""]
     ta = str(payload.get("titleA") or "").strip()
     tb = str(payload.get("titleB") or "").strip()
     if ta or tb:

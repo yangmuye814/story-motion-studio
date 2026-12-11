@@ -1,0 +1,63 @@
+{
+  "shot": "v3_transition",
+  "dur": 4.6,
+  "transition": "pill",
+  "from": {
+    "bg": "#f8f9fa",
+    "fg": "#202124",
+    "hiBg": "#1a73e8",
+    "hiFg": "#ffffff",
+    "pillBg": "#ffffff",
+    "pillFg": "#5f6368",
+    "cardBg": "#ffffff",
+    "cardFg": "#202124",
+    "eyebrow": "TRANSITION 01 · PIXEL PILL SWEEP",
+    "titleA": "超级胶囊弹射，",
+    "titleB": "高速横扫清场",
+    "sub": "借鉴 Google Pixel 与 BUCK 广告动效：三色圆头胶囊带速度差依次冲过画面",
+    "specs": [
+      {
+        "color": "#4285f4",
+        "text": "速度差拖尾"
+      },
+      {
+        "color": "#fbbc04",
+        "text": "四色撞色先行"
+      },
+      {
+        "color": "#34a853",
+        "text": "0.72s 干脆切镜"
+      }
+    ],
+    "code": "outWipeType: \"pill\""
+  },
+  "to": {
+    "bg": "#1a73e8",
+    "fg": "#ffffff",
+    "hiBg": "#fbbc04",
+    "hiFg": "#202124",
+    "pillBg": "rgba(255,255,255,.18)",
+    "pillFg": "#ffffff",
+    "cardBg": "#ffffff",
+    "cardFg": "#202124",
+    "eyebrow": "NEXT BEAT · SEAMLESS HANDOFF",
+    "titleA": "零黑屏接力，",
+    "titleB": "直入核心舞台",
+    "sub": "任意积木 V3 镜头写上 outWipeType 即可自动接管相邻镜头切场",
+    "specs": [
+      {
+        "color": "#ea4335",
+        "text": "自动匹配下镜底色"
+      },
+      {
+        "color": "#1a73e8",
+        "text": "30fps 确定复现"
+      },
+      {
+        "color": "#34a853",
+        "text": "同步呼啸音效"
+      }
+    ],
+    "code": "compose_v3.py 自动轮换 6 套高阶转场"
+  }
+}

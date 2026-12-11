@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>积木物理 V3 · 几何物理转场演绎</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:#f8f9fa;font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+
+  .scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 160px;text-align:center}
+  .scene-a{z-index:2}
+  .scene-b{z-index:3;opacity:0}
+
+  .pill-top{display:inline-flex;align-items:center;gap:10px;padding:10px 26px;border-radius:999px;font-size:20px;font-weight:900;letter-spacing:.12em}
+  .pill-top .dots{display:inline-flex;gap:6px}
+  .pill-top .dots i{width:10px;height:10px;border-radius:50%;display:block}
+  .h1{margin-top:34px;font-size:86px;font-weight:900;line-height:1.15;letter-spacing:-.03em}
+  .h1 span{display:inline-block}
+  .sub{margin-top:24px;font-size:30px;font-weight:700;opacity:.88;max-width:1280px}
+
+  .spec-row{margin-top:52px;display:flex;gap:22px;justify-content:center}
+  .spec{padding:16px 32px;border-radius:22px;font-size:24px;font-weight:900;display:flex;align-items:center;gap:12px}
+  .spec i{width:14px;height:14px;border-radius:50%;display:block}
+
+  .code-bar{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);padding:12px 30px;border-radius:999px;font-family:"Consolas",monospace;font-size:20px;font-weight:800;letter-spacing:.04em}
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_transition" data-width="1920" data-height="1080" data-duration="4.6">
+  <div class="scene scene-a" id="sceneA">
+    <div class="pill-top" id="aEye"><span class="dots"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></span><span id="aEyeT"></span></div>
+    <div class="h1" id="aTitle"><span id="at0"></span><span id="at1"></span></div>
+    <div class="sub" id="aSub"></div>
+    <div class="spec-row" id="aSpecs"></div>
+    <div class="code-bar" id="aCode"></div>
+  </div>
+
+  <div class="scene scene-b" id="sceneB">
+    <div class="pill-top" id="bEye"><span class="dots"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></span><span id="bEyeT"></span></div>
+    <div class="h1" id="bTitle"><span id="bt0"></span><span id="bt1"></span></div>
+    <div class="sub" id="bSub"></div>
+    <div class="spec-row" id="bSpecs"></div>
+    <div class="code-bar" id="bCode"></div>
+  </div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script src="../../runtime/v3_transitions.js"></script>
+<script>window.SHOT = {"dur":4.6,"transition":"split","from":{"bg":"#202124","fg":"#ffffff","hiBg":"#ea4335","hiFg":"#ffffff","pillBg":"rgba(255,255,255,.14)","pillFg":"#e8eaed","cardBg":"#2d2f34","cardFg":"#ffffff","eyebrow":"TRANSITION 04 · STAGE SPLIT DOORS","titleA":"双开舞台推门，","titleB":"高速合拢撞击","sub":"借鉴 Apple Keynote 与 Linear 发布片：左右亮色镶边巨门合拢闪出中缝白光","specs":[{"color":"#fbbc04","text":"双门对称合拢"},{"color":"#ea4335","text":"中缝高光闪击"},{"color":"#4285f4","text":"干脆利落切幕"}],"code":"outWipeType: \"split\""},"to":{"bg":"#f8f9fa","fg":"#202124","hiBg":"#ea4335","hiFg":"#ffffff","pillBg":"#ffffff","pillFg":"#5f6368","cardBg":"#ffffff","cardFg":"#202124","eyebrow":"NEXT BEAT · CHAPTER REVEAL","titleA":"推门揭幕，","titleB":"开启全新章节","sub":"特别适合章节切换、正反对比揭晓与痛点转折点的高张力瞬间","specs":[{"color":"#34a853","text":"章节分隔利器"},{"color":"#1a73e8","text":"对比揭晓专属"},{"color":"#fbbc04","text":"极具仪式感"}],"code":"outWipeType: \"split\""}};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 4.6,
+  transition: 'pill',
+  from: {
+    bg: '#f8f9fa', fg: '#202124', hiBg: '#1a73e8', hiFg: '#ffffff',
+    pillBg: '#ffffff', pillFg: '#5f6368', cardBg: '#ffffff', cardFg: '#202124',
+    eyebrow: 'SCENE A · PREVIOUS BEAT',
+    titleA: '超级胶囊弹射，', titleB: '无缝切入下镜',
+    sub: '借鉴 Google Pixel 与 BUCK 广告动效：三色圆头胶囊高速带速度差横扫清场',
+    specs: [
+      { color: '#4285f4', text: '速度差拖尾' },
+      { color: '#fbbc04', text: '高饱和撞色' },
+      { color: '#34a853', text: '0.72s 干脆切换' }
+    ],
+    code: 'outWipeType: "pill"'
+  },
+  to: {
+    bg: '#1a73e8', fg: '#ffffff', hiBg: '#fbbc04', hiFg: '#202124',
+    pillBg: 'rgba(255,255,255,.18)', pillFg: '#ffffff', cardBg: '#ffffff', cardFg: '#202124',
+    eyebrow: 'SCENE B · NEXT BEAT',
+    titleA: '无缝落地，', titleB: '丝滑接棒叙事',
+    sub: '在任意积木 V3 剧本中写上 outWipeType 即可自动接管相邻镜头转场',
+    specs: [
+      { color: '#ea4335', text: '自动配色接力' },
+      { color: '#1a73e8', text: '30fps 逐帧确定' },
+      { color: '#34a853', text: '同步 Foley 呼啸声' }
+    ],
+    code: 'compose_v3.py 自动按镜轮换 6 套转场'
+  }
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 4.6;
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.82 : (mId === 'editorial' ? 1.15 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.55)' : 'back.out(1.5)');
+
+function paintScene(prefix, cfg) {
+  const sc = $(prefix === 'a' ? 'sceneA' : 'sceneB');
+  sc.style.background = cfg.bg || '#f8f9fa';
+  sc.style.color = cfg.fg || '#202124';
+  const eye = $(prefix + 'Eye');
+  eye.style.background = cfg.pillBg || 'rgba(0,0,0,.06)';
+  eye.style.color = cfg.pillFg || cfg.fg;
+  $(prefix + 'EyeT').textContent = cfg.eyebrow || '';
+  $(prefix + 't0').textContent = cfg.titleA || '';
+  const t1 = $(prefix + 't1');
+  t1.textContent = cfg.titleB || '';
+  t1.style.background = cfg.hiBg || '#fbbc04';
+  t1.style.color = cfg.hiFg || '#202124';
+  t1.style.padding = '2px 24px';
+  t1.style.borderRadius = '22px';
+  t1.style.marginLeft = '10px';
+  $(prefix + 'Sub').textContent = cfg.sub || '';
+  const sp = $(prefix + 'Specs');
+  sp.innerHTML = (cfg.specs || []).slice(0, 3).map(s =>
+    `<div class="spec" style="background:${cfg.cardBg || '#fff'};color:${cfg.cardFg || '#202124'}"><i style="background:${s.color || '#4285f4'}"></i><span>${s.text || ''}</span></div>`
+  ).join('');
+  const cb = $(prefix + 'Code');
+  cb.style.background = cfg.pillBg || 'rgba(0,0,0,.08)';
+  cb.style.color = cfg.pillFg || cfg.fg;
+  cb.textContent = cfg.code || '';
+}
+
+paintScene('a', SHOT.from || {});
+paintScene('b', SHOT.to || {});
+
+const tl = gsap.timeline({ paused: true });
+
+// Scene A entrance
+tl.fromTo('#aEye', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .30 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#at0', { y: 34, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .42 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#at1', { y: 34, scale: .88, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .44 * mul, ease: popEase }, 0.24)
+  .fromTo('#aSub', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .36 * mul }, 0.40)
+  .fromTo('#aSpecs .spec', { y: 28, scale: .9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .40 * mul, stagger: .08, ease: popEase }, 0.56)
+  .fromTo('#aCode', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .32 * mul }, 0.78);
+
+// Signature V3 Geometric Physical Transition covering Scene A -> revealing Scene B!
+const tCut = 1.56;
+const tDur = 0.72 * mul;
+if (window.V3T) {
+  V3T.attach(tl, {
+    type: SHOT.transition || 'pill',
+    color: (SHOT.to && SHOT.to.bg) || '#1a73e8',
+    at: tCut,
+    dur: tDur,
+    hold: 0.08,
+    reveal: true
+  });
+}
+
+// Switch Scene A -> Scene B while transition fully covers viewport
+const tSwap = tCut + tDur + 0.02;
+tl.set('#sceneA', { opacity: 0 }, tSwap)
+  .set('#sceneB', { opacity: 1 }, tSwap)
+  .fromTo('#bEye', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .32 * mul, ease: 'power3.out', immediateRender: false }, tSwap + 0.18)
+  .fromTo('#bt0', { y: 34, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .44 * mul, ease: 'power4.out', immediateRender: false }, tSwap + 0.26)
+  .fromTo('#bt1', { y: 34, scale: .88, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .46 * mul, ease: popEase, immediateRender: false }, tSwap + 0.36)
+  .fromTo('#bSub', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .38 * mul, immediateRender: false }, tSwap + 0.50)
+  .fromTo('#bSpecs .spec', { y: 28, scale: .9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .42 * mul, stagger: .08, ease: popEase, immediateRender: false }, tSwap + 0.62)
+  .fromTo('#bCode', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .34 * mul, immediateRender: false }, tSwap + 0.84);
+
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_transition'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 4.60, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{
+  "shot": "v3_transition",
+  "dur": 4.6,
+  "transition": "blocks",
+  "from": {
+    "bg": "#fbbc04",
+    "fg": "#202124",
+    "hiBg": "#202124",
+    "hiFg": "#fbbc04",
+    "pillBg": "rgba(32,33,36,.12)",
+    "pillFg": "#202124",
+    "cardBg": "#ffffff",
+    "cardFg": "#202124",
+    "eyebrow": "TRANSITION 03 · BAUHAUS BLOCKS",
+    "titleA": "包豪斯积木矩阵，",
+    "titleB": "对角波浪翻面",
+    "sub": "借鉴 Figma Config 与 BUCK 视觉系统：4×3 圆角积木沿对角线弹性合体",
+    "specs": [
+      {
+        "color": "#4285f4",
+        "text": "12 块矩阵波浪"
+      },
+      {
+        "color": "#ea4335",
+        "text": "微旋弹性拼合"
+      },
+      {
+        "color": "#34a853",
+        "text": "最强积木基因"
+      }
+    ],
+    "code": "outWipeType: \"blocks\""
+  },
+  "to": {
+    "bg": "#202124",
+    "fg": "#ffffff",
+    "hiBg": "#34a853",
+    "hiFg": "#ffffff",
+    "pillBg": "rgba(255,255,255,.14)",
+    "pillFg": "#e8eaed",
+    "cardBg": "#2d2f34",
+    "cardFg": "#ffffff",
+    "eyebrow": "NEXT BEAT · DEEP MECHANISM",
+    "titleA": "亮色切暗场，",
+    "titleB": "自然过渡到硬核",
+    "sub": "从明快亮黄瞬间拼合进炭黑代码窗或 PK 舞台，强反差极具高级感",
+    "specs": [
+      {
+        "color": "#fbbc04",
+        "text": "亮暗自然桥接"
+      },
+      {
+        "color": "#4285f4",
+        "text": "代码与架构首选"
+      },
+      {
+        "color": "#34a853",
+        "text": "纯 GPU 零掉帧"
+      }
+    ],
+    "code": "outWipeType: \"blocks\""
+  }
+}

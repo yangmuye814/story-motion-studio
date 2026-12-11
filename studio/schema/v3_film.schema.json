@@ -108,7 +108,8 @@
               "v3_loop",
               "v3_relay",
               "v3_layers",
-              "v3_hub"
+              "v3_hub",
+              "v3_transition"
             ]
           },
           "dur": {
@@ -123,6 +124,17 @@
           "outWipe": {
             "type": "string",
             "pattern": "^(|#[0-9a-fA-F]{6})$"
+          },
+          "outWipeType": {
+            "type": "string",
+            "enum": [
+              "pill",
+              "blinds",
+              "blocks",
+              "split",
+              "star",
+              "iris"
+            ]
           }
         },
         "allOf": [

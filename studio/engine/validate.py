@@ -26,7 +26,7 @@ VALID_SHOTS = {
     "v3_diff", "v3_formula", "v3_browser", "v3_mobile", "v3_map",
     "v3_cards", "v3_counter", "v3_switch", "v3_checklist", "v3_equation",
     "v3_question", "v3_myth", "v3_progress", "v3_delta", "v3_vs",
-    "v3_spectrum", "v3_loop", "v3_relay", "v3_layers", "v3_hub",
+    "v3_spectrum", "v3_loop", "v3_relay", "v3_layers", "v3_hub", "v3_transition",
 }
 DEFAULT_BG = {
     "v3_hook": "#f8f9fa", "v3_squeeze": "#1a73e8", "v3_compare": "#f8f9fa",
