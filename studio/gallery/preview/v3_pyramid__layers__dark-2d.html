@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>积木物理 V3 · 四层金字塔层级</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#f8f9fa);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#f8f9fa);color:#202124}
+
+  .hdr{position:absolute;left:120px;right:120px;top:58px;text-align:center;z-index:5}
+  .eyebrow{display:inline-flex;padding:8px 22px;border-radius:999px;background:#fff;border:2px solid #e8eaed;font-size:17px;font-weight:800;letter-spacing:.12em;color:#5f6368;margin-bottom:12px;opacity:0}
+  .h1{font-size:62px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
+  .h1 span{display:inline-block}
+  .h1 .hi{color:#ea4335}
+
+  .grid{position:absolute;left:120px;right:120px;top:244px;height:668px;display:grid;grid-template-columns:760px 1fr;gap:52px;align-items:center;z-index:5}
+  .pyr{position:relative;width:760px;height:640px}
+  .pyr svg{width:760px;height:640px}
+  .notes{display:flex;flex-direction:column;gap:22px}
+  .note{height:142px;border-radius:28px;background:#fff;border:2.5px solid #e8eaed;padding:24px 32px;display:flex;align-items:center;gap:22px;box-shadow:0 14px 34px rgba(15,23,42,.05);opacity:0}
+  .n-pill{width:64px;height:64px;border-radius:20px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;flex:0 0 auto}
+  .n-t{font-size:28px;font-weight:900;color:#202124}
+  .n-d{margin-top:6px;font-size:20px;font-weight:600;color:#5f6368}
+
+  .foot{position:absolute;left:120px;right:120px;bottom:44px;text-align:center;font-size:25px;font-weight:800;color:#202124;z-index:5;opacity:0}
+  .foot .hl{display:inline-block;padding:4px 16px;border-radius:12px;background:#fbbc04;color:#202124;margin:0 8px}
+  #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<script src="../../runtime/v3_transitions.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_pyramid" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+  </div>
+  <div class="grid">
+    <div class="pyr"><svg id="pyrSvg" viewBox="0 0 760 640"></svg></div>
+    <div class="notes" id="notes"></div>
+  </div>
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#f8f9fa","eyebrow":"BRIK V3 · HIERARCHY PYRAMID","titleA":"四级能力金字塔，","titleB":"逐层向上跃迁","levels":[{"tag":"TOP","short":"顶尖护城河","color":"#ea4335","title":"原创审美与叙事品味","desc":"决定作品能否破圈形成个人辨识度"},{"tag":"L3","short":"自由编排层","color":"#fbbc04","title":"按题材自由组合镜头","desc":"论文、科普、评测与发布各有黄金配方"},{"tag":"L2","short":"视觉引擎层","color":"#34a853","title":"40 类积木物理模板","desc":"统一撞色、弹性物理与 6 套几何转场"},{"tag":"BASE","short":"确定性底座","color":"#1a73e8","title":"JSON 契约与硬质检","desc":"跨电脑跨模型 100% 稳定可复现"}],"foot":["底座越扎实，","顶层创意发挥空间就越大",""]};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2, bg: '#f8f9fa',
+  eyebrow: 'BRIK V3 · HIERARCHY PYRAMID',
+  titleA: '四级能力金字塔，', titleB: '逐层向上跃迁',
+  levels: [
+    { tag: 'TOP', short: '顶尖护城河', color: '#ea4335', title: '原创审美与叙事品味', desc: '决定作品能否破圈形成个人辨识度' },
+    { tag: 'L3', short: '自由编排层', color: '#fbbc04', title: '按题材自由组合镜头', desc: '论文/科普/评测/发布各有黄金配方' },
+    { tag: 'L2', short: '视觉引擎层', color: '#34a853', title: '40 类积木物理模板', desc: '统一撞色、弹性物理与 6 套几何转场' },
+    { tag: 'BASE', short: '确定性底座', color: '#1a73e8', title: 'JSON 契约与硬质检', desc: '跨电脑跨模型 100% 稳定可复现' }
+  ],
+  foot: ['底座越扎实，', '顶层创意发挥空间就越大', ''],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.55)' : 'back.out(1.5)');
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || '';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+const f = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `${f[0] || ''}${f[1] ? `<span class="hl">${f[1]}</span>` : ''}${f[2] || ''}`;
+
+const svg = $('pyrSvg');
+const mk = (t, a, p) => { const n = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) n.setAttribute(k, a[k]); (p || svg).appendChild(n); return n; };
+const tiers = [], noteEls = [];
+const widths = [[10, 210], [230, 390], [410, 560], [580, 730]]; // top->bottom trapezoid topW/botW
+const ys = [[12, 152], [170, 308], [326, 464], [482, 620]];
+
+(SHOT.levels || []).slice(0, 4).forEach((lv, i) => {
+  const g = mk('g', { opacity: 0 });
+  const [tw, bw] = widths[i], [y1, y2] = ys[i], cx = 380;
+  const pts = `${cx - tw / 2},${y1} ${cx + tw / 2},${y1} ${cx + bw / 2},${y2} ${cx - bw / 2},${y2}`;
+  mk('polygon', { points: pts, fill: lv.color || '#1a73e8', rx: 14 }, g);
+  const txt = mk('text', {
+    x: cx, y: (y1 + y2) / 2 + 12, 'text-anchor': 'middle',
+    fill: lv.color === '#fbbc04' ? '#202124' : '#ffffff',
+    'font-size': i === 0 ? 24 : 30, 'font-weight': 900
+  }, g);
+  txt.textContent = lv.short || '';
+  tiers.push(g);
+
+  const nt = document.createElement('div');
+  nt.className = 'note';
+  nt.innerHTML = `<div class="n-pill" style="background:${lv.color || '#1a73e8'};${lv.color === '#fbbc04' ? 'color:#202124' : ''}">${lv.tag || ('L' + (4 - i))}</div><div><div class="n-t">${lv.title || ''}</div><div class="n-d">${lv.desc || ''}</div></div>`;
+  $('notes').appendChild(nt);
+  noteEls.push(nt);
+});
+
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#eyebrow', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .30 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .46 * mul, ease: 'power4.out' }, 0.24);
+
+// Build pyramid bottom-up (3 -> 0)
+for (let k = 0; k < tiers.length; k++) {
+  const idx = tiers.length - 1 - k;
+  const t = 0.48 + k * 0.42 * mul;
+  tl.fromTo(tiers[idx], { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .46 * mul, ease: popEase, immediateRender: false }, t)
+    .fromTo(noteEls[idx], { x: 48, opacity: 0 }, { x: 0, opacity: 1, duration: .46 * mul, ease: popEase, immediateRender: false }, t + 0.12);
+}
+tl.fromTo('#foot', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .42 * mul, ease: 'power2.out' }, 2.55);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.86);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_pyramid'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

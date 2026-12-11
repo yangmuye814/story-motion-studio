@@ -1,0 +1,262 @@
+[
+  {
+    "id": "paper",
+    "name": "论文精读 / 技术拆解",
+    "desc": "8 镜 · 约 40s · 从悬念痛点到架构实验对比闭环",
+    "beats": [
+      {
+        "id": "v3_hook__brand",
+        "wipe": "pill"
+      },
+      {
+        "id": "v3_question__hook",
+        "wipe": "blinds"
+      },
+      {
+        "id": "v3_myth__reality",
+        "wipe": "blocks"
+      },
+      {
+        "id": "v3_blueprint__io",
+        "wipe": "split"
+      },
+      {
+        "id": "v3_steps__vla",
+        "wipe": "star"
+      },
+      {
+        "id": "v3_chart__scaling",
+        "wipe": "iris"
+      },
+      {
+        "id": "v3_compare__speed",
+        "wipe": "pill"
+      },
+      {
+        "id": "v3_finale__stable",
+        "wipe": ""
+      }
+    ]
+  },
+  {
+    "id": "explainer",
+    "name": "硬核科普 / 名词解释",
+    "desc": "7 镜 · 约 35s · 悬念开场 + 术语拆解 + 对话答疑 + 飞轮",
+    "beats": [
+      {
+        "id": "v3_question__hook",
+        "wipe": "star"
+      },
+      {
+        "id": "v3_spotlight__concept",
+        "wipe": "pill"
+      },
+      {
+        "id": "v3_dialogue__qa",
+        "wipe": "blinds"
+      },
+      {
+        "id": "v3_layers__stack",
+        "wipe": "blocks"
+      },
+      {
+        "id": "v3_loop__flywheel",
+        "wipe": "split"
+      },
+      {
+        "id": "v3_counter__triple",
+        "wipe": "iris"
+      },
+      {
+        "id": "v3_finale__stable",
+        "wipe": ""
+      }
+    ]
+  },
+  {
+    "id": "launch",
+    "name": "产品发布 / 功能宣发",
+    "desc": "7 镜 · 约 35s · 强视觉撞色发布节奏",
+    "beats": [
+      {
+        "id": "v3_hook__brand",
+        "wipe": "pill"
+      },
+      {
+        "id": "v3_cards__pillars",
+        "wipe": "blinds"
+      },
+      {
+        "id": "v3_switch__paradigm",
+        "wipe": "split"
+      },
+      {
+        "id": "v3_bento__features",
+        "wipe": "blocks"
+      },
+      {
+        "id": "v3_delta__leap",
+        "wipe": "star"
+      },
+      {
+        "id": "v3_checklist__delivery",
+        "wipe": "iris"
+      },
+      {
+        "id": "v3_finale__stable",
+        "wipe": ""
+      }
+    ]
+  },
+  {
+    "id": "data_report",
+    "name": "财经商业 / 数据复盘",
+    "desc": "7 镜 · 约 36s · 全套数据爆点与趋势拆解",
+    "beats": [
+      {
+        "id": "v3_metric__cotrain",
+        "wipe": "blinds"
+      },
+      {
+        "id": "v3_sparkcards__kpi",
+        "wipe": "pill"
+      },
+      {
+        "id": "v3_donut__mix",
+        "wipe": "blocks"
+      },
+      {
+        "id": "v3_progress__bars",
+        "wipe": "split"
+      },
+      {
+        "id": "v3_heatmap__ablation",
+        "wipe": "star"
+      },
+      {
+        "id": "v3_before_after__wipe",
+        "wipe": "iris"
+      },
+      {
+        "id": "v3_finale__stable",
+        "wipe": ""
+      }
+    ]
+  },
+  {
+    "id": "review_pk",
+    "name": "深度评测 / 方案选型 PK",
+    "desc": "6 镜 · 约 31s · 硬核 PK + 光谱站位 + 利弊裁决",
+    "beats": [
+      {
+        "id": "v3_hook__brand",
+        "wipe": "split"
+      },
+      {
+        "id": "v3_vs__pk",
+        "wipe": "blinds"
+      },
+      {
+        "id": "v3_spectrum__scale",
+        "wipe": "pill"
+      },
+      {
+        "id": "v3_pros_cons__verdict",
+        "wipe": "blocks"
+      },
+      {
+        "id": "v3_cull__paradigm",
+        "wipe": "star"
+      },
+      {
+        "id": "v3_finale__stable",
+        "wipe": ""
+      }
+    ]
+  },
+  {
+    "id": "tutorial",
+    "name": "代码教程 / 工作流实操",
+    "desc": "6 镜 · 约 31s · 组合公式 + 代码聚光 + 四阶接力 + 验收清单",
+    "beats": [
+      {
+        "id": "v3_hook__brand",
+        "wipe": "pill"
+      },
+      {
+        "id": "v3_equation__combo",
+        "wipe": "blocks"
+      },
+      {
+        "id": "v3_code__mechanism",
+        "wipe": "split"
+      },
+      {
+        "id": "v3_relay__stages",
+        "wipe": "blinds"
+      },
+      {
+        "id": "v3_checklist__delivery",
+        "wipe": "iris"
+      },
+      {
+        "id": "v3_finale__stable",
+        "wipe": ""
+      }
+    ]
+  },
+  {
+    "id": "strategy",
+    "name": "战略架构 / 行业演进",
+    "desc": "7 镜 · 约 35s · 金句 + 金字塔 + 星型生态 + 路线图",
+    "beats": [
+      {
+        "id": "v3_quote__insight",
+        "wipe": "star"
+      },
+      {
+        "id": "v3_pyramid__layers",
+        "wipe": "blinds"
+      },
+      {
+        "id": "v3_hub__ecosystem",
+        "wipe": "blocks"
+      },
+      {
+        "id": "v3_fork__routing",
+        "wipe": "pill"
+      },
+      {
+        "id": "v3_roadmap__scurve",
+        "wipe": "split"
+      },
+      {
+        "id": "v3_timeline__roadmap",
+        "wipe": "iris"
+      },
+      {
+        "id": "v3_finale__stable",
+        "wipe": ""
+      }
+    ]
+  },
+  {
+    "id": "short_hook",
+    "name": "15 秒短视频爆款快闪",
+    "desc": "3 镜 · 约 15s · 黄金提问 → 量级跃升 → 落版",
+    "beats": [
+      {
+        "id": "v3_question__hook",
+        "wipe": "star"
+      },
+      {
+        "id": "v3_delta__leap",
+        "wipe": "pill"
+      },
+      {
+        "id": "v3_finale__stable",
+        "wipe": ""
+      }
+    ]
+  }
+]

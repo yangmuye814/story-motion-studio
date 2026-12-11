@@ -1,0 +1,40 @@
+{
+  "shot": "v3_dialogue",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "eyebrow": "BRIK V3 · Q&A DIALOGUE",
+  "titleA": "观众最关心的两个问题，",
+  "titleB": "一次说清",
+  "messages": [
+    {
+      "side": "left",
+      "ava": "Q1",
+      "color": "#ea4335",
+      "role": "观众提问",
+      "text": "换一台没装 Blender 的电脑也能做出同款大片吗？",
+      "sub": "很多人担心本地环境太重、复现门槛太高"
+    },
+    {
+      "side": "right",
+      "ava": "A1",
+      "color": "#1a73e8",
+      "role": "核心解答",
+      "text": "完全可以，40 个积木 V3 模板全靠纯代码零依赖直出",
+      "sub": "连 3D 序列帧也已预烘焙打包，克隆仓库即跑"
+    },
+    {
+      "side": "right",
+      "alt": true,
+      "ava": "A2",
+      "color": "#34a853",
+      "role": "进阶加成",
+      "text": "任何大模型按固定 Schema 填 JSON 都能自由组合出片",
+      "sub": "无需绑定单一模型，换模型画质依然逐帧一致"
+    }
+  ],
+  "foot": [
+    "用自然对话推进科普，",
+    "信息吸收零负担",
+    ""
+  ]
+}

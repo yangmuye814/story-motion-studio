@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>积木物理 V3 · 概念术语精讲</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#fbbc04);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#fbbc04);color:#202124}
+
+  .card{position:absolute;left:130px;right:130px;top:92px;bottom:92px;border-radius:48px;background:#fff;padding:64px 76px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 32px 76px rgba(32,33,36,.20);opacity:0;z-index:5}
+  .top-row{display:flex;align-items:center;justify-content:space-between}
+  .eyebrow{padding:10px 24px;border-radius:999px;background:#202124;color:#fbbc04;font-size:19px;font-weight:900;letter-spacing:.12em}
+  .phon{font-family:"Consolas",monospace;font-size:24px;font-weight:800;color:#5f6368}
+
+  .term-wrap{margin-top:24px}
+  .term{font-size:112px;font-weight:900;line-height:1.08;letter-spacing:-.035em;color:#202124}
+  .term span{display:inline-block}
+  .term .hi{color:#1a73e8}
+  .ul{margin-top:16px;height:14px;width:460px;border-radius:999px;background:#fbbc04;transform-origin:left center;transform:scaleX(0)}
+  .def{margin-top:34px;font-size:38px;font-weight:800;line-height:1.42;color:#3c4043;max-width:1420px;opacity:0}
+
+  .analogies{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .ana{border-radius:28px;background:#f8f9fa;border:2.5px solid #e8eaed;padding:26px 30px;opacity:0}
+  .a-k{font-size:18px;font-weight:900;letter-spacing:.08em}
+  .a-t{margin-top:8px;font-size:26px;font-weight:900;color:#202124}
+  .a-s{margin-top:6px;font-size:19px;font-weight:600;color:#5f6368;line-height:1.45}
+
+  #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<script src="../../runtime/v3_transitions.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_spotlight" data-width="1920" data-height="1080" data-duration="5.0">
+  <div class="card" id="card">
+    <div class="top-row"><span class="eyebrow" id="eyebrow"></span><span class="phon" id="phon"></span></div>
+    <div class="term-wrap">
+      <div class="term"><span id="t0"></span><span id="t1" class="hi"></span></div>
+      <div class="ul" id="ul"></div>
+      <div class="def" id="def"></div>
+    </div>
+    <div class="analogies" id="analogies"></div>
+  </div>
+  <div id="wipe"></div>
+</div>
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.0,"bg":"#fbbc04","eyebrow":"KEY CONCEPT · 核心术语","phonetic":"/ dɪˌtɜːrmɪˈnɪstɪk / · 确定性渲染","titleA":"确定性","titleB":"代码视频","definition":"用结构化剧本驱动固定时间线，让同一份输入在任何电脑与模型上永远产出逐帧一致的高品质成片","analogies":[{"color":"#4285f4","kicker":"像什么","title":"像乐高积木说明书","sub":"零件标准固定，按图纸拼永远一致"},{"color":"#34a853","kicker":"解决什么","title":"彻底消灭随机翻车","sub":"拒绝抽卡式乱码文字与闪烁画面"},{"color":"#ea4335","kicker":"怎么用","title":"40 类积木自由拼装","sub":"按视频题材随意增删组合与换转场"}]};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.0, bg: '#fbbc04',
+  eyebrow: 'KEY CONCEPT · 核心术语',
+  phonetic: '/ dɪˌtɜːrmɪˈnɪstɪk / · 确定性渲染',
+  titleA: '确定性', titleB: '代码视频',
+  definition: '用结构化剧本驱动固定时间线，让同一份输入在任何电脑与模型上永远产出逐帧一致的高品质成片',
+  analogies: [
+    { color: '#4285f4', kicker: '像什么', title: '像乐高积木说明书', sub: '零件标准固定，按图纸拼永远一致' },
+    { color: '#34a853', kicker: '解决什么', title: '彻底消灭随机翻车', sub: '拒绝抽卡式乱码文字与闪烁画面' },
+    { color: '#ea4335', kicker: '怎么用', title: '40 类积木自由拼装', sub: '按视频题材随意增删组合与换转场' }
+  ],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.0;
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.55)' : 'back.out(1.55)');
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || '';
+$('phon').textContent = SHOT.phonetic || '';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('def').textContent = SHOT.definition || '';
+const anaEls = (SHOT.analogies || []).slice(0, 3).map(a => {
+  const el = document.createElement('div');
+  el.className = 'ana';
+  el.innerHTML = `<div class="a-k" style="color:${a.color || '#1a73e8'}">${a.kicker || ''}</div><div class="a-t">${a.title || ''}</div><div class="a-s">${a.sub || ''}</div>`;
+  $('analogies').appendChild(el);
+  return el;
+});
+
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#card', { y: 60, scale: .92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .52 * mul, ease: popEase }, 0.08)
+  .fromTo('#t0', { y: 36, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .46 * mul, ease: 'power4.out' }, 0.36)
+  .fromTo('#t1', { y: 36, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .48 * mul, ease: 'power4.out' }, 0.48)
+  .to('#ul', { scaleX: 1, duration: .52 * mul, ease: 'expo.out' }, 0.68)
+  .fromTo('#def', { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: .48 * mul, ease: 'power2.out' }, 0.94);
+
+anaEls.forEach((el, i) => {
+  tl.fromTo(el, { y: 38, scale: .92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .46 * mul, ease: popEase, immediateRender: false }, 1.42 + i * 0.22 * mul);
+});
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.4, DUR - 0.84);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_spotlight'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.00, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

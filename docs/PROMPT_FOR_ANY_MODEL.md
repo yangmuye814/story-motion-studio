@@ -12,9 +12,14 @@
 
 【硬性质量规则】
 1. 全中文屏幕讲解、无旁白、所有画面文案严禁出现末尾句号「。」。
-2. 全片建议 6~8 镜，总时长 30~45 秒，节奏遵循 BUCK × Google 五色撞色世界（避免连续 3 镜同底色）：
-   - 开场 v3_hook（#f8f9fa）→ 痛点淘汰 v3_cull（#ea4335）→ 震撼单数 v3_metric（#fbbc04）→ 三步架构 v3_steps（#1a73e8）→ 数据趋势 v3_chart（#34a853）→ 对比落锤 v3_compare（#f8f9fa）→ 包豪斯落版 v3_finale（#f8f9fa）。
-   - 如果主题涉及容量/预算/时长超限压缩，可穿插 v3_squeeze（#1a73e8）。
+2. 全片默认优先使用主推模块 **「积木物理 V3」（Brik V3）**，建议 6~8 镜（30~45 秒），按题材从 40 个积木镜头中自由组合，并可为每镜指定 6 套几何转场之一（`"outWipeType": "pill"|"blinds"|"blocks"|"split"|"star"|"iris"`，不写则自动轮换），避免连续 3 镜同底色：
+   - **论文精读**：`v3_hook → v3_question → v3_myth → v3_blueprint → v3_steps → v3_chart → v3_compare → v3_finale`
+   - **硬核科普**：`v3_question → v3_spotlight → v3_dialogue → v3_layers → v3_loop → v3_counter → v3_finale`
+   - **产品发布**：`v3_hook → v3_cards → v3_switch → v3_bento → v3_delta → v3_checklist → v3_finale`
+   - **数据复盘**：`v3_metric → v3_sparkcards → v3_donut → v3_progress → v3_heatmap → v3_before_after → v3_finale`
+   - **评测 PK**：`v3_hook → v3_vs → v3_spectrum → v3_pros_cons → v3_cull → v3_finale`
+   - **代码/教程**：`v3_hook → v3_equation → v3_code → v3_relay → v3_checklist → v3_finale`
+   - **战略/架构**：`v3_quote → v3_pyramid → v3_hub → v3_fork → v3_roadmap → v3_timeline → v3_finale`
    - 如果主题适合加入零 Blender 依赖的实时 3D 演示，可穿插 `v3_three`（`preset` 可选 `"robot"` 机械臂 / `"layers"` 四层立体架构 / `"orbit"` 多节点轨道簇）。
    - 如果主题适合加入高精度 Blender 5.3 棚拍 3D 特效，可穿插 `v3_blender`，`framesDir` 可任选 7 套内置预烘焙资产（并配对应 `hudStyle`）：
      * 明快棚拍 (`hudStyle`: `"bright"`): `"b3d_chips"`（四层架构芯片炸开）/ `"b3d_towers"`（五阶实体柱塔生长）/ `"b3d_hub"`（多智能体脉冲核心）/ `"pi05_3d"`（6 轴机械臂轨迹）

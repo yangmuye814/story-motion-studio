@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>积木物理 V3 · 四乘四热力矩阵</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#f8f9fa);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#f8f9fa);color:#202124}
+
+  .hdr{position:absolute;left:120px;right:120px;top:54px;text-align:center;z-index:5}
+  .eyebrow{display:inline-flex;padding:8px 22px;border-radius:999px;background:#fff;border:2px solid #e8eaed;font-size:17px;font-weight:800;letter-spacing:.12em;color:#5f6368;margin-bottom:12px;opacity:0}
+  .h1{font-size:62px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
+  .h1 span{display:inline-block}
+  .h1 .hi{color:#1a73e8}
+
+  .panel{position:absolute;left:150px;right:150px;top:238px;height:676px;border-radius:40px;background:#fff;border:2.5px solid #e8eaed;padding:34px 48px 38px;box-shadow:0 24px 60px rgba(15,23,42,.07);opacity:0;z-index:5}
+  .hm-grid{display:grid;grid-template-columns:230px repeat(4,1fr);grid-template-rows:56px repeat(4,1fr);gap:14px;height:100%}
+  .col-h{display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:900;color:#5f6368}
+  .row-h{display:flex;align-items:center;font-size:24px;font-weight:900;color:#202124}
+  .cell{border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:38px;font-weight:900;font-variant-numeric:tabular-nums;opacity:0}
+  .cell.peak{box-shadow:0 12px 28px rgba(26,115,232,.30);border:4px solid #fbbc04}
+
+  .foot{position:absolute;left:150px;right:150px;bottom:42px;text-align:center;font-size:25px;font-weight:800;color:#202124;z-index:5;opacity:0}
+  .foot .hl{display:inline-block;padding:4px 16px;border-radius:12px;background:#1a73e8;color:#fff;margin:0 8px}
+  #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<script src="../../runtime/v3_transitions.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_heatmap" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+  </div>
+  <div class="panel" id="panel"><div class="hm-grid" id="hmGrid"></div></div>
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#f8f9fa","eyebrow":"BRIK V3 · ABLATION HEATMAP","titleA":"4×4 实测热力矩阵，","titleB":"高分区一眼锁定","cols":["单任务","跨房间","陌生家庭","长程复合"],"rows":["基线模型","加入图文","加入多机","全量协同"],"values":[[54,38,22,18],[71,62,49,41],[84,79,73,66],[96,94,92,89]],"unit":"%","foot":["右下角全量协同区全面拉高，","泛化短板被彻底补齐",""]};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2, bg: '#f8f9fa',
+  eyebrow: 'BRIK V3 · ABLATION HEATMAP',
+  titleA: '4×4 实测热力矩阵，', titleB: '高分区一眼锁定',
+  cols: ['单任务', '跨房间', '陌生家庭', '长程复合'],
+  rows: ['基线模型', '加入图文', '加入多机', '全量协同'],
+  values: [
+    [54, 38, 22, 18],
+    [71, 62, 49, 41],
+    [84, 79, 73, 66],
+    [96, 94, 92, 89]
+  ],
+  unit: '%',
+  foot: ['右下角全量协同区全面飙红，', '泛化短板被彻底补齐', ''],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || '';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+const f = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `${f[0] || ''}${f[1] ? `<span class="hl">${f[1]}</span>` : ''}${f[2] || ''}`;
+
+function heatStyle(v) {
+  if (v >= 90) return ['#1a73e8', '#ffffff', true];
+  if (v >= 75) return ['#4285f4', '#ffffff', false];
+  if (v >= 55) return ['#8ab4f8', '#202124', false];
+  if (v >= 35) return ['#d2e3fc', '#202124', false];
+  return ['#f1f3f4', '#5f6368', false];
+}
+
+const grid = $('hmGrid');
+grid.appendChild(document.createElement('div'));
+(SHOT.cols || []).slice(0, 4).forEach(c => {
+  const d = document.createElement('div'); d.className = 'col-h'; d.textContent = c; grid.appendChild(d);
+});
+const cells = [];
+(SHOT.rows || []).slice(0, 4).forEach((rn, r) => {
+  const rh = document.createElement('div'); rh.className = 'row-h'; rh.textContent = rn; grid.appendChild(rh);
+  const rowVals = (SHOT.values && SHOT.values[r]) || [0, 0, 0, 0];
+  rowVals.slice(0, 4).forEach((v, c) => {
+    const [bg, fg, peak] = heatStyle(Number(v) || 0);
+    const el = document.createElement('div');
+    el.className = 'cell' + (peak ? ' peak' : '');
+    el.style.background = bg; el.style.color = fg;
+    el.textContent = v + (SHOT.unit || '');
+    grid.appendChild(el);
+    cells.push({ el, diag: r + c });
+  });
+});
+
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#eyebrow', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .30 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .46 * mul, ease: 'power4.out' }, 0.24)
+  .fromTo('#panel', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .44 * mul, ease: 'power3.out' }, 0.34);
+
+cells.forEach(item => {
+  tl.fromTo(item.el, { scale: .55, opacity: 0 }, { scale: 1, opacity: 1, duration: .42 * mul, ease: 'back.out(1.6)', immediateRender: false }, 0.62 + item.diag * 0.16 * mul);
+});
+tl.fromTo('#foot', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .42 * mul, ease: 'power2.out' }, 2.30);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.86);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_heatmap'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>积木物理 V3 · 输入引擎输出蓝图</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#202124);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#202124);color:#fff}
+
+  .hdr{position:absolute;left:120px;right:120px;top:56px;text-align:center;z-index:5}
+  .eyebrow{display:inline-flex;padding:8px 22px;border-radius:999px;background:rgba(255,255,255,.12);color:#fbbc04;font-size:17px;font-weight:800;letter-spacing:.12em;margin-bottom:12px;opacity:0}
+  .h1{font-size:62px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
+  .h1 span{display:inline-block}
+  .h1 .hi{color:#fbbc04}
+
+  .io-grid{position:absolute;left:110px;right:110px;top:248px;height:652px;display:grid;grid-template-columns:460px 1fr 460px;align-items:center;gap:42px;z-index:5}
+  .col{display:flex;flex-direction:column;gap:24px}
+  .io-card{border-radius:28px;padding:28px 32px;background:#2d2f34;border:2.5px solid #3c4043;opacity:0}
+  .io-card.out{background:#fff;color:#202124;border-color:#34a853;box-shadow:0 20px 44px rgba(52,168,83,.20)}
+  .ic-k{font-size:17px;font-weight:900;letter-spacing:.1em}
+  .ic-t{margin-top:8px;font-size:30px;font-weight:900}
+  .ic-s{margin-top:6px;font-size:19px;font-weight:600;opacity:.78}
+
+  .engine{height:480px;border-radius:46px;background:linear-gradient(155deg,#1a73e8 0%,#1557b0 100%);border:6px solid #fbbc04;padding:42px 36px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 32px 76px rgba(26,115,232,.36);opacity:0}
+  .eng-gear{width:118px;height:118px;border-radius:34px;background:#fbbc04;color:#202124;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:900;box-shadow:0 16px 36px rgba(32,33,36,.28)}
+  .eng-k{margin-top:26px;font-size:18px;font-weight:900;letter-spacing:.14em;color:#fbbc04}
+  .eng-t{margin-top:10px;font-size:46px;font-weight:900;line-height:1.16}
+  .eng-s{margin-top:14px;font-size:21px;font-weight:600;color:rgba(255,255,255,.88);line-height:1.45}
+
+  .foot{position:absolute;left:120px;right:120px;bottom:44px;text-align:center;font-size:25px;font-weight:800;color:#e8eaed;z-index:5;opacity:0}
+  .foot .hl{display:inline-block;padding:4px 16px;border-radius:12px;background:#34a853;color:#fff;margin:0 8px}
+  #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<script src="../../runtime/v3_transitions.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_blueprint" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+  </div>
+  <div class="io-grid">
+    <div class="col" id="inCol"></div>
+    <div class="engine" id="engine">
+      <div class="eng-gear" id="gear">⚙</div>
+      <div class="eng-k" id="engK"></div>
+      <div class="eng-t" id="engT"></div>
+      <div class="eng-s" id="engS"></div>
+    </div>
+    <div class="col" id="outCol"></div>
+  </div>
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#202124","eyebrow":"BRIK V3 · SYSTEM BLUEPRINT","titleA":"三类原始输入进黑盒，","titleB":"一键产出成品大片","inputs":[{"color":"#4285f4","k":"INPUT 01","t":"论文 / 讲稿提纲","s":"任意长文与核心数据要点"},{"color":"#fbbc04","k":"INPUT 02","t":"V3 自由组合配方","s":"从 40 类积木里挑 6–8 镜"},{"color":"#ea4335","k":"INPUT 03","t":"6 套几何转场库","s":"按镜轮换或手动指定切场"}],"engine":{"k":"CORE ENGINE","t":"积木物理 V3","s":"确定性时间线 + 8 帧硬质检 + 112 BPM 物理 Foley 配乐"},"outputs":[{"color":"#34a853","k":"OUTPUT 01","t":"1080p30 高清成片","s":"丝滑零抖动直接可发布"},{"color":"#1a73e8","k":"OUTPUT 02","t":"全片视觉终审拼图","s":"一眼巡检所有关键定格帧"},{"color":"#ea4335","k":"OUTPUT 03","t":"可复现 JSON 源码","s":"换电脑换模型永久可重渲"}],"foot":["把复杂工程装进透明引擎，","输入想法即刻收获大片",""]};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2, bg: '#202124',
+  eyebrow: 'BRIK V3 · SYSTEM BLUEPRINT',
+  titleA: '三类原始输入进黑盒，', titleB: '一键产出成品大片',
+  inputs: [
+    { color: '#4285f4', k: 'INPUT 01', t: '论文 / 讲稿提纲', s: '任意长文与核心数据要点' },
+    { color: '#fbbc04', k: 'INPUT 02', t: 'V3 自由组合配方', s: '从 40 类积木里挑 6–8 镜' },
+    { color: '#ea4335', k: 'INPUT 03', t: '6 套几何转场库', s: '按镜轮换或手动指定切场' }
+  ],
+  engine: { k: 'CORE ENGINE', t: '积木物理 V3', s: '确定性时间线 + 8 帧硬质检 + 112 BPM 物理 Foley 配乐' },
+  outputs: [
+    { color: '#34a853', k: 'OUTPUT 01', t: '1080p30 高清成片', s: '丝滑零抖动直接可发布' },
+    { color: '#1a73e8', k: 'OUTPUT 02', t: '全片视觉终审拼图', s: '一眼巡检所有关键定格帧' },
+    { color: '#ea4335', k: 'OUTPUT 03', t: '可复现 JSON 源码', s: '换电脑换模型永久可重渲' }
+  ],
+  foot: ['把复杂工程装进透明引擎，', '输入想法即刻收获大片', ''],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.55)' : 'back.out(1.55)');
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || '';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('engK').textContent = (SHOT.engine && SHOT.engine.k) || '';
+$('engT').textContent = (SHOT.engine && SHOT.engine.t) || '';
+$('engS').textContent = (SHOT.engine && SHOT.engine.s) || '';
+const f = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `${f[0] || ''}${f[1] ? `<span class="hl">${f[1]}</span>` : ''}${f[2] || ''}`;
+
+const mkIO = (host, list, cls) => (list || []).slice(0, 3).map(x => {
+  const el = document.createElement('div');
+  el.className = 'io-card ' + cls;
+  el.innerHTML = `<div class="ic-k" style="color:${x.color || '#4285f4'}">${x.k || ''}</div><div class="ic-t">${x.t || ''}</div><div class="ic-s">${x.s || ''}</div>`;
+  host.appendChild(el);
+  return el;
+});
+const ins = mkIO($('inCol'), SHOT.inputs, 'in');
+const outs = mkIO($('outCol'), SHOT.outputs, 'out');
+
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#eyebrow', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .30 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .46 * mul, ease: 'power4.out' }, 0.24);
+
+ins.forEach((el, i) => {
+  tl.fromTo(el, { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: .44 * mul, ease: popEase, immediateRender: false }, 0.44 + i * 0.18 * mul);
+});
+tl.fromTo('#engine', { scale: .75, opacity: 0 }, { scale: 1, opacity: 1, duration: .56 * mul, ease: 'elastic.out(1, 0.5)' }, 0.96)
+  .to('#gear', { rotation: 180, duration: 1.4 * mul, ease: 'power2.inOut' }, 1.12);
+outs.forEach((el, i) => {
+  tl.fromTo(el, { x: 60, scale: .92, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: .46 * mul, ease: popEase, immediateRender: false }, 1.56 + i * 0.20 * mul);
+});
+tl.fromTo('#foot', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .42 * mul, ease: 'power2.out' }, 2.48);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.86);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_blueprint'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

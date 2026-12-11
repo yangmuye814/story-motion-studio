@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>动效目录 · story-motion-studio</title>
-<link rel="stylesheet" href="gallery.css?v=5">
+<link rel="stylesheet" href="gallery.css?v=8">
 </head>
 <body>
 
@@ -23,17 +23,17 @@
 
 <section class="hero">
   <div class="hero-l">
-    <div class="kicker">同一套版面 · 不同的解释方式</div>
-    <h1>内容先被分型<br><em>版面</em>再出场</h1>
+    <div class="kicker">主推引擎 · 积木物理 V3（BRIK V3）自由组合视频工坊</div>
+    <h1>40 类积木自由拼<br><em>全题材</em>一键出片</h1>
   </div>
   <div class="hero-r">
     <div class="stats">
-      <div class="stat"><b id="sItems">101</b><span>个实例可播放</span></div>
-      <div class="stat"><b id="sBrik">20</b><span>积木物理 V3</span></div>
-      <div class="stat"><b id="sNonBlender">89</b><span>非 Blender 类</span></div>
+      <div class="stat"><b id="sBrik">46</b><span>积木物理 V3（主推）</span></div>
+      <div class="stat"><b id="sItems">127</b><span>全库可播实例</span></div>
+      <div class="stat"><b id="sNonBlender">115</b><span>非 Blender 纯代码</span></div>
       <div class="stat"><b id="sBlender">12</b><span>Blender 3D</span></div>
     </div>
-    <p class="hero-note">页面里放的<b>不是录好的视频</b>，是 <code>build.py</code> 现装的整页模板。已将原版明快几何风格独立为<b>「积木物理 V3」</b>模块，支持按<b>模块/引擎 × 5 大叙事功能</b>筛选。</p>
+    <p class="hero-note">默认主推<b>「积木物理 V3」</b>（40 个内容积木 + 6 套高热度几何转场 + 8 套题材配方）。点击 <b>+ 加入组合</b> 可自由拼装多镜剧本并一键导出给 <code>compose_v3.py</code> 成片。</p>
   </div>
 </section>
 
@@ -69,7 +69,20 @@
         <div class="seg skin" id="skin"></div>
         <span class="lock-pill" id="skinLock" title="该模板采用策展固定配色，不支持浅色/深色皮肤切换">固定配色</span>
       </div>
+      <button id="addBeat" class="btn add-beat" title="把当前模板加入下方 V3 自由组合编排台">+ 加入组合</button>
       <span class="badge" id="typeCode">模板</span>
+    </div>
+
+    <div class="composer" id="composer">
+      <div class="comp-top">
+        <span class="comp-title">V3 自由组合编排台</span>
+        <select id="recipePick" class="comp-sel" title="一键套用不同视频题材的 V3 黄金配方"></select>
+        <span class="comp-stat" id="compStat">0 镜 · 0s</span>
+        <button id="compClear" class="comp-btn" title="清空当前组合">清空</button>
+        <button id="compCopy" class="comp-btn primary" title="复制完整 V3 多镜剧本 JSON">复制剧本 JSON</button>
+        <button id="compDl" class="comp-btn" title="下载 .json 到 studio/content/ 直接出片">下载 .json</button>
+      </div>
+      <div class="comp-strip" id="compStrip"></div>
     </div>
 
     <div class="mixer" id="mixer">
@@ -134,6 +147,6 @@
   </section>
 </main>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

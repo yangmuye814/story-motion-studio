@@ -1,12 +1,25 @@
-# story-motion-studio · 确定性代码动效视频工坊（V3）
+# story-motion-studio · 积木物理 V3（Brik V3）确定性视频工坊
 
-写一份结构化 JSON 剧本，自动完成 **参数化装配 → 视觉硬质检 → 无缝几何转场 → 物理 Foley 配乐 → 1080p 30fps MP4 成片**。
+**本仓库主推引擎：「积木物理 V3」（Brik V3）**——40 类 BUCK × Google 明快几何物理模板 + 6 套高热度几何物理转场 + 8 套全题材自由组合配方，像拼乐高一样按视频功能自由组合，写一份 JSON 剧本即可自动完成 **参数化装配 → 8 帧视觉硬质检 → 无缝几何转场 → 物理 Foley 配乐 → 1080p 30fps MP4 成片**。
 同一份输入重复运行，逐帧完全一致，零抖动、零裁切、不靠临场手调。
 
-- **在线交互动效画廊（41 个实时可调预览）**：[打开在线画廊](https://yangmuye814.github.io/story-motion-studio/)
+- **在线交互画廊 & V3 自由组合编排台（127 个实时实例，默认首屏展示主推「积木物理 V3」46 项）**：[打开在线画廊](https://yangmuye814.github.io/story-motion-studio/)
 - **示范成片下载/观看**：[《$\pi_{0.5}$ 开放世界泛化》40.4s 完整成片](showcase/compose_v3_pi05.mp4)
 - **任意大模型零门槛出片**：[通用提示词模板](docs/PROMPT_FOR_ANY_MODEL.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [SKILL.md](SKILL.md)
-- **完整数据流与跨机复刻指南**：[docs/DATAFLOW.md](docs/DATAFLOW.md)
+- **积木物理 V3 模块清单与 8 大题材配方**：[brik_v3_module.json](studio/engine/brik_v3_module.json) · [brik_v3_recipes.json](studio/engine/brik_v3_recipes.json) · [docs/DATAFLOW.md](docs/DATAFLOW.md)
+
+### 主推模块：积木物理 V3（40 内容积木 × 6 几何转场 × 自由组合）
+
+| 叙事功能 | 积木物理 V3 原生模板（均可自由混搭、无限组合） |
+| :--- | :--- |
+| **开场与观点（8）** | `v3_hook`（几何开场）、`v3_question`（悬念发问）、`v3_myth`（误区打破）、`v3_spotlight`（术语精讲）、`v3_dialogue`（双人问答）、`v3_cards`（三大支柱弹牌）、`v3_quote`（金句反转）、`v3_finale`（包豪斯落版） |
+| **数据与指标（9）** | `v3_metric`（大数字爆点）、`v3_counter`（三联翻牌）、`v3_chart`（柱图生长）、`v3_donut`（占比环图）、`v3_squeeze`（上限压缩）、`v3_progress`（四维进度条）、`v3_delta`（跃升箭矢）、`v3_heatmap`（4×4 热力矩阵）、`v3_sparkcards`（四联趋势墙） |
+| **对比与筛选（7）** | `v3_compare`（撞色对比）、`v3_cull`（逐条消去）、`v3_switch`（物理开关翻转）、`v3_vs`（三回合 PK）、`v3_spectrum`（光谱定位）、`v3_before_after`（滑杆前后对比）、`v3_pros_cons`（红绿优势局限） |
+| **流程与演进（7）** | `v3_steps`（三步接力）、`v3_timeline`（弹珠时间轴）、`v3_checklist`（清单打钩）、`v3_loop`（三步闭环）、`v3_relay`（四阶弹跳接力）、`v3_roadmap`（S 形弯道路线图）、`v3_fork`（一分三路由分流） |
+| **架构与机理（9）** | `v3_bento`（四格亮点）、`v3_code`（代码聚光）、`v3_equation`（积木组合公式）、`v3_layers`（四层积木叠塔）、`v3_hub`（中心放射生态）、`v3_pyramid`（四层金字塔）、`v3_blueprint`（输入引擎输出蓝图）、`v3_three`（零 Blender 实时 Three.js 3D：机械臂/四层架构） |
+| **6 套几何转场（`outWipeType`）** | `pill`（超级胶囊横扫）、`blinds`（四色百叶斜切）、`blocks`（积木矩阵翻面）、`split`（双开舞台推门）、`star`（星芒花瓣绽放）、`iris`（三环弹性圆球）— `compose_v3.py` 自动按镜轮换 |
+
+> 除主推「积木物理 V3（46 项）」外，画廊同时内置 **12 套 Blender 5.3 棚拍 3D 场景**与 **69 套多风格/图表/UI/V2 通用模板**（共 127 项），可在画廊顶栏一键按模块或功能切换，并直接用「V3 自由组合编排台」导出可执行剧本 JSON。
 
 ---
 
@@ -36,7 +49,7 @@ python studio/engine/doctor.py --install   # 自动安装 Python + Node 依赖�
 
 ### 2. 打开本地实时混音画廊
 
-在浏览器中预览全部 **20 类模板 / 25 个实例**，实时切换「场景分类 × 动效手感 × 特效芯片 × 皮肤」：
+在浏览器中预览全部 **127 个实例**（默认主推「积木物理 V3」46 项，支持 8 套题材配方自由组合并导出 JSON）：
 
 ```bash
 cd studio

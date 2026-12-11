@@ -1,0 +1,47 @@
+{
+  "shot": "v3_fork",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "eyebrow": "BRIK V3 · ONE-TO-THREE ROUTING",
+  "titleA": "一套核心积木，",
+  "titleB": "分流适配三大视频题材",
+  "root": {
+    "kicker": "SINGLE ENGINE",
+    "title": "积木物理 V3",
+    "sub": "同一套 JSON 剧本契约，按题材自由挑选不同镜头组合"
+  },
+  "branches": [
+    {
+      "num": "A",
+      "color": "#4285f4",
+      "pillBg": "#e8f0fe",
+      "pillFg": "#1967d2",
+      "title": "硬核科普与论文精读",
+      "sub": "发问 + 概念卡 + 蓝图 + 图表 + 对比",
+      "pill": "8 镜配方"
+    },
+    {
+      "num": "B",
+      "color": "#34a853",
+      "pillBg": "#e6f4ea",
+      "pillFg": "#137333",
+      "title": "产品发布与功能宣发",
+      "sub": "开场 + 三大支柱 + 开关 + Bento + 跃升",
+      "pill": "7 镜配方"
+    },
+    {
+      "num": "C",
+      "color": "#ea4335",
+      "pillBg": "#fce8e6",
+      "pillFg": "#c5221f",
+      "title": "深度评测与财经复盘",
+      "sub": "趋势墙 + 热力图 + 三回合 PK + 利弊板",
+      "pill": "6 镜配方"
+    }
+  ],
+  "foot": [
+    "无需重复造轮子，",
+    "自由组合即可覆盖全题材视频",
+    ""
+  ]
+}

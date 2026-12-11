@@ -2,11 +2,13 @@
    与预览页之间只走 postMessage，因此跨源、file:// 打开都不会失效。 */
 (function () {
   var S = {
-    data: null, items: [], engine: 'all', genre: 'all', q: '',
+    data: null, items: [], engine: 'brik-v3', genre: 'all', q: '',
     theme: 'dark-2d', motion: 'spring',
     fx: ['aurora', 'glass', 'grid', 'particles', 'sweep', 'impact'],
-    cur: null, dur: 0, t: 0, playing: true, speed: 1
+    cur: null, dur: 0, t: 0, playing: true, speed: 1,
+    storyboard: []
   };
+  var WIPES = ['pill', 'blinds', 'blocks', 'split', 'star', 'iris'];
   var $ = function (id) { return document.getElementById(id); };
   var ifr = $('ifr'), frame = $('frame'), veil = $('veil');
 
@@ -64,8 +66,8 @@
     var nNon = base.filter(function (x) { return x.engine === 'non-blender'; }).length;
     var nBld = base.filter(function (x) { return x.engine === 'blender'; }).length;
     var opts = [
-      { id: 'all', label: '全部', n: nAll, cls: '' },
       { id: 'brik-v3', label: '积木物理 V3', n: nBrik, cls: 'is-v3' },
+      { id: 'all', label: '全部', n: nAll, cls: '' },
       { id: 'non-blender', label: '非 Blender', n: nNon, cls: '' },
       { id: 'blender', label: 'Blender 3D', n: nBld, cls: 'is-b' }
     ];
@@ -424,8 +426,117 @@
     }
   });
 
+  /* ---------- V3 自由组合编排台 ---------- */
+  function findItem(id) {
+    for (var i = 0; i < S.items.length; i++) if (S.items[i].id === id) return S.items[i];
+    return null;
+  }
+
+  function buildExportScript() {
+    var beats = S.storyboard.map(function (b, idx) {
+      var it = findItem(b.id);
+      var obj = { shot: it ? it.type : b.id.split('__')[0], dur: it ? it.dur : 5.0 };
+      if (idx < S.storyboard.length - 1 && b.wipe) obj.outWipeType = b.wipe;
+      obj._example = it ? it.source : ('scenes/' + b.id + '.json');
+      return obj;
+    });
+    return {
+      slug: 'my_brik_v3_film',
+      title: '我的积木物理 V3 自由组合视频',
+      theme: 'paper-violet',
+      motion: S.motion || 'spring',
+      beats: beats
+    };
+  }
+
+  function renderComposer() {
+    var strip = $('compStrip'), stat = $('compStat');
+    if (!strip) return;
+    var totalDur = 0;
+    S.storyboard.forEach(function (b) { var it = findItem(b.id); totalDur += it ? Number(it.dur || 5) : 5; });
+    if (stat) stat.textContent = S.storyboard.length + ' 镜 · ' + totalDur.toFixed(1) + 's';
+    if (!S.storyboard.length) {
+      strip.innerHTML = '<span class="comp-empty">点击上方「+ 加入组合」或从下拉框选一套题材配方，自由增删顺序与切换转场</span>';
+      return;
+    }
+    strip.innerHTML = S.storyboard.map(function (b, i) {
+      var it = findItem(b.id);
+      var lbl = it ? (it.label || it.typeName) : b.id;
+      var wipeHtml = i < S.storyboard.length - 1
+        ? '<button class="comp-wipe" data-i="' + i + '" title="点击轮换出口几何转场">' + esc(b.wipe || 'pill') + ' →</button>'
+        : '';
+      return '<div class="comp-chip' + (it && it === S.cur ? ' on' : '') + '">'
+        + '<span class="cc-n">' + (i + 1) + '</span>'
+        + '<button class="cc-lbl" data-id="' + esc(b.id) + '">' + esc(lbl) + '</button>'
+        + '<button class="cc-x" data-i="' + i + '" title="移除">×</button>'
+        + '</div>' + wipeHtml;
+    }).join('');
+    Array.prototype.forEach.call(strip.querySelectorAll('.cc-lbl'), function (el) {
+      el.onclick = function () { var it = findItem(el.dataset.id); if (it) load(it); };
+    });
+    Array.prototype.forEach.call(strip.querySelectorAll('.cc-x'), function (el) {
+      el.onclick = function () { S.storyboard.splice(Number(el.dataset.i), 1); renderComposer(); };
+    });
+    Array.prototype.forEach.call(strip.querySelectorAll('.comp-wipe'), function (el) {
+      el.onclick = function () {
+        var idx = Number(el.dataset.i);
+        var curW = S.storyboard[idx].wipe || 'pill';
+        S.storyboard[idx].wipe = WIPES[(WIPES.indexOf(curW) + 1) % WIPES.length];
+        renderComposer();
+      };
+    });
+  }
+
+  function initComposer(recipes) {
+    var sel = $('recipePick');
+    if (sel && recipes && recipes.length) {
+      sel.innerHTML = '<option value="">⚡ 一键载入题材配方 (' + recipes.length + ' 套)...</option>'
+        + recipes.map(function (r) { return '<option value="' + esc(r.id) + '">' + esc(r.name) + '（' + esc(r.desc) + '）</option>'; }).join('');
+      sel.onchange = function () {
+        var rid = sel.value;
+        if (!rid) return;
+        for (var i = 0; i < recipes.length; i++) {
+          if (recipes[i].id === rid) {
+            S.storyboard = recipes[i].beats.map(function (b) { return { id: b.id, wipe: b.wipe || '' }; });
+            renderComposer();
+            var first = findItem(S.storyboard[0].id);
+            if (first) load(first);
+            break;
+          }
+        }
+      };
+      // 默认预载一套论文/科普配方，让用户一眼看到自由组合能力
+      S.storyboard = recipes[0].beats.map(function (b) { return { id: b.id, wipe: b.wipe || '' }; });
+    }
+    if ($('addBeat')) {
+      $('addBeat').onclick = function () {
+        if (!S.cur) return;
+        if (S.storyboard.length && !S.storyboard[S.storyboard.length - 1].wipe) {
+          S.storyboard[S.storyboard.length - 1].wipe = WIPES[(S.storyboard.length - 1) % WIPES.length];
+        }
+        S.storyboard.push({ id: S.cur.id, wipe: '' });
+        renderComposer();
+      };
+    }
+    if ($('compClear')) $('compClear').onclick = function () { S.storyboard = []; if (sel) sel.value = ''; renderComposer(); };
+    if ($('compCopy')) {
+      $('compCopy').onclick = function () {
+        var txt = JSON.stringify(buildExportScript(), null, 2);
+        if (navigator.clipboard) navigator.clipboard.writeText(txt);
+        var b = $('compCopy'); b.textContent = '已复制 ✓'; setTimeout(function () { b.textContent = '复制剧本 JSON'; }, 1400);
+      };
+    }
+    if ($('compDl')) {
+      $('compDl').onclick = function () {
+        var blob = new Blob([JSON.stringify(buildExportScript(), null, 2)], { type: 'application/json' });
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my_brik_v3_film.json'; a.click();
+      };
+    }
+    renderComposer();
+  }
+
   /* ---------- 启动 ---------- */
-  fetch('data.json?v=7', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+  fetch('data.json?v=8', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
     S.data = d; S.items = d.items;
     var nBld = d.items.filter(function (x) { return x.engine === 'blender'; }).length;
     var nBrik = d.items.filter(function (x) { return x.module === 'brik-v3'; }).length;
@@ -436,6 +547,7 @@
     if ($('sBlender')) $('sBlender').textContent = nBld;
     $('topCount').textContent = String(d.items.length).padStart(2, '0');
     renderSkin(); renderMotion(); renderFx(); fit();
+    initComposer(d.recipes || []);
     renderSidebar(false);
     var first = S.items.filter(function (x) { return x.id === 'v3_hook__brand'; })[0] || S.items[0];
     load(first);

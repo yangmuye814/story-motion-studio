@@ -220,6 +220,16 @@ SCENE_META = {
     "v3_transition__split":  {"genre": "process", "label": "转场 · 双开舞台推门", "tag": "V3转场", "order": 1},
     "v3_transition__star":   {"genre": "process", "label": "转场 · 星芒花瓣绽放", "tag": "V3转场", "order": 1},
     "v3_transition__iris":   {"genre": "process", "label": "转场 · 三环弹性圆球", "tag": "V3转场", "order": 1},
+    "v3_before_after__wipe": {"genre": "compare", "label": "滑杆前后对比", "tag": "积木V3", "order": 4},
+    "v3_pyramid__layers": {"genre": "arch", "label": "四层金字塔层级", "tag": "积木V3", "order": 4},
+    "v3_dialogue__qa": {"genre": "opening", "label": "双人问答气泡", "tag": "积木V3", "order": 4},
+    "v3_spotlight__concept": {"genre": "opening", "label": "概念术语精讲", "tag": "积木V3", "order": 4},
+    "v3_heatmap__ablation": {"genre": "data", "label": "四乘四热力矩阵", "tag": "积木V3", "order": 4},
+    "v3_sparkcards__kpi": {"genre": "data", "label": "四联趋势卡片墙", "tag": "积木V3", "order": 4},
+    "v3_pros_cons__verdict": {"genre": "compare", "label": "红绿优势局限卡", "tag": "积木V3", "order": 4},
+    "v3_roadmap__scurve": {"genre": "process", "label": "S形弯道路线图", "tag": "积木V3", "order": 4},
+    "v3_fork__routing": {"genre": "process", "label": "一分三路由分流", "tag": "积木V3", "order": 4},
+    "v3_blueprint__io": {"genre": "arch", "label": "输入引擎输出蓝图", "tag": "积木V3", "order": 4},
 }
 
 # 独立模块定义：积木物理 V3（BUCK × Google 明快几何物理风）
@@ -231,6 +241,7 @@ BRIK_V3_TYPES = {
     "v3_bento", "v3_code", "v3_equation", "v3_three",
     "v3_question", "v3_myth", "v3_progress", "v3_delta", "v3_vs",
     "v3_spectrum", "v3_loop", "v3_relay", "v3_layers", "v3_hub", "v3_transition",
+    "v3_before_after", "v3_pyramid", "v3_dialogue", "v3_spotlight", "v3_heatmap", "v3_sparkcards", "v3_pros_cons", "v3_roadmap", "v3_fork", "v3_blueprint",
 }
 
 
@@ -365,6 +376,7 @@ def main():
         "motions": B.REG.get("motions", []),
         "fxModules": B.REG.get("fx_modules", []),
         "themes": B.REG.get("themes", []),
+        "recipes": json.load(open(os.path.join(HERE, "brik_v3_recipes.json"), encoding="utf-8")),
         "types": [{"type": s["type"], "genre": s.get("genre") or "opening",
                    "engine": s.get("engine") or ("blender" if s["type"] == "v3_blender" else "non-blender"),
                    "name": s.get("title") or s["type"],

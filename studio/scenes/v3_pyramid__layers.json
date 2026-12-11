@@ -1,0 +1,43 @@
+{
+  "shot": "v3_pyramid",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "eyebrow": "BRIK V3 · HIERARCHY PYRAMID",
+  "titleA": "四级能力金字塔，",
+  "titleB": "逐层向上跃迁",
+  "levels": [
+    {
+      "tag": "TOP",
+      "short": "顶尖护城河",
+      "color": "#ea4335",
+      "title": "原创审美与叙事品味",
+      "desc": "决定作品能否破圈形成个人辨识度"
+    },
+    {
+      "tag": "L3",
+      "short": "自由编排层",
+      "color": "#fbbc04",
+      "title": "按题材自由组合镜头",
+      "desc": "论文、科普、评测与发布各有黄金配方"
+    },
+    {
+      "tag": "L2",
+      "short": "视觉引擎层",
+      "color": "#34a853",
+      "title": "40 类积木物理模板",
+      "desc": "统一撞色、弹性物理与 6 套几何转场"
+    },
+    {
+      "tag": "BASE",
+      "short": "确定性底座",
+      "color": "#1a73e8",
+      "title": "JSON 契约与硬质检",
+      "desc": "跨电脑跨模型 100% 稳定可复现"
+    }
+  ],
+  "foot": [
+    "底座越扎实，",
+    "顶层创意发挥空间就越大",
+    ""
+  ]
+}

@@ -2253,6 +2253,256 @@
         "stage-transition",
         "handoff"
       ]
+    },
+    {
+      "type": "v3_before_after",
+      "genre": "compare",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 滑杆前后对比",
+      "file": "shots/v3_before_after.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "高亮滑杆从左向右丝滑扫开，将灰底 Before 旧方案瞬间擦除切换为 Google 蓝 After 新方案",
+      "best_for": [
+        "改前 vs 改后视觉对比",
+        "重构/升级效果一目了然",
+        "方案迭代对比展示"
+      ],
+      "bad_for": [
+        "多于两态的复杂对比"
+      ],
+      "examples": [
+        "scenes/v3_before_after__wipe.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_pyramid",
+      "genre": "arch",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 四层金字塔层级",
+      "file": "shots/v3_pyramid.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "左侧四色等腰梯形自底向上逐层搭成金字塔，右侧 4 张层级释义卡同步滑入对齐",
+      "best_for": [
+        "能力/需求/战略层级模型",
+        "从底座到护城河的逐级跃迁",
+        "系统分层权重说明"
+      ],
+      "bad_for": [
+        "无明显层级关系的并列项"
+      ],
+      "examples": [
+        "scenes/v3_pyramid__layers.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_dialogue",
+      "genre": "opening",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 双人问答气泡",
+      "file": "shots/v3_dialogue.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "左侧提问气泡与右侧蓝/绿解答气泡错峰弹性弹出，自然模拟观众提问与博主解答",
+      "best_for": [
+        "科普 FAQ 与弹幕回应",
+        "自问自答引入核心论点",
+        "访谈观点精炼拆解"
+      ],
+      "bad_for": [
+        "密集表格数据"
+      ],
+      "examples": [
+        "scenes/v3_dialogue__qa.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_spotlight",
+      "genre": "opening",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 概念术语精讲",
+      "file": "shots/v3_spotlight.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "Google 黄撞色底大圆角纯白百科词条卡：超大术语 + 荧光黄下划线 + 白话定义 + 3 枚类比卡",
+      "best_for": [
+        "硬核概念与新名词解释",
+        "每期科普必备术语词条",
+        "核心方法论精准定义"
+      ],
+      "bad_for": [
+        "多步骤长流程"
+      ],
+      "examples": [
+        "scenes/v3_spotlight__concept.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_heatmap",
+      "genre": "data",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 四乘四热力矩阵",
+      "file": "shots/v3_heatmap.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "4×4 共 16 格圆润色块沿对角线波浪点亮，颜色深浅直观映射分数高低并金框锁定峰值区",
+      "best_for": [
+        "消融实验多维矩阵",
+        "模型×任务双维度打分",
+        "相关性与高分区锁定"
+      ],
+      "bad_for": [
+        "单一指标趋势"
+      ],
+      "examples": [
+        "scenes/v3_heatmap__ablation.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_sparkcards",
+      "genre": "data",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 四联趋势卡片墙",
+      "file": "shots/v3_sparkcards.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "Google 蓝底 2×2 四张大圆角白卡，每卡内置指标名、大数、涨跌胶囊与动态描边迷你折线",
+      "best_for": [
+        "财报与增长四维指标墙",
+        "多 KPI 同步走势复盘",
+        "仪表盘级经营总览"
+      ],
+      "bad_for": [
+        "单指标深挖"
+      ],
+      "examples": [
+        "scenes/v3_sparkcards__kpi.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_pros_cons",
+      "genre": "compare",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 红绿优势局限卡",
+      "file": "shots/v3_pros_cons.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "左绿底 3 条核心优势 vs 右红框白卡 3 条适用边界，客观呈现双面评估与底部结论",
+      "best_for": [
+        "产品/技术优缺点客观评测",
+        "方案利弊权衡复盘",
+        "正反双面理性拆解"
+      ],
+      "bad_for": [
+        "三方以上横评"
+      ],
+      "examples": [
+        "scenes/v3_pros_cons__verdict.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_roadmap",
+      "genre": "process",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 S形弯道路线图",
+      "file": "shots/v3_roadmap.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "四色渐变 S 形粗弯道自左上蜿蜒至左下，依次点亮 4 枚里程碑圆点与大圆角阶段卡",
+      "best_for": [
+        "四季度产品演进路线",
+        "四阶段成长通关路径",
+        "科技史曲折突破复盘"
+      ],
+      "bad_for": [
+        "超过5站密集排期"
+      ],
+      "examples": [
+        "scenes/v3_roadmap__scurve.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_fork",
+      "genre": "process",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 一分三路由分流",
+      "file": "shots/v3_fork.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "左侧炭黑金框统一核心卡通过 3 条粗圆角彩色曲线管道分流至右侧 3 大场景卡",
+      "best_for": [
+        "一套内核适配多类场景",
+        "一因多果与条件分流",
+        "平台多端分发机制"
+      ],
+      "bad_for": [
+        "单向直线流程"
+      ],
+      "examples": [
+        "scenes/v3_fork__routing.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_blueprint",
+      "genre": "arch",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 输入引擎输出蓝图",
+      "file": "shots/v3_blueprint.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "炭黑舞台左列 3 枚输入积木进入中央旋转齿轮蓝金核心，右侧弹出 3 枚成品结果卡",
+      "best_for": [
+        "黑盒系统原理一眼拆解",
+        "输入→引擎→输出架构全景",
+        "工具链价值转化演示"
+      ],
+      "bad_for": [
+        "纯情感金句"
+      ],
+      "examples": [
+        "scenes/v3_blueprint__io.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
     }
   ],
   "genres": [

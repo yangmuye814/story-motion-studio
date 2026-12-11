@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>积木物理 V3 · S形弯道路线图</title>
+<style>
+  @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#f8f9fa);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#f8f9fa);color:#202124}
+
+  .hdr{position:absolute;left:120px;right:120px;top:54px;text-align:center;z-index:5}
+  .eyebrow{display:inline-flex;padding:8px 22px;border-radius:999px;background:#fff;border:2px solid #e8eaed;font-size:17px;font-weight:800;letter-spacing:.12em;color:#5f6368;margin-bottom:12px;opacity:0}
+  .h1{font-size:62px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
+  .h1 span{display:inline-block}
+  .h1 .hi{color:#1a73e8}
+
+  .canvas{position:absolute;left:110px;right:110px;top:230px;height:700px;z-index:5}
+  .road-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .stop{position:absolute;width:480px;border-radius:30px;background:#fff;border:3px solid #e8eaed;padding:24px 30px;box-shadow:0 18px 44px rgba(15,23,42,.08);opacity:0}
+  .stop.s0{left:40px;top:24px}
+  .stop.s1{right:40px;top:24px}
+  .stop.s2{left:40px;bottom:34px}
+  .stop.s3{right:40px;bottom:34px}
+  .st-top{display:flex;align-items:center;justify-content:space-between}
+  .st-badge{padding:6px 16px;border-radius:999px;color:#fff;font-size:17px;font-weight:900}
+  .st-num{font-family:"Consolas",monospace;font-size:20px;font-weight:900;color:#9aa0a6}
+  .st-t{margin-top:12px;font-size:28px;font-weight:900;color:#202124}
+  .st-d{margin-top:6px;font-size:19px;font-weight:600;color:#5f6368;line-height:1.45}
+
+  .foot{position:absolute;left:120px;right:120px;bottom:42px;text-align:center;font-size:25px;font-weight:800;color:#202124;z-index:5;opacity:0}
+  .foot .hl{display:inline-block;padding:4px 16px;border-radius:12px;background:#34a853;color:#fff;margin:0 8px}
+  #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_roadmap" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+  </div>
+  <div class="canvas">
+    <svg class="road-svg" viewBox="0 0 1700 700">
+      <defs>
+        <linearGradient id="roadG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#4285f4"/>
+          <stop offset="35%" stop-color="#34a853"/>
+          <stop offset="70%" stop-color="#fbbc04"/>
+          <stop offset="100%" stop-color="#ea4335"/>
+        </linearGradient>
+      </defs>
+      <path d="M 280 265 L 1420 265 C 1560 265 1560 445 1420 445 L 280 445" fill="none" stroke="#e8eaed" stroke-width="26" stroke-linecap="round"/>
+      <path id="roadPath" d="M 280 265 L 1420 265 C 1560 265 1560 445 1420 445 L 280 445" fill="none" stroke="url(#roadG)" stroke-width="26" stroke-linecap="round" stroke-dasharray="2600" stroke-dashoffset="2600"/>
+      <circle id="dot0" cx="280" cy="265" r="22" fill="#4285f4" stroke="#ffffff" stroke-width="7" opacity="0"/>
+      <circle id="dot1" cx="1420" cy="265" r="22" fill="#34a853" stroke="#ffffff" stroke-width="7" opacity="0"/>
+      <circle id="dot2" cx="1420" cy="445" r="22" fill="#fbbc04" stroke="#ffffff" stroke-width="7" opacity="0"/>
+      <circle id="dot3" cx="280" cy="445" r="22" fill="#ea4335" stroke="#ffffff" stroke-width="7" opacity="0"/>
+    </svg>
+    <div class="stop s0" id="st0"></div>
+    <div class="stop s1" id="st1"></div>
+    <div class="stop s3" id="st2"></div>
+    <div class="stop s2" id="st3"></div>
+  </div>
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2, bg: '#f8f9fa',
+  eyebrow: 'BRIK V3 · S-CURVE ROADMAP',
+  titleA: 'S 形演进路线图，', titleB: '四站加速通关',
+  stops: [
+    { badge: 'Q1 · 奠基', color: '#4285f4', title: '统一 JSON 契约', desc: '建立跨模型通用分镜与硬质检闭环' },
+    { badge: 'Q2 · 扩库', color: '#34a853', title: '40 类积木 V3 全家桶', desc: '覆盖开场、数据、对比、流程与架构' },
+    { badge: 'Q3 · 动效', color: '#fbbc04', title: '6 套高热度几何转场', desc: '胶囊、百叶、矩阵、推门与星芒自动轮换' },
+    { badge: 'Q4 · 生态', color: '#ea4335', title: '自由组合一键成片', desc: '画廊可视化拼装剧本并导出 MP4' }
+  ],
+  foot: ['顺着 S 形彩色弯道，', '四阶段演进节奏一气呵成', ''],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.55)' : 'back.out(1.55)');
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || '';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+const f = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `${f[0] || ''}${f[1] ? `<span class="hl">${f[1]}</span>` : ''}${f[2] || ''}`;
+
+(SHOT.stops || []).slice(0, 4).forEach((s, i) => {
+  const el = $('st' + i);
+  if (!el) return;
+  el.style.borderColor = s.color || '#4285f4';
+  el.innerHTML = `<div class="st-top"><span class="st-badge" style="background:${s.color || '#4285f4'};${s.color === '#fbbc04' ? 'color:#202124' : ''}">${s.badge || ''}</span><span class="st-num">0${i + 1}</span></div><div class="st-t">${s.title || ''}</div><div class="st-d">${s.desc || ''}</div>`;
+});
+
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#eyebrow', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .30 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .46 * mul, ease: 'power4.out' }, 0.24)
+  .to('#roadPath', { attr: { 'stroke-dashoffset': 0 }, duration: 2.10 * mul, ease: 'power2.inOut' }, 0.42);
+
+[0.44, 1.06, 1.62, 2.20].forEach((t, i) => {
+  tl.fromTo('#dot' + i, { scale: .2, opacity: 0 }, { scale: 1, opacity: 1, duration: .34 * mul, ease: 'back.out(2)', immediateRender: false }, t)
+    .fromTo('#st' + i, { y: i < 2 ? -32 : 32, scale: .92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .46 * mul, ease: popEase, immediateRender: false }, t + 0.08);
+});
+tl.fromTo('#foot', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .42 * mul, ease: 'power2.out' }, 2.68);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.86);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_roadmap'] = tl;
+tl.time(0, false);
+</script>
+</body>
+</html>

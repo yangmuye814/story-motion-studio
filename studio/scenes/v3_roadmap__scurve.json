@@ -1,0 +1,39 @@
+{
+  "shot": "v3_roadmap",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "eyebrow": "BRIK V3 · S-CURVE ROADMAP",
+  "titleA": "S 形演进路线图，",
+  "titleB": "四站加速通关",
+  "stops": [
+    {
+      "badge": "Q1 · 奠基",
+      "color": "#4285f4",
+      "title": "统一 JSON 契约",
+      "desc": "建立跨模型通用分镜与硬质检闭环"
+    },
+    {
+      "badge": "Q2 · 扩库",
+      "color": "#34a853",
+      "title": "40 类积木 V3 全家桶",
+      "desc": "覆盖开场、数据、对比、流程与架构"
+    },
+    {
+      "badge": "Q3 · 动效",
+      "color": "#fbbc04",
+      "title": "6 套高热度几何转场",
+      "desc": "胶囊、百叶、矩阵、推门与星芒自动轮换"
+    },
+    {
+      "badge": "Q4 · 生态",
+      "color": "#ea4335",
+      "title": "自由组合一键成片",
+      "desc": "画廊可视化拼装剧本并导出 MP4"
+    }
+  ],
+  "foot": [
+    "顺着 S 形彩色弯道，",
+    "四阶段演进节奏一气呵成",
+    ""
+  ]
+}

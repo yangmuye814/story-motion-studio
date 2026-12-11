@@ -42,7 +42,17 @@
     "v3_relay",
     "v3_layers",
     "v3_hub",
-    "v3_transition"
+    "v3_transition",
+    "v3_before_after",
+    "v3_pyramid",
+    "v3_dialogue",
+    "v3_spotlight",
+    "v3_heatmap",
+    "v3_sparkcards",
+    "v3_pros_cons",
+    "v3_roadmap",
+    "v3_fork",
+    "v3_blueprint"
   ],
   "transitions": [
     "pill",

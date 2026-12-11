@@ -51,6 +51,16 @@ DEFAULT_BG = {
     "v3_relay": "#f8f9fa",
     "v3_layers": "#f8f9fa",
     "v3_hub": "#1a73e8",
+    "v3_before_after": "#f8f9fa",
+    "v3_pyramid": "#f8f9fa",
+    "v3_dialogue": "#f8f9fa",
+    "v3_spotlight": "#fbbc04",
+    "v3_heatmap": "#f8f9fa",
+    "v3_sparkcards": "#1a73e8",
+    "v3_pros_cons": "#f8f9fa",
+    "v3_roadmap": "#f8f9fa",
+    "v3_fork": "#f8f9fa",
+    "v3_blueprint": "#202124",
 }
 
 

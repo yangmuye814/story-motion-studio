@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>积木物理 V3 · 一分三路由分流</title>
+<style>
+  @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#f8f9fa);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#f8f9fa);color:#202124}
+
+  .hdr{position:absolute;left:120px;right:120px;top:56px;text-align:center;z-index:5}
+  .eyebrow{display:inline-flex;padding:8px 22px;border-radius:999px;background:#fff;border:2px solid #e8eaed;font-size:17px;font-weight:800;letter-spacing:.12em;color:#5f6368;margin-bottom:12px;opacity:0}
+  .h1{font-size:62px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
+  .h1 span{display:inline-block}
+  .h1 .hi{color:#1a73e8}
+
+  .canvas{position:absolute;left:110px;right:110px;top:240px;height:676px;z-index:5}
+  .pipes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .root-card{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:440px;height:360px;border-radius:42px;background:#202124;color:#fff;padding:40px 38px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 28px 64px rgba(32,33,36,.24);border:4px solid #fbbc04;opacity:0}
+  .rc-k{font-size:18px;font-weight:800;color:#fbbc04;letter-spacing:.12em}
+  .rc-t{font-size:44px;font-weight:900;line-height:1.18}
+  .rc-s{font-size:21px;font-weight:600;color:#bdc1c6;line-height:1.45}
+
+  .outs{position:absolute;right:20px;top:22px;bottom:22px;width:760px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+  .out{flex:1;border-radius:30px;background:#fff;border:3px solid #e8eaed;padding:26px 34px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 16px 38px rgba(15,23,42,.06);opacity:0}
+  .o-left{display:flex;align-items:center;gap:20px}
+  .o-dot{width:56px;height:56px;border-radius:18px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;flex:0 0 auto}
+  .o-t{font-size:30px;font-weight:900;color:#202124}
+  .o-s{margin-top:4px;font-size:19px;font-weight:600;color:#5f6368}
+  .o-pill{padding:8px 18px;border-radius:999px;font-size:18px;font-weight:800;flex:0 0 auto}
+
+  .foot{position:absolute;left:120px;right:120px;bottom:44px;text-align:center;font-size:25px;font-weight:800;color:#202124;z-index:5;opacity:0}
+  .foot .hl{display:inline-block;padding:4px 16px;border-radius:12px;background:#1a73e8;color:#fff;margin:0 8px}
+  #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_fork" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+  </div>
+  <div class="canvas">
+    <svg class="pipes" viewBox="0 0 1700 676">
+      <path id="p0" d="M 460 338 C 660 338 690 120 920 120" fill="none" stroke="#4285f4" stroke-width="14" stroke-linecap="round" stroke-dasharray="620" stroke-dashoffset="620"/>
+      <path id="p1" d="M 460 338 L 920 338" fill="none" stroke="#34a853" stroke-width="14" stroke-linecap="round" stroke-dasharray="500" stroke-dashoffset="500"/>
+      <path id="p2" d="M 460 338 C 660 338 690 556 920 556" fill="none" stroke="#ea4335" stroke-width="14" stroke-linecap="round" stroke-dasharray="620" stroke-dashoffset="620"/>
+    </svg>
+    <div class="root-card" id="rootCard">
+      <div class="rc-k" id="rcK"></div>
+      <div class="rc-t" id="rcT"></div>
+      <div class="rc-s" id="rcS"></div>
+    </div>
+    <div class="outs" id="outs"></div>
+  </div>
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2, bg: '#f8f9fa',
+  eyebrow: 'BRIK V3 · ONE-TO-THREE ROUTING',
+  titleA: '一套核心积木，', titleB: '分流适配三大视频题材',
+  root: { kicker: 'SINGLE ENGINE', title: '积木物理 V3', sub: '同一套 JSON 剧本契约，按题材自由挑选不同镜头组合' },
+  branches: [
+    { num: 'A', color: '#4285f4', pillBg: '#e8f0fe', pillFg: '#1967d2', title: '硬核科普与论文精读', sub: '发问 + 概念卡 + 蓝图 + 图表 + 对比', pill: '8 镜配方' },
+    { num: 'B', color: '#34a853', pillBg: '#e6f4ea', pillFg: '#137333', title: '产品发布与功能宣发', sub: '开场 + 三大支柱 + 开关 + Bento + 跃升', pill: '7 镜配方' },
+    { num: 'C', color: '#ea4335', pillBg: '#fce8e6', pillFg: '#c5221f', title: '深度评测与财经复盘', sub: '趋势墙 + 热力图 + 三回合 PK + 利弊板', pill: '6 镜配方' }
+  ],
+  foot: ['无需重复造轮子，', '自由组合即可覆盖全题材视频', ''],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.55)' : 'back.out(1.55)');
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || '';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('rcK').textContent = (SHOT.root && SHOT.root.kicker) || '';
+$('rcT').textContent = (SHOT.root && SHOT.root.title) || '';
+$('rcS').textContent = (SHOT.root && SHOT.root.sub) || '';
+const f = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `${f[0] || ''}${f[1] ? `<span class="hl">${f[1]}</span>` : ''}${f[2] || ''}`;
+
+const outEls = (SHOT.branches || []).slice(0, 3).map((b, i) => {
+  const el = document.createElement('div');
+  el.className = 'out';
+  el.style.borderColor = b.color || '#4285f4';
+  el.innerHTML = `<div class="o-left"><span class="o-dot" style="background:${b.color || '#4285f4'}">${b.num || ('0' + (i + 1))}</span><div><div class="o-t">${b.title || ''}</div><div class="o-s">${b.sub || ''}</div></div></div><span class="o-pill" style="background:${b.pillBg || '#e8f0fe'};color:${b.pillFg || '#1967d2'}">${b.pill || ''}</span>`;
+  $('outs').appendChild(el);
+  return el;
+});
+
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#eyebrow', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .30 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .46 * mul, ease: 'power4.out' }, 0.24)
+  .fromTo('#rootCard', { x: -70, scale: .90, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: .54 * mul, ease: popEase }, 0.40);
+
+outEls.forEach((el, i) => {
+  const t = 0.88 + i * 0.36 * mul;
+  tl.to('#p' + i, { attr: { 'stroke-dashoffset': 0 }, duration: .44 * mul, ease: 'power2.inOut' }, t)
+    .fromTo(el, { x: 54, scale: .92, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: .46 * mul, ease: popEase, immediateRender: false }, t + 0.18);
+});
+tl.fromTo('#foot', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .42 * mul, ease: 'power2.out' }, 2.38);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.86);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_fork'] = tl;
+tl.time(0, false);
+</script>
+</body>
+</html>

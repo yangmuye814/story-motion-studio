@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>积木物理 V3 · 四联趋势卡片墙</title>
+<style>
+  @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#1a73e8);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#1a73e8);color:#fff}
+
+  .hdr{position:absolute;left:130px;right:130px;top:58px;text-align:center;z-index:5}
+  .eyebrow{display:inline-flex;padding:8px 22px;border-radius:999px;background:rgba(255,255,255,.18);font-size:17px;font-weight:800;letter-spacing:.12em;margin-bottom:12px;opacity:0}
+  .h1{font-size:62px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
+  .h1 span{display:inline-block}
+  .h1 .hi{color:#fbbc04}
+
+  .grid{position:absolute;left:130px;right:130px;top:244px;height:668px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:30px;z-index:5}
+  .sc{border-radius:36px;background:#fff;color:#202124;padding:34px 40px;display:grid;grid-template-columns:1fr 280px;align-items:center;gap:24px;box-shadow:0 24px 56px rgba(15,23,42,.20);opacity:0}
+  .sc-k{font-size:22px;font-weight:800;color:#5f6368}
+  .sc-val{margin-top:8px;font-size:74px;font-weight:900;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+  .sc-delta{display:inline-flex;margin-top:16px;padding:7px 18px;border-radius:999px;font-size:20px;font-weight:900}
+  .sc-svg{width:280px;height:150px}
+
+  .foot{position:absolute;left:130px;right:130px;bottom:44px;text-align:center;font-size:25px;font-weight:800;color:#fff;z-index:5;opacity:0}
+  .foot .hl{display:inline-block;padding:4px 16px;border-radius:12px;background:#fbbc04;color:#202124;margin:0 8px}
+  #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_sparkcards" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2, bg: '#1a73e8',
+  eyebrow: 'BRIK V3 · KPI SPARKWALL',
+  titleA: '四项增长指标，', titleB: '全线同步走高',
+  cards: [
+    { name: '季度活跃用户', val: '4.8M', delta: '+68% YoY', color: '#4285f4', bg: '#e8f0fe', fg: '#1967d2', pts: [22, 34, 41, 56, 74, 92] },
+    { name: '单次推理成本', val: '$0.42', delta: '-74% 降本', color: '#34a853', bg: '#e6f4ea', fg: '#137333', pts: [92, 78, 60, 44, 28, 16] },
+    { name: '模板复用率', val: '91.5%', delta: '+24 pts', color: '#fbbc04', bg: '#fef7e0', fg: '#b06000', pts: [38, 49, 62, 71, 83, 95] },
+    { name: '平均渲染耗时', val: '11.8s', delta: '-3.8× 提速', color: '#ea4335', bg: '#fce8e6', fg: '#c5221f', pts: [88, 72, 58, 42, 31, 20] }
+  ],
+  foot: ['四张趋势卡同屏呈现，', '经营健康度一目了然', ''],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.55)' : 'back.out(1.5)');
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || '';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+const f = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `${f[0] || ''}${f[1] ? `<span class="hl">${f[1]}</span>` : ''}${f[2] || ''}`;
+
+const cards = (SHOT.cards || []).slice(0, 4).map((c, i) => {
+  const el = document.createElement('div');
+  el.className = 'sc';
+  const pts = c.pts || [20, 40, 60, 80];
+  const coords = pts.map((v, k) => [16 + (k / (pts.length - 1)) * 248, 132 - (v / 100) * 110]);
+  const dLine = coords.map((p, k) => (k === 0 ? 'M ' : ' L ') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+  const last = coords[coords.length - 1];
+  el.innerHTML = `
+    <div>
+      <div class="sc-k">${c.name || ''}</div>
+      <div class="sc-val" style="color:${c.color || '#1a73e8'}">${c.val || ''}</div>
+      <span class="sc-delta" style="background:${c.bg || '#e8f0fe'};color:${c.fg || '#1967d2'}">${c.delta || ''}</span>
+    </div>
+    <svg class="sc-svg" viewBox="0 0 280 150">
+      <line x1="16" y1="132" x2="264" y2="132" stroke="#e8eaed" stroke-width="3" stroke-linecap="round"/>
+      <path id="spLine_${i}" d="${dLine}" fill="none" stroke="${c.color || '#1a73e8'}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="420" stroke-dashoffset="420"/>
+      <circle id="spDot_${i}" cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="10" fill="${c.color || '#1a73e8'}" opacity="0"/>
+    </svg>
+  `;
+  $('grid').appendChild(el);
+  return { el, line: el.querySelector(`#spLine_${i}`), dot: el.querySelector(`#spDot_${i}`) };
+});
+
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#eyebrow', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .30 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .46 * mul, ease: 'power4.out' }, 0.24);
+
+cards.forEach((c, i) => {
+  const t = 0.48 + i * 0.24 * mul;
+  tl.fromTo(c.el, { y: 50, scale: .92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .48 * mul, ease: popEase, immediateRender: false }, t)
+    .to(c.line, { attr: { 'stroke-dashoffset': 0 }, duration: .66 * mul, ease: 'power2.out' }, t + 0.18)
+    .to(c.dot, { opacity: 1, duration: .22 }, t + 0.72);
+});
+tl.fromTo('#foot', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .42 * mul, ease: 'power2.out' }, 2.28);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.86);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_sparkcards'] = tl;
+tl.time(0, false);
+</script>
+</body>
+</html>

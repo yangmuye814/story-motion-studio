@@ -1,6 +1,6 @@
 ---
 name: story-motion-studio
-description: 确定性中文代码动效视频引擎（V3）。写 JSON 剧本即出 1080p30 MP4：支持 4 大策展视觉风格（BUCK × Google 明快几何 / 瑞士编辑报纸 / 苹果暗夜钛金 / Linear 极光丝绸，18 类 V3 模板 + 7 套 Blender 棚拍 3D 资产 + 零 Blender Three.js 3D + 物理 Foley 配乐）与 11 个可自由混搭的 V2 动效模板，内置硬质检门禁，同输入逐帧一致。
+description: 主推「积木物理 V3」（Brik V3）的确定性中文代码动效视频引擎：40 类 BUCK × Google 明快几何物理模板 + 6 套高热度几何转场 + 8 套全题材自由组合配方 + 12 套 Blender 5.3 棚拍 3D + 69 套多风格/通用模板（共 127 实例），写 JSON 剧本即出 1080p30 MP4，内置硬质检门禁，同输入逐帧一致。
 ---
 
 # story-motion-studio · 代码动效视频工坊（V3）
@@ -23,44 +23,27 @@ python engine/build.py --list
 python engine/build.py scenes/v3_chart__scaling.json --qa
 python engine/build.py scenes/v3_chart__scaling.json --render
 
-# 4. 重建交互动效画廊（41 实例 × 2 皮肤）
+# 4. 重建交互动效画廊（127 实例，默认首屏主推「积木物理 V3」+ 自由组合编排台）
 python engine/gallery.py
 python -m http.server 8341 --bind 127.0.0.1
 ```
 
 首次在新机器运行需安装一次 `puppeteer-core`：`cd studio/runtime && npm install`。
 
-## 二、V3 镜头库（18 类 · 4 大策展视觉风格）
+## 二、主推模块：积木物理 V3（Brik V3 · 40 内容积木 + 6 套几何转场 + 8 套自由组合配方）
 
-### 1. BUCK × Google 明快几何物理风（15 类）
+**新建视频默认优先使用「积木物理 V3」模块**，按题材自由挑选 6–8 镜组合（完整清单见 `studio/engine/brik_v3_module.json` 与 `studio/engine/brik_v3_recipes.json`）：
 
-| 模板 | 默认世界色 | 作用 |
-| :--- | :--- | :--- |
-| `v3_hook` | `#f8f9fa` | 4 枚几何角色弹跳开场 + 遮罩大字 + 圆球铺屏转场 |
-| `v3_cull` | `#ea4335` | 痛点列表逐条划掉淘汰，保留唯一正解 |
-| `v3_quote` | `#34a853` | 巨型引号 + 双行金句观点反转与章节过渡 |
-| `v3_timeline` | `#f8f9fa` | 发光弹珠沿轨道点亮 3–4 个四色演进里程碑 |
-| `v3_donut` | `#f8f9fa` | 左侧动态分段圆环 + 中央滚数 + 右侧占比构成图例 |
-| `v3_metric` | `#fbbc04` | 巨型数字弹性计数爆点 + 礼花 + 解释胶囊 |
-| `v3_steps` | `#1a73e8` | 三张大白卡 + 粗箭头接力串联三阶段架构 |
-| `v3_bento` | `#1a73e8` | 四格大圆角亮点 Bento 矩阵 + 动态图标与 KPI |
-| `v3_code` | `#202124` | 极净代码窗逐行浮现 + 黄色聚光锁行 + 右侧双解释卡 |
-| `v3_three` | `#eef2f6` | **零 Blender 依赖 Three.js 棚拍 3D**（`robot` / `layers` / `orbit` 三套参数化预设，纯 JSON 定制） |
-| `v3_blender` | `#f8f9fa` | 逐帧同步 Blender 棚拍 3D 序列帧 + 多风格 HUD（`hudStyle`: `bright` / `warm` / `dark` / `silk`；内置 7 套预烘焙资产：`b3d_chips`、`b3d_towers`、`b3d_hub`、`pi05_3d`、`b3d_swiss_geo`、`b3d_titanium_chip`、`b3d_silk_prism`） |
-| `v3_chart` | `#34a853` | 柱图弹性生长 + 趋势曲线 + 红色参考上限虚线 |
-| `v3_squeeze` | `#1a73e8` | 超限条目弹簧压缩精确贴合 `100%` 上限 + 绿勾撒花 |
-| `v3_compare` | `#f8f9fa` | 双大块正反对比 + 中央黄底差值徽章 |
-| `v3_finale` | `#f8f9fa` | 包豪斯四象限几何旋入 + 主结论与标签落版 |
+- **开场与观点（8）**：`v3_hook`、`v3_question`、`v3_myth`、`v3_spotlight`、`v3_dialogue`、`v3_cards`、`v3_quote`、`v3_finale`
+- **数据与指标（9）**：`v3_metric`、`v3_counter`、`v3_chart`、`v3_donut`、`v3_squeeze`、`v3_progress`、`v3_delta`、`v3_heatmap`、`v3_sparkcards`
+- **对比与筛选（7）**：`v3_compare`、`v3_cull`、`v3_switch`、`v3_vs`、`v3_spectrum`、`v3_before_after`、`v3_pros_cons`
+- **流程与演进（7）**：`v3_steps`、`v3_timeline`、`v3_checklist`、`v3_loop`、`v3_relay`、`v3_roadmap`、`v3_fork`
+- **架构与机理（9）**：`v3_bento`、`v3_code`、`v3_equation`、`v3_layers`、`v3_hub`、`v3_pyramid`、`v3_blueprint`、`v3_three`（零 Blender 实时 3D：`robot` / `layers`）
+- **6 套几何物理转场（`outWipeType`）**：`pill`（超级胶囊）、`blinds`（四色百叶斜切）、`blocks`（积木矩阵翻面）、`split`（双开舞台推门）、`star`（星芒花瓣）、`iris`（三环弹性圆球）— `compose_v3.py` 自动按镜轮换并同步生成 112 BPM 物理 Foley 配乐。
 
-### 2. 多风格大师库（3 套全新高审美风格，可独立成片或与对应 Blender 3D 混剪）
-
-| 模板 | 风格与底色 | 配套 Blender 3D (`hudStyle`) | 作用 |
-| :--- | :--- | :--- | :--- |
-| `v3_swiss` | 瑞士编辑报纸风（暖米纸 `#f4efe6` + 墨黑 + 朱红 `#d9381e`） | `b3d_swiss_geo` (`warm`) | 12 栏网格细线逐格绘出 + 报刊大标题 + 左评右双栏数据索引 |
-| `v3_keynote` | 苹果暗夜钛金风（深黑 `#07080b` + 拉丝钛灰 + 冰蓝 `#64a2ff`） | `b3d_titanium_chip` (`dark`) | 顶部微光聚光灯 + 苹果大标题 + 3 枚暗夜拉丝玻璃规格卡 |
-| `v3_linear` | Linear / Stripe 极光丝绸风（冷白 `#f6f7fb` + 靛蓝/青/紫丝绸光晕） | `b3d_silk_prism` (`silk`) | 柔和流体极光背景 + 顶部标题 + 3 节点毛玻璃流水线工作流 |
-
-`compose_v3.py` 会自动根据下一镜 `bg` 注入无缝几何转场色 `outWipe`，并调用 `score_v3.py` 合成 112 BPM 暖木琴 + 物理 Foley 卡点音轨。
+### 补充模块（按需选用）
+- **Blender 5.3 棚拍 3D（12 套预烘焙资产，`v3_blender`）**：`b3d_chips`、`b3d_towers`、`b3d_hub`、`pi05_3d`、`b3d_swiss_geo`、`b3d_titanium_chip`、`b3d_silk_prism`、`b3d_scales`、`b3d_funnel`、`b3d_radar_ring`、`b3d_orbit_globe`、`b3d_monolith`（全覆盖五大功能，`hudStyle`: `bright`/`warm`/`dark`/`silk`）。
+- **多风格大师库与全题材扩展（69 实例）**：瑞士编辑风 `v3_swiss`、苹果暗夜钛金风 `v3_keynote`、Linear 极光丝绸风 `v3_linear`，以及折线/排行/雷达/仪表/瀑布/矩阵/规格表/韦恩/梯度榜/漏斗/对话/终端/甘特/Diff/公式/浏览器/手机/地图等 25 套专业引擎。
 
 ## 三、V2 镜头库（11 类 · 4 轴自由混搭）
 
