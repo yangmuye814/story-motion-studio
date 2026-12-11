@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>积木物理 V3 · 物理开关翻转</title>
+<style>
+  @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#f8f9fa);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#f8f9fa);color:#202124}
+
+  .hdr{position:absolute;left:120px;right:120px;top:64px;text-align:center;z-index:5}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 20px;border-radius:999px;background:#fff;border:2px solid #e8eaed;font-size:17px;font-weight:800;letter-spacing:.12em;color:#5f6368;margin-bottom:14px;opacity:0}
+  .h1{font-size:64px;font-weight:900;letter-spacing:-.025em;line-height:1.15;color:#202124}
+  .h1 span{display:inline-block}
+  .h1 .hi{color:#1a73e8}
+
+  .toggle-band{position:absolute;left:0;right:0;top:256px;display:flex;align-items:center;justify-content:center;gap:42px;z-index:6}
+  .mode-lbl{font-size:32px;font-weight:900;letter-spacing:-.01em;min-width:260px;opacity:0}
+  .mode-lbl.left{text-align:right;color:#5f6368}
+  .mode-lbl.right{text-align:left;color:#1a73e8}
+  .track{position:relative;width:276px;height:124px;border-radius:999px;background:#dadce0;padding:14px;box-shadow:inset 0 6px 14px rgba(0,0,0,.12);opacity:0}
+  .knob{width:96px;height:96px;border-radius:50%;background:#fff;box-shadow:0 12px 26px rgba(15,23,42,.22);display:flex;align-items:center;justify-content:center}
+  .knob-dot{width:28px;height:28px;border-radius:50%;background:#9aa0a6}
+
+  .panels{position:absolute;left:140px;right:140px;top:434px;height:454px;display:grid;grid-template-columns:1fr 1fr;gap:44px;z-index:5}
+  .panel{border-radius:36px;padding:38px 42px;display:flex;flex-direction:column;justify-content:space-between;opacity:0}
+  .panel.old{background:#fff;border:3px solid #e8eaed;color:#5f6368}
+  .panel.new{background:#1a73e8;border:3px solid #1a73e8;color:#fff;box-shadow:0 28px 64px rgba(26,115,232,.28)}
+  .p-head{display:flex;align-items:center;justify-content:space-between}
+  .p-tag{padding:8px 18px;border-radius:999px;font-size:19px;font-weight:800}
+  .panel.old .p-tag{background:#f1f3f4;color:#5f6368}
+  .panel.new .p-tag{background:#fbbc04;color:#202124}
+  .p-big{font-size:48px;font-weight:900;letter-spacing:-.02em}
+  .p-list{display:flex;flex-direction:column;gap:18px;margin-top:20px}
+  .p-row{display:flex;align-items:center;gap:16px;font-size:25px;font-weight:700;line-height:1.35}
+  .p-ico{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex:0 0 auto}
+  .panel.old .p-ico{background:#fce8e6;color:#ea4335}
+  .panel.new .p-ico{background:#34a853;color:#fff}
+
+  .foot{position:absolute;left:140px;right:140px;bottom:46px;text-align:center;font-size:26px;font-weight:800;color:#202124;z-index:5;opacity:0}
+  .foot .hl{display:inline-block;padding:4px 16px;border-radius:12px;background:#fbbc04;color:#202124;margin:0 8px}
+  #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_switch" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+  </div>
+
+  <div class="toggle-band">
+    <div class="mode-lbl left" id="lblOld"></div>
+    <div class="track" id="track"><div class="knob" id="knob"><div class="knob-dot" id="kdot"></div></div></div>
+    <div class="mode-lbl right" id="lblNew"></div>
+  </div>
+
+  <div class="panels">
+    <div class="panel old" id="pOld">
+      <div class="p-head"><span class="p-tag" id="oldTag"></span><span class="p-big" id="oldBig"></span></div>
+      <div class="p-list" id="oldList"></div>
+    </div>
+    <div class="panel new" id="pNew">
+      <div class="p-head"><span class="p-tag" id="newTag"></span><span class="p-big" id="newBig"></span></div>
+      <div class="p-list" id="newList"></div>
+    </div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f8f9fa',
+  eyebrow: 'BRIK V3 · PARADIGM SWITCH',
+  titleA: '拨动开关，',
+  titleB: '一键切换新工作流',
+  oldLabel: '传统手调剪辑',
+  newLabel: '确定性代码出片',
+  oldTag: '旧范式 · BEFORE',
+  oldBig: '3 小时',
+  oldPoints: ['逐帧手拖关键帧与字幕位置', '换主题要重做全部素材层', '换台电脑打开字体版式全乱'],
+  newTag: '新范式 · AFTER',
+  newBig: '30 秒',
+  newPoints: ['只写 JSON 剧本自动装配镜头', '一键切换风格并自动过硬质检', '跨机器跨模型输出逐帧一致'],
+  foot: ['轻轻一拨，', '把重复体力活交给确定性引擎', ''],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.56)' : 'back.out(1.55)');
+
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || '';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('lblOld').textContent = SHOT.oldLabel || '';
+$('lblNew').textContent = SHOT.newLabel || '';
+$('oldTag').textContent = SHOT.oldTag || '';
+$('oldBig').textContent = SHOT.oldBig || '';
+$('newTag').textContent = SHOT.newTag || '';
+$('newBig').textContent = SHOT.newBig || '';
+$('oldList').innerHTML = (SHOT.oldPoints || []).slice(0, 3).map(t => `<div class="p-row"><span class="p-ico">✕</span><span>${t}</span></div>`).join('');
+$('newList').innerHTML = (SHOT.newPoints || []).slice(0, 3).map(t => `<div class="p-row"><span class="p-ico">✓</span><span>${t}</span></div>`).join('');
+const f = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `${f[0] || ''}${f[1] ? `<span class="hl">${f[1]}</span>` : ''}${f[2] || ''}`;
+
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#eyebrow', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .32 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .46 * mul, ease: 'power4.out' }, 0.24)
+  .fromTo(['#lblOld', '#track', '#lblNew'], { y: 24, opacity: 0, scale: .92 }, { y: 0, opacity: 1, scale: 1, duration: .48 * mul, stagger: .06, ease: popEase }, 0.42)
+  .fromTo('#pOld', { x: -46, opacity: 0 }, { x: 0, opacity: 1, duration: .50 * mul, ease: popEase }, 0.72)
+  .fromTo('#pNew', { x: 46, opacity: 0, scale: .94 }, { x: 0, opacity: 0.45, scale: .96, duration: .48 * mul, ease: 'power2.out' }, 0.80);
+
+// Physical toggle flip!
+const tFlip = 1.48;
+tl.to('#knob', { x: 152, scaleX: 1.16, scaleY: 0.90, duration: .26 * mul, ease: 'power3.inOut' }, tFlip)
+  .to('#knob', { scaleX: 1, scaleY: 1, duration: .38 * mul, ease: 'elastic.out(1, 0.48)' }, tFlip + 0.24 * mul)
+  .to('#track', { backgroundColor: '#34a853', duration: .30 * mul, ease: 'power2.out' }, tFlip + 0.04)
+  .to('#kdot', { backgroundColor: '#34a853', duration: .26 * mul }, tFlip + 0.06)
+  .to('#pOld', { opacity: 0.48, scale: 0.96, duration: .42 * mul, ease: 'power2.out' }, tFlip + 0.10)
+  .to('#pNew', { opacity: 1, scale: 1.02, y: -8, duration: .46 * mul, ease: popEase }, tFlip + 0.12)
+  .to('#pNew', { scale: 1, y: 0, duration: .36 * mul, ease: 'power2.out' }, tFlip + 0.60)
+  .to('#lblOld', { opacity: 0.42, duration: .30 }, tFlip + 0.10)
+  .to('#lblNew', { scale: 1.06, duration: .28, ease: 'back.out(2)' }, tFlip + 0.14)
+  .to('#lblNew', { scale: 1, duration: .30 }, tFlip + 0.44);
+
+tl.fromTo('#foot', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .44 * mul, ease: 'power2.out' }, 2.25);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.86);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_switch'] = tl;
+tl.time(0, false);
+</script>
+</body>
+</html>

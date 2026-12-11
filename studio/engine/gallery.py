@@ -198,6 +198,21 @@ SCENE_META = {
     "v3_mobile__dark":        {"genre": "arch",    "label": "手机 App · 暗夜旗舰",   "tag": "钛金风", "order": 13},
     "v3_map__global":         {"genre": "arch",    "label": "全球地图 · 算力边缘网", "tag": "深海暗", "order": 14},
     "v3_map__light":          {"genre": "arch",    "label": "全球地图 · 供应链枢纽", "tag": "瑞士风", "order": 15},
+    # 积木物理 V3（Brik V3）新增 5 大核心模板（每大功能各补 1 个）
+    "v3_cards__pillars":      {"genre": "opening", "label": "三大支柱弹牌",        "tag": "积木V3", "order": 2},
+    "v3_counter__triple":     {"genre": "data",    "label": "三联大数翻牌",        "tag": "积木V3", "order": 2},
+    "v3_switch__paradigm":    {"genre": "compare", "label": "物理开关翻转",        "tag": "积木V3", "order": 2},
+    "v3_checklist__delivery": {"genre": "process", "label": "清单逐项打钩",        "tag": "积木V3", "order": 2},
+    "v3_equation__combo":     {"genre": "arch",    "label": "积木组合公式",        "tag": "积木V3", "order": 2},
+}
+
+# 独立模块定义：积木物理 V3（BUCK × Google 明快几何物理风）
+BRIK_V3_TYPES = {
+    "v3_hook", "v3_cards", "v3_quote", "v3_finale",
+    "v3_metric", "v3_counter", "v3_chart", "v3_donut", "v3_squeeze",
+    "v3_compare", "v3_cull", "v3_switch",
+    "v3_steps", "v3_timeline", "v3_checklist",
+    "v3_bento", "v3_code", "v3_equation", "v3_three",
 }
 
 
@@ -292,11 +307,13 @@ def main():
         parts = extract_title_parts(payload, fallback=label)
 
         caps = detect_caps(stype)
+        module = "brik-v3" if stype in BRIK_V3_TYPES else ("blender-3d" if engine == "blender" else "general")
         # 固定配色模板两套 theme 完全一样，但仍保留 variants 映射兼容旧链接
         items.append({
             "id": stem,
             "type": stype,
             "engine": engine,
+            "module": module,
             "genre": genre,
             "label": label,
             "tag": tag,

@@ -1,0 +1,17 @@
+{
+  "shot": "v3_equation",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "eyebrow": "BRIK V3 · COMBINATION FORMULA",
+  "titleA": "两块积木拼合，",
+  "titleB": "涌现新物种能力",
+  "left": { "kicker": "BLOCK A", "color": "#4285f4", "title": "结构化剧本", "desc": "任意大模型按 Schema 输出标准分镜" },
+  "right": { "kicker": "BLOCK B", "color": "#34a853", "title": "积木物理 V3", "desc": "19 类明快几何模板 + 物理 Foley 配乐" },
+  "result": { "kicker": "RESULT · 涌现", "title": "跨机一致成片", "desc": "换电脑换模型稳定产出同级大片" },
+  "chips": [
+    { "color": "#4285f4", "title": "零手工对齐", "sub": "自动字数与安全边距" },
+    { "color": "#fbbc04", "title": "无缝铺屏转场", "sub": "相邻镜头底色自动接力" },
+    { "color": "#ea4335", "title": "源码永久复现", "sub": "一份 JSON 随时重渲修改" }
+  ],
+  "foot": ["好架构不是堆复杂，", "而是让核心积木产生乘数效应", ""]
+}

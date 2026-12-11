@@ -93,7 +93,12 @@
               "v3_formula",
               "v3_browser",
               "v3_mobile",
-              "v3_map"
+              "v3_map",
+              "v3_cards",
+              "v3_counter",
+              "v3_switch",
+              "v3_checklist",
+              "v3_equation"
             ]
           },
           "dur": {

@@ -1,0 +1,15 @@
+{
+  "shot": "v3_checklist",
+  "dur": 5.2,
+  "bg": "#fbbc04",
+  "eyebrow": "BRIK V3 · ACTION CHECKLIST",
+  "titleA": "四步落地清单，",
+  "titleB": "步步打钩交付",
+  "items": [
+    { "title": "写清结构化内容剧本", "sub": "选定 6–8 个积木 V3 镜头与字数预算", "tag": "STEP 01" },
+    { "title": "跑通 Schema 与字数预检", "sub": "提前拦住超长折行与末尾句号", "tag": "STEP 02" },
+    { "title": "执行无头浏览器 8 帧质检", "sub": "确认全片零重叠、零裁切、零越界", "tag": "STEP 03" },
+    { "title": "逐帧封装 MP4 与 Foley 音轨", "sub": "自动生成终审拼图即可一键发布", "tag": "STEP 04" }
+  ],
+  "foot": ["四项全部弹绿打钩，", "100% 闭环放心交付", ""]
+}

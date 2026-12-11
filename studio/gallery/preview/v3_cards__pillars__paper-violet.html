@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>积木物理 V3 · 三大支柱弹牌</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#1a73e8);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#1a73e8);color:#fff}
+
+  .hdr{position:absolute;left:120px;right:120px;top:68px;text-align:center;z-index:5}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 22px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:18px;font-weight:800;letter-spacing:.12em;margin-bottom:16px;opacity:0}
+  .eyebrow .dots{display:inline-flex;gap:5px}
+  .eyebrow .dots i{width:9px;height:9px;border-radius:50%;display:block}
+  .h1{font-size:66px;font-weight:900;letter-spacing:-.025em;line-height:1.15;color:#fff}
+  .h1 span{display:inline-block}
+  .h1 .hi{color:#fbbc04}
+  .sub{margin-top:12px;font-size:24px;font-weight:600;color:rgba(255,255,255,.86);opacity:0}
+
+  .deck{position:absolute;left:120px;right:120px;top:292px;height:612px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;z-index:5}
+  .card{position:relative;border-radius:36px;background:#fff;color:#202124;padding:42px 38px 36px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 28px 64px rgba(15,23,42,.22);opacity:0}
+  .c-top{display:flex;align-items:center;justify-content:space-between}
+  .c-badge{width:76px;height:76px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#fff}
+  .c-num{font-family:"Consolas",monospace;font-size:22px;font-weight:800;color:#9aa0a6;letter-spacing:.08em}
+  .c-body{margin-top:26px;flex:1}
+  .c-title{font-size:38px;font-weight:900;line-height:1.2;color:#202124;letter-spacing:-.02em}
+  .c-desc{margin-top:16px;font-size:23px;font-weight:600;line-height:1.58;color:#5f6368}
+  .c-foot{margin-top:26px;padding-top:20px;border-top:2px solid #f1f3f4;display:flex;align-items:center;justify-content:space-between}
+  .c-pill{padding:8px 18px;border-radius:999px;font-size:19px;font-weight:800}
+  .c-kpi{font-size:30px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+  .foot{position:absolute;left:120px;right:120px;bottom:48px;text-align:center;font-size:26px;font-weight:800;color:#fff;z-index:5;opacity:0}
+  .foot .hl{display:inline-block;padding:4px 16px;border-radius:12px;background:#fbbc04;color:#202124;margin:0 8px}
+
+  #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_cards" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow">
+      <span class="dots"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></span>
+      <span id="eyeTxt"></span>
+    </div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+    <div class="sub" id="sub"></div>
+  </div>
+  <div class="deck" id="deck"></div>
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#1a73e8","eyebrow":"BRIK V3 · THREE PILLARS","titleA":"积木物理 V3，","titleB":"三大核心支柱","sub":"用高饱和撞色与真实弹性弹牌，一屏讲透产品卖点或论文三大贡献","cards":[{"num":"PILLAR 01","glyph":"01","color":"#4285f4","pillBg":"#e8f0fe","pillFg":"#1967d2","title":"内容版面彻底解耦","desc":"只写结构化 JSON 剧本，所有字号边距与安全区由引擎锁定","pill":"零手工排版","kpi":"100%"},{"num":"PILLAR 02","glyph":"02","color":"#34a853","pillBg":"#e6f4ea","pillFg":"#137333","title":"8 帧硬质检自动门禁","desc":"出片前实测无头浏览器像素边界，杜绝文字压叠与越界","pill":"质检兜底","kpi":"8 帧"},{"num":"PILLAR 03","glyph":"03","color":"#ea4335","pillBg":"#fce8e6","pillFg":"#c5221f","title":"物理弹跳与 Foley 音轨","desc":"阻尼弹簧落位配合毫秒级暖木琴音效与无缝铺屏转场","pill":"视听合一","kpi":"30 fps"}],"foot":["三张大牌扇形弹开，","核心论点 3 秒立住",""]};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#1a73e8',
+  eyebrow: 'BRIK V3 · THREE PILLARS',
+  titleA: '一套确定性视频引擎，',
+  titleB: '三大底层支柱',
+  sub: '用明快物理弹牌一屏拆清产品卖点、论文贡献或方法论三要素',
+  cards: [
+    { num: 'PILLAR 01', glyph: '01', color: '#4285f4', pillBg: '#e8f0fe', pillFg: '#1967d2', title: '内容与版面解耦', desc: '只写结构化 JSON 剧本，所有字号与留白由引擎严格锁定', pill: '零手工排版', kpi: '100%' },
+    { num: 'PILLAR 02', glyph: '02', color: '#34a853', pillBg: '#e6f4ea', pillFg: '#137333', title: '无头浏览器硬质检', desc: '出片前自动巡检 8 帧像素边界，拦住一切重叠与裁切', pill: '自动门禁', kpi: '8 帧' },
+    { num: 'PILLAR 03', glyph: '03', color: '#ea4335', pillBg: '#fce8e6', pillFg: '#c5221f', title: '物理弹跳与 Foley 音轨', desc: '几何体真实弹性落位并按毫秒同步生成暖木琴物理音效', pill: '视听合一', kpi: '30 fps' }
+  ],
+  foot: ['三张大牌一字排开，', '核心观点 3 秒立住', ''],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.56)' : 'back.out(1.45)');
+
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyeTxt').textContent = SHOT.eyebrow || '';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('sub').textContent = SHOT.sub || '';
+const f = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `${f[0] || ''}${f[1] ? `<span class="hl">${f[1]}</span>` : ''}${f[2] || ''}`;
+
+const deck = $('deck');
+const cardEls = (SHOT.cards || []).slice(0, 3).map((c, i) => {
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.innerHTML = `
+    <div class="c-top">
+      <div class="c-badge" style="background:${c.color || '#4285f4'}">${c.glyph || ('0' + (i + 1))}</div>
+      <div class="c-num">${c.num || ('0' + (i + 1))}</div>
+    </div>
+    <div class="c-body">
+      <div class="c-title">${c.title || ''}</div>
+      <div class="c-desc">${c.desc || ''}</div>
+    </div>
+    <div class="c-foot">
+      <span class="c-pill" style="background:${c.pillBg || '#e8f0fe'};color:${c.pillFg || '#1967d2'}">${c.pill || ''}</span>
+      <span class="c-kpi" style="color:${c.color || '#1a73e8'}">${c.kpi || ''}</span>
+    </div>
+  `;
+  deck.appendChild(el);
+  return el;
+});
+
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#eyebrow', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .34 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 34, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .46 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 34, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .48 * mul, ease: 'power4.out' }, 0.24)
+  .fromTo('#sub', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .40 * mul, ease: 'power2.out' }, 0.36);
+
+const fanX = [260, 0, -260];
+const fanRot = [-9, 0, 9];
+cardEls.forEach((el, i) => {
+  const t = 0.56 + i * 0.26 * mul;
+  tl.fromTo(el,
+    { x: fanX[i] || 0, y: 110, rotation: fanRot[i] || 0, scale: 0.84, opacity: 0 },
+    { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, duration: .62 * mul, ease: popEase, immediateRender: false }, t);
+});
+
+// Subtle hero highlight pop on center card
+if (cardEls[1]) {
+  tl.to(cardEls[1], { y: -10, scale: 1.025, duration: .26, ease: 'power2.out' }, 2.10)
+    .to(cardEls[1], { y: 0, scale: 1, duration: .42, ease: 'elastic.out(1,0.55)' }, 2.36);
+}
+
+tl.fromTo('#foot', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .44 * mul, ease: 'power2.out' }, 1.95);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.86);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_cards'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

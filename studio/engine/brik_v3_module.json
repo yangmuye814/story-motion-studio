@@ -1,0 +1,15 @@
+{
+  "id": "brik-v3",
+  "name": "积木物理 V3",
+  "enName": "Brik V3",
+  "tagline": "BUCK × Google 明快几何物理风 · 独立主力模块",
+  "palette": ["#f8f9fa", "#1a73e8", "#34a853", "#fbbc04", "#ea4335", "#202124"],
+  "description": "面向中文科普、论文解读、产品发布的明快几何物理风格独立模块：纯净云白与高饱和四色撞色世界交替推进，内置无缝圆形铺屏转场（outWipe）与 112 BPM 物理 Foley 配乐。",
+  "shots": [
+    "v3_hook", "v3_cards", "v3_quote", "v3_finale",
+    "v3_metric", "v3_counter", "v3_chart", "v3_donut", "v3_squeeze",
+    "v3_compare", "v3_cull", "v3_switch",
+    "v3_steps", "v3_timeline", "v3_checklist",
+    "v3_bento", "v3_code", "v3_equation", "v3_three"
+  ]
+}

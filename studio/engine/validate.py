@@ -24,6 +24,7 @@ VALID_SHOTS = {
     "v3_matrix", "v3_table", "v3_venn", "v3_procon", "v3_tier",
     "v3_funnel", "v3_cycle", "v3_chat", "v3_terminal", "v3_calendar",
     "v3_diff", "v3_formula", "v3_browser", "v3_mobile", "v3_map",
+    "v3_cards", "v3_counter", "v3_switch", "v3_checklist", "v3_equation",
 }
 DEFAULT_BG = {
     "v3_hook": "#f8f9fa", "v3_squeeze": "#1a73e8", "v3_compare": "#f8f9fa",
@@ -32,6 +33,8 @@ DEFAULT_BG = {
     "v3_timeline": "#f8f9fa", "v3_bento": "#1a73e8", "v3_code": "#202124",
     "v3_quote": "#34a853", "v3_donut": "#f8f9fa",
     "v3_swiss": "#f5f1e8", "v3_keynote": "#090a0d", "v3_linear": "#f6f8fc",
+    "v3_cards": "#1a73e8", "v3_counter": "#34a853", "v3_switch": "#f8f9fa",
+    "v3_checklist": "#fbbc04", "v3_equation": "#f8f9fa",
 }
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 

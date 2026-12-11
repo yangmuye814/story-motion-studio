@@ -1,0 +1,14 @@
+{
+  "shot": "v3_counter",
+  "dur": 5.2,
+  "bg": "#34a853",
+  "eyebrow": "BRIK V3 · TRIPLE METRICS",
+  "titleA": "三组核心数字齐发，",
+  "titleB": "成果一次拉满",
+  "metrics": [
+    { "value": 12.4, "decimals": 1, "unit": "×", "color": "#1a73e8", "tagBg": "#e8f0fe", "tagFg": "#1967d2", "label": "出片吞吐提速", "desc": "全离线零网络等待确定性压制", "tag": "效率跃升" },
+    { "value": 99.6, "decimals": 1, "unit": "%", "color": "#34a853", "tagBg": "#e6f4ea", "tagFg": "#137333", "label": "首轮质检通过", "desc": "自动拦截文字重叠与边距裁切", "tag": "稳定可靠" },
+    { "value": 0, "decimals": 0, "unit": "px", "color": "#ea4335", "tagBg": "#fce8e6", "tagFg": "#c5221f", "label": "画面亚像素抖动", "desc": "纯 GPU 变换收尾归零精确对齐", "tag": "丝滑清晰" }
+  ],
+  "foot": ["单数字用大爆点，", "多维成果直接三联翻牌", ""]
+}

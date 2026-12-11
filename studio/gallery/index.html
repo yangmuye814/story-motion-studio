@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>动效目录 · story-motion-studio</title>
-<link rel="stylesheet" href="gallery.css?v=3">
+<link rel="stylesheet" href="gallery.css?v=5">
 </head>
 <body>
 
@@ -28,11 +28,12 @@
   </div>
   <div class="hero-r">
     <div class="stats">
-      <div class="stat"><b id="sItems">41</b><span>个实例可播放</span></div>
-      <div class="stat"><b id="sNonBlender">34</b><span>非 Blender（纯代码）</span></div>
-      <div class="stat"><b id="sBlender">7</b><span>Blender 3D（棚拍）</span></div>
+      <div class="stat"><b id="sItems">101</b><span>个实例可播放</span></div>
+      <div class="stat"><b id="sBrik">20</b><span>积木物理 V3</span></div>
+      <div class="stat"><b id="sNonBlender">89</b><span>非 Blender 类</span></div>
+      <div class="stat"><b id="sBlender">12</b><span>Blender 3D</span></div>
     </div>
-    <p class="hero-note">页面里放的<b>不是录好的视频</b>，是 <code>build.py</code> 现装的整页模板。先按<b>大类（非 Blender / Blender 3D）</b>再按<b>5 大叙事功能</b>筛选，点击即实时预览。</p>
+    <p class="hero-note">页面里放的<b>不是录好的视频</b>，是 <code>build.py</code> 现装的整页模板。已将原版明快几何风格独立为<b>「积木物理 V3」</b>模块，支持按<b>模块/引擎 × 5 大叙事功能</b>筛选。</p>
   </div>
 </section>
 
@@ -43,7 +44,7 @@
       <input id="q" placeholder="搜索名称、功能、风格、Blender" autocomplete="off">
     </div>
 
-    <div class="side-h">渲染大类</div>
+    <div class="side-h">模块与渲染大类</div>
     <div class="engines" id="engines"></div>
 
     <div class="side-h">按功能筛选</div>
@@ -133,6 +134,6 @@
   </section>
 </main>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+{
+  "shot": "v3_switch",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "eyebrow": "BRIK V3 · PARADIGM SWITCH",
+  "titleA": "拨动物理开关，",
+  "titleB": "一键切换新范式",
+  "oldLabel": "传统手调剪辑",
+  "newLabel": "积木物理 V3 引擎",
+  "oldTag": "旧方式 · BEFORE",
+  "oldBig": "3 小时",
+  "oldPoints": ["逐帧手拖关键帧与字幕位置", "换个选题要重做全部素材层", "换台电脑字体版式全跑偏"],
+  "newTag": "新方式 · AFTER",
+  "newBig": "30 秒",
+  "newPoints": ["写 JSON 剧本自动装配无缝长片", "全自动 8 帧质检与 Foley 配乐", "跨机器跨大模型输出逐帧一致"],
+  "foot": ["轻轻一拨，", "把重复体力活交给确定性引擎", ""]
+}

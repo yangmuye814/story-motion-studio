@@ -36,6 +36,11 @@ DEFAULT_BG = {
     "v3_swiss": "#f5f1e8",
     "v3_keynote": "#090a0d",
     "v3_linear": "#f6f8fc",
+    "v3_cards": "#1a73e8",
+    "v3_counter": "#34a853",
+    "v3_switch": "#f8f9fa",
+    "v3_checklist": "#fbbc04",
+    "v3_equation": "#f8f9fa",
 }
 
 

@@ -1,0 +1,15 @@
+{
+  "shot": "v3_cards",
+  "dur": 5.2,
+  "bg": "#1a73e8",
+  "eyebrow": "BRIK V3 · THREE PILLARS",
+  "titleA": "积木物理 V3，",
+  "titleB": "三大核心支柱",
+  "sub": "用高饱和撞色与真实弹性弹牌，一屏讲透产品卖点或论文三大贡献",
+  "cards": [
+    { "num": "PILLAR 01", "glyph": "01", "color": "#4285f4", "pillBg": "#e8f0fe", "pillFg": "#1967d2", "title": "内容版面彻底解耦", "desc": "只写结构化 JSON 剧本，所有字号边距与安全区由引擎锁定", "pill": "零手工排版", "kpi": "100%" },
+    { "num": "PILLAR 02", "glyph": "02", "color": "#34a853", "pillBg": "#e6f4ea", "pillFg": "#137333", "title": "8 帧硬质检自动门禁", "desc": "出片前实测无头浏览器像素边界，杜绝文字压叠与越界", "pill": "质检兜底", "kpi": "8 帧" },
+    { "num": "PILLAR 03", "glyph": "03", "color": "#ea4335", "pillBg": "#fce8e6", "pillFg": "#c5221f", "title": "物理弹跳与 Foley 音轨", "desc": "阻尼弹簧落位配合毫秒级暖木琴音效与无缝铺屏转场", "pill": "视听合一", "kpi": "30 fps" }
+  ],
+  "foot": ["三张大牌扇形弹开，", "核心论点 3 秒立住", ""]
+}

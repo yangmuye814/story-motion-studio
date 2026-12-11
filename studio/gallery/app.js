@@ -30,9 +30,16 @@
   function textMatch(it) {
     var q = S.q.trim().toLowerCase();
     if (!q) return true;
-    var hay = [it.label, it.title, it.typeName, it.type, it.id, it.genre, it.engine, it.tag,
+    var hay = [it.label, it.title, it.typeName, it.type, it.id, it.genre, it.engine, it.module, it.tag,
+      it.module === 'brik-v3' ? '积木物理 v3 brik google buck' : '',
       it.engine === 'blender' ? 'blender 3d 棚拍' : '非blender html gsap'].join(' ').toLowerCase();
     return hay.indexOf(q) >= 0;
+  }
+
+  function engineMatch(it, eng) {
+    if (eng === 'all') return true;
+    if (eng === 'brik-v3') return it.module === 'brik-v3';
+    return it.engine === eng;
   }
 
   function genreLabel(id) {
@@ -44,7 +51,7 @@
   function filtered() {
     return S.items.filter(function (it) {
       if (!textMatch(it)) return false;
-      if (S.engine !== 'all' && it.engine !== S.engine) return false;
+      if (!engineMatch(it, S.engine)) return false;
       if (S.genre !== 'all' && it.genre !== S.genre) return false;
       return true;
     });
@@ -53,25 +60,26 @@
   function renderEngines() {
     var base = S.items.filter(textMatch);
     var nAll = base.length;
+    var nBrik = base.filter(function (x) { return x.module === 'brik-v3'; }).length;
     var nNon = base.filter(function (x) { return x.engine === 'non-blender'; }).length;
     var nBld = base.filter(function (x) { return x.engine === 'blender'; }).length;
     var opts = [
-      { id: 'all', label: '全部', n: nAll },
-      { id: 'non-blender', label: '非 Blender', n: nNon },
-      { id: 'blender', label: 'Blender 3D', n: nBld }
+      { id: 'all', label: '全部', n: nAll, cls: '' },
+      { id: 'brik-v3', label: '积木物理 V3', n: nBrik, cls: 'is-v3' },
+      { id: 'non-blender', label: '非 Blender', n: nNon, cls: '' },
+      { id: 'blender', label: 'Blender 3D', n: nBld, cls: 'is-b' }
     ];
     $('engines').innerHTML = opts.map(function (o) {
-      return '<button data-e="' + o.id + '" class="eng-btn ' + (o.id === 'blender' ? 'is-b ' : '') + (S.engine === o.id ? 'on' : '') + '">'
+      return '<button data-e="' + o.id + '" class="eng-btn ' + (o.cls ? o.cls + ' ' : '') + (S.engine === o.id ? 'on' : '') + '">'
         + '<span>' + o.label + '</span><b>' + o.n + '</b></button>';
     }).join('');
     Array.prototype.forEach.call($('engines').children, function (b) {
       b.onclick = function () {
         if (b.dataset.e === S.engine) return;
         S.engine = b.dataset.e;
-        // 如果当前功能在新大类下为空，则自动切回全部功能
         if (S.genre !== 'all') {
           var has = S.items.some(function (x) {
-            return textMatch(x) && (S.engine === 'all' || x.engine === S.engine) && x.genre === S.genre;
+            return textMatch(x) && engineMatch(x, S.engine) && x.genre === S.genre;
           });
           if (!has) S.genre = 'all';
         }
@@ -83,7 +91,7 @@
   function renderGenres() {
     var gs = (S.data && S.data.genres) || [];
     var pool = S.items.filter(function (it) {
-      return textMatch(it) && (S.engine === 'all' || it.engine === S.engine);
+      return textMatch(it) && engineMatch(it, S.engine);
     });
     var cnt = {};
     pool.forEach(function (it) { cnt[it.genre] = (cnt[it.genre] || 0) + 1; });
@@ -107,7 +115,7 @@
 
   function renderItems() {
     var list = filtered();
-    var engName = S.engine === 'blender' ? 'Blender 3D' : (S.engine === 'non-blender' ? '非 Blender' : '全部');
+    var engName = S.engine === 'brik-v3' ? '积木物理 V3' : (S.engine === 'blender' ? 'Blender 3D' : (S.engine === 'non-blender' ? '非 Blender' : '全部'));
     $('hItems').textContent = engName + ' · ' + list.length + ' 项';
 
     if (!list.length) {
@@ -225,8 +233,9 @@
     var ep = $('engPill');
     if (ep) {
       var isB = item.engine === 'blender';
-      ep.textContent = isB ? 'Blender 3D' : '非 Blender';
-      ep.className = 'eng-pill ' + (isB ? 'is-b' : 'is-non');
+      var isBrik = item.module === 'brik-v3';
+      ep.textContent = isB ? 'Blender 3D' : (isBrik ? '积木物理 V3' : '非 Blender');
+      ep.className = 'eng-pill ' + (isB ? 'is-b' : (isBrik ? 'is-v3' : 'is-non'));
     }
     $('cat').textContent = genreLabel(item.genre) + ' · ' + (item.label || item.typeName);
     var tc = $('typeCode');
@@ -416,11 +425,13 @@
   });
 
   /* ---------- 启动 ---------- */
-  fetch('data.json?v=4', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+  fetch('data.json?v=5', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
     S.data = d; S.items = d.items;
     var nBld = d.items.filter(function (x) { return x.engine === 'blender'; }).length;
+    var nBrik = d.items.filter(function (x) { return x.module === 'brik-v3'; }).length;
     var nNon = d.items.length - nBld;
     if ($('sItems')) $('sItems').textContent = d.items.length;
+    if ($('sBrik')) $('sBrik').textContent = nBrik;
     if ($('sNonBlender')) $('sNonBlender').textContent = nNon;
     if ($('sBlender')) $('sBlender').textContent = nBld;
     $('topCount').textContent = String(d.items.length).padStart(2, '0');

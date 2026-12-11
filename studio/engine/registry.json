@@ -68,7 +68,8 @@
         "magnitude",
         "waiting"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "general"
     },
     {
       "type": "pipe",
@@ -116,7 +117,8 @@
         "stage-transition",
         "handoff"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "general"
     },
     {
       "type": "card",
@@ -158,7 +160,8 @@
       "relations": [
         "decomposition"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "general"
     },
     {
       "type": "statement",
@@ -194,7 +197,8 @@
         "assertion",
         "claim"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "general"
     },
     {
       "type": "compare",
@@ -245,7 +249,8 @@
         "difference",
         "same-position"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "general"
     },
     {
       "type": "cull",
@@ -293,7 +298,8 @@
         "consolidation",
         "classification"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "general"
     },
     {
       "type": "showcase",
@@ -331,7 +337,8 @@
         "parallel",
         "launch-showcase"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "general"
     },
     {
       "type": "exploded",
@@ -367,7 +374,8 @@
         "hierarchy",
         "detail-scale"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "general"
     },
     {
       "type": "isometric",
@@ -403,7 +411,8 @@
         "correspondence",
         "recovery"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "general"
     },
     {
       "type": "branch",
@@ -437,7 +446,8 @@
       "relations": [
         "conditional"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "general"
     },
     {
       "type": "morph",
@@ -472,7 +482,8 @@
         "ordered-series",
         "history"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "general"
     },
     {
       "type": "v3_hook",
@@ -503,7 +514,8 @@
         "assertion",
         "claim"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "brik-v3"
     },
     {
       "type": "v3_squeeze",
@@ -536,7 +548,8 @@
         "magnitude",
         "waiting"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "brik-v3"
     },
     {
       "type": "v3_compare",
@@ -569,7 +582,8 @@
         "alternatives",
         "difference"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "brik-v3"
     },
     {
       "type": "v3_finale",
@@ -600,7 +614,8 @@
         "assertion",
         "launch-showcase"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "brik-v3"
     },
     {
       "type": "v3_chart",
@@ -635,7 +650,8 @@
         "magnitude",
         "difference"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "brik-v3"
     },
     {
       "type": "v3_steps",
@@ -669,7 +685,8 @@
         "stage-transition",
         "handoff"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "brik-v3"
     },
     {
       "type": "v3_metric",
@@ -703,7 +720,8 @@
         "assertion",
         "magnitude"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "brik-v3"
     },
     {
       "type": "v3_cull",
@@ -736,7 +754,8 @@
         "selection",
         "filter"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "brik-v3"
     },
     {
       "type": "v3_blender",
@@ -780,7 +799,8 @@
         "launch-showcase",
         "decomposition"
       ],
-      "engine": "blender"
+      "engine": "blender",
+      "module": "blender-3d"
     },
     {
       "type": "v3_three",
@@ -818,7 +838,8 @@
         "launch-showcase",
         "decomposition"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "brik-v3"
     },
     {
       "type": "v3_timeline",
@@ -851,7 +872,8 @@
         "stage-transition",
         "handoff"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "brik-v3"
     },
     {
       "type": "v3_bento",
@@ -884,7 +906,8 @@
         "decomposition",
         "launch-showcase"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "brik-v3"
     },
     {
       "type": "v3_code",
@@ -921,7 +944,8 @@
         "decomposition",
         "provenance"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "brik-v3"
     },
     {
       "type": "v3_quote",
@@ -954,7 +978,8 @@
         "assertion",
         "claim"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "brik-v3"
     },
     {
       "type": "v3_donut",
@@ -990,7 +1015,8 @@
         "magnitude",
         "decomposition"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "brik-v3"
     },
     {
       "type": "v3_swiss",
@@ -1024,7 +1050,8 @@
         "decomposition",
         "assertion"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "general"
     },
     {
       "type": "v3_keynote",
@@ -1057,7 +1084,8 @@
         "launch-showcase",
         "magnitude"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "general"
     },
     {
       "type": "v3_linear",
@@ -1091,7 +1119,8 @@
         "stage-transition",
         "handoff"
       ],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "general"
     },
     {
       "type": "source",
@@ -1114,7 +1143,8 @@
         "屏幕小、观看距离远"
       ],
       "relations": [],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "general"
     },
     {
       "type": "stack",
@@ -1137,7 +1167,8 @@
         "条目需要并列比较"
       ],
       "relations": [],
-      "engine": "non-blender"
+      "engine": "non-blender",
+      "module": "general"
     },
     {
       "type": "v3_chapter",
@@ -1162,7 +1193,8 @@
       ],
       "relations": [
         "assertion"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_kinetictype",
@@ -1188,7 +1220,8 @@
       "relations": [
         "assertion",
         "claim"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_headline",
@@ -1214,7 +1247,8 @@
       "relations": [
         "provenance",
         "assertion"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_profile",
@@ -1240,7 +1274,8 @@
       "relations": [
         "decomposition",
         "assertion"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_cta",
@@ -1265,7 +1300,8 @@
       ],
       "relations": [
         "launch-showcase"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_line",
@@ -1291,7 +1327,8 @@
       "relations": [
         "magnitude",
         "ordered-series"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_rank",
@@ -1317,7 +1354,8 @@
       "relations": [
         "magnitude",
         "selection"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_radar",
@@ -1343,7 +1381,8 @@
       "relations": [
         "alternatives",
         "magnitude"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_gauge",
@@ -1369,7 +1408,8 @@
       "relations": [
         "magnitude",
         "assertion"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_waterfall",
@@ -1395,7 +1435,8 @@
       "relations": [
         "difference",
         "decomposition"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_matrix",
@@ -1421,7 +1462,8 @@
       "relations": [
         "classification",
         "alternatives"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_table",
@@ -1447,7 +1489,8 @@
       "relations": [
         "alternatives",
         "difference"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_venn",
@@ -1473,7 +1516,8 @@
       "relations": [
         "classification",
         "decomposition"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_procon",
@@ -1499,7 +1543,8 @@
       "relations": [
         "alternatives",
         "difference"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_tier",
@@ -1525,7 +1570,8 @@
       "relations": [
         "classification",
         "selection"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_funnel",
@@ -1551,7 +1597,8 @@
       "relations": [
         "stage-transition",
         "filter"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_cycle",
@@ -1577,7 +1624,8 @@
       "relations": [
         "stage-transition",
         "handoff"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_chat",
@@ -1603,7 +1651,8 @@
       "relations": [
         "handoff",
         "decomposition"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_terminal",
@@ -1629,7 +1678,8 @@
       "relations": [
         "stage-transition",
         "provenance"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_calendar",
@@ -1655,7 +1705,8 @@
       "relations": [
         "ordered-series",
         "history"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_diff",
@@ -1681,7 +1732,8 @@
       "relations": [
         "difference",
         "provenance"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_formula",
@@ -1707,7 +1759,8 @@
       "relations": [
         "decomposition",
         "correspondence"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_browser",
@@ -1733,7 +1786,8 @@
       "relations": [
         "launch-showcase",
         "decomposition"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_mobile",
@@ -1759,7 +1813,8 @@
       "relations": [
         "launch-showcase",
         "decomposition"
-      ]
+      ],
+      "module": "general"
     },
     {
       "type": "v3_map",
@@ -1785,6 +1840,137 @@
       "relations": [
         "correspondence",
         "launch-showcase"
+      ],
+      "module": "general"
+    },
+    {
+      "type": "v3_cards",
+      "genre": "opening",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 三大支柱弹牌",
+      "file": "shots/v3_cards.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "Google 蓝/撞色底上三张大圆角扑克式扇形弹性展开，一屏立住三大支柱或三大核心贡献",
+      "best_for": [
+        "产品三大核心卖点",
+        "论文三大核心贡献",
+        "方法论三大支柱"
+      ],
+      "bad_for": [
+        "超过4个并列项"
+      ],
+      "examples": [
+        "scenes/v3_cards__pillars.json"
+      ],
+      "relations": [
+        "decomposition",
+        "launch-showcase"
+      ]
+    },
+    {
+      "type": "v3_counter",
+      "genre": "data",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 三联大数翻牌",
+      "file": "shots/v3_counter.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "全屏 Google 绿撞色底上三张大圆角纯白数字翻牌卡依次滚动爆出，配几何彩纸粒子庆贺",
+      "best_for": [
+        "三组核心成果数字齐发",
+        "发布会上多维性能跃升",
+        "复盘总成绩单高潮镜"
+      ],
+      "bad_for": [
+        "复杂时间趋势曲线"
+      ],
+      "examples": [
+        "scenes/v3_counter__triple.json"
+      ],
+      "relations": [
+        "magnitude",
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_switch",
+      "genre": "compare",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 物理开关翻转",
+      "file": "shots/v3_switch.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "云白底超大物理拨动开关从灰旧范式弹拨至绿/蓝新范式，左右双栏卡片随开关弹性切换高亮",
+      "best_for": [
+        "旧方式 vs 新方式一键切换",
+        "工作流范式升级前后对比",
+        "开关态/前后态强反差演绎"
+      ],
+      "bad_for": [
+        "三方以上多方案对比"
+      ],
+      "examples": [
+        "scenes/v3_switch__paradigm.json"
+      ],
+      "relations": [
+        "alternatives",
+        "difference"
+      ]
+    },
+    {
+      "type": "v3_checklist",
+      "genre": "process",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 清单逐项打钩",
+      "file": "shots/v3_checklist.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "全屏 Google 黄撞色底超大白卡任务清单，4 条步骤依次弹绿打钩并驱动右上完成度圆环跑满 100%",
+      "best_for": [
+        "四步落地执行清单",
+        "工程验收闭环复盘",
+        "上线前核对步骤讲解"
+      ],
+      "bad_for": [
+        "超过5条超长清单"
+      ],
+      "examples": [
+        "scenes/v3_checklist__delivery.json"
+      ],
+      "relations": [
+        "stage-transition",
+        "handoff"
+      ]
+    },
+    {
+      "type": "v3_equation",
+      "genre": "arch",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 积木组合公式",
+      "file": "shots/v3_equation.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "云白底两块四色圆角几何积木 A + B 弹性碰撞组合出炭黑金框成果块 = Result，配底部三特征卡",
+      "best_for": [
+        "核心架构组合涌现公式",
+        "两要素相加产生新能力",
+        "产品定位组合拆解"
+      ],
+      "bad_for": [
+        "复杂微积分数学推导"
+      ],
+      "examples": [
+        "scenes/v3_equation__combo.json"
+      ],
+      "relations": [
+        "decomposition",
+        "correspondence"
       ]
     }
   ],
@@ -1956,5 +2142,25 @@
       "assertion",
       "claim"
     ]
-  }
+  },
+  "modules": [
+    {
+      "id": "brik-v3",
+      "name": "积木物理 V3",
+      "enName": "Brik V3",
+      "tagline": "BUCK × Google 明快几何物理风独立模块"
+    },
+    {
+      "id": "blender-3d",
+      "name": "Blender 3D",
+      "enName": "Blender Studio",
+      "tagline": "Blender 5.3 棚拍 3D 序列帧模块"
+    },
+    {
+      "id": "general",
+      "name": "通用 / 多风格",
+      "enName": "Multi-Style & V2",
+      "tagline": "多风格大师库 + 全题材图表/UI + V2 可换肤模块"
+    }
+  ]
 }
