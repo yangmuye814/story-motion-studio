@@ -841,6 +841,66 @@
    }
   },
   {
+   "id": "v3_blender__chips",
+   "type": "v3_blender",
+   "genre": "v3-buck",
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "",
+   "titleParts": [
+    "",
+    "",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__chips.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__chips__paper-violet.html",
+    "dark-2d": "preview/v3_blender__chips__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_blender__hub",
+   "type": "v3_blender",
+   "genre": "v3-buck",
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "",
+   "titleParts": [
+    "",
+    "",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__hub.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__hub__paper-violet.html",
+    "dark-2d": "preview/v3_blender__hub__dark-2d.html"
+   }
+  },
+  {
    "id": "v3_blender__pi05",
    "type": "v3_blender",
    "genre": "v3-buck",
@@ -868,6 +928,36 @@
    "variants": {
     "paper-violet": "preview/v3_blender__pi05__paper-violet.html",
     "dark-2d": "preview/v3_blender__pi05__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_blender__towers",
+   "type": "v3_blender",
+   "genre": "v3-buck",
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "",
+   "titleParts": [
+    "",
+    "",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__towers.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__towers__paper-violet.html",
+    "dark-2d": "preview/v3_blender__towers__dark-2d.html"
    }
   },
   {

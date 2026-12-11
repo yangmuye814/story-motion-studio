@@ -3,7 +3,7 @@
 写一份结构化 JSON 剧本，自动完成 **参数化装配 → 视觉硬质检 → 无缝几何转场 → 物理 Foley 配乐 → 1080p 30fps MP4 成片**。
 同一份输入重复运行，逐帧完全一致，零抖动、零裁切、不靠临场手调。
 
-- **在线交互动效画廊（32 个实时可调预览）**：[打开在线画廊](https://yangmuye814.github.io/story-motion-studio/)
+- **在线交互动效画廊（35 个实时可调预览）**：[打开在线画廊](https://yangmuye814.github.io/story-motion-studio/)
 - **示范成片下载/观看**：[《$\pi_{0.5}$ 开放世界泛化》40.4s 完整成片](showcase/compose_v3_pi05.mp4)
 - **任意大模型零门槛出片**：[通用提示词模板](docs/PROMPT_FOR_ANY_MODEL.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [SKILL.md](SKILL.md)
 - **完整数据流与跨机复刻指南**：[docs/DATAFLOW.md](docs/DATAFLOW.md)

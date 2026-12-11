@@ -1,0 +1,19 @@
+{
+  "shot": "v3_blender",
+  "dur": 5.0,
+  "fps": 30,
+  "frameCount": 150,
+  "framesDir": "b3d_towers",
+  "eyebrow": "BLENDER 3D · SCALING TOWERS",
+  "titleA": "五阶实体柱塔，",
+  "titleB": "见证指标跃升",
+  "sub": "通用增长与性能对比 3D 棚拍特效，带立体趋势弧线与冠顶光环",
+  "callouts": [
+    { "color": "#4285f4", "title": "逐阶弹性拔起", "sub": "真实过冲回弹凸显量级跨度" },
+    { "color": "#fbbc04", "title": "三维趋势连线", "sub": "直观呈现规模定律与拐点突破" },
+    { "color": "#34a853", "title": "压轴冠顶聚焦", "sub": "最高柱塔金环旋转锁定胜出项" }
+  ],
+  "footTag": "Blender Towers",
+  "footTxt": "改 JSON 即可套用于算力增长、评测跑分、商业营收与消融对比",
+  "renderBadge": "BLENDER 5.3 · TOWERS 3D"
+}

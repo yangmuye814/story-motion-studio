@@ -744,7 +744,10 @@
         "纯文字观点陈述"
       ],
       "examples": [
-        "scenes/v3_blender__pi05.json"
+        "scenes/v3_blender__pi05.json",
+        "scenes/v3_blender__chips.json",
+        "scenes/v3_blender__towers.json",
+        "scenes/v3_blender__hub.json"
       ],
       "relations": [
         "launch-showcase",

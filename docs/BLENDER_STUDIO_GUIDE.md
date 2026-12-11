@@ -2,7 +2,18 @@
 
 当内置的纯浏览器 `v3_three`（`robot` / `layers` / `orbit`）满足不了你的专属 3D 题材（例如芯片封装、火箭箭体、生物分子、精密机械结构），需要由本机 Blender 5.3 定制新 3D 镜头时，**任何 Agent 都必须严格遵守本规范卡**，避免做出暗黑廉价发光风。
 
-参考标准实现：[studio/engine/blender_pi05.py](../studio/engine/blender_pi05.py)
+参考标准实现：
+- 通用 3 合 1 Blender 棚拍生成器：[studio/engine/blender_studio.py](../studio/engine/blender_studio.py)（内置 `chips` 四层芯片炸开 / `towers` 五阶柱塔生长 / `hub` 多节点脉冲核心）
+- 机械臂解析 IK 专项生成器：[studio/engine/blender_pi05.py](../studio/engine/blender_pi05.py)（`pi05_3d`）
+
+仓库已预烘焙以下 4 套开箱即用的 150 帧 1080p Blender 棚拍 3D 资产（改 JSON 文案套用无需装 Blender）：
+
+| `framesDir` | 视觉特效主题 | 典型适用场景 |
+| :--- | :--- | :--- |
+| `b3d_chips` | 四层精密芯片/系统架构浮空炸开 + 垂直光柱 + 螺旋数据粒子 | AI 模型架构、硬件芯片、云原生全栈拆解 |
+| `b3d_towers` | 五座 Google 配色 3D 柱塔弹性拔起 + 趋势弧线 + 金色冠顶光环 | 算力增长、评测跑分对比、营收规模定律 |
+| `b3d_hub` | 3D 脉冲核心 + 双倾斜轨道环 + 六路贝塞尔光纤与双向穿梭信号 | Multi-Agent 协同、知识图谱、多模态生态 |
+| `pi05_3d` | 6 轴工业机械臂解析 IK 抓放 + 3D Flow Matching 贝塞尔轨迹 | 具身智能论文、工业自动化、物理动作演示 |
 
 ---
 

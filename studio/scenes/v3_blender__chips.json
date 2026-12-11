@@ -1,0 +1,19 @@
+{
+  "shot": "v3_blender",
+  "dur": 5.0,
+  "fps": 30,
+  "frameCount": 150,
+  "framesDir": "b3d_chips",
+  "eyebrow": "BLENDER 3D · ARCHITECTURE STACK",
+  "titleA": "四层架构模块，",
+  "titleB": "立体分层拆解",
+  "sub": "通用芯片与系统分层 3D 棚拍特效，适配任意模型/硬件/软件栈讲解",
+  "callouts": [
+    { "color": "#1a73e8", "title": "顶层应用与感知", "sub": "统一接收视觉、文本与用户意图" },
+    { "color": "#ea4335", "title": "核心推理与编排", "sub": "垂直高速光柱串联跨层数据流" },
+    { "color": "#34a853", "title": "底层算力与执行", "sub": "低延迟硬件底座稳定承接全栈" }
+  ],
+  "footTag": "Blender Chips",
+  "footTxt": "改 JSON 即可套用于大模型架构、芯片封装或云原生全栈拆解",
+  "renderBadge": "BLENDER 5.3 · CHIPS 3D"
+}

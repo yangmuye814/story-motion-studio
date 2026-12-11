@@ -16,7 +16,7 @@
    - 开场 v3_hook（#f8f9fa）→ 痛点淘汰 v3_cull（#ea4335）→ 震撼单数 v3_metric（#fbbc04）→ 三步架构 v3_steps（#1a73e8）→ 数据趋势 v3_chart（#34a853）→ 对比落锤 v3_compare（#f8f9fa）→ 包豪斯落版 v3_finale（#f8f9fa）。
    - 如果主题涉及容量/预算/时长超限压缩，可穿插 v3_squeeze（#1a73e8）。
    - 如果主题适合加入零 Blender 依赖的实时 3D 演示，可穿插 `v3_three`（`preset` 可选 `"robot"` 机械臂 / `"layers"` 四层立体架构 / `"orbit"` 多节点轨道簇）。
-   - 如果主题适合复用内置高精度 Blender 机械臂镜头，可穿插 `v3_blender`（`framesDir` 固定填 `"pi05_3d"`）。
+   - 如果主题适合加入高精度 Blender 5.3 明快棚拍 3D 特效，可穿插 `v3_blender`，`framesDir` 可任选 4 套内置预烘焙资产：`"b3d_chips"`（四层架构芯片炸开）/ `"b3d_towers"`（五阶实体柱塔生长）/ `"b3d_hub"`（多智能体/知识网络脉冲核心）/ `"pi05_3d"`（6 轴机械臂流轨迹）。
 3. 严格控制字数预算，防止大字换行或溢出：
    - v3_hook.title 合并 ≤ 14 字；sub ≤ 30 字
    - v3_cull.items 恰好 4 条，每条 text ≤ 22 字、note ≤ 8 字，恰好 1 条 keep: true

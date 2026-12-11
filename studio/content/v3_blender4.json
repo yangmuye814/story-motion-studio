@@ -1,0 +1,87 @@
+{
+  "slug": "v3_blender4",
+  "title": "Blender 5.3 四大通用明快棚拍 3D 模板合集",
+  "theme": "paper-violet",
+  "motion": "spring",
+  "beats": [
+    {
+      "shot": "v3_blender",
+      "dur": 5.0,
+      "fps": 30,
+      "frameCount": 150,
+      "framesDir": "b3d_chips",
+      "eyebrow": "01 · ARCHITECTURE STACK",
+      "titleA": "四层架构模块，",
+      "titleB": "立体分层拆解",
+      "sub": "通用芯片与系统分层 3D 棚拍特效，适配任意模型与架构讲解",
+      "callouts": [
+        { "color": "#1a73e8", "title": "顶层应用与感知", "sub": "统一接收视觉、文本与用户意图" },
+        { "color": "#ea4335", "title": "核心推理与编排", "sub": "垂直光柱串联四层跨模块数据流" },
+        { "color": "#34a853", "title": "底层算力与执行", "sub": "低延迟硬件底座稳定承接全栈" }
+      ],
+      "footTag": "b3d_chips",
+      "footTxt": "适用于 AI 模型架构、硬件芯片封装或全栈系统拆解",
+      "renderBadge": "BLENDER 5.3 · CHIPS 3D",
+      "outWipe": "#1a73e8"
+    },
+    {
+      "shot": "v3_blender",
+      "dur": 5.0,
+      "fps": 30,
+      "frameCount": 150,
+      "framesDir": "b3d_towers",
+      "eyebrow": "02 · SCALING TOWERS",
+      "titleA": "五阶实体柱塔，",
+      "titleB": "见证指标跃升",
+      "sub": "通用增长与性能对比 3D 棚拍特效，带立体趋势弧线与冠顶光环",
+      "callouts": [
+        { "color": "#4285f4", "title": "逐阶弹性拔起", "sub": "真实物理过冲凸显量级跨度" },
+        { "color": "#fbbc04", "title": "三维趋势连线", "sub": "直观呈现规模定律与拐点突破" },
+        { "color": "#34a853", "title": "压轴冠顶聚焦", "sub": "最高柱塔金环旋转锁定胜出项" }
+      ],
+      "footTag": "b3d_towers",
+      "footTxt": "适用于算力扩展、基准跑分对比、营收增长与规模定律",
+      "renderBadge": "BLENDER 5.3 · TOWERS 3D",
+      "outWipe": "#34a853"
+    },
+    {
+      "shot": "v3_blender",
+      "dur": 5.0,
+      "fps": 30,
+      "frameCount": 150,
+      "framesDir": "b3d_hub",
+      "eyebrow": "03 · NEURAL HUB",
+      "titleA": "多节点脉冲协同，",
+      "titleB": "织成智慧网络",
+      "sub": "通用多智能体/知识图谱/多模态协同 3D 棚拍特效，六路光纤穿梭",
+      "callouts": [
+        { "color": "#1a73e8", "title": "中央调度内核", "sub": "双倾斜轨道环统筹全局上下文" },
+        { "color": "#fbbc04", "title": "六路贝塞尔光纤", "sub": "双向脉冲实时可视化信息交换" },
+        { "color": "#ea4335", "title": "多模态卫星节点", "sub": "适配 Agent 集群与分布式生态" }
+      ],
+      "footTag": "b3d_hub",
+      "footTxt": "适用于 Multi-Agent 协同、知识图谱检索或云端生态全景",
+      "renderBadge": "BLENDER 5.3 · HUB 3D",
+      "outWipe": "#fbbc04"
+    },
+    {
+      "shot": "v3_blender",
+      "dur": 5.0,
+      "fps": 30,
+      "frameCount": 150,
+      "framesDir": "pi05_3d",
+      "eyebrow": "04 · ROBOTIC FLOW",
+      "titleA": "多轴机械臂，",
+      "titleB": "连续流匹配轨迹",
+      "sub": "通用具身智能与工业机器人 3D 棚拍特效，解析 IK 精准抓放演示",
+      "callouts": [
+        { "color": "#4285f4", "title": "三维流匹配轨迹", "sub": "连续速度场输出无抖动空间路径" },
+        { "color": "#fbbc04", "title": "语义子任务锚点", "sub": "高层 VLM 零样本锁定陌生目标" },
+        { "color": "#34a853", "title": "多轴柔顺执行", "sub": "端到端协同关节完成精准抓放" }
+      ],
+      "footTag": "pi05_3d",
+      "footTxt": "适用于具身智能论文、工业自动化与物理动作轨迹可视化",
+      "renderBadge": "BLENDER 5.3 · ROBOT 3D"
+    }
+  ]
+}

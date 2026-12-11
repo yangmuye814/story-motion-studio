@@ -1,0 +1,19 @@
+{
+  "shot": "v3_blender",
+  "dur": 5.0,
+  "fps": 30,
+  "frameCount": 150,
+  "framesDir": "b3d_hub",
+  "eyebrow": "BLENDER 3D · NEURAL HUB",
+  "titleA": "多节点脉冲协同，",
+  "titleB": "织成智慧网络",
+  "sub": "通用多智能体/知识图谱/多模态协同 3D 棚拍特效，六路光纤实时穿梭",
+  "callouts": [
+    { "color": "#1a73e8", "title": "中央调度内核", "sub": "双倾斜轨道环统筹全局上下文" },
+    { "color": "#fbbc04", "title": "六路贝塞尔光纤", "sub": "双向脉冲实时可视化信息交换" },
+    { "color": "#ea4335", "title": "多模态卫星节点", "sub": "适配 Agent 集群、生态与分布式网络" }
+  ],
+  "footTag": "Blender Hub",
+  "footTxt": "改 JSON 即可套用于 Multi-Agent 协作、知识库检索或生态全景",
+  "renderBadge": "BLENDER 5.3 · HUB 3D"
+}
