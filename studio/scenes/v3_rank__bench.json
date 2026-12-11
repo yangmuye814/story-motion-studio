@@ -1,0 +1,29 @@
+{
+  "shot": "v3_rank",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "dark": false,
+  "accent": "#1a73e8",
+  "eyebrow": "LLM REASONING BENCHMARK · 2025",
+  "titleA": "大模型复杂推理榜单，",
+  "titleB": "第一梯队突破 90 分",
+  "sub": "AIME 数学竞赛与 GPQA 博士级科学推理综合得分排行",
+  "metaLabel": "基准满分",
+  "metaValue": "100.0 分",
+  "crownLabel": "综合榜首",
+  "maxVal": 100,
+  "unitPrefix": "",
+  "unitSuffix": "分",
+  "decimals": 1,
+  "items": [
+    { "name": "Gemini 2.5 Pro", "org": "Google DeepMind · 深度思考架构", "val": 92.4, "sub": "领先次席 +5.8 分" },
+    { "name": "OpenAI o3-high", "org": "OpenAI · 长链强化推理", "val": 86.6, "sub": "数学竞赛专项强项" },
+    { "name": "Claude 3.7 Sonnet", "org": "Anthropic · 混合思考模式", "val": 83.2, "sub": "工程与推理双均衡" },
+    { "name": "DeepSeek-R1", "org": "DeepSeek · 开源推理旗舰", "val": 79.8, "sub": "开源模型最高纪录" },
+    { "name": "Qwen3-235B", "org": "Alibaba · 稀疏 MoE 推理", "val": 76.5, "sub": "高性价比推理标杆" },
+    { "name": "Llama 4 Maverick", "org": "Meta · 原生多模态开源", "val": 71.2, "sub": "端云协同推理底座" }
+  ],
+  "source": "评测口径：公开标准测试集零样本 Pass@1 综合加权分",
+  "foot": ["强化学习驱动测试时思考，让复杂推理实现 ", "跨代际精度跃迁", " 开源追赶全面提速"],
+  "outWipe": ""
+}

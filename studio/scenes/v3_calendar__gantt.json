@@ -1,0 +1,68 @@
+{
+  "shot": "v3_calendar",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "dark": false,
+  "accent": "#1a73e8",
+  "eyebrow": "QUARTERLY RELEASE ROADMAP",
+  "titleA": "三轨并行互锁，",
+  "titleB": "年度模型与产品发布甘特图",
+  "horizon": "2025 ROADMAP · Q1–Q4",
+  "axisKicker": "TRACKS",
+  "axisLabel": "核心产品与研发线",
+  "columns": [
+    { "label": "Q1", "sub": "架构筑基" },
+    { "label": "Q2", "sub": "多模态上线" },
+    { "label": "Q3", "sub": "规模化加速" },
+    { "label": "Q4", "sub": "商业生态闭环" }
+  ],
+  "tracks": [
+    {
+      "kicker": "TRACK 01",
+      "name": "基础模型底座",
+      "sub": "预训练与推理效率跃迁",
+      "color": "#1a73e8",
+      "bars": [
+        { "start": 0.06, "end": 1.72, "title": "v3.0 基座预训练与后训练", "tag": "128K" },
+        { "start": 2.02, "end": 3.86, "title": "MoE 稀疏路由与低延迟推理", "tag": "2.4x" }
+      ],
+      "milestones": [
+        { "at": 1.72, "label": "◆ v3.0 正式发布" },
+        { "at": 3.68, "label": "◆ v3.5 旗舰版上线" }
+      ]
+    },
+    {
+      "kicker": "TRACK 02",
+      "name": "多模态产品线",
+      "sub": "实时语音与可控视频生成",
+      "color": "#0f9d58",
+      "bars": [
+        { "start": 0.32, "end": 2.18, "title": "低延迟全双工语音对话引擎", "tag": "240ms" },
+        { "start": 2.42, "end": 3.92, "title": "1080p 导演级视频创作工作台", "tag": "Studio" }
+      ],
+      "milestones": [
+        { "at": 2.18, "label": "◆ 实时语音公测" },
+        { "at": 3.78, "label": "◆ 创作套件全面开放" }
+      ]
+    },
+    {
+      "kicker": "TRACK 03",
+      "name": "开发者与商业化",
+      "sub": "工具协议、评测与企业交付",
+      "color": "#f59e0b",
+      "bars": [
+        { "start": 0.14, "end": 1.54, "title": "统一 SDK 与沙盒插件规范", "tag": "v2 Spec" },
+        { "start": 1.86, "end": 3.58, "title": "企业私有化集群与计量网关", "tag": "SLA 99.9%" }
+      ],
+      "milestones": [
+        { "at": 1.54, "label": "◆ 插件市场启动" },
+        { "at": 3.46, "label": "◆ 企业版年度交付" }
+      ]
+    }
+  ],
+  "legendBar": "持续研发与迭代窗口",
+  "legendMs": "关键版本发布里程碑",
+  "legendNote": "模型能力、产品体验与商业基础设施同步推进",
+  "foot": ["优秀的路线图不是愿望清单，而是 ", "多轨道节奏精准咬合", " 的作战地图"],
+  "outWipe": ""
+}

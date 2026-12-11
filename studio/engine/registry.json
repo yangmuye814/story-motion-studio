@@ -769,7 +769,12 @@
         "scenes/v3_blender__hub.json",
         "scenes/v3_blender__swiss.json",
         "scenes/v3_blender__titanium.json",
-        "scenes/v3_blender__silk.json"
+        "scenes/v3_blender__silk.json",
+        "scenes/v3_blender__scales.json",
+        "scenes/v3_blender__funnel.json",
+        "scenes/v3_blender__radar_ring.json",
+        "scenes/v3_blender__orbit_globe.json",
+        "scenes/v3_blender__monolith.json"
       ],
       "relations": [
         "launch-showcase",
@@ -1133,6 +1138,654 @@
       ],
       "relations": [],
       "engine": "non-blender"
+    },
+    {
+      "type": "v3_chapter",
+      "genre": "opening",
+      "engine": "non-blender",
+      "title": "V3 章节大牌",
+      "file": "shots/v3_chapter.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "超大虚影编号 + 横切彩条 + 双行章节标题与提纲胶囊，适合长视频章节分段与纪录片转幕",
+      "best_for": [
+        "长视频章节切分",
+        "纪录片幕间过渡",
+        "演讲议程大纲"
+      ],
+      "bad_for": [
+        "需要密集数据对比"
+      ],
+      "examples": [
+        "scenes/v3_chapter__part1.json",
+        "scenes/v3_chapter__dark.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_kinetictype",
+      "genre": "opening",
+      "engine": "non-blender",
+      "title": "V3 高能动态撞字",
+      "file": "shots/v3_kinetictype.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "4 行超大加粗字错峰飞入 + 荧光高亮框与几何标点爆破，强节奏宣言与黄金 3 秒钩子",
+      "best_for": [
+        "黄金3秒高能开场",
+        "产品宣言与品牌态度",
+        "快节奏观点暴击"
+      ],
+      "bad_for": [
+        "长段落细读讲解"
+      ],
+      "examples": [
+        "scenes/v3_kinetictype__launch.json",
+        "scenes/v3_kinetictype__google.json"
+      ],
+      "relations": [
+        "assertion",
+        "claim"
+      ]
+    },
+    {
+      "type": "v3_headline",
+      "genre": "opening",
+      "engine": "non-blender",
+      "title": "V3 报刊头版剪报",
+      "file": "shots/v3_headline.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "报头粗双线 + 3 张错峰阶梯新闻/论文剪报依次拍落，带出处、数据徽章与编辑总评",
+      "best_for": [
+        "热点新闻与顶会论文引入",
+        "财经研报与行业事件回顾",
+        "多源媒体证据并列"
+      ],
+      "bad_for": [
+        "单一因果公式推导"
+      ],
+      "examples": [
+        "scenes/v3_headline__paper.json",
+        "scenes/v3_headline__finance.json"
+      ],
+      "relations": [
+        "provenance",
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_profile",
+      "genre": "opening",
+      "engine": "non-blender",
+      "title": "V3 人物案例档案",
+      "file": "shots/v3_profile.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "左侧几何徽标肖像 + 身份头衔 + 代表金句，右侧 3 张核心里程碑成就卡依次滑入",
+      "best_for": [
+        "科技人物与嘉宾介绍",
+        "企业/产品经典案例复盘",
+        "历史人物速写档案"
+      ],
+      "bad_for": [
+        "多维度数值图表"
+      ],
+      "examples": [
+        "scenes/v3_profile__founder.json",
+        "scenes/v3_profile__case.json"
+      ],
+      "relations": [
+        "decomposition",
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_cta",
+      "genre": "opening",
+      "engine": "non-blender",
+      "title": "V3 片尾资源落版",
+      "file": "shots/v3_cta.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "品牌徽标 + 收束主标题 + 3 枚行动引导卡（订阅/源码/资料）+ 底部开源仓库链接条",
+      "best_for": [
+        "B站/YouTube知识区片尾",
+        "开源项目与论文资源引导",
+        "系列课程下集预告"
+      ],
+      "bad_for": [
+        "开场引入与中段论证"
+      ],
+      "examples": [
+        "scenes/v3_cta__video.json",
+        "scenes/v3_cta__repo.json"
+      ],
+      "relations": [
+        "launch-showcase"
+      ]
+    },
+    {
+      "type": "v3_line",
+      "genre": "data",
+      "engine": "non-blender",
+      "title": "V3 平滑折线面积图",
+      "file": "shots/v3_line.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "NYT/经济学人风平滑曲线逐段描边生长 + 渐变面积填充 + 拐点脉冲标注与峰值气泡",
+      "best_for": [
+        "时间序列增长趋势",
+        "成本下降与规模拐点",
+        "宏观财经与多年走势"
+      ],
+      "bad_for": [
+        "无序分类占比"
+      ],
+      "examples": [
+        "scenes/v3_line__growth.json",
+        "scenes/v3_line__macro.json"
+      ],
+      "relations": [
+        "magnitude",
+        "ordered-series"
+      ]
+    },
+    {
+      "type": "v3_rank",
+      "genre": "data",
+      "engine": "non-blender",
+      "title": "V3 动态排名条形榜",
+      "file": "shots/v3_rank.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "6 行横向排名条自左高速冲出 + 数字实时计数滚动，第 1 名冠军徽章与金框高亮",
+      "best_for": [
+        "大模型/硬件跑分榜单",
+        "市场份额与营收 Top 榜",
+        "竞品实测成绩排名"
+      ],
+      "bad_for": [
+        "少于3项的简单对比"
+      ],
+      "examples": [
+        "scenes/v3_rank__bench.json",
+        "scenes/v3_rank__dark.json"
+      ],
+      "relations": [
+        "magnitude",
+        "selection"
+      ]
+    },
+    {
+      "type": "v3_radar",
+      "genre": "data",
+      "engine": "non-blender",
+      "title": "V3 六维能力雷达图",
+      "file": "shots/v3_radar.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "SVG 同心六边形网格 + 双模型多边形自中心展开叠加 + 右侧双总分卡与六维分项条",
+      "best_for": [
+        "双模型/双产品六维评测",
+        "芯片综合能力画像",
+        "候选方案多维打分"
+      ],
+      "bad_for": [
+        "单一指标时间趋势"
+      ],
+      "examples": [
+        "scenes/v3_radar__model.json",
+        "scenes/v3_radar__dark.json"
+      ],
+      "relations": [
+        "alternatives",
+        "magnitude"
+      ]
+    },
+    {
+      "type": "v3_gauge",
+      "genre": "data",
+      "engine": "non-blender",
+      "title": "V3 半圆仪表盘监测",
+      "file": "shots/v3_gauge.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "大尺寸 SVG 半圆刻度仪表盘 + 指针弹性摆动至目标值 + 右侧 3 张子指标遥测卡",
+      "best_for": [
+        "系统健康度与准确率",
+        "GPU算力利用率与延迟",
+        "核心达成率与饱和度"
+      ],
+      "bad_for": [
+        "多类别历史走势"
+      ],
+      "examples": [
+        "scenes/v3_gauge__health.json",
+        "scenes/v3_gauge__dark.json"
+      ],
+      "relations": [
+        "magnitude",
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_waterfall",
+      "genre": "data",
+      "engine": "non-blender",
+      "title": "V3 增减瀑布拆解图",
+      "file": "shots/v3_waterfall.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "起点基线柱 → 绿升/红降浮动桥接柱 → 终点净值柱，带虚线连接与逐项差值标注",
+      "best_for": [
+        "营收至净利润财务拆解",
+        "延迟/成本逐项优化复盘",
+        "预算增减归因分析"
+      ],
+      "bad_for": [
+        "无正负增减关系的并列项"
+      ],
+      "examples": [
+        "scenes/v3_waterfall__profit.json",
+        "scenes/v3_waterfall__latency.json"
+      ],
+      "relations": [
+        "difference",
+        "decomposition"
+      ]
+    },
+    {
+      "type": "v3_matrix",
+      "genre": "compare",
+      "engine": "non-blender",
+      "title": "V3 四象限战略矩阵",
+      "file": "shots/v3_matrix.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "十字坐标轴展开 + 四象限分区底色 + 气泡坐标点弹性落位，右上明星象限高亮锁定",
+      "best_for": [
+        "产品定位与竞争格局",
+        "技术性价比四象限评估",
+        "商业战略优先级矩阵"
+      ],
+      "bad_for": [
+        "单维度线性排序"
+      ],
+      "examples": [
+        "scenes/v3_matrix__quadrant.json",
+        "scenes/v3_matrix__swiss.json"
+      ],
+      "relations": [
+        "classification",
+        "alternatives"
+      ]
+    },
+    {
+      "type": "v3_table",
+      "genre": "compare",
+      "engine": "non-blender",
+      "title": "V3 多列规格对比表",
+      "file": "shots/v3_table.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "3 列对比矩阵逐行点亮 + 绿勾/红叉/数值徽章弹入，胜出方案列高亮边框突出",
+      "best_for": [
+        "工具/框架多维横评",
+        "芯片/套餐版本规格表",
+        "方案选型红黑清单"
+      ],
+      "bad_for": [
+        "超过6行超密数据表"
+      ],
+      "examples": [
+        "scenes/v3_table__specs.json",
+        "scenes/v3_table__dark.json"
+      ],
+      "relations": [
+        "alternatives",
+        "difference"
+      ]
+    },
+    {
+      "type": "v3_venn",
+      "genre": "compare",
+      "engine": "non-blender",
+      "title": "V3 交集韦恩图",
+      "file": "shots/v3_venn.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "2-3 枚半透明彩圆对向滑入交叠 + 中央黄金交集区高亮脉冲 + 右侧 3 项定义说明卡",
+      "best_for": [
+        "跨学科/商业交集定位",
+        "产品差异化甜蜜点",
+        "多技术融合核心区"
+      ],
+      "bad_for": [
+        "精确百分比数值占比"
+      ],
+      "examples": [
+        "scenes/v3_venn__sweetspot.json",
+        "scenes/v3_venn__dark.json"
+      ],
+      "relations": [
+        "classification",
+        "decomposition"
+      ]
+    },
+    {
+      "type": "v3_procon",
+      "genre": "compare",
+      "engine": "non-blender",
+      "title": "V3 正反利弊辩论板",
+      "file": "shots/v3_procon.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "左侧绿盾优势 3 卡 vs 右侧红警风险 3 卡 + 顶部倾斜平衡条与底部综合裁决",
+      "best_for": [
+        "深度评测优缺点拆解",
+        "技术路线利弊权衡",
+        "观点辩论正反立论"
+      ],
+      "bad_for": [
+        "多于两方的复杂对比"
+      ],
+      "examples": [
+        "scenes/v3_procon__eval.json",
+        "scenes/v3_procon__warm.json"
+      ],
+      "relations": [
+        "alternatives",
+        "difference"
+      ]
+    },
+    {
+      "type": "v3_tier",
+      "genre": "compare",
+      "engine": "non-blender",
+      "title": "V3 S/A/B/C 梯度榜",
+      "file": "shots/v3_tier.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "经典 S/A/B/C 四档色块阶梯排布，每档依次展开并级联弹入代表项目胶囊",
+      "best_for": [
+        "AI工具与框架分级盘点",
+        "渠道ROI与策略优先级",
+        "科普好物/方案梯度榜"
+      ],
+      "bad_for": [
+        "需要精确小数打分"
+      ],
+      "examples": [
+        "scenes/v3_tier__tools.json",
+        "scenes/v3_tier__light.json"
+      ],
+      "relations": [
+        "classification",
+        "selection"
+      ]
+    },
+    {
+      "type": "v3_funnel",
+      "genre": "process",
+      "engine": "non-blender",
+      "title": "V3 四层转化漏斗图",
+      "file": "shots/v3_funnel.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "左侧 4 层居中收窄梯形依次压落 + 转化率数字，右侧 4 张流失/转化归因标注卡对齐展开",
+      "best_for": [
+        "商业增长与用户转化漏斗",
+        "大模型训练数据清洗筛选",
+        "招聘/销售/候选过滤流程"
+      ],
+      "bad_for": [
+        "无逐层衰减的并列步骤"
+      ],
+      "examples": [
+        "scenes/v3_funnel__growth.json",
+        "scenes/v3_funnel__filter.json"
+      ],
+      "relations": [
+        "stage-transition",
+        "filter"
+      ]
+    },
+    {
+      "type": "v3_cycle",
+      "genre": "process",
+      "engine": "non-blender",
+      "title": "V3 闭环飞轮循环图",
+      "file": "shots/v3_cycle.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "SVG 环形轨道 + 4 段发光有向弧箭头 + 四向节点卡与中央核心飞轮脉冲闭环",
+      "best_for": [
+        "商业增长与数据飞轮",
+        "Agent 规划-执行-反思闭环",
+        "RLHF 迭代训练循环"
+      ],
+      "bad_for": [
+        "单向有始有终线性流程"
+      ],
+      "examples": [
+        "scenes/v3_cycle__flywheel.json",
+        "scenes/v3_cycle__dark.json"
+      ],
+      "relations": [
+        "stage-transition",
+        "handoff"
+      ]
+    },
+    {
+      "type": "v3_chat",
+      "genre": "process",
+      "engine": "non-blender",
+      "title": "V3 AI 对话推理流",
+      "file": "shots/v3_chat.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "现代高质感聊天窗：用户提问 → 思维链/工具调用状态胶囊 → 结构化回答卡片 + 右侧机理标注",
+      "best_for": [
+        "AI Agent 工具调用演示",
+        "Prompt 工程交互拆解",
+        "智能客服/对话产品展示"
+      ],
+      "bad_for": [
+        "纯硬件物理结构演示"
+      ],
+      "examples": [
+        "scenes/v3_chat__agent.json",
+        "scenes/v3_chat__dark.json"
+      ],
+      "relations": [
+        "handoff",
+        "decomposition"
+      ]
+    },
+    {
+      "type": "v3_terminal",
+      "genre": "process",
+      "engine": "non-blender",
+      "title": "V3 CLI 终端实录",
+      "file": "shots/v3_terminal.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "macOS 三色窗框 + 命令逐字键入 + 6 行语法高亮日志级联输出 + 进度条 100% DONE",
+      "best_for": [
+        "CLI工具与开源部署教程",
+        "自动化测试与跑分日志",
+        "开发者工作流演示"
+      ],
+      "bad_for": [
+        "纯人文情感故事"
+      ],
+      "examples": [
+        "scenes/v3_terminal__cli.json",
+        "scenes/v3_terminal__retro.json"
+      ],
+      "relations": [
+        "stage-transition",
+        "provenance"
+      ]
+    },
+    {
+      "type": "v3_calendar",
+      "genre": "process",
+      "engine": "non-blender",
+      "title": "V3 多泳道甘特路线图",
+      "file": "shots/v3_calendar.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "4 个时间列垂直网格 + 3 条并行彩色泳道进度条自左拉长 + 菱形里程碑节点依次点亮",
+      "best_for": [
+        "产品季度研发路线图",
+        "科技史多线并行演进",
+        "项目管理里程碑复盘"
+      ],
+      "bad_for": [
+        "单一时间线节点"
+      ],
+      "examples": [
+        "scenes/v3_calendar__gantt.json",
+        "scenes/v3_calendar__history.json"
+      ],
+      "relations": [
+        "ordered-series",
+        "history"
+      ]
+    },
+    {
+      "type": "v3_diff",
+      "genre": "arch",
+      "engine": "non-blender",
+      "title": "V3 代码红绿 Diff",
+      "file": "shots/v3_diff.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "左右双栏 IDE 对比窗：左侧红底删除旧实现 vs 右侧绿底新增优化代码 + 顶部性能收益徽章",
+      "best_for": [
+        "代码重构与算法提速对比",
+        "Prompt/配置修改前后对照",
+        "Bug修复前后直观演示"
+      ],
+      "bad_for": [
+        "超过10行的长源码文件"
+      ],
+      "examples": [
+        "scenes/v3_diff__refactor.json",
+        "scenes/v3_diff__prompt.json"
+      ],
+      "relations": [
+        "difference",
+        "provenance"
+      ]
+    },
+    {
+      "type": "v3_formula",
+      "genre": "arch",
+      "engine": "non-blender",
+      "title": "V3 数学公式视觉拆解",
+      "file": "shots/v3_formula.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "超大优雅排版核心方程 + 3 处分色高亮项与下划线 + 下方 3 张符号白话解释卡一一对应",
+      "best_for": [
+        "机器学习与物理公式精讲",
+        "贝叶斯/注意力/规模定律拆解",
+        "经济学核心模型讲解"
+      ],
+      "bad_for": [
+        "纯列表类无公式内容"
+      ],
+      "examples": [
+        "scenes/v3_formula__bayes.json",
+        "scenes/v3_formula__paper.json"
+      ],
+      "relations": [
+        "decomposition",
+        "correspondence"
+      ]
+    },
+    {
+      "type": "v3_browser",
+      "genre": "arch",
+      "engine": "non-blender",
+      "title": "V3 Web 工作台展示",
+      "file": "shots/v3_browser.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "高保真矢量浏览器窗框 + 内部动态仪表盘骨架（侧栏/KPI/动画柱图）+ 右侧 2 枚功能标注卡",
+      "best_for": [
+        "SaaS后台与Web产品发布",
+        "AI可观测性与数据大屏演示",
+        "网页功能卖点拆解"
+      ],
+      "bad_for": [
+        "纯移动端手机应用"
+      ],
+      "examples": [
+        "scenes/v3_browser__saas.json",
+        "scenes/v3_browser__dark.json"
+      ],
+      "relations": [
+        "launch-showcase",
+        "decomposition"
+      ]
+    },
+    {
+      "type": "v3_mobile",
+      "genre": "arch",
+      "engine": "non-blender",
+      "title": "V3 智能手机 App 展示",
+      "file": "shots/v3_mobile.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "左侧圆角旗舰手机机身 + 灵动岛 + 3 张屏内通知/功能卡依次上滑，右侧大标题与 3 卖点卡",
+      "best_for": [
+        "移动App产品发布",
+        "消费级AI随身体验展示",
+        "小程序/移动端功能演示"
+      ],
+      "bad_for": [
+        "复杂桌面端代码IDE"
+      ],
+      "examples": [
+        "scenes/v3_mobile__app.json",
+        "scenes/v3_mobile__dark.json"
+      ],
+      "relations": [
+        "launch-showcase",
+        "decomposition"
+      ]
+    },
+    {
+      "type": "v3_map",
+      "genre": "arch",
+      "engine": "non-blender",
+      "title": "V3 全球脉冲节点地图",
+      "file": "shots/v3_map.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "极简矢量世界大洲轮廓 + 5 个发光城市/算力枢纽依次点亮与贝塞尔弧线互联 + 右下全球指标卡",
+      "best_for": [
+        "全球算力与边缘节点分布",
+        "供应链与跨国市场扩张",
+        "地缘宏观与科研中心分布"
+      ],
+      "bad_for": [
+        "单一建筑内部空间结构"
+      ],
+      "examples": [
+        "scenes/v3_map__global.json",
+        "scenes/v3_map__light.json"
+      ],
+      "relations": [
+        "correspondence",
+        "launch-showcase"
+      ]
     }
   ],
   "genres": [

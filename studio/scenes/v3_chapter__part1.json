@@ -1,0 +1,24 @@
+{
+  "shot": "v3_chapter",
+  "name": "章节开场 · 01 底层原理拆解",
+  "dur": 5.2,
+  "bg": "#fbbc04",
+  "dark": false,
+  "accent": "#202124",
+  "series": "HARDCORE EXPLAINER",
+  "kicker": "FOUNDATIONS · FIRST PRINCIPLES",
+  "episode": "PART 01 / 04",
+  "chapter": "01",
+  "partLabel": "CHAPTER ONE",
+  "partSub": "回到物理与数学的第一性约束",
+  "titleLine1": "底层原理拆解",
+  "titleLine2": "看透算力与访存墙",
+  "thesis": "在讨论模型架构技巧之前，先厘清硬件流水线与注意力计算之间的真实代价",
+  "syllabusLabel": "本章要点预览 · SYLLABUS",
+  "syllabus": [
+    { "idx": "01", "title": "注意力复杂度本质", "desc": "为什么上下文翻倍后延迟呈平方级攀升" },
+    { "idx": "02", "title": "显存带宽瓶颈", "desc": "解码阶段算力空转与访存受限的根因" },
+    { "idx": "03", "title": "分块融合计算", "desc": "如何把中间矩阵留在片上高速缓存中" }
+  ],
+  "outWipe": ""
+}

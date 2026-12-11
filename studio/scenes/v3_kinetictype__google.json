@@ -1,0 +1,19 @@
+{
+  "shot": "v3_kinetictype",
+  "name": "科普钩子 · 随机背后的数学秩序",
+  "dur": 5.2,
+  "bg": "#1a73e8",
+  "dark": true,
+  "accent": "#fbbc04",
+  "hiFg": "#202124",
+  "kicker": "SCIENCE EXPLAINER · OPENING HOOK",
+  "lines": [
+    { "pre": "表面看似", "hi": "完全随机", "post": "", "style": "pill", "tag": "01 / ILLUSION" },
+    { "pre": "底层其实藏着", "hi": "严密秩序", "post": "", "style": "ul", "tag": "02 / PATTERN" },
+    { "pre": "从噪声到", "hi": "高清画面", "post": "", "style": "ul", "tag": "03 / DIFFUSION" },
+    { "pre": "三分钟带你", "hi": "彻底看懂", "post": "", "style": "pill", "tag": "04 / LET'S GO" }
+  ],
+  "footLeft": "用直觉与可视化拆解扩散模型背后的概率轨迹",
+  "footRight": "VISUAL SCIENCE · EPISODE 12",
+  "outWipe": ""
+}

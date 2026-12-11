@@ -1,0 +1,86 @@
+{
+  "shot": "v3_matrix",
+  "dur": 5.2,
+  "bg": "#f5f1e8",
+  "dark": false,
+  "accent": "#d9381e",
+  "eyebrow": "SWISS STRATEGY · 商业优先级评估",
+  "title": ["年度增长路线：", "业务影响与执行", "战略象限"],
+  "legend": "右上象限 · 首季优先落地",
+  "xLabel": "落地敏捷度（复杂度反向）",
+  "xLow": "重构周期长",
+  "xHigh": "四周内见效",
+  "yLabel": "年度营收杠杆",
+  "yLow": "局部提效",
+  "yHigh": "核心增长",
+  "quadrants": {
+    "tl": "长期战略重仓",
+    "tr": "★ 速赢核心杠杆",
+    "bl": "暂缓低回报项",
+    "br": "常规降本增效"
+  },
+  "nodes": [
+    {
+      "code": "01",
+      "name": "核心流程 AI 化",
+      "meta": "人效 +240% · 6 周上线",
+      "x": 68,
+      "y": 82,
+      "size": 62,
+      "star": true,
+      "color": "#d9381e",
+      "labelPos": "bottom"
+    },
+    {
+      "code": "02",
+      "name": "标品自助续费流",
+      "meta": "留存率 +18% · 轻改造",
+      "x": 85,
+      "y": 60,
+      "size": 56,
+      "star": true,
+      "color": "#b45309",
+      "labelPos": "bottom"
+    },
+    {
+      "code": "03",
+      "name": "跨区供应链重构",
+      "meta": "长期护城河 · 需 9 个月",
+      "x": 18,
+      "y": 78,
+      "size": 58,
+      "color": "#141413",
+      "labelPos": "bottom"
+    },
+    {
+      "code": "04",
+      "name": "自研底层数据湖",
+      "meta": "前期投入高 · 见效慢",
+      "x": 38,
+      "y": 58,
+      "size": 50,
+      "color": "#57534e",
+      "labelPos": "bottom"
+    },
+    {
+      "code": "05",
+      "name": "自动化日报播报",
+      "meta": "低成本释放团队精力",
+      "x": 74,
+      "y": 24,
+      "size": 50,
+      "color": "#0f766e",
+      "labelPos": "bottom"
+    },
+    {
+      "code": "06",
+      "name": "定制化零散看板",
+      "meta": "复用度低 · 建议砍掉",
+      "x": 24,
+      "y": 24,
+      "size": 48,
+      "color": "#78716c",
+      "labelPos": "bottom"
+    }
+  ]
+}

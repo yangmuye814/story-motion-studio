@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>双栏利弊辩论板</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --surface-2: #f1f3f5;
+    --ink: #181a1f;
+    --ink-2: #4b5563;
+    --ink-3: #6b7280;
+    --line: rgba(24, 26, 31, .11);
+    --line-strong: rgba(24, 26, 31, .26);
+    --accent: #16a34a;
+    --accent-soft: rgba(22, 163, 74, .09);
+    --accent-mid: rgba(22, 163, 74, .26);
+    --pro: #15803d;
+    --pro-bright: #16a34a;
+    --pro-soft: rgba(22, 163, 74, .10);
+    --pro-border: rgba(22, 163, 74, .28);
+    --con: #dc2626;
+    --con-bright: #ef4444;
+    --con-soft: rgba(220, 38, 38, .09);
+    --con-border: rgba(220, 38, 38, .26);
+    --shadow: 0 16px 36px -22px rgba(15, 23, 42, .16);
+  }
+  html, body, #stage { width: 1920px; height: 1080px; overflow: hidden; }
+  body { background: var(--bg); font-family: 'HX', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; background: var(--bg); color: var(--ink); }
+
+  #stage.is-dark {
+    --surface: #141722;
+    --surface-2: #1c2030;
+    --ink: #f3f6fc;
+    --ink-2: #b8c2d6;
+    --ink-3: #8a96b0;
+    --line: rgba(255, 255, 255, .10);
+    --line-strong: rgba(255, 255, 255, .24);
+    --pro: #34d399;
+    --pro-bright: #10b981;
+    --pro-soft: rgba(16, 185, 129, .14);
+    --pro-border: rgba(52, 211, 153, .34);
+    --con: #f87171;
+    --con-bright: #ef4444;
+    --con-soft: rgba(239, 68, 68, .14);
+    --con-border: rgba(248, 113, 113, .34);
+    --shadow: 0 22px 48px -20px rgba(0, 0, 0, .62);
+  }
+
+  #stage.is-swiss {
+    --surface: #fbf8f1;
+    --surface-2: #ece6d8;
+    --ink: #141413;
+    --ink-2: #43413b;
+    --ink-3: #66635a;
+    --line: rgba(20, 20, 19, .16);
+    --line-strong: rgba(20, 20, 19, .62);
+    --pro: #14532d;
+    --pro-bright: #15803d;
+    --pro-soft: rgba(21, 128, 61, .10);
+    --pro-border: rgba(21, 128, 61, .42);
+    --con: #c82e15;
+    --con-bright: #d9381e;
+    --con-soft: rgba(217, 56, 30, .10);
+    --con-border: rgba(217, 56, 30, .44);
+    --shadow: none;
+  }
+
+  .bg-grid {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image:
+      linear-gradient(to right, rgba(20, 20, 19, .035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 20, 19, .035) 1px, transparent 1px);
+    background-size: 96px 96px;
+  }
+  #stage.is-dark .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, .04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  }
+
+  /* Header */
+  .head {
+    position: absolute; left: 96px; right: 96px; top: 52px; z-index: 6;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 36px;
+  }
+  .head-left { display: flex; flex-direction: column; gap: 8px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+    padding: 6px 16px; border-radius: 999px; background: var(--accent-soft);
+    border: 1.5px solid var(--accent-mid); color: var(--accent);
+    font-size: 18px; font-weight: 800; letter-spacing: .10em; opacity: 0;
+  }
+  #stage.is-swiss .eyebrow { border-radius: 2px; background: var(--accent); color: #fbf8f1; border-color: var(--accent); }
+  .h1 {
+    font-size: 54px; font-weight: 900; line-height: 1.14; letter-spacing: -.028em; color: var(--ink);
+  }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--accent); }
+
+  .verdict-pill {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 12px 24px; border-radius: 14px; background: var(--surface);
+    border: 2px solid var(--accent); box-shadow: var(--shadow);
+    font-size: 21px; font-weight: 900; color: var(--ink); opacity: 0;
+  }
+  #stage.is-swiss .verdict-pill { border-radius: 3px; border-color: var(--ink); }
+  .verdict-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+
+  /* Balance / Verdict Meter Bar */
+  .balance-bar {
+    position: absolute; left: 96px; top: 184px; width: 1728px; height: 74px; z-index: 6;
+    padding: 0 28px; border-radius: 18px; background: var(--surface);
+    border: 1.5px solid var(--line); box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 24px; opacity: 0;
+  }
+  #stage.is-swiss .balance-bar { border-radius: 3px; border: 2px solid var(--ink); }
+  .bal-side {
+    display: flex; align-items: baseline; gap: 10px; min-width: 240px;
+  }
+  .bal-side.is-right { justify-content: flex-end; }
+  .bal-lbl { font-size: 20px; font-weight: 800; color: var(--ink-2); }
+  .bal-pct { font-size: 30px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .bal-side.is-left .bal-pct { color: var(--pro); }
+  .bal-side.is-right .bal-pct { color: var(--con); }
+
+  .bal-track {
+    position: relative; flex: 1; height: 18px; border-radius: 999px;
+    background: var(--surface-2); display: flex; align-items: center;
+  }
+  #stage.is-swiss .bal-track { border-radius: 2px; }
+  .bal-fill-pro {
+    position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px 0 0 999px;
+    background: linear-gradient(90deg, var(--pro-bright), #22c55e);
+    transform-origin: left center; transform: scaleX(0);
+  }
+  .bal-fill-con {
+    position: absolute; right: 0; top: 0; bottom: 0; border-radius: 0 999px 999px 0;
+    background: linear-gradient(90deg, #f97316, var(--con-bright));
+    transform-origin: right center; transform: scaleX(0);
+  }
+  #stage.is-swiss .bal-fill-pro, #stage.is-swiss .bal-fill-con { border-radius: 2px; }
+  .bal-pivot {
+    position: absolute; top: -7px; width: 10px; height: 32px; border-radius: 6px;
+    background: var(--ink); border: 2px solid var(--surface);
+    transform: translateX(-50%) scaleY(0); z-index: 4;
+  }
+
+  /* Two-Column Debate Arena */
+  .arena {
+    position: absolute; left: 96px; top: 282px; width: 1728px; height: 624px; z-index: 5;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 56px;
+  }
+  .vs-divider {
+    position: absolute; left: 50%; top: 10px; bottom: 10px; width: 2px;
+    background: var(--line); transform: translateX(-50%); pointer-events: none;
+  }
+  .vs-pill {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0);
+    width: 58px; height: 58px; border-radius: 50%; background: var(--surface);
+    border: 2px solid var(--line-strong); display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900; color: var(--ink); letter-spacing: .04em;
+    box-shadow: var(--shadow); opacity: 0; z-index: 8;
+  }
+
+  .col { display: flex; flex-direction: column; gap: 18px; }
+  .col-head {
+    height: 62px; padding: 0 24px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    border: 1.5px solid transparent; opacity: 0;
+  }
+  #stage.is-swiss .col-head { border-radius: 3px; border-width: 2px; }
+  .col.is-pro .col-head { background: var(--pro-soft); border-color: var(--pro-border); }
+  .col.is-con .col-head { background: var(--con-soft); border-color: var(--con-border); }
+
+  .col-head-l { display: flex; align-items: center; gap: 14px; }
+  .col-icon {
+    width: 34px; height: 34px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 900; color: #ffffff;
+  }
+  #stage.is-swiss .col-icon { border-radius: 2px; }
+  .col.is-pro .col-icon { background: var(--pro-bright); }
+  .col.is-con .col-icon { background: var(--con-bright); }
+  .col-title { font-size: 26px; font-weight: 900; color: var(--ink); }
+  .col-count {
+    padding: 5px 14px; border-radius: 999px; font-size: 17px; font-weight: 800;
+    background: var(--surface); color: var(--ink-2);
+  }
+
+  .cards-col { display: flex; flex-direction: column; gap: 18px; flex: 1; }
+  .card {
+    position: relative; flex: 1; padding: 22px 26px 22px 32px; border-radius: 18px;
+    background: var(--surface); border: 1.5px solid var(--line); box-shadow: var(--shadow);
+    display: flex; flex-direction: column; justify-content: center; gap: 10px; opacity: 0;
+  }
+  #stage.is-swiss .card { border-radius: 3px; border: 1.5px solid var(--ink); }
+  .card-stripe {
+    position: absolute; left: 0; top: 18px; bottom: 18px; width: 6px; border-radius: 0 6px 6px 0;
+  }
+  .col.is-pro .card-stripe { background: var(--pro-bright); }
+  .col.is-con .card-stripe { background: var(--con-bright); }
+
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .card-title-row { display: flex; align-items: center; gap: 12px; }
+  .card-badge-ic { width: 26px; height: 26px; flex-shrink: 0; }
+  .col.is-pro .card-badge-ic { color: var(--pro); }
+  .col.is-con .card-badge-ic { color: var(--con); }
+  .card-title { font-size: 25px; font-weight: 900; color: var(--ink); line-height: 1.22; }
+  .card-tag {
+    padding: 5px 14px; border-radius: 999px; font-size: 16px; font-weight: 800; white-space: nowrap;
+  }
+  #stage.is-swiss .card-tag { border-radius: 2px; }
+  .col.is-pro .card-tag { background: var(--pro-soft); color: var(--pro); }
+  .col.is-con .card-tag { background: var(--con-soft); color: var(--con); }
+  .card-desc { font-size: 20px; font-weight: 600; color: var(--ink-2); line-height: 1.46; }
+
+  /* Bottom Takeaway */
+  .takeaway {
+    position: absolute; left: 96px; right: 96px; bottom: 48px; height: 78px; z-index: 6;
+    padding: 0 28px; border-radius: 18px; background: var(--surface);
+    border: 2px solid var(--accent); box-shadow: var(--shadow);
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; opacity: 0;
+  }
+  #stage.is-swiss .takeaway { border-radius: 3px; border: 2.5px solid var(--ink); background: var(--surface); }
+  .take-left { display: flex; align-items: center; gap: 18px; }
+  .take-pill {
+    padding: 7px 18px; border-radius: 999px; background: var(--accent); color: #ffffff;
+    font-size: 18px; font-weight: 900; letter-spacing: .08em; white-space: nowrap;
+  }
+  #stage.is-swiss .take-pill { border-radius: 2px; }
+  .take-txt { font-size: 24px; font-weight: 800; color: var(--ink); }
+  .take-meta { font-size: 18px; font-weight: 800; color: var(--ink-3); white-space: nowrap; }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_procon" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="bg-grid"></div>
+
+  <div class="head">
+    <div class="head-left">
+      <div class="eyebrow" id="eyebrow"></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span><span id="t2"></span></div>
+    </div>
+    <div class="verdict-pill" id="verdictPill">
+      <span class="verdict-dot"></span>
+      <span id="verdictTxt"></span>
+    </div>
+  </div>
+
+  <div class="balance-bar" id="balanceBar">
+    <div class="bal-side is-left">
+      <div class="bal-lbl" id="proBalLbl"></div>
+      <div class="bal-pct" id="proBalPct"></div>
+    </div>
+    <div class="bal-track">
+      <div class="bal-fill-pro" id="fillPro"></div>
+      <div class="bal-fill-con" id="fillCon"></div>
+      <div class="bal-pivot" id="balPivot"></div>
+    </div>
+    <div class="bal-side is-right">
+      <div class="bal-pct" id="conBalPct"></div>
+      <div class="bal-lbl" id="conBalLbl"></div>
+    </div>
+  </div>
+
+  <div class="arena">
+    <div class="vs-divider"></div>
+    <div class="vs-pill" id="vsPill">VS</div>
+
+    <div class="col is-pro">
+      <div class="col-head" id="proHead">
+        <div class="col-head-l">
+          <div class="col-icon">+</div>
+          <div class="col-title" id="proTitle"></div>
+        </div>
+        <div class="col-count" id="proCount"></div>
+      </div>
+      <div class="cards-col" id="proList"></div>
+    </div>
+
+    <div class="col is-con">
+      <div class="col-head" id="conHead">
+        <div class="col-head-l">
+          <div class="col-icon">−</div>
+          <div class="col-title" id="conTitle"></div>
+        </div>
+        <div class="col-count" id="conCount"></div>
+      </div>
+      <div class="cards-col" id="conList"></div>
+    </div>
+  </div>
+
+  <div class="takeaway" id="takeaway">
+    <div class="take-left">
+      <div class="take-pill" id="takePill"></div>
+      <div class="take-txt" id="takeTxt"></div>
+    </div>
+    <div class="take-meta" id="takeMeta"></div>
+  </div>
+
+  <div id="wipe"></div>
+</div>
+
+<script>window.SHOT = {"dur":5.2,"bg":"#f5f1e8","dark":false,"accent":"#d9381e","eyebrow":"SWISS EDITORIAL · 技术趋势辩论","title":["AI 代理接管业务流：","结构性红利与","系统性风险"],"verdict":"编辑部判断：先立护栏，再放权限","prosPct":58,"prosBalanceLabel":"结构性机遇","consBalanceLabel":"治理与风险","prosTitle":"正向红利 · 效率跃迁","consTitle":"潜在风险 · 失控隐患","pros":[{"title":"端到端自动闭环","tag":"提速 10×","desc":"跨系统读写数据并自动触发执行，把碎片化人工交接压缩为秒级流转"},{"title":"全天候并发扩展","tag":"弹性人效","desc":"零加班成本承接突发业务峰值，让小团队具备大组织的交付吞吐"},{"title":"经验沉淀为标准资产","tag":"可复制性","desc":"将专家隐性判断固化为可回放工作流，消除人员流动带来的能力断层"}],"cons":[{"title":"错误级联放大效应","tag":"高危链路","desc":"多步自治链路中单点幻觉会顺流传递，缺乏拦截将酿成批量业务事故"},{"title":"权限边界与审计难题","tag":"合规红线","desc":"代理持有真实生产凭证后，异常调用归责与最小权限隔离难度剧增"},{"title":"组织技能空心化","tag":"长期隐患","desc":"过度依赖黑盒代劳削弱一线排障直觉，极端故障时团队难以手工接管"}],"takePill":"落地原则","takeaway":"把高价值决策留在人工审批闸口，让 AI 代理专注可回滚的标准执行环节","takeMeta":"SWISS DEBATE · ISSUE 04"};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f8f9fa',
+  dark: false,
+  accent: '#16a34a',
+  eyebrow: 'ARCHITECTURE DEBATE · 利弊权衡评估',
+  title: ['开源模型自托管：', '核心收益与隐性成本', '全面拆解'],
+  verdict: '综合倾向：中大型业务优先混合部署',
+  prosPct: 62,
+  prosBalanceLabel: '核心优势权重',
+  consBalanceLabel: '落地风险权重',
+  prosTitle: '核心优势 · Pros',
+  consTitle: '主要挑战 · Cons',
+  pros: [
+    { title: '数据主权完全可控', tag: '安全合规', desc: '核心业务数据与微调权重留存内网，彻底规避第三方隐私泄露' },
+    { title: '高并发边际成本低', tag: '成本降 60%', desc: '日均千万级 Token 调用下，包年算力摊薄后远低于商业 API' },
+    { title: '深度定制与零限流', tag: '架构自主', desc: '可针对垂直领域做量化加速与专属微调，不受上游配额波动影响' }
+  ],
+  cons: [
+    { title: '前期算力投入沉重', tag: '现金流压力', desc: '多卡集群采购或长租门槛高，小规模业务难以跑满硬件利用率' },
+    { title: '推理运维复杂度高', tag: '工程门槛', desc: '显存调度、弹性扩缩与长上下文优化需要专职底层团队兜底' },
+    { title: '前沿能力迭代滞后', tag: '代际追赶', desc: '顶尖闭源旗舰在复杂规划与多模态理解上仍保持数月领先窗口' }
+  ],
+  takePill: '决策建议',
+  takeaway: '高频稳定任务切向开源自托管，长尾复杂推理路由给闭源旗舰 API',
+  takeMeta: 'PROS & CONS · 3 VS 3',
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur || 5.2);
+const stage = $('stage');
+stage.setAttribute('data-duration', String(DUR));
+
+function hexToRgba(hex, a) {
+  const h = String(hex || '#16a34a').replace('#', '');
+  const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  const n = parseInt(full, 16);
+  if (isNaN(n)) return `rgba(22,163,74,${a})`;
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+
+const proPct = Math.max(20, Math.min(80, Number(SHOT.prosPct || 60)));
+const conPct = 100 - proPct;
+
+(function applyShot() {
+  document.title = SHOT.name || 'v3_procon';
+  if (SHOT.dark) stage.classList.add('is-dark');
+  if (SHOT.bg && SHOT.bg.toLowerCase() === '#f5f1e8') stage.classList.add('is-swiss');
+  if (SHOT.bg) stage.style.setProperty('--bg', SHOT.bg);
+  if (SHOT.accent) {
+    stage.style.setProperty('--accent', SHOT.accent);
+    stage.style.setProperty('--accent-soft', hexToRgba(SHOT.accent, SHOT.dark ? 0.16 : 0.09));
+    stage.style.setProperty('--accent-mid', hexToRgba(SHOT.accent, SHOT.dark ? 0.36 : 0.26));
+  }
+  if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+  $('eyebrow').textContent = SHOT.eyebrow || '';
+  const t = Array.isArray(SHOT.title) ? SHOT.title : [String(SHOT.title || ''), '', ''];
+  $('t0').textContent = t[0] || '';
+  $('t1').textContent = t[1] || '';
+  $('t2').textContent = t[2] || '';
+  $('verdictTxt').textContent = SHOT.verdict || '';
+
+  $('proBalLbl').textContent = SHOT.prosBalanceLabel || '优势权重';
+  $('conBalLbl').textContent = SHOT.consBalanceLabel || '风险权重';
+  $('proBalPct').textContent = proPct + '%';
+  $('conBalPct').textContent = conPct + '%';
+
+  $('fillPro').style.width = (proPct - 0.6) + '%';
+  $('fillCon').style.width = (conPct - 0.6) + '%';
+  $('balPivot').style.left = proPct + '%';
+
+  $('proTitle').textContent = SHOT.prosTitle || '';
+  $('conTitle').textContent = SHOT.consTitle || '';
+  $('proCount').textContent = `${(SHOT.pros || []).slice(0, 3).length} 项论据`;
+  $('conCount').textContent = `${(SHOT.cons || []).slice(0, 3).length} 项风险`;
+
+  $('takePill').textContent = SHOT.takePill || '结论';
+  $('takeTxt').textContent = SHOT.takeaway || '';
+  $('takeMeta').textContent = SHOT.takeMeta || '';
+})();
+
+const PRO_SVG = `<svg class="card-badge-ic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.16"/><path d="M7.5 12.2L10.5 15.2L16.5 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CON_SVG = `<svg class="card-badge-ic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.16"/><path d="M12 7.5V13M12 16.5H12.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+
+function renderCards(host, list, svg) {
+  return (list || []).slice(0, 3).map(item => {
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = `
+      <div class="card-stripe"></div>
+      <div class="card-top">
+        <div class="card-title-row">
+          ${svg}
+          <div class="card-title">${item.title || ''}</div>
+        </div>
+        <div class="card-tag">${item.tag || ''}</div>
+      </div>
+      <div class="card-desc">${item.desc || ''}</div>
+    `;
+    host.appendChild(el);
+    return el;
+  });
+}
+
+const proCards = renderCards($('proList'), SHOT.pros, PRO_SVG);
+const conCards = renderCards($('conList'), SHOT.cons, CON_SVG);
+
+if (window.MO && MO.mountFx) MO.mountFx(stage);
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.40 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.48 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.52 * mul, ease: 'power4.out' }, 0.22)
+  .fromTo('#t2', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.48 * mul, ease: 'power4.out' }, 0.30)
+  .fromTo('#verdictPill', { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.44 * mul, ease: 'power3.out' }, 0.34)
+
+  /* Balance Bar */
+  .fromTo('#balanceBar', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44 * mul, ease: 'power3.out' }, 0.46)
+  .to('#fillPro', { scaleX: 1, duration: 0.72 * mul, ease: 'expo.out' }, 0.62)
+  .to('#fillCon', { scaleX: 1, duration: 0.72 * mul, ease: 'expo.out' }, 0.62)
+  .to('#balPivot', { scaleY: 1, duration: 0.38 * mul, ease: popEase }, 1.10)
+
+  /* Column headers + center VS badge */
+  .fromTo('#proHead', { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42 * mul, ease: 'power3.out' }, 0.78)
+  .fromTo('#conHead', { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42 * mul, ease: 'power3.out' }, 0.86)
+  .fromTo('#vsPill', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.48 * mul, ease: popEase }, 0.96);
+
+/* Staggered card pairs */
+for (let i = 0; i < 3; i++) {
+  const t = 1.06 + i * 0.28 * mul;
+  if (proCards[i]) {
+    tl.fromTo(proCards[i], { x: -32, opacity: 0 }, { x: 0, opacity: 1, duration: 0.46 * mul, ease: 'power3.out' }, t);
+  }
+  if (conCards[i]) {
+    tl.fromTo(conCards[i], { x: 32, opacity: 0 }, { x: 0, opacity: 1, duration: 0.46 * mul, ease: 'power3.out' }, t + 0.10 * mul);
+  }
+}
+
+tl.fromTo('#takeaway', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.50 * mul, ease: popEase }, 2.18);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 28, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_procon'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "shot": "v3_waterfall",
+  "dur": 5.2,
+  "bg": "#f8f7f3",
+  "dark": false,
+  "accent": "#16a34a",
+  "eyebrow": "FY2025 FINANCIAL MARGIN WATERFALL",
+  "titleA": "营收至净利润全景拆解，",
+  "titleB": "净利率稳守 32%",
+  "sub": "AI 云软件年度总营收经各项成本扣减与增值收入后的利润桥接",
+  "netLabel": "年度净利率",
+  "netValue": "32.0%",
+  "chartTitle": "年度营收至净利润瀑布拆解",
+  "chartUnit": "单位：百万美元（USD Millions）",
+  "legend": {
+    "start": "起始营收",
+    "pos": "增值增益",
+    "neg": "成本费用",
+    "end": "最终净利"
+  },
+  "yMax": 120,
+  "ySteps": 4,
+  "unitPrefix": "$",
+  "unitSuffix": "M",
+  "endBadge": "净利率 32.0%",
+  "steps": [
+    { "label": "年度总营收", "sub": "核心订阅主体", "val": 100, "type": "start", "disp": "$100M" },
+    { "label": "算力与云成本", "sub": "推理与带宽开销", "val": -34, "type": "neg", "disp": "-$34M" },
+    { "label": "研发工程投入", "sub": "算法与平台迭代", "val": -22, "type": "neg", "disp": "-$22M" },
+    { "label": "销售与管理", "sub": "渠道与日常运营", "val": -18, "type": "neg", "disp": "-$18M" },
+    { "label": "企业增值服务", "sub": "私有化部署收益", "val": 6, "type": "pos", "disp": "+$6M" },
+    { "label": "年度净利润", "sub": "最终经营结余", "val": 32, "type": "end", "disp": "$32M" }
+  ],
+  "source": "资料来源：FY2025 经审计 Non-GAAP 经营利润结构拆解",
+  "foot": ["算力成本优化叠加高毛利增值服务，跑出 ", "32% 健康利润曲线", ""],
+  "outWipe": ""
+}

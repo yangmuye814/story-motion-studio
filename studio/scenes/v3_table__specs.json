@@ -1,0 +1,69 @@
+{
+  "shot": "v3_table",
+  "dur": 5.2,
+  "bg": "#f6f8fc",
+  "dark": false,
+  "accent": "#4f46e5",
+  "eyebrow": "WORKFLOW SPECS · 视频工具横评",
+  "title": ["三类视频工作流：", "速度与稳定性", "全景对比"],
+  "meta": "实测 1080P 60fps 交付链路",
+  "cornerKicker": "DIMENSIONS",
+  "cornerMain": "核心评估维度",
+  "winnerIndex": 2,
+  "winnerBadge": "★ 团队量产首选",
+  "columns": [
+    { "name": "传统非线性剪辑", "sub": "手动关键帧调优" },
+    { "name": "云端模板工具", "sub": "预设套版替换" },
+    { "name": "参数化动效引擎", "sub": "数据驱动 · 自动质检" }
+  ],
+  "rows": [
+    {
+      "feature": "单镜修改重出耗时",
+      "hint": "替换文案至导出成片",
+      "values": [
+        { "type": "badge", "text": "45 分钟" },
+        { "type": "badge", "text": "8 分钟" },
+        { "type": "badge", "text": "12 秒" }
+      ]
+    },
+    {
+      "feature": "长短文案防重叠校验",
+      "hint": "越界与裁切自动拦截",
+      "values": [
+        { "type": "cross", "text": "全靠肉眼" },
+        { "type": "cross", "text": "偶发截断" },
+        { "type": "check", "text": "自动质检" }
+      ]
+    },
+    {
+      "feature": "主题与物理节奏切换",
+      "hint": "明暗皮肤与缓动解耦",
+      "values": [
+        { "type": "cross", "text": "需重做工程" },
+        { "type": "text", "text": "仅改配色" },
+        { "type": "check", "text": "全局热切换" }
+      ]
+    },
+    {
+      "feature": "逐帧确定性渲染",
+      "hint": "多机复现零像素偏差",
+      "values": [
+        { "type": "check", "text": "本地稳定" },
+        { "type": "cross", "text": "排队偶发抖动" },
+        { "type": "check", "text": "100% 确定" }
+      ]
+    },
+    {
+      "feature": "百条批量生产能力",
+      "hint": "JSON 批量装配输出",
+      "values": [
+        { "type": "badge", "text": "1× 基准" },
+        { "type": "badge", "text": "4× 提速" },
+        { "type": "badge", "text": "50× 量产" }
+      ]
+    }
+  ],
+  "footTag": "核心结论",
+  "footText": "参数化引擎把一次性手工作业升级为可复用、零错位的工业流水线",
+  "footRight": "LINEAR SPEC · 5 CRITERIA"
+}

@@ -1,0 +1,37 @@
+{
+  "shot": "v3_radar",
+  "dur": 5.2,
+  "bg": "#0a0d14",
+  "dark": true,
+  "accent": "#06b6d4",
+  "accent2": "#a855f7",
+  "eyebrow": "AI ACCELERATOR ARCHITECTURE · SILICON SCORE",
+  "titleA": "新一代 AI 算力芯片，",
+  "titleB": "六维实测刷新天花板",
+  "sub": "面向万亿参数大模型训推的旗舰芯片架构六维度综合工程评分",
+  "hero": {
+    "name": "Titan-X200",
+    "tag": "旗舰新架构",
+    "avgLabel": "芯片综合指数"
+  },
+  "base": {
+    "name": "Prev-Gen H100",
+    "tag": "上代主流卡",
+    "avgLabel": "芯片综合指数"
+  },
+  "dimTitle": "硬件与系统级六维实测拆解",
+  "dimSub": "归一化指数 100 · 青色新架构 vs 紫色上代",
+  "axes": [
+    { "label": "FP8 峰值算力", "hero": 97, "base": 74 },
+    { "label": "HBM 显存带宽", "hero": 94, "base": 72 },
+    { "label": "卡间互联速率", "hero": 96, "base": 76 },
+    { "label": "单位瓦特能效", "hero": 90, "base": 68 },
+    { "label": "低延迟吞吐", "hero": 95, "base": 75 },
+    { "label": "编译软件生态", "hero": 91, "base": 88 }
+  ],
+  "verdict": ["算力与带宽同步突破，单集群有效吞吐 ", "实现代际翻倍"],
+  "verdictBadge": "+18.3 分",
+  "footLeft": "评测口径：千卡集群实测 MLPerf 训推基准归一化得分",
+  "footRight": "满分 100 · 涵盖芯片微架构与软件栈协同效率",
+  "outWipe": ""
+}

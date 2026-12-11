@@ -1,0 +1,55 @@
+{
+  "shot": "v3_formula",
+  "dur": 5.2,
+  "dark": false,
+  "bg": "#f5f1e8",
+  "accent": "#d9381e",
+  "eyebrow": "CHINCHILLA SCALING LAW · PAPER",
+  "titleA": "大模型缩放定律，",
+  "titleB": "三项拆解算力回报极限",
+  "lawTag": "POWER-LAW SCALING · 经验法则",
+  "equation": [
+    { "type": "plain", "base": "L(N, D)" },
+    { "type": "op", "text": "=" },
+    {
+      "type": "frac",
+      "num": [{ "type": "plain", "base": "A" }],
+      "den": [{ "type": "term", "idx": 0, "base": "N", "sup": "α" }]
+    },
+    { "type": "op", "text": "+" },
+    {
+      "type": "frac",
+      "num": [{ "type": "plain", "base": "B" }],
+      "den": [{ "type": "term", "idx": 1, "base": "D", "sup": "β" }]
+    },
+    { "type": "op", "text": "+" },
+    { "type": "term", "idx": 2, "base": "E" }
+  ],
+  "terms": [
+    {
+      "symbol": "N^α",
+      "role": "PARAMETERS · 参数规模",
+      "color": "#d9381e",
+      "title": "模型容量的幂律压降",
+      "desc": "参数量 N 按指数 α 放大，持续压缩模型表达误差上界",
+      "example": "经验值：α ≈ 0.34，参数翻十倍误差稳步下降"
+    },
+    {
+      "symbol": "D^β",
+      "role": "DATA TOKENS · 训练语料",
+      "color": "#1d4ed8",
+      "title": "高质量语料的同步配比",
+      "desc": "只扩参数不喂足语料会欠拟合，数据规模必须同频增长",
+      "example": "黄金比：每 1B 参数至少匹配 20B 优质 Token"
+    },
+    {
+      "symbol": "E",
+      "role": "ENTROPY · 不可约误差",
+      "color": "#0f766e",
+      "title": "自然语言的固有熵下限",
+      "desc": "人类语言本身存在不可预测性，算力再大也无法突破此底线",
+      "example": "物理底线：Loss 趋近常数 E ≈ 1.69 时收益见顶"
+    }
+  ],
+  "foot": ["算力预算有限时，让 ", "参数规模与训练语料等比齐升", " 才是全局最优解"]
+}

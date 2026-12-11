@@ -1,0 +1,19 @@
+{
+  "shot": "v3_blender",
+  "hudStyle": "silk",
+  "bg": "#eef2fa",
+  "framesDir": "b3d_funnel",
+  "frameCount": 90,
+  "eyebrow": "BLENDER 3D · PIPELINE",
+  "titleA": "三层光学漏斗，",
+  "titleB": "逐级提纯汇聚",
+  "sub": "Linear 丝绸光感 3D 漏斗，适配增长转化、数据清洗与多级过滤流程",
+  "callouts": [
+    { "color": "#6366f1", "title": "海量原始输入", "sub": "顶层靛蓝玻璃环承接全量候选" },
+    { "color": "#06b6d4", "title": "中层精密筛滤", "sub": "彩色数据球螺旋收敛逐层提纯" },
+    { "color": "#a855f7", "title": "高价值核心产出", "sub": "底部发光核心凝聚最终结果" }
+  ],
+  "footTag": "b3d_funnel",
+  "footTxt": "Blender 5.3 Linear 丝绸棚拍 · 补齐流程类 3D 模板",
+  "dur": 5.0
+}

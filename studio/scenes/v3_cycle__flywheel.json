@@ -1,0 +1,47 @@
+{
+  "shot": "v3_cycle",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "dark": false,
+  "accent": "#34a853",
+  "eyebrow": "PRODUCT DATA FLYWHEEL",
+  "titleA": "四大环节自增强，",
+  "titleB": "跑通产品数据飞轮",
+  "core": {
+    "kicker": "FLYWHEEL",
+    "title": "增长飞轮",
+    "sub": "持续正反馈"
+  },
+  "nodes": [
+    {
+      "num": "01",
+      "tag": "PRODUCT",
+      "title": "产品体验升级",
+      "desc": "更低延迟与更高准确率带来自然口碑传播",
+      "color": "#1a73e8"
+    },
+    {
+      "num": "02",
+      "tag": "ADOPTION",
+      "title": "用户高频使用",
+      "desc": "日常核心工作流持续放大交互深度与留存",
+      "color": "#34a853"
+    },
+    {
+      "num": "03",
+      "tag": "DATA LOOP",
+      "title": "行为数据沉淀",
+      "desc": "真实采纳与修正偏好沉淀为高价值训练样本",
+      "color": "#f59e0b"
+    },
+    {
+      "num": "04",
+      "tag": "MODELING",
+      "title": "模型迭代优化",
+      "desc": "定向微调与评测闭环让下代版本全面领先",
+      "color": "#0ea5e9"
+    }
+  ],
+  "foot": ["单点功能终会被复制，只有 ", "数据飞轮闭环", " 构成长期护城河"],
+  "outWipe": ""
+}

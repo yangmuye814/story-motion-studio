@@ -1,0 +1,33 @@
+{
+  "shot": "v3_map",
+  "dur": 5.2,
+  "dark": true,
+  "bg": "#08101c",
+  "accent": "#38bdf8",
+  "eyebrow": "GLOBAL AI COMPUTE · EDGE MESH",
+  "titleA": "五大算力枢纽，",
+  "titleB": "织就全球低延迟推理网",
+  "netBadge": "5 大区域集群 · 全网互联",
+  "legendHub": "AI 推理算力枢纽",
+  "legendArc": "海底光纤骨干网",
+  "hubs": [
+    { "name": "硅谷枢纽", "meta": "US-West · 14 ms", "x": 268, "y": 286, "dir": "bottom" },
+    { "name": "纽约节点", "meta": "US-East · 18 ms", "x": 472, "y": 260, "dir": "top" },
+    { "name": "法兰克福", "meta": "EU-Central · 21 ms", "x": 876, "y": 224, "dir": "top" },
+    { "name": "新加坡港", "meta": "AP-South · 19 ms", "x": 1298, "y": 434, "dir": "left" },
+    { "name": "东京集群", "meta": "AP-East · 16 ms", "x": 1474, "y": 282, "dir": "top" }
+  ],
+  "arcs": [
+    [0, 1, -76],
+    [1, 2, -96],
+    [2, 3, -44],
+    [2, 4, -108],
+    [3, 4, -36]
+  ],
+  "metrics": [
+    { "label": "全球边缘节点", "value": "240+", "sub": "覆盖五大洲" },
+    { "label": "端到端中位延迟", "value": "19 ms", "sub": "就近智能路由" },
+    { "label": "集群年度可用性", "value": "99.99%", "sub": "跨区秒级容灾" }
+  ],
+  "foot": ["算力紧贴用户部署，用 ", "全球多活边缘推理网", " 把跨洋响应压进 20 毫秒"]
+}

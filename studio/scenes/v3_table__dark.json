@@ -1,0 +1,69 @@
+{
+  "shot": "v3_table",
+  "dur": 5.2,
+  "bg": "#090a0e",
+  "dark": true,
+  "accent": "#64a2ff",
+  "eyebrow": "TITANIUM BENCHMARK · 算力档位对比",
+  "title": ["三档推理硬件规格：", "吞吐与显存", "硬核实测"],
+  "meta": "FP8 推理 · 128K 上下文实测",
+  "cornerKicker": "HARDWARE TIER",
+  "cornerMain": "关键规格指标",
+  "winnerIndex": 2,
+  "winnerBadge": "★ 旗舰集群优选",
+  "columns": [
+    { "name": "端侧轻量卡", "sub": "单卡 24GB · 低功耗" },
+    { "name": "云端均衡卡", "sub": "单卡 80GB · 通用推理" },
+    { "name": "旗舰互联阵列", "sub": "8× 141GB · NVLink 满速" }
+  ],
+  "rows": [
+    {
+      "feature": "首字延迟 TTFT",
+      "hint": "32K 提示词并发响应",
+      "values": [
+        { "type": "badge", "text": "420 ms" },
+        { "type": "badge", "text": "145 ms" },
+        { "type": "badge", "text": "38 ms" }
+      ]
+    },
+    {
+      "feature": "满载生成吞吐量",
+      "hint": "单节点每秒输出 Token",
+      "values": [
+        { "type": "badge", "text": "64 tok/s" },
+        { "type": "badge", "text": "280 tok/s" },
+        { "type": "badge", "text": "1,850 tok/s" }
+      ]
+    },
+    {
+      "feature": "FP8 原生硬件加速",
+      "hint": "无损量化与算子融合",
+      "values": [
+        { "type": "cross", "text": "不支持" },
+        { "type": "check", "text": "原生支持" },
+        { "type": "check", "text": "双倍张量核" }
+      ]
+    },
+    {
+      "feature": "多卡高带宽直连",
+      "hint": "大模型张量并行通信",
+      "values": [
+        { "type": "cross", "text": "仅 PCIe" },
+        { "type": "text", "text": "400 GB/s" },
+        { "type": "check", "text": "900 GB/s" }
+      ]
+    },
+    {
+      "feature": "千亿参数全量常驻",
+      "hint": "无需频繁换页卸载权重",
+      "values": [
+        { "type": "cross", "text": "显存不足" },
+        { "type": "cross", "text": "需量化裁剪" },
+        { "type": "check", "text": "全精度常驻" }
+      ]
+    }
+  ],
+  "footTag": "架构建议",
+  "footText": "高并发长上下文推理优先选配高带宽旗舰阵列，单位 Token 成本反而更低",
+  "footRight": "APPLE TITANIUM SPEC · V3"
+}

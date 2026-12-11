@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 半圆遥测仪表盘与三卡指标</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f8f9fa);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f8f9fa); color: var(--fg, #202124);
+    --bg: #f8f9fa;
+    --fg: #1f2937;
+    --fg-2: #374151;
+    --muted: #6b7280;
+    --card: #ffffff;
+    --card-border: rgba(15, 23, 42, 0.08);
+    --card-shadow: 0 18px 46px rgba(15, 23, 42, 0.07);
+    --track: #e8ecf1;
+    --tick: rgba(15, 23, 42, 0.24);
+    --tick-minor: rgba(15, 23, 42, 0.11);
+    --needle: #1f2937;
+    --hub-bg: #ffffff;
+    --accent: #34a853;
+    --pill-bg: rgba(52, 168, 83, 0.12);
+    --pill-fg: #137333;
+    --chip-bg: #f1f5f9;
+    --chip-fg: #475569;
+    --hl-bg: #dcfce7;
+    --hl-fg: #166534;
+  }
+  #stage.is-dark {
+    --fg: #f8fafc;
+    --fg-2: #cbd5e1;
+    --muted: #94a3b8;
+    --card: #121826;
+    --card-border: rgba(255, 255, 255, 0.09);
+    --card-shadow: 0 24px 60px rgba(0, 0, 0, 0.50);
+    --track: rgba(255, 255, 255, 0.08);
+    --tick: rgba(248, 250, 252, 0.34);
+    --tick-minor: rgba(248, 250, 252, 0.14);
+    --needle: #f8fafc;
+    --hub-bg: #0b0f17;
+    --pill-bg: rgba(245, 158, 11, 0.16);
+    --pill-fg: #fbbf24;
+    --chip-bg: rgba(255, 255, 255, 0.06);
+    --chip-fg: #cbd5e1;
+    --hl-bg: rgba(245, 158, 11, 0.20);
+    --hl-fg: #fde68a;
+  }
+
+  .cockpit-bg {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0;
+    background:
+      radial-gradient(circle at 30% 48%, rgba(245, 158, 11, 0.12), transparent 46%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 100% 100%, 72px 72px, 72px 72px;
+  }
+  #stage.is-dark .cockpit-bg { opacity: 1; }
+
+  .hdr {
+    position: absolute; left: 108px; right: 108px; top: 58px;
+    display: flex; align-items: flex-end; justify-content: space-between; z-index: 5;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 18px; border-radius: 999px;
+    background: var(--pill-bg); color: var(--pill-fg);
+    font-size: 17px; font-weight: 800; letter-spacing: .12em;
+    margin-bottom: 12px; opacity: 0;
+  }
+  .eyebrow .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .h1 {
+    font-size: 56px; font-weight: 900; letter-spacing: -.028em; line-height: 1.14; color: var(--fg);
+  }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--accent); }
+  .sub {
+    margin-top: 8px; font-size: 21px; font-weight: 600; color: var(--muted); opacity: 0;
+  }
+
+  .main {
+    position: absolute; left: 108px; top: 238px; width: 1704px; height: 706px;
+    display: grid; grid-template-columns: 924px 1fr; gap: 44px; z-index: 5;
+  }
+
+  .gauge-card {
+    width: 924px; height: 706px; border-radius: 28px;
+    background: var(--card); border: 1.5px solid var(--card-border);
+    box-shadow: var(--card-shadow); padding: 30px 40px 28px;
+    display: flex; flex-direction: column; justify-content: space-between; opacity: 0;
+  }
+  .g-top {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .g-title { font-size: 24px; font-weight: 900; color: var(--fg); }
+  .g-status {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 18px; border-radius: 999px;
+    background: var(--pill-bg); color: var(--pill-fg);
+    font-size: 17px; font-weight: 800;
+  }
+  .g-status .s-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+
+  .g-svg-wrap { width: 844px; height: 378px; display: flex; align-items: center; justify-content: center; }
+  .g-svg-wrap svg { width: 844px; height: 378px; display: block; overflow: visible; }
+
+  .g-readout { text-align: center; padding-top: 6px; }
+  .g-val {
+    font-size: 92px; font-weight: 900; letter-spacing: -.04em; line-height: 1.02;
+    color: var(--fg); font-variant-numeric: tabular-nums; opacity: 0;
+  }
+  .g-val .unit { font-size: 46px; font-weight: 900; color: var(--accent); margin-left: 4px; }
+  .g-lbl {
+    margin-top: 8px; font-size: 24px; font-weight: 800; color: var(--fg-2); opacity: 0;
+  }
+  .g-chips {
+    margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 14px; opacity: 0;
+  }
+  .g-chip {
+    padding: 7px 16px; border-radius: 10px;
+    background: var(--chip-bg); color: var(--chip-fg);
+    font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+
+  .kpi-stack {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 22px; height: 706px;
+  }
+  .kpi-card {
+    flex: 1; border-radius: 24px; background: var(--card);
+    border: 1.5px solid var(--card-border); box-shadow: var(--card-shadow);
+    padding: 26px 32px; position: relative;
+    display: flex; flex-direction: column; justify-content: space-between; opacity: 0;
+  }
+  .kpi-bar-accent {
+    position: absolute; left: 0; top: 26px; bottom: 26px; width: 6px; border-radius: 0 4px 4px 0;
+  }
+  .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .kpi-name { font-size: 22px; font-weight: 800; color: var(--fg-2); }
+  .kpi-pill {
+    padding: 5px 14px; border-radius: 999px;
+    font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums;
+  }
+  .kpi-mid { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .kpi-num {
+    font-size: 56px; font-weight: 900; letter-spacing: -.03em; line-height: 1.04;
+    color: var(--fg); font-variant-numeric: tabular-nums;
+  }
+  .kpi-sub { font-size: 18px; font-weight: 600; color: var(--muted); }
+  .kpi-track { width: 100%; height: 10px; border-radius: 5px; background: var(--track); position: relative; }
+  .kpi-fill {
+    position: absolute; left: 0; top: 0; height: 10px; border-radius: 5px;
+    transform-origin: left center; transform: scaleX(0);
+  }
+
+  .foot {
+    position: absolute; left: 108px; right: 108px; bottom: 46px;
+    display: flex; align-items: center; justify-content: space-between; z-index: 5;
+  }
+  .foot-src { font-size: 18px; font-weight: 700; color: var(--muted); opacity: 0; }
+  .foot-take { font-size: 22px; font-weight: 800; color: var(--fg-2); opacity: 0; }
+  .foot-take .hl {
+    display: inline-block; padding: 4px 14px; border-radius: 8px;
+    background: var(--hl-bg); color: var(--hl-fg); font-weight: 900; margin: 0 6px;
+  }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%;
+    opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_gauge" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="cockpit-bg"></div>
+
+  <div class="hdr">
+    <div>
+      <div class="eyebrow" id="eyebrow"><span class="live-dot"></span><span id="eyebrowTxt"></span></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+      <div class="sub" id="sub"></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="gauge-card" id="gaugeCard">
+      <div class="g-top">
+        <div class="g-title" id="gTitle"></div>
+        <div class="g-status"><span class="s-dot"></span><span id="gStatus"></span></div>
+      </div>
+
+      <div class="g-svg-wrap">
+        <svg id="svg" viewBox="0 0 844 378"></svg>
+      </div>
+
+      <div class="g-readout">
+        <div class="g-val" id="gVal"><span id="gNum">0.0</span><span class="unit" id="gUnit"></span></div>
+        <div class="g-lbl" id="gLbl"></div>
+        <div class="g-chips" id="gChips"></div>
+      </div>
+    </div>
+
+    <div class="kpi-stack" id="kpiStack"></div>
+  </div>
+
+  <div class="foot">
+    <div class="foot-src" id="footSrc"></div>
+    <div class="foot-take" id="footTake"></div>
+  </div>
+
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#f8f9fa","dark":false,"accent":"#34a853","eyebrow":"SYSTEM RELIABILITY & ACCURACY MONITOR","titleA":"企业级 AI 推理服务，","titleB":"综合健康度达 98.4%","sub":"核心在线推理集群连续 30 日准确率与服务可靠性全景遥测","gaugeTitle":"生产系统综合健康评分","gaugeStatus":"SLA 卓越达标","value":98.4,"max":100,"decimals":1,"unit":"%","gaugeLabel":"准确率与高可用综合加权得分","chips":["达标红线 ≥ 95.0%","30 日峰值 99.6%","零严重故障记录"],"zones":[{"from":0,"to":60,"color":"#ea4335"},{"from":60,"to":85,"color":"#fbbc04"},{"from":85,"to":100,"color":"#34a853"}],"kpis":[{"name":"P99 端到端延迟","val":118,"decimals":0,"unit":" ms","pct":88,"badge":"较上季 -42ms","sub":"就近路由与动态批处理加速","color":"#1a73e8"},{"name":"事实校验拦截率","val":99.2,"decimals":1,"unit":"%","pct":99.2,"badge":"幻觉 < 0.8%","sub":"双阶段检索护栏实时校验","color":"#34a853"},{"name":"月度 SLA 可用性","val":99.96,"decimals":2,"unit":"%","pct":99.9,"badge":"三区多活","sub":"毫秒级跨可用区容灾切换","color":"#0d9488"}],"source":"数据来源：生产集群全链路可观测性平台 30 天滚动均值","foot":["全链路校验与多活容灾协同，让 AI 服务达到 ","金融级可靠标准",""],"outWipe":""};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f8f9fa',
+  dark: false,
+  accent: '#34a853',
+  eyebrow: 'PRODUCTION RELIABILITY TELEMETRY',
+  titleA: '生产级推理可靠性，',
+  titleB: '综合健康度达 98.4%',
+  sub: '核心业务集群连续 30 天在线推理准确率与服务可用性实时监测',
+  gaugeTitle: '系统综合可靠性指数',
+  gaugeStatus: 'SLA 卓越达标',
+  value: 98.4,
+  max: 100,
+  decimals: 1,
+  unit: '%',
+  gaugeLabel: '端到端任务准确与可用综合评分',
+  chips: ['目标红线 ≥ 95.0%', '峰值纪录 99.6%', '30 天连续零中断'],
+  zones: [
+    { from: 0, to: 60, color: '#ef4444' },
+    { from: 60, to: 85, color: '#f59e0b' },
+    { from: 85, to: 100, color: '#34a853' }
+  ],
+  kpis: [
+    { name: 'P99 响应延迟', val: 118, decimals: 0, unit: ' ms', pct: 86, badge: '同比 -42ms', sub: '全球边缘节点路由加速', color: '#1a73e8' },
+    { name: '事实校验拦截率', val: 99.2, decimals: 1, unit: '%', pct: 99.2, badge: '幻觉 < 0.8%', sub: '双阶段检索增强护栏', color: '#34a853' },
+    { name: '月度服务可用性', val: 99.96, decimals: 2, unit: '%', pct: 99.9, badge: '多活容灾', sub: '跨三区自动故障切换', color: '#0d9488' }
+  ],
+  source: '遥测来源：生产环境全链路可观测性平台 30 日滚动统计',
+  foot: ['工程护栏与多活调度结合，让大模型达到 ', '金融级生产可靠标准', ''],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const DUR = Number(SHOT.dur) || 5.2;
+const stage = $('stage');
+stage.setAttribute('data-duration', String(DUR));
+
+if (SHOT.dark) stage.classList.add('is-dark');
+const BG = SHOT.bg || (SHOT.dark ? '#0b0f17' : '#f8f9fa');
+const ACC = SHOT.accent || (SHOT.dark ? '#f59e0b' : '#34a853');
+document.documentElement.style.background = BG;
+document.body.style.background = BG;
+stage.style.setProperty('--bg', BG);
+stage.style.setProperty('--accent', ACC);
+if (!SHOT.dark) {
+  stage.style.setProperty('--pill-bg', ACC + '1a');
+  stage.style.setProperty('--pill-fg', ACC);
+  stage.style.setProperty('--hl-bg', ACC + '1e');
+  stage.style.setProperty('--hl-fg', ACC);
+}
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+$('eyebrowTxt').textContent = SHOT.eyebrow || 'TELEMETRY';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('sub').textContent = SHOT.sub || '';
+$('gTitle').textContent = SHOT.gaugeTitle || '';
+$('gStatus').textContent = SHOT.gaugeStatus || '';
+$('gUnit').textContent = SHOT.unit != null ? SHOT.unit : '%';
+$('gLbl').textContent = SHOT.gaugeLabel || '';
+$('footSrc').textContent = SHOT.source || '';
+
+const fParts = Array.isArray(SHOT.foot) ? SHOT.foot : ['', '', ''];
+$('footTake').innerHTML = `${fParts[0] || ''}${fParts[1] ? `<span class="hl">${fParts[1]}</span>` : ''}${fParts[2] || ''}`;
+
+const chipHost = $('gChips');
+(SHOT.chips || []).slice(0, 3).forEach(txt => {
+  const c = document.createElement('div');
+  c.className = 'g-chip';
+  c.textContent = txt;
+  chipHost.appendChild(c);
+});
+
+// Build Semicircle SVG Meter
+const svg = $('svg');
+const add = (tag, attrs, parent = svg) => {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  parent.appendChild(el);
+  return el;
+};
+
+const cs = getComputedStyle(stage);
+const COL_TRACK = cs.getPropertyValue('--track').trim() || '#e8ecf1';
+const COL_TICK = cs.getPropertyValue('--tick').trim() || 'rgba(15,23,42,0.24)';
+const COL_TICK_M = cs.getPropertyValue('--tick-minor').trim() || 'rgba(15,23,42,0.12)';
+const COL_MUTED = cs.getPropertyValue('--muted').trim() || '#6b7280';
+const COL_NEEDLE = cs.getPropertyValue('--needle').trim() || '#1f2937';
+const COL_HUB = cs.getPropertyValue('--hub-bg').trim() || '#ffffff';
+
+const CX = 422, CY = 336, R = 248, SW = 36;
+const MAXV = Number(SHOT.max) || 100;
+const VAL = Math.max(0, Math.min(MAXV, Number(SHOT.value) || 0));
+const FRAC = VAL / MAXV;
+
+function arcPath(cx, cy, r, startFrac, endFrac) {
+  const a1 = Math.PI * (1 - startFrac);
+  const a2 = Math.PI * (1 - endFrac);
+  const x1 = cx + Math.cos(a1) * r;
+  const y1 = cy - Math.sin(a1) * r;
+  const x2 = cx + Math.cos(a2) * r;
+  const y2 = cy - Math.sin(a2) * r;
+  return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+}
+
+// Outer ticks & scale numerals
+const ticksG = add('g', { opacity: 0 });
+for (let i = 0; i <= 40; i++) {
+  const f = i / 40;
+  const ang = Math.PI * (1 - f);
+  const isMajor = i % 10 === 0;
+  const isMid = i % 5 === 0;
+  const r1 = R + 24;
+  const r2 = r1 + (isMajor ? 16 : (isMid ? 11 : 6));
+  const x1 = CX + Math.cos(ang) * r1;
+  const y1 = CY - Math.sin(ang) * r1;
+  const x2 = CX + Math.cos(ang) * r2;
+  const y2 = CY - Math.sin(ang) * r2;
+  add('line', {
+    x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1),
+    stroke: isMajor ? COL_TICK : COL_TICK_M,
+    'stroke-width': isMajor ? 2.6 : 1.5, 'stroke-linecap': 'round'
+  }, ticksG);
+
+  if (isMajor) {
+    const lr = R + 56;
+    const lx = CX + Math.cos(ang) * lr;
+    const ly = CY - Math.sin(ang) * lr + 6;
+    const lbl = add('text', {
+      x: lx.toFixed(1), y: ly.toFixed(1), 'text-anchor': 'middle',
+      fill: COL_MUTED, 'font-size': 18, 'font-weight': 800
+    }, ticksG);
+    lbl.textContent = String(Math.round(MAXV * f));
+  }
+}
+
+// Colored inner zone indicator segments
+const zonesG = add('g', { opacity: 0 });
+const ZONES = SHOT.zones || [
+  { from: 0, to: 60, color: '#ef4444' },
+  { from: 60, to: 85, color: '#f59e0b' },
+  { from: 85, to: 100, color: ACC }
+];
+ZONES.forEach(z => {
+  const f1 = Math.max(0, Number(z.from) / MAXV);
+  const f2 = Math.min(1, Number(z.to) / MAXV);
+  if (f2 > f1 + 0.01) {
+    add('path', {
+      d: arcPath(CX, CY, R - 30, f1 + 0.008, f2 - 0.008),
+      fill: 'none', stroke: z.color || ACC, 'stroke-width': 8,
+      'stroke-linecap': 'round', opacity: SHOT.dark ? 0.65 : 0.48
+    }, zonesG);
+  }
+});
+
+// Background neutral track arc
+add('path', {
+  d: arcPath(CX, CY, R, 0, 1),
+  fill: 'none', stroke: COL_TRACK, 'stroke-width': SW, 'stroke-linecap': 'round'
+});
+
+// Active value arc
+const semiLen = Math.PI * R;
+const activeArc = add('path', {
+  d: arcPath(CX, CY, R, 0, 1),
+  fill: 'none', stroke: ACC, 'stroke-width': SW, 'stroke-linecap': 'round'
+});
+activeArc.style.strokeDasharray = semiLen.toFixed(1);
+activeArc.style.strokeDashoffset = semiLen.toFixed(1);
+
+// Rotating Needle (deterministic SVG transform update via proxy)
+const needleG = add('g', { transform: `rotate(-90 ${CX} ${CY})`, opacity: 0 });
+add('polygon', {
+  points: `${CX - 7},${CY} ${CX + 7},${CY} ${CX + 2},${CY - 208} ${CX - 2},${CY - 208}`,
+  fill: COL_NEEDLE
+}, needleG);
+add('circle', { cx: CX, cy: CY - 204, r: 5, fill: ACC }, needleG);
+
+// Center metallic pivot hub
+const hubG = add('g', { opacity: 0 });
+add('circle', { cx: CX, cy: CY, r: 22, fill: COL_NEEDLE }, hubG);
+add('circle', { cx: CX, cy: CY, r: 12, fill: COL_HUB }, hubG);
+add('circle', { cx: CX, cy: CY, r: 6, fill: ACC }, hubG);
+
+// Build 3 KPI cards
+const kpiHost = $('kpiStack');
+const kpiRefs = [];
+(SHOT.kpis || []).slice(0, 3).forEach(k => {
+  const col = k.color || ACC;
+  const kDec = k.decimals != null ? Number(k.decimals) : 1;
+  const card = document.createElement('div');
+  card.className = 'kpi-card';
+  card.innerHTML = `
+    <div class="kpi-bar-accent" style="background:${col}"></div>
+    <div class="kpi-head">
+      <div class="kpi-name">${k.name}</div>
+      <div class="kpi-pill" style="background:${col}1f; color:${col}">${k.badge || ''}</div>
+    </div>
+    <div class="kpi-mid">
+      <div class="kpi-num">0</div>
+      <div class="kpi-sub">${k.sub || ''}</div>
+    </div>
+    <div class="kpi-track">
+      <div class="kpi-fill" style="width:${Math.max(8, Math.min(100, Number(k.pct) || 80))}%; background:${col}"></div>
+    </div>
+  `;
+  kpiHost.appendChild(card);
+  kpiRefs.push({
+    card,
+    numEl: card.querySelector('.kpi-num'),
+    fill: card.querySelector('.kpi-fill'),
+    target: Number(k.val) || 0,
+    dec: kDec,
+    unit: k.unit || ''
+  });
+});
+
+if (window.MO && MO.mountFx) MO.mountFx(stage);
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.50 * mul, ease: 'power4.out' }, 0.24)
+  .fromTo('#sub', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36 * mul, ease: 'power3.out' }, 0.34)
+  .fromTo('#gaugeCard', { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: 0.50 * mul, ease: 'power3.out' }, 0.36)
+  .to(ticksG, { opacity: 1, duration: 0.40 * mul, ease: 'power2.out' }, 0.54)
+  .to(zonesG, { opacity: 1, duration: 0.40 * mul, ease: 'power2.out' }, 0.62)
+  .to([needleG, hubG], { opacity: 1, duration: 0.28 * mul }, 0.72);
+
+// Sweep active arc + rotate needle + roll-up main counter simultaneously
+const targetOffset = semiLen * (1 - FRAC);
+const targetAngle = -90 + 180 * FRAC;
+const gaugeProxy = { angle: -90, val: 0 };
+const decMain = SHOT.decimals != null ? Number(SHOT.decimals) : 1;
+const gNumEl = $('gNum');
+
+tl.to(activeArc, { strokeDashoffset: targetOffset, duration: 1.28 * mul, ease: 'expo.out' }, 0.78)
+  .to(gaugeProxy, {
+    angle: targetAngle, val: VAL, duration: 1.28 * mul, ease: 'expo.out',
+    onUpdate: () => {
+      needleG.setAttribute('transform', `rotate(${gaugeProxy.angle.toFixed(2)} ${CX} ${CY})`);
+      gNumEl.textContent = gaugeProxy.val.toFixed(decMain);
+    }
+  }, 0.78)
+  .fromTo('#gVal', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42 * mul, ease: 'power3.out' }, 0.78)
+  .fromTo('#gLbl', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38 * mul, ease: 'power2.out' }, 1.12)
+  .fromTo('#gChips', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.40 * mul, ease: 'power2.out' }, 1.32);
+
+// Stagger 3 right KPI cards
+kpiRefs.forEach((k, i) => {
+  const tk = 0.62 + i * 0.24 * mul;
+  const counter = { v: 0 };
+  tl.fromTo(k.card, { x: 38, opacity: 0 }, { x: 0, opacity: 1, duration: 0.48 * mul, ease: popEase }, tk)
+    .to(k.fill, { scaleX: 1, duration: 0.86 * mul, ease: 'expo.out' }, tk + 0.14)
+    .to(counter, {
+      v: k.target, duration: 0.90 * mul, ease: 'power3.out',
+      onUpdate: () => { k.numEl.textContent = counter.v.toFixed(k.dec) + k.unit; }
+    }, tk + 0.12);
+});
+
+tl.fromTo('#footSrc', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36 * mul, ease: 'power2.out' }, 2.22)
+  .fromTo('#footTake', { y: 18, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power3.out' }, 2.26);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_gauge'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

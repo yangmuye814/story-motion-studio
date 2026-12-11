@@ -4,23 +4,49 @@
   "title": "Story Motion Studio V3 Film Script",
   "description": "确定性 V3 多镜无缝编排剧本契约（供任意大模型与 compose_v3.py 共同遵守）",
   "type": "object",
-  "required": ["slug", "title", "beats"],
+  "required": [
+    "slug",
+    "title",
+    "beats"
+  ],
   "properties": {
     "slug": {
       "type": "string",
       "pattern": "^[a-zA-Z0-9_-]+$",
       "description": "输出文件名标识（产出 out/compose_<slug>.mp4 与 out/compose_<slug>_sheet.png）"
     },
-    "title": { "type": "string", "minLength": 2, "maxLength": 60 },
-    "theme": { "type": "string", "enum": ["paper-violet", "dark-2d"], "default": "paper-violet" },
-    "motion": { "type": "string", "enum": ["spring", "kinetic", "playful", "editorial"], "default": "spring" },
+    "title": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60
+    },
+    "theme": {
+      "type": "string",
+      "enum": [
+        "paper-violet",
+        "dark-2d"
+      ],
+      "default": "paper-violet"
+    },
+    "motion": {
+      "type": "string",
+      "enum": [
+        "spring",
+        "kinetic",
+        "playful",
+        "editorial"
+      ],
+      "default": "spring"
+    },
     "beats": {
       "type": "array",
       "minLength": 2,
       "maxLength": 16,
       "items": {
         "type": "object",
-        "required": ["shot"],
+        "required": [
+          "shot"
+        ],
         "properties": {
           "shot": {
             "type": "string",
@@ -42,43 +68,126 @@
               "v3_chart",
               "v3_squeeze",
               "v3_compare",
-              "v3_finale"
+              "v3_finale",
+              "v3_chapter",
+              "v3_kinetictype",
+              "v3_headline",
+              "v3_profile",
+              "v3_cta",
+              "v3_line",
+              "v3_rank",
+              "v3_radar",
+              "v3_gauge",
+              "v3_waterfall",
+              "v3_matrix",
+              "v3_table",
+              "v3_venn",
+              "v3_procon",
+              "v3_tier",
+              "v3_funnel",
+              "v3_cycle",
+              "v3_chat",
+              "v3_terminal",
+              "v3_calendar",
+              "v3_diff",
+              "v3_formula",
+              "v3_browser",
+              "v3_mobile",
+              "v3_map"
             ]
           },
-          "dur": { "type": "number", "minimum": 3.5, "maximum": 12.0 },
-          "bg": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
-          "outWipe": { "type": "string", "pattern": "^(|#[0-9a-fA-F]{6})$" }
+          "dur": {
+            "type": "number",
+            "minimum": 3.5,
+            "maximum": 12.0
+          },
+          "bg": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "outWipe": {
+            "type": "string",
+            "pattern": "^(|#[0-9a-fA-F]{6})$"
+          }
         },
         "allOf": [
           {
-            "if": { "properties": { "shot": { "const": "v3_hook" } } },
-            "then": {
-              "required": ["title"],
+            "if": {
               "properties": {
-                "title": { "type": "array", "minItems": 2, "maxItems": 3, "items": { "type": "string" } },
-                "sub": { "type": "string", "maxLength": 36 }
+                "shot": {
+                  "const": "v3_hook"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "title"
+              ],
+              "properties": {
+                "title": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sub": {
+                  "type": "string",
+                  "maxLength": 36
+                }
               }
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_cull" } } },
-            "then": {
-              "required": ["titleA", "titleB", "items"],
+            "if": {
               "properties": {
-                "eyebrow": { "type": "string", "maxLength": 36 },
-                "titleA": { "type": "string", "maxLength": 14 },
-                "titleB": { "type": "string", "maxLength": 12 },
+                "shot": {
+                  "const": "v3_cull"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "titleA",
+                "titleB",
+                "items"
+              ],
+              "properties": {
+                "eyebrow": {
+                  "type": "string",
+                  "maxLength": 36
+                },
+                "titleA": {
+                  "type": "string",
+                  "maxLength": 14
+                },
+                "titleB": {
+                  "type": "string",
+                  "maxLength": 12
+                },
                 "items": {
                   "type": "array",
                   "minItems": 3,
                   "maxItems": 4,
                   "items": {
                     "type": "object",
-                    "required": ["text", "keep"],
+                    "required": [
+                      "text",
+                      "keep"
+                    ],
                     "properties": {
-                      "text": { "type": "string", "maxLength": 24 },
-                      "note": { "type": "string", "maxLength": 12 },
-                      "keep": { "type": "boolean" }
+                      "text": {
+                        "type": "string",
+                        "maxLength": 24
+                      },
+                      "note": {
+                        "type": "string",
+                        "maxLength": 12
+                      },
+                      "keep": {
+                        "type": "boolean"
+                      }
                     }
                   }
                 }
@@ -86,24 +195,68 @@
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_metric" } } },
-            "then": {
-              "required": ["value", "headline"],
+            "if": {
               "properties": {
-                "eyebrow": { "type": "string", "maxLength": 36 },
-                "value": { "type": "number" },
-                "decimals": { "type": "integer", "minimum": 0, "maximum": 2 },
-                "unit": { "type": "string", "maxLength": 6 },
-                "headline": { "type": "string", "maxLength": 22 },
-                "sub": { "type": "string", "maxLength": 48 },
-                "chips": { "type": "array", "maxItems": 4, "items": { "type": "string", "maxLength": 14 } }
+                "shot": {
+                  "const": "v3_metric"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "value",
+                "headline"
+              ],
+              "properties": {
+                "eyebrow": {
+                  "type": "string",
+                  "maxLength": 36
+                },
+                "value": {
+                  "type": "number"
+                },
+                "decimals": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "unit": {
+                  "type": "string",
+                  "maxLength": 6
+                },
+                "headline": {
+                  "type": "string",
+                  "maxLength": 22
+                },
+                "sub": {
+                  "type": "string",
+                  "maxLength": 48
+                },
+                "chips": {
+                  "type": "array",
+                  "maxItems": 4,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 14
+                  }
+                }
               }
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_steps" } } },
+            "if": {
+              "properties": {
+                "shot": {
+                  "const": "v3_steps"
+                }
+              }
+            },
             "then": {
-              "required": ["titleA", "titleB", "steps"],
+              "required": [
+                "titleA",
+                "titleB",
+                "steps"
+              ],
               "properties": {
                 "steps": {
                   "type": "array",
@@ -111,13 +264,31 @@
                   "maxItems": 3,
                   "items": {
                     "type": "object",
-                    "required": ["title", "desc"],
+                    "required": [
+                      "title",
+                      "desc"
+                    ],
                     "properties": {
-                      "num": { "type": "string", "maxLength": 12 },
-                      "title": { "type": "string", "maxLength": 10 },
-                      "desc": { "type": "string", "maxLength": 34 },
-                      "tag": { "type": "string", "maxLength": 24 },
-                      "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+                      "num": {
+                        "type": "string",
+                        "maxLength": 12
+                      },
+                      "title": {
+                        "type": "string",
+                        "maxLength": 10
+                      },
+                      "desc": {
+                        "type": "string",
+                        "maxLength": 34
+                      },
+                      "tag": {
+                        "type": "string",
+                        "maxLength": 24
+                      },
+                      "color": {
+                        "type": "string",
+                        "pattern": "^#[0-9a-fA-F]{6}$"
+                      }
                     }
                   }
                 }
@@ -125,9 +296,19 @@
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_chart" } } },
+            "if": {
+              "properties": {
+                "shot": {
+                  "const": "v3_chart"
+                }
+              }
+            },
             "then": {
-              "required": ["titleA", "titleB", "bars"],
+              "required": [
+                "titleA",
+                "titleB",
+                "bars"
+              ],
               "properties": {
                 "bars": {
                   "type": "array",
@@ -135,11 +316,22 @@
                   "maxItems": 7,
                   "items": {
                     "type": "object",
-                    "required": ["label", "val"],
+                    "required": [
+                      "label",
+                      "val"
+                    ],
                     "properties": {
-                      "label": { "type": "string", "maxLength": 8 },
-                      "val": { "type": "number" },
-                      "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+                      "label": {
+                        "type": "string",
+                        "maxLength": 8
+                      },
+                      "val": {
+                        "type": "number"
+                      },
+                      "color": {
+                        "type": "string",
+                        "pattern": "^#[0-9a-fA-F]{6}$"
+                      }
                     }
                   }
                 }
@@ -147,150 +339,393 @@
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_compare" } } },
+            "if": {
+              "properties": {
+                "shot": {
+                  "const": "v3_compare"
+                }
+              }
+            },
             "then": {
-              "required": ["title", "left", "right", "mid"],
+              "required": [
+                "title",
+                "left",
+                "right",
+                "mid"
+              ],
               "properties": {
                 "left": {
                   "type": "object",
-                  "required": ["tag", "big", "sub"],
+                  "required": [
+                    "tag",
+                    "big",
+                    "sub"
+                  ],
                   "properties": {
-                    "tag": { "type": "string", "maxLength": 16 },
-                    "big": { "type": "string", "maxLength": 7 },
-                    "sub": { "type": "string", "maxLength": 24 }
+                    "tag": {
+                      "type": "string",
+                      "maxLength": 16
+                    },
+                    "big": {
+                      "type": "string",
+                      "maxLength": 7
+                    },
+                    "sub": {
+                      "type": "string",
+                      "maxLength": 24
+                    }
                   }
                 },
                 "right": {
                   "type": "object",
-                  "required": ["tag", "big", "sub"],
+                  "required": [
+                    "tag",
+                    "big",
+                    "sub"
+                  ],
                   "properties": {
-                    "tag": { "type": "string", "maxLength": 16 },
-                    "big": { "type": "string", "maxLength": 7 },
-                    "sub": { "type": "string", "maxLength": 24 }
+                    "tag": {
+                      "type": "string",
+                      "maxLength": 16
+                    },
+                    "big": {
+                      "type": "string",
+                      "maxLength": 7
+                    },
+                    "sub": {
+                      "type": "string",
+                      "maxLength": 24
+                    }
                   }
                 },
                 "mid": {
                   "type": "object",
-                  "required": ["kicker", "value"],
+                  "required": [
+                    "kicker",
+                    "value"
+                  ],
                   "properties": {
-                    "kicker": { "type": "string", "maxLength": 8 },
-                    "value": { "type": "string", "maxLength": 8 }
+                    "kicker": {
+                      "type": "string",
+                      "maxLength": 8
+                    },
+                    "value": {
+                      "type": "string",
+                      "maxLength": 8
+                    }
                   }
                 }
               }
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_squeeze" } } },
-            "then": {
-              "required": ["title", "items", "cap"],
+            "if": {
               "properties": {
-                "items": { "type": "array", "minItems": 3, "maxItems": 6 },
-                "cap": { "type": "number", "exclusiveMinimum": 0 }
+                "shot": {
+                  "const": "v3_squeeze"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "title",
+                "items",
+                "cap"
+              ],
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 6
+                },
+                "cap": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
               }
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_blender" } } },
-            "then": {
-              "required": ["framesDir", "titleA", "titleB"],
+            "if": {
               "properties": {
-                "framesDir": { "type": "string", "minLength": 1 },
-                "frameCount": { "type": "integer", "minimum": 30, "maximum": 600 },
-                "titleA": { "type": "string", "maxLength": 10 },
-                "titleB": { "type": "string", "maxLength": 10 }
+                "shot": {
+                  "const": "v3_blender"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "framesDir",
+                "titleA",
+                "titleB"
+              ],
+              "properties": {
+                "framesDir": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "frameCount": {
+                  "type": "integer",
+                  "minimum": 30,
+                  "maximum": 600
+                },
+                "titleA": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "titleB": {
+                  "type": "string",
+                  "maxLength": 10
+                }
               }
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_three" } } },
-            "then": {
-              "required": ["titleA", "titleB"],
+            "if": {
               "properties": {
-                "preset": { "type": "string", "enum": ["robot", "layers", "orbit"] },
-                "objShape": { "type": "string", "enum": ["mug", "cube", "sphere"] },
-                "titleA": { "type": "string", "maxLength": 10 },
-                "titleB": { "type": "string", "maxLength": 10 }
+                "shot": {
+                  "const": "v3_three"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "titleA",
+                "titleB"
+              ],
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "enum": [
+                    "robot",
+                    "layers",
+                    "orbit"
+                  ]
+                },
+                "objShape": {
+                  "type": "string",
+                  "enum": [
+                    "mug",
+                    "cube",
+                    "sphere"
+                  ]
+                },
+                "titleA": {
+                  "type": "string",
+                  "maxLength": 10
+                },
+                "titleB": {
+                  "type": "string",
+                  "maxLength": 10
+                }
               }
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_timeline" } } },
-            "then": {
-              "required": ["titleA", "titleB", "milestones"],
+            "if": {
               "properties": {
-                "milestones": { "type": "array", "minItems": 3, "maxItems": 4 }
+                "shot": {
+                  "const": "v3_timeline"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "titleA",
+                "titleB",
+                "milestones"
+              ],
+              "properties": {
+                "milestones": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 4
+                }
               }
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_bento" } } },
-            "then": {
-              "required": ["titleA", "titleB", "cards"],
+            "if": {
               "properties": {
-                "cards": { "type": "array", "minItems": 4, "maxItems": 4 }
+                "shot": {
+                  "const": "v3_bento"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "titleA",
+                "titleB",
+                "cards"
+              ],
+              "properties": {
+                "cards": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
               }
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_code" } } },
-            "then": {
-              "required": ["titleA", "titleB", "lines"],
+            "if": {
               "properties": {
-                "lines": { "type": "array", "minItems": 3, "maxItems": 8 }
+                "shot": {
+                  "const": "v3_code"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "titleA",
+                "titleB",
+                "lines"
+              ],
+              "properties": {
+                "lines": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 8
+                }
               }
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_quote" } } },
+            "if": {
+              "properties": {
+                "shot": {
+                  "const": "v3_quote"
+                }
+              }
+            },
             "then": {
-              "required": ["line1", "line2Hi"]
+              "required": [
+                "line1",
+                "line2Hi"
+              ]
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_donut" } } },
-            "then": {
-              "required": ["titleA", "titleB", "slices"],
+            "if": {
               "properties": {
-                "slices": { "type": "array", "minItems": 3, "maxItems": 4 }
+                "shot": {
+                  "const": "v3_donut"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "titleA",
+                "titleB",
+                "slices"
+              ],
+              "properties": {
+                "slices": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 4
+                }
               }
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_swiss" } } },
-            "then": {
-              "required": ["titleA", "titleB", "facts"],
+            "if": {
               "properties": {
-                "facts": { "type": "array", "minItems": 2, "maxItems": 3 }
+                "shot": {
+                  "const": "v3_swiss"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "titleA",
+                "titleB",
+                "facts"
+              ],
+              "properties": {
+                "facts": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 3
+                }
               }
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_keynote" } } },
-            "then": {
-              "required": ["title", "specs"],
+            "if": {
               "properties": {
-                "specs": { "type": "array", "minItems": 3, "maxItems": 3 }
+                "shot": {
+                  "const": "v3_keynote"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "title",
+                "specs"
+              ],
+              "properties": {
+                "specs": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3
+                }
               }
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_linear" } } },
-            "then": {
-              "required": ["titleA", "titleB", "tasks"],
+            "if": {
               "properties": {
-                "tasks": { "type": "array", "minItems": 3, "maxItems": 3 }
+                "shot": {
+                  "const": "v3_linear"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "titleA",
+                "titleB",
+                "tasks"
+              ],
+              "properties": {
+                "tasks": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3
+                }
               }
             }
           },
           {
-            "if": { "properties": { "shot": { "const": "v3_finale" } } },
-            "then": {
-              "required": ["title"],
+            "if": {
               "properties": {
-                "kicker": { "type": "string", "maxLength": 36 },
-                "title": { "type": "array", "minItems": 2, "maxItems": 3, "items": { "type": "string" } },
-                "tags": { "type": "array", "minItems": 2, "maxItems": 4 }
+                "shot": {
+                  "const": "v3_finale"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "title"
+              ],
+              "properties": {
+                "kicker": {
+                  "type": "string",
+                  "maxLength": 36
+                },
+                "title": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "tags": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 4
+                }
               }
             }
           }

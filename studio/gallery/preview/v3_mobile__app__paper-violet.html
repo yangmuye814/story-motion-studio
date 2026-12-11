@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 旗舰移动端 App 展示</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f4f7fc);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f4f7fc);
+    color: var(--fg, #111827);
+  }
+  /* Google Bright Blue-White (Light) */
+  #stage {
+    --bg: #f4f7fc;
+    --fg: #111827;
+    --muted: #4b5563;
+    --acc: #1a73e8;
+    --acc-soft: rgba(26,115,232,.10);
+    --surface: #ffffff;
+    --surface-2: #f8fafd;
+    --border: rgba(17,24,39,.09);
+    --shadow: 0 24px 64px rgba(26,115,232,.10), 0 4px 16px rgba(17,24,39,.06);
+    --bezel: #1e2430;
+    --bezel-rim: #3b4456;
+    --screen-bg: #f8fbff;
+    --phone-card: #ffffff;
+    --phone-border: rgba(17,24,39,.08);
+    --island: #0f1117;
+    --hl-bg: var(--acc);
+    --hl-fg: #ffffff;
+  }
+  /* Apple Dark Titanium (Dark) */
+  #stage.is-dark {
+    --bg: #08090c;
+    --fg: #f5f7fa;
+    --muted: #9ca3af;
+    --acc: #64a2ff;
+    --acc-soft: rgba(100,162,255,.14);
+    --surface: #12151e;
+    --surface-2: #181c28;
+    --border: rgba(255,255,255,.11);
+    --shadow: 0 34px 86px rgba(0,0,0,.62), 0 4px 18px rgba(0,0,0,.38);
+    --bezel: #272b36;
+    --bezel-rim: #4b5263;
+    --screen-bg: #0e1017;
+    --phone-card: #181c27;
+    --phone-border: rgba(255,255,255,.10);
+    --island: #000000;
+    --hl-bg: var(--acc);
+    --hl-fg: #071226;
+  }
+
+  .bg-radial {
+    position: absolute; left: 120px; top: 80px; width: 760px; height: 900px;
+    border-radius: 50%; pointer-events: none; z-index: 1;
+    background: radial-gradient(circle, color-mix(in srgb, var(--acc) 16%, transparent) 0%, transparent 68%);
+  }
+  .bg-grid {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image: radial-gradient(color-mix(in srgb, var(--fg) 7%, transparent) 1.4px, transparent 1.4px);
+    background-size: 36px 36px;
+  }
+
+  .layout {
+    position: absolute; left: 104px; right: 104px; top: 72px; bottom: 64px;
+    display: grid; grid-template-columns: 460px 1fr; gap: 84px; align-items: center; z-index: 5;
+  }
+
+  /* Left: Smartphone Hardware Frame */
+  .phone-wrap {
+    position: relative; display: flex; justify-content: center; align-items: center;
+  }
+  .phone-chassis {
+    position: relative; width: 438px; height: 896px; border-radius: 60px;
+    background: linear-gradient(145deg, var(--bezel-rim) 0%, var(--bezel) 42%, #11141c 100%);
+    padding: 12px;
+    box-shadow: 0 40px 96px rgba(0,0,0,.36), inset 0 0 0 2px rgba(255,255,255,.16);
+    opacity: 0;
+  }
+  .hw-btn {
+    position: absolute; width: 5px; border-radius: 4px; background: var(--bezel-rim);
+  }
+  .hw-vol1 { left: -5px; top: 190px; height: 54px; }
+  .hw-vol2 { left: -5px; top: 262px; height: 54px; }
+  .hw-pwr  { right: -5px; top: 224px; height: 86px; }
+
+  .phone-screen {
+    width: 100%; height: 100%; border-radius: 48px;
+    background: var(--screen-bg);
+    padding: 18px 22px 18px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+
+  .status-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 2px 6px 8px;
+  }
+  .st-time { font-size: 16px; font-weight: 900; color: var(--fg); font-variant-numeric: tabular-nums; }
+  .island {
+    width: 128px; height: 32px; border-radius: 999px; background: var(--island);
+    display: flex; align-items: center; justify-content: flex-end; padding-right: 12px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+  }
+  .island-lens {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #3b82f6 0%, #0f172a 65%);
+    border: 1.5px solid rgba(255,255,255,.14);
+  }
+  .st-icons { display: flex; align-items: center; gap: 7px; color: var(--fg); }
+
+  .app-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 8px; padding: 0 2px;
+  }
+  .app-greet { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .app-name { font-size: 24px; font-weight: 900; color: var(--fg); margin-top: 2px; }
+  .app-pill {
+    padding: 6px 12px; border-radius: 999px;
+    background: var(--acc-soft); color: var(--acc);
+    font-size: 14px; font-weight: 800;
+  }
+
+  .hero-widget {
+    margin-top: 16px; padding: 20px 20px 18px; border-radius: 26px;
+    background: linear-gradient(135deg, var(--acc) 0%, color-mix(in srgb, var(--acc) 64%, #1e1b4b) 100%);
+    color: #ffffff;
+    box-shadow: 0 16px 36px color-mix(in srgb, var(--acc) 32%, transparent);
+    opacity: 0;
+  }
+  .hw-kicker { font-size: 14px; font-weight: 800; opacity: .88; letter-spacing: .06em; }
+  .hw-row { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 8px; }
+  .hw-val { font-size: 36px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+  .hw-sub { font-size: 15px; font-weight: 700; opacity: .92; margin-top: 8px; }
+
+  .notif-stack {
+    display: flex; flex-direction: column; gap: 14px; margin-top: 16px; flex: 1; justify-content: center;
+  }
+  .notif-card {
+    padding: 16px 16px; border-radius: 22px;
+    background: var(--phone-card); border: 1.5px solid var(--phone-border);
+    box-shadow: 0 10px 26px rgba(0,0,0,.07);
+    display: flex; align-items: center; gap: 14px; opacity: 0;
+  }
+  .n-ico {
+    width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900; color: #ffffff;
+  }
+  .n-body { flex: 1; min-width: 0; }
+  .n-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .n-title { font-size: 17px; font-weight: 900; color: var(--fg); line-height: 1.2; }
+  .n-time { font-size: 14px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+  .n-sub { font-size: 15px; font-weight: 600; color: var(--muted); margin-top: 5px; line-height: 1.35; }
+
+  .home-ind {
+    width: 136px; height: 5px; border-radius: 999px;
+    background: color-mix(in srgb, var(--fg) 26%, transparent);
+    margin: 10px auto 0;
+  }
+
+  /* Right: Big Editorial Headline + 3 Feature Cards */
+  .editorial {
+    display: flex; flex-direction: column; justify-content: center; gap: 28px;
+  }
+  .eyebrow {
+    align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 20px; border-radius: 999px;
+    background: var(--acc-soft); border: 1.5px solid color-mix(in srgb, var(--acc) 32%, transparent);
+    font-size: 16px; font-weight: 800; letter-spacing: .12em; color: var(--acc);
+    opacity: 0;
+  }
+  .h1 { font-size: 62px; font-weight: 900; letter-spacing: -.028em; line-height: 1.14; color: var(--fg); margin-top: -10px; }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--acc); }
+  .subhead { font-size: 23px; font-weight: 600; color: var(--muted); line-height: 1.48; margin-top: -12px; opacity: 0; }
+
+  .feat-list { display: flex; flex-direction: column; gap: 20px; }
+  .feat-card {
+    padding: 26px 30px; border-radius: 26px;
+    background: var(--surface); border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    opacity: 0;
+  }
+  .feat-left { display: flex; align-items: center; gap: 22px; flex: 1; }
+  .feat-dot-wrap {
+    width: 58px; height: 58px; border-radius: 18px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .feat-dot { width: 20px; height: 20px; border-radius: 50%; display: block; }
+  .feat-title { font-size: 28px; font-weight: 900; color: var(--fg); line-height: 1.2; letter-spacing: -.015em; }
+  .feat-desc { font-size: 19px; font-weight: 600; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+  .feat-tag {
+    padding: 10px 18px; border-radius: 14px; flex-shrink: 0;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 17px; font-weight: 900; color: var(--fg);
+  }
+
+  .foot {
+    padding-top: 4px; font-size: 22px; font-weight: 700; color: var(--fg); opacity: 0;
+  }
+  .foot span { display: inline-block; }
+  .foot .hl {
+    padding: 3px 14px; border-radius: 9px; margin: 0 6px;
+    background: var(--hl-bg); color: var(--hl-fg); font-weight: 900;
+  }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%;
+    opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_mobile" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="bg-grid"></div>
+  <div class="bg-radial"></div>
+
+  <div class="layout">
+    <div class="phone-wrap">
+      <div class="phone-chassis" id="phone">
+        <div class="hw-btn hw-vol1"></div>
+        <div class="hw-btn hw-vol2"></div>
+        <div class="hw-btn hw-pwr"></div>
+        <div class="phone-screen">
+          <div>
+            <div class="status-bar">
+              <div class="st-time">9:41</div>
+              <div class="island"><div class="island-lens"></div></div>
+              <div class="st-icons">
+                <svg width="20" height="14" viewBox="0 0 20 14" fill="currentColor"><rect x="1" y="9" width="3" height="4" rx="1"/><rect x="6" y="6" width="3" height="7" rx="1"/><rect x="11" y="3" width="3" height="10" rx="1"/><rect x="16" y="1" width="3" height="12" rx="1"/></svg>
+                <svg width="26" height="14" viewBox="0 0 26 14" fill="none"><rect x="1" y="2" width="21" height="10" rx="3" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="4.5" width="14" height="5" rx="1.2" fill="currentColor"/><rect x="23" y="5" width="2" height="4" rx="1" fill="currentColor"/></svg>
+              </div>
+            </div>
+
+            <div class="app-top">
+              <div>
+                <div class="app-greet" id="appGreet"></div>
+                <div class="app-name" id="appName"></div>
+              </div>
+              <div class="app-pill" id="appPill"></div>
+            </div>
+
+            <div class="hero-widget" id="heroWidget">
+              <div class="hw-kicker" id="hwKicker"></div>
+              <div class="hw-row">
+                <div class="hw-val" id="hwVal"></div>
+                <svg width="92" height="36" viewBox="0 0 92 36" fill="none">
+                  <path d="M4 28 C18 26, 24 14, 38 18 C52 22, 62 6, 88 8" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>
+                  <circle cx="88" cy="8" r="4.5" fill="#ffffff"/>
+                </svg>
+              </div>
+              <div class="hw-sub" id="hwSub"></div>
+            </div>
+          </div>
+
+          <div class="notif-stack" id="notifStack"></div>
+          <div class="home-ind"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="editorial">
+      <div class="eyebrow" id="eyebrow"></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+      <div class="subhead" id="subhead"></div>
+      <div class="feat-list" id="featList"></div>
+      <div class="foot" id="foot"></div>
+    </div>
+  </div>
+
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"dark":false,"bg":"#f4f7fc","accent":"#1a73e8","eyebrow":"CONSUMER AI APP · 2026 LAUNCH","titleA":"随身 AI 助手，","titleB":"把繁琐任务折进三张卡片","subhead":"不用打开聊天框反复追问，高频出行、会议与速记在桌面主动就位","appGreet":"上午好 · 场景感知已开启","appName":"Lumi 随身助手","appPill":"实时同步","widgetKicker":"TODAY AUTOPILOT","widgetVal":"14 项已办","widgetSub":"今日已为你节省 48 分钟琐碎处理","notifs":[{"icon":"✦","color":"#1a73e8","title":"晨会纪要已提炼","sub":"提炼 3 条关键结论并建好日程提醒","time":"刚刚"},{"icon":"✈","color":"#0f9d58","title":"登机口临时变更","sub":"T3 航站楼 B14 改至 C08，已重算步程","time":"3 分钟前"},{"icon":"◎","color":"#f59e0b","title":"灵感语音已归档","sub":"自动打标签并同步至产品需求文档","time":"12 分钟前"}],"features":[{"color":"#1a73e8","title":"情境感知主动卡片","desc":"结合日程与定位提前预判需求，把下一步动作推到指尖","tag":"零输入直达"},{"color":"#0f9d58","title":"端侧语音毫秒转写","desc":"本地量化模型 0.2 秒起字，断网环境与私密会议同样安心","tag":"200 ms 响应"},{"color":"#ea4335","title":"跨应用一键闭环","desc":"直连日历、航旅与云笔记，一句话完成多步协作流转","tag":"打通 24+ App"}],"foot":["下一代消费级 AI 不在对话框里，而在 ","随手可得的动态意图卡片",""]};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  dark: false,
+  bg: '#f4f7fc',
+  accent: '#1a73e8',
+  eyebrow: 'CONSUMER AI MOBILE · LAUNCH',
+  titleA: '随身 AI 助理，',
+  titleB: '装进单手就能掌控的卡片',
+  subhead: '告别繁琐对话输入框，所有高频意图在锁屏与首页直接一步完成',
+  appGreet: '早上好 · 今日已接管',
+  appName: 'Aura 随身助手',
+  appPill: '实时在线',
+  widgetKicker: 'TODAY AUTOMATIONS',
+  widgetVal: '14 项完成',
+  widgetSub: '为你省下 48 分钟琐碎处理时间',
+  notifs: [
+    { icon: '✦', color: '#1a73e8', title: '会议纪要已提炼', sub: '自动生成 3 条待办并同步日历', time: '刚刚' },
+    { icon: '✈', color: '#10b981', title: '航班登机口变更', sub: 'T3 航站楼 B14 → C08，已规划路线', time: '3 分钟前' },
+    { icon: '◎', color: '#f59e0b', title: '语音速记已归档', sub: '提炼出产品立项灵感 2 条', time: '12 分钟前' }
+  ],
+  features: [
+    { color: '#1a73e8', title: '上下文主动卡片', desc: '识别时间与地点变化，提前把下一步操作推到指尖', tag: '零点击直达' },
+    { color: '#10b981', title: '端侧语音 0.2s 响应', desc: '离线量化小模型本地秒级转写，隐私数据绝不出设备', tag: '200 ms 延迟' },
+    { color: '#f59e0b', title: '跨应用自动闭环', desc: '打通日程、出行与笔记，一条指令串联完整执行链路', tag: '支持 24+ App' }
+  ],
+  foot: ['最好的移动 AI 体验，是让能力 ', '静默融入每一张动态卡片', ''],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const DUR = Number(SHOT.dur) || 5.2;
+stage.setAttribute('data-duration', String(DUR));
+
+if (SHOT.dark) stage.classList.add('is-dark');
+if (SHOT.bg) {
+  stage.style.setProperty('--bg', SHOT.bg);
+  document.body.style.background = SHOT.bg;
+}
+if (SHOT.accent) stage.style.setProperty('--acc', SHOT.accent);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || 'MOBILE SHOWCASE';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('subhead').textContent = SHOT.subhead || '';
+$('appGreet').textContent = SHOT.appGreet || '实时同步';
+$('appName').textContent = SHOT.appName || 'Mobile App';
+$('appPill').textContent = SHOT.appPill || 'ONLINE';
+$('hwKicker').textContent = SHOT.widgetKicker || 'SUMMARY';
+$('hwVal').textContent = SHOT.widgetVal || '99.9%';
+$('hwSub').textContent = SHOT.widgetSub || '';
+
+const fParts = SHOT.foot || ['', '', ''];
+$('foot').innerHTML =
+  (fParts[0] ? `<span>${fParts[0]}</span>` : '') +
+  (fParts[1] ? `<span class="hl">${fParts[1]}</span>` : '') +
+  (fParts[2] ? `<span>${fParts[2]}</span>` : '');
+
+const notifHost = $('notifStack');
+const notifEls = (SHOT.notifs || []).slice(0, 3).map(n => {
+  const el = document.createElement('div');
+  el.className = 'notif-card';
+  const col = n.color || SHOT.accent || '#1a73e8';
+  el.innerHTML = `
+    <div class="n-ico" style="background:${col}">${n.icon || '●'}</div>
+    <div class="n-body">
+      <div class="n-top-row">
+        <div class="n-title">${n.title || ''}</div>
+        <div class="n-time">${n.time || ''}</div>
+      </div>
+      <div class="n-sub">${n.sub || ''}</div>
+    </div>
+  `;
+  notifHost.appendChild(el);
+  return el;
+});
+
+const featHost = $('featList');
+const featEls = (SHOT.features || []).slice(0, 3).map(f => {
+  const el = document.createElement('div');
+  el.className = 'feat-card';
+  const col = f.color || SHOT.accent || '#1a73e8';
+  el.innerHTML = `
+    <div class="feat-left">
+      <div class="feat-dot-wrap" style="background:color-mix(in srgb, ${col} 16%, transparent);">
+        <span class="feat-dot" style="background:${col}; box-shadow: 0 0 14px color-mix(in srgb, ${col} 55%, transparent);"></span>
+      </div>
+      <div>
+        <div class="feat-title">${f.title || ''}</div>
+        <div class="feat-desc">${f.desc || ''}</div>
+      </div>
+    </div>
+    <div class="feat-tag" style="color:${col}">${f.tag || ''}</div>
+  `;
+  featHost.appendChild(el);
+  return el;
+});
+
+if (window.MO && MO.mountFx) MO.mountFx(stage);
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#phone', { y: 54, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.60 * mul, ease: popEase }, 0.08)
+  .fromTo('#eyebrow', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: 'power3.out' }, 0.14)
+  .fromTo('#t0', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power4.out' }, 0.22)
+  .fromTo('#t1', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.50 * mul, ease: 'power4.out' }, 0.34)
+  .fromTo('#subhead', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42 * mul, ease: 'power3.out' }, 0.48)
+  .fromTo('#heroWidget', { y: 24, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.46 * mul, ease: popEase, immediateRender: false }, 0.54);
+
+notifEls.forEach((el, i) => {
+  tl.fromTo(el, { y: 36, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.48 * mul, ease: popEase, immediateRender: false }, 0.88 + i * 0.26);
+});
+
+featEls.forEach((el, i) => {
+  tl.fromTo(el, { x: 42, scale: 0.96, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.50 * mul, ease: popEase, immediateRender: false }, 1.12 + i * 0.26);
+});
+
+tl.fromTo('#foot', { y: 18, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power3.out', immediateRender: false }, 2.38);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_mobile'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

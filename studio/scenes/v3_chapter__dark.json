@@ -1,0 +1,24 @@
+{
+  "shot": "v3_chapter",
+  "name": "纪录片分章 · 03 系统演进与拐点",
+  "dur": 5.2,
+  "bg": "#0b0e17",
+  "dark": true,
+  "accent": "#6366f1",
+  "series": "DOCUMENTARY ACT",
+  "kicker": "SYSTEM ARCHITECTURE · INFLECTION POINT",
+  "episode": "ACT 03 / 04",
+  "chapter": "03",
+  "partLabel": "CHAPTER THREE",
+  "partSub": "规模法则背后的工程跃迁",
+  "titleLine1": "系统演进与拐点",
+  "titleLine2": "从单卡到万卡集群",
+  "thesis": "当单芯片制程红利逼近物理极限，系统级互联与调度成为决定胜负的新战场",
+  "syllabusLabel": "本幕叙事线索 · ACT PREVIEW",
+  "syllabus": [
+    { "idx": "01", "title": "单机算力见顶", "desc": "功耗密度与封装面积划出的硬边界" },
+    { "idx": "02", "title": "集群互联重构", "desc": "高速光互连如何消除跨节点通信拖尾" },
+    { "idx": "03", "title": "端云协同范式", "desc": "小模型本地推理与云端专家路由接力" }
+  ],
+  "outWipe": ""
+}

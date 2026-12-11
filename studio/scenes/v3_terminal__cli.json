@@ -1,0 +1,63 @@
+{
+  "shot": "v3_terminal",
+  "dur": 5.2,
+  "bg": "#0d1117",
+  "dark": true,
+  "accent": "#22c55e",
+  "eyebrow": "DETERMINISTIC RENDER CLI",
+  "titleA": "一行命令驱动渲染管线，",
+  "titleB": "全自动质检出片",
+  "specBadge": "60 FPS · DETERMINISTIC",
+  "windowTitle": "zsh — story-motion-studio/engine",
+  "tty": "UTF-8 · tty01",
+  "prompt": "➜ studio",
+  "command": "python engine/build.py --scene v3_demo --fps 60 --qa-strict",
+  "logs": [
+    {
+      "ts": "00:00.14",
+      "tag": "INIT",
+      "color": "#38bdf8",
+      "msg": "加载场景参数与离线字体 NotoSansSC-VF",
+      "metric": "READY"
+    },
+    {
+      "ts": "00:00.46",
+      "tag": "INJECT",
+      "color": "#a78bfa",
+      "msg": "注入 window.SHOT 槽位并校验脚本锚点",
+      "metric": "14ms"
+    },
+    {
+      "ts": "00:01.42",
+      "tag": "SEEK",
+      "color": "#f59e0b",
+      "msg": "无头浏览器按固定步长逐帧采样 GSAP 时间轴",
+      "metric": "312 frames"
+    },
+    {
+      "ts": "00:02.88",
+      "tag": "QA",
+      "color": "#06b6d4",
+      "msg": "执行 qa.mjs 画布越界、裁切与文字重叠检查",
+      "metric": "0 errors"
+    },
+    {
+      "ts": "00:04.05",
+      "tag": "ENCODE",
+      "color": "#3b82f6",
+      "msg": "FFmpeg 硬件管线编码 1920x1080 60fps MP4",
+      "metric": "16.8 MB"
+    },
+    {
+      "ts": "00:04.62",
+      "tag": "PASS",
+      "color": "#22c55e",
+      "msg": "成片摘要核验通过，已输出至 out/v3_demo.mp4",
+      "metric": "4.62s"
+    }
+  ],
+  "progressLabel": "RENDER PIPELINE",
+  "doneText": "✓ DONE · EXIT 0",
+  "foot": ["告别手动剪辑返工，把视频生产变成 ", "可复现的工程流水线", ""],
+  "outWipe": ""
+}

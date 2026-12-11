@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>三圈韦恩交集图</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --surface-2: #f1f3f5;
+    --ink: #181a1f;
+    --ink-2: #4b5563;
+    --ink-3: #6b7280;
+    --line: rgba(24, 26, 31, .11);
+    --accent: #1a73e8;
+    --accent-soft: rgba(26, 115, 232, .09);
+    --accent-mid: rgba(26, 115, 232, .26);
+    --shadow: 0 18px 44px -22px rgba(15, 23, 42, .16);
+    --circle-blend: multiply;
+  }
+  html, body, #stage { width: 1920px; height: 1080px; overflow: hidden; }
+  body { background: var(--bg); font-family: 'HX', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; background: var(--bg); color: var(--ink); }
+
+  #stage.is-dark {
+    --surface: #131624;
+    --surface-2: #1b1f33;
+    --ink: #f4f6fc;
+    --ink-2: #bac3dc;
+    --ink-3: #8893b2;
+    --line: rgba(255, 255, 255, .10);
+    --shadow: 0 24px 58px -24px rgba(0, 0, 0, .68);
+    --circle-blend: screen;
+  }
+
+  .aurora-bg {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background:
+      radial-gradient(620px 620px at 30% 56%, var(--accent-soft), transparent 72%),
+      radial-gradient(520px 420px at 84% 20%, var(--accent-soft), transparent 75%);
+  }
+
+  /* Header */
+  .head {
+    position: absolute; left: 96px; right: 96px; top: 56px; z-index: 6;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 36px;
+  }
+  .head-left { display: flex; flex-direction: column; gap: 10px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+    padding: 6px 16px; border-radius: 999px; background: var(--accent-soft);
+    border: 1.5px solid var(--accent-mid); color: var(--accent);
+    font-size: 18px; font-weight: 800; letter-spacing: .10em; opacity: 0;
+  }
+  .h1 {
+    font-size: 54px; font-weight: 900; line-height: 1.14; letter-spacing: -.028em; color: var(--ink);
+  }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--accent); }
+
+  .kicker-pill {
+    padding: 12px 22px; border-radius: 14px; background: var(--surface);
+    border: 1.5px solid var(--line); box-shadow: var(--shadow);
+    font-size: 20px; font-weight: 700; color: var(--ink-2); opacity: 0;
+  }
+
+  /* Left Venn Stage */
+  .venn-stage {
+    position: absolute; left: 96px; top: 196px; width: 960px; height: 800px; z-index: 5;
+    border-radius: 28px; background: var(--surface); border: 1.5px solid var(--line);
+    box-shadow: var(--shadow); opacity: 0;
+  }
+  .venn-circles { position: absolute; inset: 0; isolation: isolate; }
+  .v-circle {
+    position: absolute; width: 444px; height: 444px; border-radius: 50%;
+    border: 3px solid transparent; opacity: 0;
+    mix-blend-mode: var(--circle-blend);
+    will-change: transform, opacity;
+  }
+
+  .v-labels { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+  .v-lbl {
+    position: absolute; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 4px; opacity: 0;
+  }
+  .v-lbl-k {
+    font-size: 15px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .v-lbl-t {
+    font-size: 28px; font-weight: 900; color: var(--ink); line-height: 1.18; white-space: nowrap;
+  }
+
+  /* Center Sweet Spot */
+  .center-pulse {
+    position: absolute; width: 224px; height: 224px; border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0.6);
+    border: 2.5px solid var(--accent); opacity: 0; z-index: 9; pointer-events: none;
+  }
+  .center-badge {
+    position: absolute; width: 170px; height: 170px; border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: var(--accent); color: #ffffff;
+    border: 5px solid var(--surface);
+    box-shadow: 0 20px 44px -10px var(--accent);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 4px; padding: 14px; opacity: 0; z-index: 12;
+  }
+  .cb-kicker { font-size: 16px; font-weight: 800; letter-spacing: .10em; opacity: .88; }
+  .cb-title { font-size: 26px; font-weight: 900; line-height: 1.18; }
+
+  /* Right Explanation Panel */
+  .side-panel {
+    position: absolute; left: 1104px; top: 196px; width: 720px; height: 800px; z-index: 6;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .exp-list { display: flex; flex-direction: column; gap: 20px; }
+  .exp-card {
+    position: relative; padding: 24px 28px 24px 32px; border-radius: 20px;
+    background: var(--surface); border: 1.5px solid var(--line); box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 10px; opacity: 0;
+  }
+  .exp-bar {
+    position: absolute; left: 0; top: 22px; bottom: 22px; width: 6px; border-radius: 0 6px 6px 0;
+  }
+  .exp-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .exp-title-row { display: flex; align-items: center; gap: 12px; }
+  .exp-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+  .exp-title { font-size: 26px; font-weight: 900; color: var(--ink); line-height: 1.2; }
+  .exp-tag {
+    padding: 5px 14px; border-radius: 999px; font-size: 16px; font-weight: 800;
+    background: var(--surface-2); color: var(--ink-2); white-space: nowrap;
+  }
+  .exp-desc { font-size: 20px; font-weight: 600; color: var(--ink-2); line-height: 1.48; }
+
+  /* Bottom Sweet-Spot Synthesis Card */
+  .sweet-card {
+    padding: 26px 30px; border-radius: 22px;
+    background: var(--accent-soft); border: 2px solid var(--accent);
+    display: flex; flex-direction: column; gap: 10px; opacity: 0;
+  }
+  .sweet-top { display: flex; align-items: center; gap: 12px; }
+  .sweet-pill {
+    padding: 5px 14px; border-radius: 999px; background: var(--accent); color: #ffffff;
+    font-size: 16px; font-weight: 900; letter-spacing: .08em;
+  }
+  .sweet-head { font-size: 25px; font-weight: 900; color: var(--ink); }
+  .sweet-body { font-size: 20px; font-weight: 700; color: var(--ink-2); line-height: 1.46; }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_venn" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="aurora-bg"></div>
+
+  <div class="head">
+    <div class="head-left">
+      <div class="eyebrow" id="eyebrow"></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span><span id="t2"></span></div>
+    </div>
+    <div class="kicker-pill" id="kickerPill"></div>
+  </div>
+
+  <div class="venn-stage" id="vennStage">
+    <div class="venn-circles" id="vennCircles"></div>
+    <div class="v-labels" id="vLabels"></div>
+    <div class="center-pulse" id="centerPulse"></div>
+    <div class="center-badge" id="centerBadge">
+      <div class="cb-kicker" id="cbKicker"></div>
+      <div class="cb-title" id="cbTitle"></div>
+    </div>
+  </div>
+
+  <div class="side-panel">
+    <div class="exp-list" id="expList"></div>
+    <div class="sweet-card" id="sweetCard">
+      <div class="sweet-top">
+        <div class="sweet-pill" id="sweetPill"></div>
+        <div class="sweet-head" id="sweetHead"></div>
+      </div>
+      <div class="sweet-body" id="sweetBody"></div>
+    </div>
+  </div>
+
+  <div id="wipe"></div>
+</div>
+
+<script>window.SHOT = {"dur":5.2,"bg":"#f8f9fa","dark":false,"accent":"#1a73e8","eyebrow":"SWEET SPOT · 黄金能力交集","title":["爆款信息视频：","内容、设计与代码","三圈共振"],"kicker":"核心护城河 · 三域交汇","center":{"kicker":"SWEET SPOT","title":"工业级引擎","pill":"交集价值","head":"高审美与规模化量产兼得","body":"三者交汇处既具备手工精修的视觉说服力，又拥有参数化流水线的零返工交付效率"},"circles":[{"kicker":"CONTENT","short":"深度内容","tag":"观点与结构","color":"#1a73e8","desc":"提炼高信息密度论据与叙事节奏，让每一秒都直击核心结论"},{"kicker":"DESIGN","short":"平面审美","tag":"秩序与层级","color":"#16a34a","desc":"坚持网格对齐、高对比配色与呼吸留白，打造大厂发布会质感"},{"kicker":"CODE","short":"代码动效","tag":"确定性复用","color":"#ea580c","desc":"以时间轴引擎与自动质检接管排布，换词改色十秒稳定出片"}]};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f8f9fa',
+  dark: false,
+  accent: '#1a73e8',
+  eyebrow: 'VENN CONVERGENCE · 核心交集模型',
+  title: ['下一代视效引擎：', '三大能力', '黄金交集'],
+  kicker: '三域融合 · 缺一不可',
+  center: {
+    kicker: 'SWEET SPOT',
+    title: '爆款引擎',
+    pill: '交集红利',
+    head: '可编程的高审美叙事系统',
+    body: '把编辑叙事、平面视觉与参数化代码合而为一，既能单镜惊艳，也能百条稳定复产'
+  },
+  circles: [
+    {
+      kicker: 'DOMAIN 01',
+      short: '内容叙事',
+      tag: '信息密度',
+      color: '#1a73e8',
+      desc: '拆解核心观点与节奏锚点，确保每一帧都在推进有效信息'
+    },
+    {
+      kicker: 'DOMAIN 02',
+      short: '设计审美',
+      tag: '视觉秩序',
+      color: '#16a34a',
+      desc: '遵循网格对齐、高对比色板与克制留白，建立出版级质感'
+    },
+    {
+      kicker: 'DOMAIN 03',
+      short: '代码动效',
+      tag: '确定性量产',
+      color: '#f59e0b',
+      desc: '用确定性时间轴与自动版面质检，彻底消除手工返工成本'
+    }
+  ],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur || 5.2);
+const stage = $('stage');
+stage.setAttribute('data-duration', String(DUR));
+
+function hexToRgba(hex, a) {
+  const h = String(hex || '#1a73e8').replace('#', '');
+  const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  const n = parseInt(full, 16);
+  if (isNaN(n)) return `rgba(26,115,232,${a})`;
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+
+(function applyHeader() {
+  document.title = SHOT.name || 'v3_venn';
+  if (SHOT.dark) stage.classList.add('is-dark');
+  if (SHOT.bg) stage.style.setProperty('--bg', SHOT.bg);
+  if (SHOT.accent) {
+    stage.style.setProperty('--accent', SHOT.accent);
+    stage.style.setProperty('--accent-soft', hexToRgba(SHOT.accent, SHOT.dark ? 0.16 : 0.085));
+    stage.style.setProperty('--accent-mid', hexToRgba(SHOT.accent, SHOT.dark ? 0.36 : 0.24));
+  }
+  if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+  $('eyebrow').textContent = SHOT.eyebrow || '';
+  const t = Array.isArray(SHOT.title) ? SHOT.title : [String(SHOT.title || ''), '', ''];
+  $('t0').textContent = t[0] || '';
+  $('t1').textContent = t[1] || '';
+  $('t2').textContent = t[2] || '';
+  $('kickerPill').textContent = SHOT.kicker || '';
+
+  const c = SHOT.center || {};
+  $('cbKicker').textContent = c.kicker || 'SWEET SPOT';
+  $('cbTitle').textContent = c.title || '';
+  $('sweetPill').textContent = c.pill || '';
+  $('sweetHead').textContent = c.head || '';
+  $('sweetBody').textContent = c.body || '';
+})();
+
+const circlesData = (SHOT.circles || []).slice(0, 3);
+const isTwo = circlesData.length === 2;
+
+const layouts3 = [
+  { cx: 356, cy: 314, lx: 258, ly: 228, fromX: -95, fromY: -20 },
+  { cx: 604, cy: 314, lx: 702, ly: 228, fromX: 95,  fromY: -20 },
+  { cx: 480, cy: 514, lx: 480, ly: 632, fromX: 0,   fromY: 88  }
+];
+const layouts2 = [
+  { cx: 342, cy: 396, lx: 228, ly: 396, fromX: -95, fromY: 0 },
+  { cx: 618, cy: 396, lx: 732, ly: 396, fromX: 95,  fromY: 0 }
+];
+const centerPos = isTwo ? { x: 480, y: 396 } : { x: 480, y: 386 };
+$('centerBadge').style.left = centerPos.x + 'px';
+$('centerBadge').style.top = centerPos.y + 'px';
+$('centerPulse').style.left = centerPos.x + 'px';
+$('centerPulse').style.top = centerPos.y + 'px';
+
+const cHost = $('vennCircles');
+const lHost = $('vLabels');
+const eHost = $('expList');
+
+const circleEls = [], labelEls = [], expEls = [];
+
+circlesData.forEach((item, i) => {
+  const geo = (isTwo ? layouts2 : layouts3)[i];
+  const col = item.color || SHOT.accent || '#1a73e8';
+
+  const cir = document.createElement('div');
+  cir.className = 'v-circle';
+  cir.style.left = (geo.cx - 222) + 'px';
+  cir.style.top = (geo.cy - 222) + 'px';
+  cir.style.background = `radial-gradient(circle at 50% 45%, ${hexToRgba(col, SHOT.dark ? 0.36 : 0.24)}, ${hexToRgba(col, SHOT.dark ? 0.14 : 0.10)} 74%)`;
+  cir.style.borderColor = hexToRgba(col, SHOT.dark ? 0.72 : 0.56);
+  cHost.appendChild(cir);
+  circleEls.push({ el: cir, fromX: geo.fromX, fromY: geo.fromY });
+
+  const lbl = document.createElement('div');
+  lbl.className = 'v-lbl';
+  lbl.style.left = geo.lx + 'px';
+  lbl.style.top = geo.ly + 'px';
+  lbl.innerHTML = `<div class="v-lbl-k" style="color:${col}">${item.kicker || ''}</div><div class="v-lbl-t">${item.short || ''}</div>`;
+  lHost.appendChild(lbl);
+  labelEls.push(lbl);
+
+  const card = document.createElement('div');
+  card.className = 'exp-card';
+  card.innerHTML = `
+    <div class="exp-bar" style="background:${col}"></div>
+    <div class="exp-top">
+      <div class="exp-title-row">
+        <span class="exp-dot" style="background:${col}"></span>
+        <div class="exp-title">${item.short || ''}</div>
+      </div>
+      <div class="exp-tag">${item.tag || ''}</div>
+    </div>
+    <div class="exp-desc">${item.desc || ''}</div>
+  `;
+  eHost.appendChild(card);
+  expEls.push(card);
+});
+
+if (window.MO && MO.mountFx) MO.mountFx(stage);
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.40 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.48 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.52 * mul, ease: 'power4.out' }, 0.22)
+  .fromTo('#t2', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.48 * mul, ease: 'power4.out' }, 0.30)
+  .fromTo('#kickerPill', { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.44 * mul, ease: 'power3.out' }, 0.34)
+  .fromTo('#vennStage', { scale: 0.97, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.48 * mul, ease: 'power3.out' }, 0.42);
+
+/* Circles slide from left, right, bottom into clean intersection */
+circleEls.forEach((c, idx) => {
+  const t = 0.56 + idx * 0.20 * mul;
+  tl.fromTo(c.el, { x: c.fromX, y: c.fromY, scale: 0.86, opacity: 0 },
+    { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.72 * mul, ease: 'power3.out' }, t);
+});
+
+labelEls.forEach((lbl, idx) => {
+  tl.fromTo(lbl, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42 * mul, ease: 'power3.out' }, 1.18 + idx * 0.14 * mul);
+});
+
+/* Center sweet spot badge pops with glow ring */
+const centerT = 1.62;
+tl.fromTo('#centerBadge', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.62 * mul, ease: popEase }, centerT)
+  .fromTo('#centerPulse', { scale: 0.65, opacity: 0 }, { scale: 1.16, opacity: 0.65, duration: 0.54 * mul, ease: 'power2.out', immediateRender: false }, centerT + 0.10)
+  .to('#centerPulse', { scale: 1.04, opacity: 0.28, duration: 0.72 * mul, ease: 'sine.inOut' }, centerT + 0.64);
+
+/* Right-side 3 explanation cards + synthesis card */
+expEls.forEach((card, idx) => {
+  tl.fromTo(card, { x: 34, opacity: 0 }, { x: 0, opacity: 1, duration: 0.48 * mul, ease: 'power3.out' }, 1.08 + idx * 0.22 * mul);
+});
+tl.fromTo('#sweetCard', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.52 * mul, ease: popEase }, 2.08);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 28, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_venn'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

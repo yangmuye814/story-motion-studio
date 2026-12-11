@@ -416,7 +416,7 @@
   });
 
   /* ---------- 启动 ---------- */
-  fetch('data.json?v=3', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+  fetch('data.json?v=4', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
     S.data = d; S.items = d.items;
     var nBld = d.items.filter(function (x) { return x.engine === 'blender'; }).length;
     var nNon = d.items.length - nBld;

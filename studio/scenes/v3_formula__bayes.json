@@ -1,0 +1,53 @@
+{
+  "shot": "v3_formula",
+  "dur": 5.2,
+  "dark": true,
+  "bg": "#0f1714",
+  "accent": "#34d399",
+  "eyebrow": "BAYESIAN INFERENCE · EQUATION",
+  "titleA": "一条贝叶斯公式，",
+  "titleB": "看懂AI如何更新判断",
+  "lawTag": "BAYES THEOREM · 概率推理基石",
+  "equation": [
+    { "type": "plain", "base": "P(A|B)" },
+    { "type": "op", "text": "=" },
+    {
+      "type": "frac",
+      "num": [
+        { "type": "term", "idx": 0, "base": "P(B|A)" },
+        { "type": "op", "text": "·" },
+        { "type": "term", "idx": 1, "base": "P(A)" }
+      ],
+      "den": [
+        { "type": "term", "idx": 2, "base": "P(B)" }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "symbol": "P(B|A)",
+      "role": "LIKELIHOOD · 似然度",
+      "color": "#34d399",
+      "title": "假设成立时的证据强度",
+      "desc": "如果目标结论 A 为真，出现当前观测线索 B 的条件概率",
+      "example": "直觉：线索和猜想越吻合，这一项得分越高"
+    },
+    {
+      "symbol": "P(A)",
+      "role": "PRIOR · 先验信念",
+      "color": "#38bdf8",
+      "title": "新线索到来前的基准概率",
+      "desc": "基于历史统计的客观底数，避免被极端个例误导结论",
+      "example": "直觉：先看大盘基础概率，再决定倾斜幅度"
+    },
+    {
+      "symbol": "P(B)",
+      "role": "EVIDENCE · 归一化分母",
+      "color": "#fbbf24",
+      "title": "所有路径下线索的总占比",
+      "desc": "把真阳性与假阳性一并纳入分母，校准出真实后验概率",
+      "example": "直觉：线索越稀缺独特，对结论的推升越猛"
+    }
+  ],
+  "foot": ["机器学习与理性判断的核心：用 ", "新证据的似然比", " 持续修正初始先验"]
+}

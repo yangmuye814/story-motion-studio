@@ -98,6 +98,11 @@ SCENE_META = {
     "v3_blender__titanium": {"genre": "arch",    "label": "暗夜钛金芯片 3D",   "tag": "钛金风",  "order": 13},
     "v3_blender__hub":      {"genre": "arch",    "label": "脉冲网络核心 3D",   "tag": "明快棚拍", "order": 14},
     "v3_blender__pi05":     {"genre": "arch",    "label": "机械臂流轨迹 3D",   "tag": "明快棚拍", "order": 15},
+    "v3_blender__scales":   {"genre": "compare", "label": "双盘杠杆天平 3D",   "tag": "明快棚拍", "order": 15},
+    "v3_blender__funnel":   {"genre": "process", "label": "三层光学漏斗 3D",   "tag": "丝绸风",  "order": 15},
+    "v3_blender__radar_ring":{"genre": "data",   "label": "暗夜三维雷达 3D",   "tag": "钛金风",  "order": 16},
+    "v3_blender__orbit_globe":{"genre": "arch",  "label": "悬浮玻璃地球 3D",   "tag": "明快棚拍", "order": 16},
+    "v3_blender__monolith": {"genre": "opening", "label": "瑞士建筑碑阵 3D",   "tag": "瑞士风",  "order": 17},
     # --- 非 Blender · 开场与观点 (8) ---
     "v3_hook__brand":       {"genre": "opening", "label": "几何弹跳开场",      "tag": "V3",     "order": 1},
     "v3_quote__insight":    {"genre": "opening", "label": "金句观点反转",      "tag": "V3",     "order": 2},
@@ -137,6 +142,62 @@ SCENE_META = {
     "v3_three__layers":     {"genre": "arch",    "label": "实时 3D 四层架构",  "tag": "Three.js", "order": 4},
     "v3_three__robot":      {"genre": "arch",    "label": "实时 3D 机械臂",    "tag": "Three.js", "order": 5},
     "exploded__arch":       {"genre": "arch",    "label": "CSS 3D 玻璃炸开",   "tag": "V2",     "order": 21},
+    # --- 新增 50 个非 Blender 全类型模板 (25 引擎 × 2 风格场景) ---
+    # 开场与观点 (+10)
+    "v3_chapter__part1":      {"genre": "opening", "label": "章节大牌 · 亮黄撞色",   "tag": "明快风", "order": 6},
+    "v3_chapter__dark":       {"genre": "opening", "label": "章节大牌 · 暗夜纪录片", "tag": "暗夜风", "order": 7},
+    "v3_kinetictype__launch": {"genre": "opening", "label": "高能撞字 · 黑红宣言",   "tag": "高能风", "order": 8},
+    "v3_kinetictype__google": {"genre": "opening", "label": "高能撞字 · 蓝黄钩子",   "tag": "明快风", "order": 9},
+    "v3_headline__paper":     {"genre": "opening", "label": "报刊头版 · 论文剪报",   "tag": "瑞士风", "order": 10},
+    "v3_headline__finance":   {"genre": "opening", "label": "报刊头版 · 财经快讯",   "tag": "财经暗", "order": 11},
+    "v3_profile__founder":    {"genre": "opening", "label": "人物档案 · 科技先锋",   "tag": "瑞士风", "order": 12},
+    "v3_profile__case":       {"genre": "opening", "label": "案例档案 · 产品剖析",   "tag": "丝绸风", "order": 13},
+    "v3_cta__video":          {"genre": "opening", "label": "片尾引导 · 知识区三连", "tag": "明快风", "order": 14},
+    "v3_cta__repo":           {"genre": "opening", "label": "片尾引导 · 开源仓库",   "tag": "极客暗", "order": 15},
+    # 数据与指标 (+10)
+    "v3_line__growth":        {"genre": "data",    "label": "折线面积 · 算力成本降", "tag": "丝绸风", "order": 5},
+    "v3_line__macro":         {"genre": "data",    "label": "折线面积 · 宏观资本开支","tag": "瑞士风", "order": 6},
+    "v3_rank__bench":         {"genre": "data",    "label": "动态排行 · 大模型跑分", "tag": "明快风", "order": 7},
+    "v3_rank__dark":          {"genre": "data",    "label": "动态排行 · 全球云营收", "tag": "钛金风", "order": 8},
+    "v3_radar__model":        {"genre": "data",    "label": "六维雷达 · 双模型对比", "tag": "明快风", "order": 9},
+    "v3_radar__dark":         {"genre": "data",    "label": "六维雷达 · 芯片实测",   "tag": "暗夜风", "order": 10},
+    "v3_gauge__health":       {"genre": "data",    "label": "半圆仪表 · 服务健康度", "tag": "明快风", "order": 11},
+    "v3_gauge__dark":         {"genre": "data",    "label": "半圆仪表 · GPU 遥测",   "tag": "暗夜风", "order": 12},
+    "v3_waterfall__profit":   {"genre": "data",    "label": "瀑布拆解 · 营收利润",   "tag": "财经白", "order": 13},
+    "v3_waterfall__latency":  {"genre": "data",    "label": "瀑布拆解 · 延迟优化",   "tag": "极客暗", "order": 14},
+    # 对比与筛选 (+10)
+    "v3_matrix__quadrant":    {"genre": "compare", "label": "四象限矩阵 · 架构定位", "tag": "明快风", "order": 3},
+    "v3_matrix__swiss":       {"genre": "compare", "label": "四象限矩阵 · 商业战略", "tag": "瑞士风", "order": 4},
+    "v3_table__specs":        {"genre": "compare", "label": "规格横评表 · 工具对比", "tag": "丝绸风", "order": 5},
+    "v3_table__dark":         {"genre": "compare", "label": "规格横评表 · 硬件档位", "tag": "钛金风", "order": 6},
+    "v3_venn__sweetspot":     {"genre": "compare", "label": "交集韦恩 · 黄金甜蜜点", "tag": "明快风", "order": 7},
+    "v3_venn__dark":          {"genre": "compare", "label": "交集韦恩 · 三域融合",   "tag": "暗夜风", "order": 8},
+    "v3_procon__eval":        {"genre": "compare", "label": "正反利弊 · 开源 vs API","tag": "明快风", "order": 9},
+    "v3_procon__warm":        {"genre": "compare", "label": "正反利弊 · 趋势辩论",   "tag": "瑞士风", "order": 10},
+    "v3_tier__tools":         {"genre": "compare", "label": "梯度榜单 · AI 工具链",  "tag": "暗夜风", "order": 11},
+    "v3_tier__light":         {"genre": "compare", "label": "梯度榜单 · 增长 ROI",   "tag": "明快风", "order": 12},
+    # 流程与演进 (+10)
+    "v3_funnel__growth":      {"genre": "process", "label": "转化漏斗 · 增长激活",   "tag": "明快风", "order": 4},
+    "v3_funnel__filter":      {"genre": "process", "label": "转化漏斗 · 语料清洗",   "tag": "暗夜风", "order": 5},
+    "v3_cycle__flywheel":     {"genre": "process", "label": "闭环飞轮 · 数据自循环", "tag": "明快风", "order": 6},
+    "v3_cycle__dark":         {"genre": "process", "label": "闭环飞轮 · Agent 循环", "tag": "暗夜风", "order": 7},
+    "v3_chat__agent":         {"genre": "process", "label": "AI 对话流 · 工具推理",  "tag": "丝绸风", "order": 8},
+    "v3_chat__dark":          {"genre": "process", "label": "AI 对话流 · Prompt 优化","tag": "暗夜风", "order": 9},
+    "v3_terminal__cli":       {"genre": "process", "label": "CLI 终端 · 一键出片流", "tag": "极客暗", "order": 10},
+    "v3_terminal__retro":     {"genre": "process", "label": "CLI 终端 · 评测跑分",   "tag": "琥珀暗", "order": 11},
+    "v3_calendar__gantt":     {"genre": "process", "label": "多泳道甘特 · 季度路线", "tag": "明快风", "order": 12},
+    "v3_calendar__history":   {"genre": "process", "label": "多泳道甘特 · 科技史轴", "tag": "瑞士风", "order": 13},
+    # 架构与机理 (+10)
+    "v3_diff__refactor":      {"genre": "arch",    "label": "代码 Diff · 算法提速",  "tag": "极客暗", "order": 6},
+    "v3_diff__prompt":        {"genre": "arch",    "label": "代码 Diff · 配置重构",  "tag": "丝绸风", "order": 7},
+    "v3_formula__bayes":      {"genre": "arch",    "label": "公式拆解 · 贝叶斯定理", "tag": "黑板暗", "order": 8},
+    "v3_formula__paper":      {"genre": "arch",    "label": "公式拆解 · 规模定律",   "tag": "瑞士风", "order": 9},
+    "v3_browser__saas":       {"genre": "arch",    "label": "Web 工作台 · SaaS 亮白","tag": "丝绸风", "order": 10},
+    "v3_browser__dark":       {"genre": "arch",    "label": "Web 工作台 · 监控大屏", "tag": "暗夜风", "order": 11},
+    "v3_mobile__app":         {"genre": "arch",    "label": "手机 App · 亮彩发布",   "tag": "明快风", "order": 12},
+    "v3_mobile__dark":        {"genre": "arch",    "label": "手机 App · 暗夜旗舰",   "tag": "钛金风", "order": 13},
+    "v3_map__global":         {"genre": "arch",    "label": "全球地图 · 算力边缘网", "tag": "深海暗", "order": 14},
+    "v3_map__light":          {"genre": "arch",    "label": "全球地图 · 供应链枢纽", "tag": "瑞士风", "order": 15},
 }
 
 
@@ -175,7 +236,8 @@ def detect_caps(stype):
         return {"skin": False, "motion": False, "fx": False}
     with open(tpl, encoding="utf-8") as f:
         c = f.read()
-    skin = bool(re.search(r"var\(--(paper|panel|acc)\)", c))
+    # 真正支持浅/深换肤的模板通过 var(--paper) 读取 build.py 注入的主题底色令牌
+    skin = bool(re.search(r"var\(--paper\)", c))
     motion = bool(re.search(r"\bMO\.(id|titleIn|cardIn|pop|moveEase|moveDur|preset)", c))
     fx = bool(re.search(r"\b(FX\.(paper|sweep|impact|glaze)|MO\.(impact|sweep|hasFx))|fx-aurora|fx-grid|fx-glass|fx-particles", c))
     return {"skin": skin, "motion": motion, "fx": fx}

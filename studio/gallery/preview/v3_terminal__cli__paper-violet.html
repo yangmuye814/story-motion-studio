@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 开发者命令行终端会话</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg, #0d1117);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #0d1117); color: var(--fg, #141824);
+    --bg: #f8fafc; --fg: #141824; --muted: #5a6578; --acc: #22c55e;
+    --win-bg: #ffffff; --win-bd: rgba(20,24,36,.12); --win-sh: 0 28px 70px rgba(15,23,42,.12);
+    --bar-bg: #f1f5f9; --bar-bd: rgba(20,24,36,.08);
+    --row-bg: #f8fafc; --row-bd: rgba(20,24,36,.06);
+    --cmd-bg: #f1f5f9; --track-bg: #e2e8f0;
+    --pill-bg: rgba(34,197,94,.12); --pill-fg: #15803d;
+    --hl-bg: var(--acc); --hl-fg: #07140d; --grid-ln: rgba(20,24,36,.04);
+  }
+  #stage.is-dark {
+    --fg: #f0f6fc; --muted: #8b949e;
+    --win-bg: #131922; --win-bd: rgba(148,163,184,.18); --win-sh: 0 34px 84px rgba(0,0,0,.62);
+    --bar-bg: #19212e; --bar-bd: rgba(148,163,184,.12);
+    --row-bg: rgba(255,255,255,.028); --row-bd: rgba(148,163,184,.08);
+    --cmd-bg: rgba(255,255,255,.04); --track-bg: rgba(148,163,184,.18);
+    --pill-bg: rgba(34,197,94,.14); --pill-fg: var(--acc);
+    --hl-bg: var(--acc); --hl-fg: #08120c; --grid-ln: rgba(148,163,184,.05);
+  }
+
+  .bg-grid {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image:
+      linear-gradient(to right, var(--grid-ln) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-ln) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .bg-glow {
+    position: absolute; left: 50%; top: 220px; width: 1120px; height: 640px;
+    margin-left: -560px; border-radius: 50%; pointer-events: none; z-index: 1;
+    opacity: .13; background: radial-gradient(circle, var(--acc) 0%, transparent 66%);
+  }
+
+  .hdr {
+    position: absolute; left: 110px; right: 110px; top: 56px;
+    display: flex; align-items: flex-end; justify-content: space-between; z-index: 5;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px; border-radius: 999px;
+    background: var(--pill-bg); color: var(--pill-fg);
+    font-size: 16px; font-weight: 800; letter-spacing: .12em; margin-bottom: 12px; opacity: 0;
+  }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); display: inline-block; }
+  .h1 { font-size: 52px; font-weight: 900; letter-spacing: -.025em; line-height: 1.12; color: var(--fg); }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--acc); }
+
+  .spec-pill {
+    padding: 11px 22px; border-radius: 14px; background: var(--win-bg);
+    border: 1.5px solid var(--win-bd);
+    font-family: "Consolas", "Cascadia Mono", "HX", monospace;
+    font-size: 17px; font-weight: 800; color: var(--acc); letter-spacing: .04em; opacity: 0;
+  }
+
+  /* Terminal Window */
+  .term-win {
+    position: absolute; left: 110px; top: 204px; width: 1700px; height: 752px;
+    border-radius: 26px; background: var(--win-bg);
+    border: 1.5px solid var(--win-bd); box-shadow: var(--win-sh);
+    display: flex; flex-direction: column; z-index: 5; opacity: 0;
+  }
+  .term-bar {
+    height: 58px; padding: 0 28px; border-radius: 24px 24px 0 0;
+    background: var(--bar-bg); border-bottom: 1.5px solid var(--bar-bd);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .mac-dots { display: flex; gap: 10px; width: 120px; }
+  .mac-dots i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+  .term-title {
+    font-family: "Consolas", "Cascadia Mono", "HX", monospace;
+    font-size: 18px; font-weight: 700; color: var(--muted); letter-spacing: .02em;
+  }
+  .term-tty {
+    width: 120px; text-align: right;
+    font-family: "Consolas", "Cascadia Mono", monospace;
+    font-size: 15px; font-weight: 700; color: var(--muted);
+  }
+
+  .term-body {
+    flex: 1; padding: 26px 40px 28px; display: flex; flex-direction: column;
+  }
+
+  /* Command Prompt Line */
+  .cmd-line {
+    display: flex; align-items: center; gap: 14px; padding: 15px 22px; border-radius: 14px;
+    background: var(--cmd-bg); border: 1.5px solid var(--row-bd); margin-bottom: 20px;
+    font-family: "Consolas", "Cascadia Mono", "HX", monospace;
+  }
+  .cmd-prompt {
+    font-size: 22px; font-weight: 900; color: var(--acc); white-space: nowrap; flex-shrink: 0; opacity: 0;
+  }
+  .cmd-text {
+    font-size: 23px; font-weight: 700; color: var(--fg); white-space: pre;
+    clip-path: inset(0 100% 0 0); opacity: 0;
+  }
+  .cmd-cursor {
+    display: inline-block; width: 12px; height: 26px; border-radius: 2px;
+    background: var(--acc); flex-shrink: 0; opacity: 0;
+  }
+
+  /* Syntax-colored Log Rows */
+  .logs-list { display: flex; flex-direction: column; gap: 13px; }
+  .log-row {
+    height: 56px; padding: 0 20px; border-radius: 12px;
+    background: var(--row-bg); border: 1px solid var(--row-bd);
+    display: flex; align-items: center; gap: 18px; opacity: 0;
+  }
+  .log-ts {
+    width: 98px; flex-shrink: 0;
+    font-family: "Consolas", "Cascadia Mono", monospace;
+    font-size: 17px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .log-tag {
+    width: 112px; flex-shrink: 0; text-align: center; padding: 4px 10px; border-radius: 8px;
+    font-family: "Consolas", "Cascadia Mono", monospace;
+    font-size: 15px; font-weight: 900; letter-spacing: .05em;
+  }
+  .log-msg {
+    flex: 1; font-size: 21px; font-weight: 600; color: var(--fg); line-height: 1.25;
+  }
+  .log-metric {
+    flex-shrink: 0; text-align: right; min-width: 140px;
+    font-family: "Consolas", "Cascadia Mono", "HX", monospace;
+    font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums;
+  }
+
+  /* Bottom Progress Bar + DONE Badge */
+  .prog-area {
+    margin-top: auto; padding-top: 22px; border-top: 1.5px solid var(--bar-bd);
+    display: flex; flex-direction: column; gap: 12px; opacity: 0;
+  }
+  .prog-top { display: flex; align-items: center; justify-content: space-between; }
+  .prog-l { display: flex; align-items: center; gap: 16px; }
+  .prog-label {
+    font-family: "Consolas", "Cascadia Mono", "HX", monospace;
+    font-size: 18px; font-weight: 800; color: var(--muted); letter-spacing: .03em;
+  }
+  .prog-pct {
+    font-family: "Consolas", "Cascadia Mono", monospace;
+    font-size: 24px; font-weight: 900; color: var(--acc); font-variant-numeric: tabular-nums;
+  }
+  .done-badge {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 18px; border-radius: 999px;
+    background: #22c55e; color: #052e16;
+    font-family: "Consolas", "Cascadia Mono", "HX", monospace;
+    font-size: 17px; font-weight: 900; letter-spacing: .06em; opacity: 0;
+  }
+  .prog-track {
+    width: 100%; height: 16px; border-radius: 999px; background: var(--track-bg); position: relative;
+  }
+  .prog-fill {
+    height: 16px; width: 0%; border-radius: 999px; background: var(--acc);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--acc) 55%, transparent);
+  }
+
+  .foot {
+    position: absolute; left: 110px; right: 110px; bottom: 46px; text-align: center;
+    font-size: 23px; font-weight: 700; color: var(--muted); z-index: 5; opacity: 0;
+  }
+  .foot span { display: inline-block; }
+  .foot .hl {
+    display: inline-block; padding: 4px 15px; border-radius: 10px;
+    background: var(--hl-bg); color: var(--hl-fg); font-weight: 900; margin: 0 6px;
+  }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_terminal" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <div class="hdr">
+    <div>
+      <div class="eyebrow" id="eyebrow"><span class="dot"></span><span id="eyebrowTxt"></span></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+    </div>
+    <div class="spec-pill" id="specPill"></div>
+  </div>
+
+  <div class="term-win" id="termWin">
+    <div class="term-bar">
+      <div class="mac-dots">
+        <i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i>
+      </div>
+      <div class="term-title" id="termTitle"></div>
+      <div class="term-tty" id="termTty"></div>
+    </div>
+
+    <div class="term-body">
+      <div class="cmd-line">
+        <span class="cmd-prompt" id="cmdPrompt"></span>
+        <span class="cmd-text" id="cmdText"></span>
+        <span class="cmd-cursor" id="cmdCursor"></span>
+      </div>
+
+      <div class="logs-list" id="logsList"></div>
+
+      <div class="prog-area" id="progArea">
+        <div class="prog-top">
+          <div class="prog-l">
+            <span class="prog-label" id="progLabel"></span>
+            <span class="prog-pct" id="progPct">0%</span>
+          </div>
+          <div class="done-badge" id="doneBadge"></div>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" id="progFill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#0d1117","dark":true,"accent":"#22c55e","eyebrow":"DETERMINISTIC RENDER CLI","titleA":"一行命令驱动渲染管线，","titleB":"全自动质检出片","specBadge":"60 FPS · DETERMINISTIC","windowTitle":"zsh — story-motion-studio/engine","tty":"UTF-8 · tty01","prompt":"➜ studio","command":"python engine/build.py --scene v3_demo --fps 60 --qa-strict","logs":[{"ts":"00:00.14","tag":"INIT","color":"#38bdf8","msg":"加载场景参数与离线字体 NotoSansSC-VF","metric":"READY"},{"ts":"00:00.46","tag":"INJECT","color":"#a78bfa","msg":"注入 window.SHOT 槽位并校验脚本锚点","metric":"14ms"},{"ts":"00:01.42","tag":"SEEK","color":"#f59e0b","msg":"无头浏览器按固定步长逐帧采样 GSAP 时间轴","metric":"312 frames"},{"ts":"00:02.88","tag":"QA","color":"#06b6d4","msg":"执行 qa.mjs 画布越界、裁切与文字重叠检查","metric":"0 errors"},{"ts":"00:04.05","tag":"ENCODE","color":"#3b82f6","msg":"FFmpeg 硬件管线编码 1920x1080 60fps MP4","metric":"16.8 MB"},{"ts":"00:04.62","tag":"PASS","color":"#22c55e","msg":"成片摘要核验通过，已输出至 out/v3_demo.mp4","metric":"4.62s"}],"progressLabel":"RENDER PIPELINE","doneText":"✓ DONE · EXIT 0","foot":["告别手动剪辑返工，把视频生产变成 ","可复现的工程流水线",""],"outWipe":""};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#0d1117',
+  dark: true,
+  accent: '#22c55e',
+  eyebrow: 'DETERMINISTIC CLI PIPELINE',
+  titleA: '一行命令触发流水线，',
+  titleB: '全自动确定性渲染出片',
+  specBadge: '60 FPS · ZERO DRIFT',
+  windowTitle: 'zsh — story-motion-studio/engine',
+  tty: 'UTF-8 · tty01',
+  prompt: '➜ studio',
+  command: 'python engine/build.py --scene v3_demo --fps 60 --qa-strict',
+  logs: [
+    { ts: '00:00.12', tag: 'INIT', color: '#38bdf8', msg: '加载场景配置与中文字体 NotoSansSC-VF', metric: 'OK' },
+    { ts: '00:00.48', tag: 'BUILD', color: '#a78bfa', msg: '注入 window.SHOT 参数并校验模板契约', metric: '12ms' },
+    { ts: '00:01.35', tag: 'SEEK', color: '#f59e0b', msg: '启动无头 Chromium 逐帧采样 GSAP 时间轴', metric: '312 frames' },
+    { ts: '00:02.90', tag: 'AUDIT', color: '#06b6d4', msg: '执行 qa.mjs 越界、裁切与文字重叠全检', metric: '0 errors' },
+    { ts: '00:04.10', tag: 'ENCODE', color: '#3b82f6', msg: 'FFmpeg 无损管线封装 1080p60 MP4 成片', metric: '18.4 MB' },
+    { ts: '00:04.65', tag: 'PASS', color: '#22c55e', msg: '校验哈希一致，制品已归档至 out/v3_demo.mp4', metric: '4.65s' }
+  ],
+  progressLabel: 'PIPELINE COMPLETION',
+  doneText: '✓ DONE · EXIT 0',
+  foot: ['同一份配置无论何时重跑，都能得到 ', '像素级完全一致', ' 的成片结果'],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const stage = $('stage');
+stage.setAttribute('data-duration', String(DUR));
+
+const isDark = SHOT.dark !== false;
+if (isDark) stage.classList.add('is-dark');
+if (SHOT.bg) stage.style.setProperty('--bg', SHOT.bg);
+if (SHOT.accent) stage.style.setProperty('--acc', SHOT.accent);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrowTxt').textContent = SHOT.eyebrow || 'CLI PIPELINE';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('specPill').textContent = SHOT.specBadge || 'CLI READY';
+$('termTitle').textContent = SHOT.windowTitle || 'zsh — terminal';
+$('termTty').textContent = SHOT.tty || 'UTF-8';
+$('cmdPrompt').textContent = SHOT.prompt || '➜ cli';
+$('cmdText').textContent = SHOT.command || '';
+$('progLabel').textContent = SHOT.progressLabel || 'EXECUTION PROGRESS';
+$('doneBadge').textContent = SHOT.doneText || '✓ DONE';
+
+const fParts = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `<span>${fParts[0] || ''}</span>${fParts[1] ? `<span class="hl">${fParts[1]}</span>` : ''}<span>${fParts[2] || ''}</span>`;
+
+const logsHost = $('logsList');
+const logEls = (SHOT.logs || []).slice(0, 6).map(item => {
+  const col = item.color || SHOT.accent || '#22c55e';
+  const row = document.createElement('div');
+  row.className = 'log-row';
+  row.innerHTML = `
+    <span class="log-ts">${item.ts || ''}</span>
+    <span class="log-tag" style="background:color-mix(in srgb, ${col} 18%, transparent);color:${col}">${item.tag || 'LOG'}</span>
+    <span class="log-msg">${item.msg || ''}</span>
+    <span class="log-metric" style="color:${col}">${item.metric || ''}</span>`;
+  logsHost.appendChild(row);
+  return row;
+});
+
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+const tl = gsap.timeline({ paused: true });
+
+// Deterministic progress state driven by GSAP timeline
+const progState = { val: 0 };
+const pctEl = $('progPct');
+function syncPct() {
+  const n = Math.round(Math.max(0, Math.min(100, progState.val)));
+  const txt = n + '%';
+  if (pctEl.textContent !== txt) pctEl.textContent = txt;
+}
+
+tl.fromTo('#eyebrow', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 26, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 26, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power4.out' }, 0.24)
+  .fromTo('#specPill', { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.40 * mul, ease: popEase }, 0.28)
+  .fromTo('#termWin', { y: 30, scale: 0.97, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.46 * mul, ease: popEase }, 0.36);
+
+// Command prompt typing reveal + deterministic cursor pulse
+tl.fromTo('#cmdPrompt', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.22 * mul, ease: 'power2.out' }, 0.64)
+  .fromTo('#cmdCursor', { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.66)
+  .fromTo('#cmdText', { opacity: 1, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 0.62 * mul, ease: 'power2.inOut' }, 0.72);
+
+// Deterministic blink keyframes on cursor
+for (let b = 0; b < 5; b++) {
+  const tb = 1.45 + b * 0.56;
+  if (tb < DUR - 0.8) {
+    tl.to('#cmdCursor', { opacity: 0.18, duration: 0.22, ease: 'none' }, tb)
+      .to('#cmdCursor', { opacity: 1, duration: 0.22, ease: 'none' }, tb + 0.26);
+  }
+}
+
+// Progress container enters as logs begin
+const tLogs = 1.38;
+tl.fromTo('#progArea', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: 'power2.out' }, tLogs - 0.08);
+
+const logStep = 0.28 * mul;
+logEls.forEach((row, i) => {
+  const t = tLogs + i * logStep;
+  tl.fromTo(row, { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.30 * mul, ease: 'power2.out', immediateRender: false }, t);
+});
+
+const fillDur = Math.max(1.2, logEls.length * logStep + 0.24 * mul);
+tl.to('#progFill', { width: '100%', duration: fillDur, ease: 'power2.inOut' }, tLogs)
+  .to(progState, { val: 100, duration: fillDur, ease: 'power2.inOut' }, tLogs);
+
+const tDone = tLogs + fillDur + 0.06;
+tl.fromTo('#doneBadge',
+  { scale: 0.6, opacity: 0 },
+  { scale: 1, opacity: 1, duration: 0.42 * mul, ease: popEase, immediateRender: false }, tDone);
+
+tl.fromTo('#foot',
+  { y: 16, opacity: 0, clipPath: 'inset(0 0 100% 0)' },
+  { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.44 * mul, ease: 'power3.out' },
+  Math.min(DUR - 1.15, tDone + 0.14));
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+tl.eventCallback('onUpdate', syncPct);
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_terminal'] = tl;
+tl.time(0, false);
+syncPct();
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "shot": "v3_rank",
+  "dur": 5.2,
+  "bg": "#090b10",
+  "dark": true,
+  "accent": "#60a5fa",
+  "eyebrow": "GLOBAL CLOUD & AI COMPUTE · FY2025",
+  "titleA": "全球云与 AI 算力版图，",
+  "titleB": "头部三强稳居主导",
+  "sub": "全球主要云厂商与 AI 基础设施平台年度云业务营收规模排行",
+  "metaLabel": "统计口径",
+  "metaValue": "年化营收（亿美元）",
+  "crownLabel": "规模第一",
+  "maxVal": 120,
+  "unitPrefix": "$",
+  "unitSuffix": "B",
+  "decimals": 1,
+  "items": [
+    { "name": "AWS", "org": "Amazon · 全球最大云基础设施", "val": 112.4, "sub": "市占率 31.2%" },
+    { "name": "Microsoft Azure", "org": "Microsoft · 企业级 AI 云枢纽", "val": 89.6, "sub": "同比增速 +33%" },
+    { "name": "Google Cloud", "org": "Alphabet · TPU 自研全栈云", "val": 47.8, "sub": "同比增速 +35%" },
+    { "name": "Alibaba Cloud", "org": "Alibaba · 亚太核心智算底座", "val": 16.4, "sub": "AI 相关收入翻倍" },
+    { "name": "Oracle Cloud", "org": "Oracle · 高性能 GPU 集群云", "val": 13.8, "sub": "同比增速 +49%" },
+    { "name": "CoreWeave", "org": "专精型 AI 算力云独角兽", "val": 8.6, "sub": "GPU 租赁增速领跑" }
+  ],
+  "source": "资料来源：各厂商最新财季年化云收入及公开算力市场调研",
+  "foot": ["AI 训推需求重构云厂商座次，", "自研芯片与万卡集群", " 成决胜分水岭"],
+  "outWipe": ""
+}

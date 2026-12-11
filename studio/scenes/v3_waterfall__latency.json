@@ -1,0 +1,36 @@
+{
+  "shot": "v3_waterfall",
+  "dur": 5.2,
+  "bg": "#0f141e",
+  "dark": true,
+  "accent": "#38bdf8",
+  "eyebrow": "INFERENCE LATENCY OPTIMIZATION · WATERFALL",
+  "titleA": "四步工程栈深度优化，",
+  "titleB": "推理延迟压至 140ms",
+  "sub": "大模型端到端首字与生成响应延迟从 820ms 逐步削减实测拆解",
+  "netLabel": "端到端总降幅",
+  "netValue": "-82.9%",
+  "chartTitle": "推理链路端到端延迟削减瀑布图",
+  "chartUnit": "单位：毫秒（ms · 越低越快）",
+  "legend": {
+    "start": "原始基线",
+    "neg": "延迟削减",
+    "end": "最终延迟"
+  },
+  "yMax": 960,
+  "ySteps": 4,
+  "unitPrefix": "",
+  "unitSuffix": "ms",
+  "endBadge": "提速 5.86×",
+  "steps": [
+    { "label": "原始基线", "sub": "FP16 朴素推理", "val": 820, "type": "start", "disp": "820ms" },
+    { "label": "KV 缓存量化", "sub": "FP8 显存访存减半", "val": -240, "type": "neg", "disp": "-240ms" },
+    { "label": "投机解码加速", "sub": "草稿模型并行验证", "val": -195, "type": "neg", "disp": "-195ms" },
+    { "label": "FlashAttention", "sub": "注意力内核融合", "val": -155, "type": "neg", "disp": "-155ms" },
+    { "label": "图编译与算子", "sub": "CUDA Graph 零开销", "val": -90, "type": "neg", "disp": "-90ms" },
+    { "label": "最终端到端", "sub": "生产实测响应", "val": 140, "type": "end", "disp": "140ms" }
+  ],
+  "source": "测试环境：8×H100 节点 · Batch=32 · 4K 上下文实时压测均值",
+  "foot": ["全栈底层内核与解码算法协同，将推理响应压入 ", "140ms 丝滑交互区间", ""],
+  "outWipe": ""
+}

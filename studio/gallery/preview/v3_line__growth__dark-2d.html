@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 趋势折线与面积图</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f8fafc);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f8fafc); color: var(--fg, #0f172a);
+    --bg: #f8fafc;
+    --fg: #0f172a;
+    --fg-2: #334155;
+    --muted: #64748b;
+    --card: #ffffff;
+    --card-border: rgba(15, 23, 42, 0.08);
+    --card-shadow: 0 24px 60px rgba(15, 23, 42, 0.07);
+    --grid: rgba(15, 23, 42, 0.09);
+    --axis: rgba(15, 23, 42, 0.26);
+    --accent: #2563eb;
+    --accent-2: #0d9488;
+    --pill-bg: rgba(37, 99, 235, 0.10);
+    --pill-fg: #1d4ed8;
+    --hl-bg: #dbeafe;
+    --hl-fg: #1e3a8a;
+    --dot-fill: #ffffff;
+    --badge-bg: #0f172a;
+    --badge-fg: #ffffff;
+  }
+  #stage.is-dark {
+    --fg: #f8fafc;
+    --fg-2: #cbd5e1;
+    --muted: #94a3b8;
+    --card: #111827;
+    --card-border: rgba(248, 250, 252, 0.10);
+    --card-shadow: 0 28px 68px rgba(0, 0, 0, 0.48);
+    --grid: rgba(248, 250, 252, 0.09);
+    --axis: rgba(248, 250, 252, 0.24);
+    --pill-bg: rgba(96, 165, 250, 0.16);
+    --pill-fg: #93c5fd;
+    --hl-bg: rgba(56, 189, 248, 0.20);
+    --hl-fg: #e0f2fe;
+    --dot-fill: #0f172a;
+    --badge-bg: #f8fafc;
+    --badge-fg: #0f172a;
+  }
+  #stage.is-editorial {
+    --fg: #141413;
+    --fg-2: #3d3b36;
+    --muted: #65625a;
+    --card: #fcfaf5;
+    --card-border: rgba(20, 20, 19, 0.16);
+    --card-shadow: 0 18px 44px rgba(20, 20, 19, 0.06);
+    --grid: rgba(20, 20, 19, 0.11);
+    --axis: #141413;
+    --dot-fill: #fcfaf5;
+    --badge-bg: #141413;
+    --badge-fg: #f5f1e8;
+  }
+
+  /* Subtle background texture */
+  .bg-grid {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.028) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  #stage.is-dark .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(248, 250, 252, 0.032) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(248, 250, 252, 0.032) 1px, transparent 1px);
+  }
+  #stage.is-editorial .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(20, 20, 19, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 20, 19, 0.04) 1px, transparent 1px);
+    background-size: 96px 96px;
+  }
+
+  /* Editorial top accent bar */
+  .top-rule {
+    position: absolute; left: 108px; right: 108px; top: 56px; height: 4px;
+    background: var(--accent); transform-origin: left center; transform: scaleX(0); z-index: 5;
+  }
+  #stage.is-editorial .top-rule { height: 5px; }
+
+  .hdr {
+    position: absolute; left: 108px; right: 108px; top: 76px;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; z-index: 5;
+  }
+  .hdr-left { max-width: 1240px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 18px; border-radius: 999px;
+    background: var(--pill-bg); color: var(--pill-fg);
+    font-size: 17px; font-weight: 800; letter-spacing: .12em;
+    margin-bottom: 14px; opacity: 0;
+  }
+  #stage.is-editorial .eyebrow {
+    border-radius: 4px; background: var(--accent); color: #f5f1e8; letter-spacing: .15em;
+  }
+  .eyebrow .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  #stage.is-editorial .eyebrow .dot { background: #f5f1e8; border-radius: 2px; }
+
+  .h1 {
+    font-size: 58px; font-weight: 900; letter-spacing: -.028em; line-height: 1.14; color: var(--fg);
+  }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--accent); }
+  .sub {
+    margin-top: 10px; font-size: 22px; font-weight: 600; color: var(--muted); opacity: 0;
+  }
+
+  .hero-stat {
+    flex-shrink: 0; padding: 18px 28px; border-radius: 20px;
+    background: var(--card); border: 1.5px solid var(--card-border);
+    box-shadow: var(--card-shadow); text-align: right; opacity: 0;
+  }
+  #stage.is-editorial .hero-stat { border-radius: 6px; border: 2px solid #141413; box-shadow: none; }
+  .hero-stat-lbl { font-size: 17px; font-weight: 800; color: var(--muted); letter-spacing: .04em; }
+  .hero-stat-val {
+    margin-top: 4px; font-size: 48px; font-weight: 900; letter-spacing: -.03em;
+    color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.06;
+  }
+
+  .chart-card {
+    position: absolute; left: 108px; top: 256px; width: 1704px; height: 678px;
+    border-radius: 28px; background: var(--card);
+    border: 1.5px solid var(--card-border); box-shadow: var(--card-shadow);
+    padding: 32px 48px 30px; z-index: 5; opacity: 0;
+  }
+  #stage.is-editorial .chart-card {
+    border-radius: 6px; border: 2px solid rgba(20, 20, 19, 0.22);
+    border-top: 4px solid #141413; box-shadow: none;
+  }
+
+  .chart-head {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
+  }
+  .chart-title-wrap { display: flex; align-items: baseline; gap: 16px; }
+  .chart-title { font-size: 24px; font-weight: 900; color: var(--fg); }
+  .chart-unit { font-size: 18px; font-weight: 700; color: var(--muted); }
+
+  .legend-pills { display: flex; align-items: center; gap: 18px; }
+  .leg-item {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 18px; font-weight: 800; color: var(--fg-2);
+  }
+  .leg-line { width: 26px; height: 4px; border-radius: 2px; background: var(--accent); }
+  .leg-line.dashed {
+    background: none; border-top: 3px dashed var(--accent-2); height: 0;
+  }
+
+  .plot-wrap { position: relative; width: 1608px; height: 556px; }
+  .plot-wrap svg { width: 1608px; height: 556px; display: block; overflow: visible; }
+
+  .foot {
+    position: absolute; left: 108px; right: 108px; bottom: 48px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; z-index: 5;
+  }
+  .foot-src { font-size: 18px; font-weight: 700; color: var(--muted); opacity: 0; }
+  .foot-take { font-size: 23px; font-weight: 800; color: var(--fg-2); opacity: 0; }
+  .foot-take .hl {
+    display: inline-block; padding: 4px 14px; border-radius: 8px;
+    background: var(--hl-bg); color: var(--hl-fg); font-weight: 900; margin: 0 6px;
+  }
+  #stage.is-editorial .foot-take .hl {
+    border-radius: 4px; background: var(--accent); color: #f5f1e8;
+  }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%;
+    opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_line" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="bg-grid"></div>
+  <div class="top-rule" id="topRule"></div>
+
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="eyebrow" id="eyebrow"><span class="dot"></span><span id="eyebrowTxt"></span></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="hero-stat" id="heroStat">
+      <div class="hero-stat-lbl" id="statLbl"></div>
+      <div class="hero-stat-val" id="statVal"></div>
+    </div>
+  </div>
+
+  <div class="chart-card" id="card">
+    <div class="chart-head">
+      <div class="chart-title-wrap">
+        <div class="chart-title" id="chartTitle"></div>
+        <div class="chart-unit" id="chartUnit"></div>
+      </div>
+      <div class="legend-pills" id="legendPills"></div>
+    </div>
+    <div class="plot-wrap"><svg id="svg" viewBox="0 0 1608 556"></svg></div>
+  </div>
+
+  <div class="foot">
+    <div class="foot-src" id="footSrc"></div>
+    <div class="foot-take" id="footTake"></div>
+  </div>
+
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#f8fafc","dark":false,"editorial":false,"accent":"#2563eb","accent2":"#0d9488","eyebrow":"AI INFERENCE ECONOMICS · 2023—2025","titleA":"两年推理成本断崖下降，","titleB":"单位价格直降 98%","sub":"同等前沿推理能力下每百万 Token 综合 API 成本走势","statLabel":"两年累计降幅","statValue":"-98.1%","chartTitle":"旗舰模型每百万 Token 推理均价","chartUnit":"单位：美元 / 1M Tokens","seriesLabel":"旗舰 API 推理均价","refLabel":"规模化商用临界线 $3.0","refVal":3.0,"yMin":0,"yMax":40,"ySteps":4,"unitPrefix":"$","unitSuffix":"","points":[{"x":"2023 Q1","v":36.0,"disp":"$36.0"},{"x":"2023 Q3","v":22.4,"disp":"$22.4"},{"x":"2024 Q1","v":13.6,"disp":"$13.6"},{"x":"2024 Q3","v":6.2,"disp":"$6.2"},{"x":"2025 Q1","v":2.5,"disp":"$2.5"},{"x":"2025 Q3","v":1.28,"disp":"$1.28"},{"x":"2025 Q4","v":0.68,"disp":"$0.68"}],"calloutIndex":6,"calloutTitle":"2025 Q4 成本拐点","calloutValue":"$0.68 / 1M","calloutNote":"仅为 2023 年初的 1/53","source":"数据口径：主流模型公开 API 综合定价指数","foot":["成本跌破商业临界线，推动 ","高频多步智能体"," 全面进入生产环境"],"outWipe":""};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f8fafc',
+  dark: false,
+  editorial: false,
+  accent: '#2563eb',
+  accent2: '#0d9488',
+  eyebrow: 'AI INFERENCE ECONOMICS',
+  titleA: '两年推理成本断崖下降，',
+  titleB: '单位价格直降 98%',
+  sub: '同等 GPT-4 级能力下每百万 Token 综合 API 推理成本演变趋势',
+  statLabel: '两年累计降幅',
+  statValue: '-98.1%',
+  chartTitle: '前沿模型百万 Token 推理成本走势',
+  chartUnit: '单位：美元 / 1M Tokens（2023 Q1 — 2025 Q4）',
+  seriesLabel: '主流旗舰 API 推理均价',
+  refLabel: '大规模商业化临界线 $3.0',
+  refVal: 3.0,
+  yMin: 0,
+  yMax: 40,
+  ySteps: 4,
+  unitPrefix: '$',
+  unitSuffix: '',
+  points: [
+    { x: '2023 Q1', v: 36.0, disp: '$36.0' },
+    { x: '2023 Q3', v: 22.5, disp: '$22.5' },
+    { x: '2024 Q1', v: 13.8, disp: '$13.8' },
+    { x: '2024 Q3', v: 6.4,  disp: '$6.4' },
+    { x: '2025 Q1', v: 2.6,  disp: '$2.6' },
+    { x: '2025 Q3', v: 1.25, disp: '$1.25' },
+    { x: '2025 Q4', v: 0.68, disp: '$0.68' }
+  ],
+  calloutIndex: 6,
+  calloutTitle: '2025 Q4 历史新低',
+  calloutValue: '$0.68 / 1M',
+  calloutNote: '仅为 2023 年初的 1/53',
+  source: '数据口径：公开 API 定价与行业推理基准加权均值',
+  foot: ['算力成本突破临界点，推动 ', '高频智能体工作流', ' 进入全面普及期'],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const DUR = Number(SHOT.dur) || 5.2;
+const stage = $('stage');
+stage.setAttribute('data-duration', String(DUR));
+
+if (SHOT.dark) stage.classList.add('is-dark');
+if (SHOT.editorial) stage.classList.add('is-editorial');
+const BG = SHOT.bg || (SHOT.dark ? '#0b0f17' : '#f8fafc');
+const ACC = SHOT.accent || '#2563eb';
+const ACC2 = SHOT.accent2 || '#0d9488';
+document.documentElement.style.background = BG;
+document.body.style.background = BG;
+stage.style.setProperty('--bg', BG);
+stage.style.setProperty('--accent', ACC);
+stage.style.setProperty('--accent-2', ACC2);
+if (!SHOT.dark && !SHOT.editorial) {
+  stage.style.setProperty('--pill-bg', ACC + '18');
+  stage.style.setProperty('--pill-fg', ACC);
+  stage.style.setProperty('--hl-bg', ACC + '1a');
+  stage.style.setProperty('--hl-fg', ACC);
+}
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+$('eyebrowTxt').textContent = SHOT.eyebrow || 'TREND ANALYSIS';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('sub').textContent = SHOT.sub || '';
+$('statLbl').textContent = SHOT.statLabel || '';
+$('statVal').textContent = SHOT.statValue || '';
+$('chartTitle').textContent = SHOT.chartTitle || '';
+$('chartUnit').textContent = SHOT.chartUnit || '';
+$('footSrc').textContent = SHOT.source || '';
+
+const fParts = Array.isArray(SHOT.foot) ? SHOT.foot : ['', '', ''];
+$('footTake').innerHTML = `${fParts[0] || ''}${fParts[1] ? `<span class="hl">${fParts[1]}</span>` : ''}${fParts[2] || ''}`;
+
+// Build legend
+const legHost = $('legendPills');
+const mainLeg = document.createElement('div');
+mainLeg.className = 'leg-item';
+mainLeg.innerHTML = `<span class="leg-line" style="background:${ACC}"></span><span>${SHOT.seriesLabel || '核心趋势'}</span>`;
+legHost.appendChild(mainLeg);
+if (SHOT.refVal != null && SHOT.refLabel) {
+  const refLeg = document.createElement('div');
+  refLeg.className = 'leg-item';
+  refLeg.innerHTML = `<span class="leg-line dashed" style="border-top-color:${ACC2}"></span><span>${SHOT.refLabel}</span>`;
+  legHost.appendChild(refLeg);
+}
+
+// SVG Setup
+const svg = $('svg');
+const add = (tag, attrs, parent = svg) => {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  parent.appendChild(el);
+  return el;
+};
+
+const cs = getComputedStyle(stage);
+const COL_FG = cs.getPropertyValue('--fg').trim() || '#0f172a';
+const COL_MUTED = cs.getPropertyValue('--muted').trim() || '#64748b';
+const COL_GRID = cs.getPropertyValue('--grid').trim() || 'rgba(15,23,42,0.09)';
+const COL_AXIS = cs.getPropertyValue('--axis').trim() || 'rgba(15,23,42,0.28)';
+const COL_DOT = cs.getPropertyValue('--dot-fill').trim() || '#ffffff';
+const COL_BADGE_BG = cs.getPropertyValue('--badge-bg').trim() || '#0f172a';
+const COL_BADGE_FG = cs.getPropertyValue('--badge-fg').trim() || '#ffffff';
+
+const PAD_L = 92, PAD_R = 54, PAD_T = 54, PAD_B = 68;
+const W = 1608 - PAD_L - PAD_R;
+const H = 556 - PAD_T - PAD_B;
+
+const PTS = SHOT.points || [];
+const yMin = SHOT.yMin != null ? Number(SHOT.yMin) : 0;
+const yMax = SHOT.yMax != null ? Number(SHOT.yMax) : Math.max(...PTS.map(p => p.v), 100);
+const ySteps = Number(SHOT.ySteps) || 4;
+const pfx = SHOT.unitPrefix || '';
+const sfx = SHOT.unitSuffix || '';
+
+const xOf = i => PAD_L + (PTS.length > 1 ? (W * i) / (PTS.length - 1) : W / 2);
+const yOf = v => PAD_T + H * (1 - (v - yMin) / (yMax - yMin));
+
+// Defs: gradient fill + clip rect for synchronized area reveal
+const defs = add('defs', {});
+const grad = add('linearGradient', { id: 'areaGrad', x1: '0', y1: '0', x2: '0', y2: '1' }, defs);
+add('stop', { offset: '0%', 'stop-color': ACC, 'stop-opacity': SHOT.dark ? '0.36' : (SHOT.editorial ? '0.20' : '0.24') }, grad);
+add('stop', { offset: '85%', 'stop-color': ACC, 'stop-opacity': '0.03' }, grad);
+add('stop', { offset: '100%', 'stop-color': ACC, 'stop-opacity': '0' }, grad);
+
+const clip = add('clipPath', { id: 'areaClip' }, defs);
+const clipRect = add('rect', { x: PAD_L, y: PAD_T - 20, width: 0, height: H + 30 }, clip);
+
+// Horizontal gridlines & Y ticks
+const gridGroup = add('g', { id: 'gridG', opacity: 0 });
+for (let s = 0; s <= ySteps; s++) {
+  const val = yMin + ((yMax - yMin) * s) / ySteps;
+  const y = yOf(val);
+  add('line', {
+    x1: PAD_L, y1: y.toFixed(1), x2: PAD_L + W, y2: y.toFixed(1),
+    stroke: s === 0 ? COL_AXIS : COL_GRID,
+    'stroke-width': s === 0 ? 2 : 1.5
+  }, gridGroup);
+  const labelVal = Number.isInteger(val) ? String(val) : val.toFixed(1);
+  const yt = add('text', {
+    x: PAD_L - 16, y: (y + 6).toFixed(1), 'text-anchor': 'end',
+    fill: COL_MUTED, 'font-size': 18, 'font-weight': 700
+  }, gridGroup);
+  yt.textContent = pfx + labelVal + sfx;
+}
+
+// Optional reference dashed line
+let refLineEl = null, refTagG = null;
+if (SHOT.refVal != null) {
+  const ry = yOf(Number(SHOT.refVal));
+  refTagG = add('g', { opacity: 0 });
+  refLineEl = add('line', {
+    x1: PAD_L, y1: ry.toFixed(1), x2: PAD_L + W, y2: ry.toFixed(1),
+    stroke: ACC2, 'stroke-width': 2.2, 'stroke-dasharray': '9 7'
+  }, refTagG);
+  const tagText = SHOT.refLabel || '';
+  if (tagText) {
+    // Place ref tag on left if start point is far from ref, else on right
+    const firstY = PTS.length ? yOf(PTS[0].v) : PAD_T;
+    const onLeft = Math.abs(firstY - ry) > 70;
+    const tx = onLeft ? PAD_L + 16 : PAD_L + W - 16;
+    const anchor = onLeft ? 'start' : 'end';
+    const rt = add('text', {
+      x: tx, y: (ry - 12).toFixed(1), 'text-anchor': anchor,
+      fill: ACC2, 'font-size': 17, 'font-weight': 800
+    }, refTagG);
+    rt.textContent = tagText;
+  }
+}
+
+// Compute coordinates + smooth monotone cubic Bezier path (never overshoots)
+const coords = PTS.map((p, i) => ({ x: xOf(i), y: yOf(p.v), v: p.v, label: p.x, disp: p.disp || (pfx + p.v + sfx) }));
+
+function buildSmoothPath(pts) {
+  if (!pts.length) return '';
+  if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
+  const n = pts.length;
+  const dx = [], dy = [], m = [];
+  for (let i = 0; i < n - 1; i++) {
+    dx.push(pts[i + 1].x - pts[i].x);
+    dy.push(pts[i + 1].y - pts[i].y);
+    m.push(dy[i] / dx[i]);
+  }
+  const tangents = [m[0]];
+  for (let i = 1; i < n - 1; i++) {
+    if (m[i - 1] * m[i] <= 0) tangents.push(0);
+    else tangents.push((m[i - 1] + m[i]) / 2);
+  }
+  tangents.push(m[n - 2]);
+
+  let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for (let i = 0; i < n - 1; i++) {
+    const seg = dx[i] / 3;
+    const cp1x = pts[i].x + seg;
+    const cp1y = Math.max(PAD_T, Math.min(PAD_T + H, pts[i].y + tangents[i] * seg));
+    const cp2x = pts[i + 1].x - seg;
+    const cp2y = Math.max(PAD_T, Math.min(PAD_T + H, pts[i + 1].y - tangents[i + 1] * seg));
+    d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${pts[i + 1].x.toFixed(1)} ${pts[i + 1].y.toFixed(1)}`;
+  }
+  return d;
+}
+
+const lineD = buildSmoothPath(coords);
+const baseY = PAD_T + H;
+const areaD = coords.length
+  ? `${lineD} L ${coords[coords.length - 1].x.toFixed(1)} ${baseY.toFixed(1)} L ${coords[0].x.toFixed(1)} ${baseY.toFixed(1)} Z`
+  : '';
+
+add('path', { d: areaD, fill: 'url(#areaGrad)', 'clip-path': 'url(#areaClip)' });
+
+const curve = add('path', {
+  d: lineD, fill: 'none', stroke: ACC, 'stroke-width': 5.2,
+  'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+});
+const cLen = curve.getTotalLength ? curve.getTotalLength() : 1600;
+curve.style.strokeDasharray = cLen.toFixed(1);
+curve.style.strokeDashoffset = cLen.toFixed(1);
+
+// Determine callout point
+const callIdx = SHOT.calloutIndex != null
+  ? Math.max(0, Math.min(coords.length - 1, Number(SHOT.calloutIndex)))
+  : coords.length - 1;
+
+// Milestone dots + labels + X-axis labels
+const dotEls = [], valEls = [], xLblEls = [];
+coords.forEach((pt, i) => {
+  const isCall = i === callIdx;
+  // Subtle vertical tick on X axis
+  add('line', {
+    x1: pt.x.toFixed(1), y1: baseY.toFixed(1), x2: pt.x.toFixed(1), y2: (baseY + 8).toFixed(1),
+    stroke: COL_AXIS, 'stroke-width': 1.5
+  }, gridGroup);
+
+  const xl = add('text', {
+    x: pt.x.toFixed(1), y: (baseY + 38).toFixed(1), 'text-anchor': 'middle',
+    fill: isCall ? COL_FG : COL_MUTED, 'font-size': 19, 'font-weight': isCall ? 900 : 700, opacity: 0
+  });
+  xl.textContent = pt.label;
+  xLblEls.push(xl);
+
+  const dg = add('g', { opacity: 0 });
+  if (isCall) {
+    add('circle', { cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: 17, fill: ACC, opacity: 0.22 }, dg);
+  }
+  add('circle', {
+    cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: isCall ? 9.5 : 7,
+    fill: isCall ? ACC : COL_DOT, stroke: ACC, 'stroke-width': isCall ? 3.5 : 4
+  }, dg);
+  dotEls.push(dg);
+
+  // Skip plain point value label on the callout point to guarantee zero overlap
+  if (!isCall) {
+    // Also place label below point if it sits just left of a high peak callout box
+    const nearHighPeak = (callIdx === coords.length - 1) && (coords[callIdx].y <= PAD_T + H * 0.52) && (i === callIdx - 1);
+    const placeBelow = pt.y < PAD_T + 38 || nearHighPeak;
+    const ly = placeBelow ? pt.y + 38 : pt.y - 20;
+    const vt = add('text', {
+      x: pt.x.toFixed(1), y: ly.toFixed(1), 'text-anchor': 'middle',
+      fill: COL_FG, 'font-size': 21, 'font-weight': 800, opacity: 0
+    });
+    vt.textContent = pt.disp;
+    valEls.push({ el: vt, idx: i });
+  }
+});
+
+// Hero Callout Badge anchored cleanly to callout point without colliding with curve or borders
+let calloutG = null, stemEl = null;
+if (coords.length) {
+  const cp = coords[callIdx];
+  const bw = 276, bh = 112;
+  // Decide box placement: if point is in lower half, put box well ABOVE; if in upper half, put box to LEFT-BELOW or LEFT
+  const inLowerHalf = cp.y > PAD_T + H * 0.52;
+  let bx, by, sx2, sy2;
+  if (inLowerHalf) {
+    bx = Math.min(PAD_L + W - bw - 6, Math.max(PAD_L + 12, cp.x - bw + 34));
+    by = Math.max(PAD_T + 10, cp.y - bh - 68);
+    sx2 = Math.min(bx + bw - 28, Math.max(bx + 28, cp.x));
+    sy2 = by + bh;
+  } else {
+    // Point is high (e.g. ascending peak at right end): place callout neatly to the left of peak
+    bx = cp.x > PAD_L + W * 0.55 ? cp.x - bw - 48 : cp.x + 48;
+    by = Math.max(PAD_T + 8, Math.min(PAD_T + H - bh - 24, cp.y - 18));
+    sx2 = cp.x > PAD_L + W * 0.55 ? bx + bw : bx;
+    sy2 = by + 34;
+  }
+
+  stemEl = add('line', {
+    x1: cp.x.toFixed(1), y1: cp.y.toFixed(1), x2: sx2.toFixed(1), y2: sy2.toFixed(1),
+    stroke: ACC, 'stroke-width': 2.5, 'stroke-dasharray': '5 4', opacity: 0
+  });
+
+  calloutG = add('g', { opacity: 0 });
+  add('rect', {
+    x: bx.toFixed(1), y: by.toFixed(1), width: bw, height: bh,
+    rx: SHOT.editorial ? 6 : 16, fill: COL_BADGE_BG
+  }, calloutG);
+  add('rect', {
+    x: bx.toFixed(1), y: by.toFixed(1), width: 6, height: bh,
+    rx: 3, fill: ACC
+  }, calloutG);
+
+  const cT1 = add('text', {
+    x: (bx + 24).toFixed(1), y: (by + 32).toFixed(1),
+    fill: SHOT.dark ? '#64748b' : '#cbd5e1', 'font-size': 16, 'font-weight': 800
+  }, calloutG);
+  cT1.textContent = SHOT.calloutTitle || '关键里程碑';
+
+  const cT2 = add('text', {
+    x: (bx + 24).toFixed(1), y: (by + 68).toFixed(1),
+    fill: COL_BADGE_FG, 'font-size': 30, 'font-weight': 900
+  }, calloutG);
+  cT2.textContent = SHOT.calloutValue || cp.disp;
+
+  const cT3 = add('text', {
+    x: (bx + 24).toFixed(1), y: (by + 96).toFixed(1),
+    fill: ACC, 'font-size': 16, 'font-weight': 800
+  }, calloutG);
+  cT3.textContent = SHOT.calloutNote || '';
+}
+
+if (window.MO && MO.mountFx) MO.mountFx(stage);
+const tl = gsap.timeline({ paused: true });
+
+tl.to('#topRule', { scaleX: 1, duration: 0.48 * mul, ease: 'expo.out' }, 0.04)
+  .fromTo('#eyebrow', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: 'power3.out' }, 0.08)
+  .fromTo('#t0', { y: 32, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 32, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.50 * mul, ease: 'power4.out' }, 0.24)
+  .fromTo('#sub', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38 * mul, ease: 'power3.out' }, 0.34)
+  .fromTo('#heroStat', { y: 22, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.48 * mul, ease: popEase }, 0.32)
+  .fromTo('#card', { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.52 * mul, ease: 'power3.out' }, 0.38)
+  .to(gridGroup, { opacity: 1, duration: 0.42 * mul, ease: 'power2.out' }, 0.58);
+
+if (refTagG) {
+  tl.to(refTagG, { opacity: 1, duration: 0.40 * mul, ease: 'power2.out' }, 0.74);
+}
+
+const drawStart = 0.86;
+const drawDur = 1.38 * mul;
+tl.to(curve, { strokeDashoffset: 0, duration: drawDur, ease: 'power2.inOut' }, drawStart)
+  .to(clipRect, { attr: { width: W + 24 }, duration: drawDur, ease: 'power2.inOut' }, drawStart);
+
+coords.forEach((_, i) => {
+  const frac = coords.length > 1 ? i / (coords.length - 1) : 0;
+  const ptTime = drawStart + frac * drawDur * 0.92;
+  tl.to(dotEls[i], { opacity: 1, duration: 0.24 * mul, ease: 'power2.out' }, ptTime)
+    .to(xLblEls[i], { opacity: 1, duration: 0.28 * mul, ease: 'power2.out' }, Math.max(0.68, ptTime - 0.08));
+});
+
+valEls.forEach(item => {
+  const frac = coords.length > 1 ? item.idx / (coords.length - 1) : 0;
+  const ptTime = drawStart + frac * drawDur * 0.92 + 0.08;
+  tl.fromTo(item.el, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: popEase, immediateRender: false }, ptTime);
+});
+
+const callTime = drawStart + drawDur + 0.06;
+if (stemEl && calloutG) {
+  tl.to(stemEl, { opacity: 1, duration: 0.28 * mul, ease: 'power2.out' }, callTime)
+    .fromTo(calloutG, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.46 * mul, ease: popEase, immediateRender: false }, callTime + 0.06);
+}
+
+tl.fromTo('#footSrc', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36 * mul, ease: 'power2.out' }, callTime + 0.24)
+  .fromTo('#footTake', { y: 18, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power3.out' }, callTime + 0.28);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_line'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "shot": "v3_cycle",
+  "dur": 5.2,
+  "bg": "#0b0e14",
+  "dark": true,
+  "accent": "#38bdf8",
+  "eyebrow": "AUTONOMOUS AGENT LOOP",
+  "titleA": "从单轮问答到自主执行，",
+  "titleB": "智能体四步闭环",
+  "core": {
+    "kicker": "REACT LOOP",
+    "title": "Agent 闭环",
+    "sub": "自主演进求解"
+  },
+  "nodes": [
+    {
+      "num": "01",
+      "tag": "PLAN",
+      "title": "规划拆解",
+      "desc": "结合长期记忆将复杂目标拆解为可执行子任务",
+      "color": "#38bdf8"
+    },
+    {
+      "num": "02",
+      "tag": "ACT",
+      "title": "工具执行",
+      "desc": "动态调用代码沙盒、检索接口与外部系统工具",
+      "color": "#fbbf24"
+    },
+    {
+      "num": "03",
+      "tag": "OBSERVE",
+      "title": "环境观测",
+      "desc": "捕获运行日志、报错堆栈与真实环境状态变化",
+      "color": "#34d399"
+    },
+    {
+      "num": "04",
+      "tag": "REFLECT",
+      "title": "反思修正",
+      "desc": "诊断偏差并重写下一步策略直至验收指标达标",
+      "color": "#a78bfa"
+    }
+  ],
+  "foot": ["真正区分对话模型与智能体的，是 ", "观测后自我纠偏", " 的闭环能力"],
+  "outWipe": ""
+}

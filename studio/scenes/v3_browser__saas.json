@@ -1,0 +1,56 @@
+{
+  "shot": "v3_browser",
+  "dur": 5.2,
+  "dark": false,
+  "bg": "#f6f8fc",
+  "accent": "#4f46e5",
+  "eyebrow": "SAAS ANALYTICS WORKSPACE",
+  "titleA": "现代增长中台，",
+  "titleB": "一屏统揽收入与留存",
+  "liveText": "数据实时同步 · 99.98%",
+  "url": "https://app.linearflow.io/workspace/revenue",
+  "envBadge": "LIVE",
+  "brandMark": "L",
+  "brandName": "LinearFlow",
+  "nav": ["增长总览", "转化漏斗", "留存队列", "渠道归因", "自动化告警"],
+  "activeNav": 0,
+  "sideLbl": "实时数仓状态",
+  "sideVal": "延迟 120 ms",
+  "dashTitle": "核心 SaaS 经营看板",
+  "dateChip": "近 7 天",
+  "ctaText": "分享快照",
+  "kpis": [
+    { "label": "月度经常性收入 MRR", "value": "¥428万", "delta": "+24.6%" },
+    { "label": "活跃付费团队", "value": "18,420", "delta": "+16.2%" },
+    { "label": "次月净留存 NRR", "value": "126%", "delta": "+4.8 pt" }
+  ],
+  "chartTitle": "每日新增付费工作区趋势",
+  "legendBase": "常规增长",
+  "legendPeak": "新版本爆发峰",
+  "bars": [
+    { "label": "周一", "pct": 44, "val": "312" },
+    { "label": "周二", "pct": 56, "val": "394" },
+    { "label": "周三", "pct": 51, "val": "358" },
+    { "label": "周四", "pct": 68, "val": "476" },
+    { "label": "周五", "pct": 80, "val": "562" },
+    { "label": "周六", "pct": 96, "val": "674", "peak": true },
+    { "label": "周日", "pct": 86, "val": "604" }
+  ],
+  "callouts": [
+    {
+      "num": "01",
+      "kicker": "UNIFIED METRICS",
+      "title": "北极星指标同屏联动",
+      "desc": "收入、活跃与留存严格对齐同一口径，彻底告别各部门表格打架",
+      "stat": "周会决策提速 3.4×"
+    },
+    {
+      "num": "02",
+      "kicker": "PEAK ATTRIBUTION",
+      "title": "转化峰值自动高亮归因",
+      "desc": "版本发布后的拉新拐点清晰标注，一眼锁定最有效的增长引擎",
+      "stat": "周六峰值环比 +62%"
+    }
+  ],
+  "foot": ["把散落十张表的运营数据收敛进 ", "单一可信工作台", " 让增长变化一眼可见"]
+}

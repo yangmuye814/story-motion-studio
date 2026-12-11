@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 横向动态排行条形图</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f8f9fa);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f8f9fa); color: var(--fg, #202124);
+    --bg: #f8f9fa;
+    --fg: #202124;
+    --fg-2: #3c4043;
+    --muted: #5f6368;
+    --card: #ffffff;
+    --card-border: rgba(32, 33, 36, 0.08);
+    --card-shadow: 0 12px 32px rgba(32, 33, 36, 0.06);
+    --track: #edf0f4;
+    --accent: #1a73e8;
+    --bar-rest: #93b4f5;
+    --bar-dim: #cbd5e1;
+    --pill-bg: rgba(26, 115, 232, 0.10);
+    --pill-fg: #1a73e8;
+    --champ-bg: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+    --champ-border: rgba(26, 115, 232, 0.42);
+    --champ-shadow: 0 18px 42px rgba(26, 115, 232, 0.14);
+    --crown-bg: #fef3c7;
+    --crown-fg: #b45309;
+    --hl-bg: #dbeafe;
+    --hl-fg: #1e40af;
+    --rank-bg: #f1f3f4;
+    --rank-fg: #5f6368;
+  }
+  #stage.is-dark {
+    --fg: #f8fafc;
+    --fg-2: #e2e8f0;
+    --muted: #94a3b8;
+    --card: rgba(24, 29, 41, 0.88);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+    --track: rgba(255, 255, 255, 0.07);
+    --bar-rest: #475569;
+    --bar-dim: #334155;
+    --pill-bg: rgba(96, 165, 250, 0.16);
+    --pill-fg: #93c5fd;
+    --champ-bg: linear-gradient(135deg, rgba(30, 41, 59, 0.96) 0%, rgba(23, 37, 64, 0.96) 100%);
+    --champ-border: rgba(96, 165, 250, 0.56);
+    --champ-shadow: 0 20px 52px rgba(59, 130, 246, 0.24);
+    --crown-bg: rgba(251, 191, 36, 0.18);
+    --crown-fg: #fcd34d;
+    --hl-bg: rgba(96, 165, 250, 0.22);
+    --hl-fg: #dbeafe;
+    --rank-bg: rgba(255, 255, 255, 0.08);
+    --rank-fg: #94a3b8;
+  }
+
+  /* Subtle dark titanium ambient glow */
+  .ambient {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0;
+    background: radial-gradient(circle at 22% 18%, rgba(96, 165, 250, 0.14), transparent 52%),
+                radial-gradient(circle at 82% 80%, rgba(56, 189, 248, 0.10), transparent 48%);
+  }
+  #stage.is-dark .ambient { opacity: 1; }
+
+  .hdr {
+    position: absolute; left: 108px; right: 108px; top: 64px;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 36px; z-index: 5;
+  }
+  .hdr-left { max-width: 1260px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 18px; border-radius: 999px;
+    background: var(--pill-bg); color: var(--pill-fg);
+    font-size: 17px; font-weight: 800; letter-spacing: .12em;
+    margin-bottom: 14px; opacity: 0;
+  }
+  .h1 {
+    font-size: 58px; font-weight: 900; letter-spacing: -.028em; line-height: 1.14; color: var(--fg);
+  }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--accent); }
+  .sub {
+    margin-top: 10px; font-size: 22px; font-weight: 600; color: var(--muted); opacity: 0;
+  }
+
+  .meta-box {
+    flex-shrink: 0; padding: 14px 24px; border-radius: 16px;
+    background: var(--card); border: 1.5px solid var(--card-border);
+    box-shadow: var(--card-shadow); text-align: right; opacity: 0;
+  }
+  .meta-k { font-size: 16px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+  .meta-v { margin-top: 4px; font-size: 24px; font-weight: 900; color: var(--fg); }
+
+  .board {
+    position: absolute; left: 108px; top: 244px; width: 1704px; height: 702px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 16px; z-index: 5;
+  }
+
+  .row {
+    flex: 1; display: flex; align-items: center; gap: 26px;
+    padding: 0 32px; border-radius: 22px;
+    background: var(--card); border: 1.5px solid var(--card-border);
+    box-shadow: var(--card-shadow); opacity: 0;
+  }
+  .row.is-champ {
+    background: var(--champ-bg);
+    border: 2px solid var(--champ-border);
+    box-shadow: var(--champ-shadow);
+  }
+
+  .rank-badge {
+    width: 56px; height: 56px; border-radius: 16px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--rank-bg); color: var(--rank-fg);
+    font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums;
+  }
+  .row.is-champ .rank-badge {
+    background: var(--accent); color: #ffffff;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.30);
+  }
+
+  .ident { width: 356px; flex-shrink: 0; }
+  .ident-top { display: flex; align-items: center; gap: 12px; }
+  .name { font-size: 27px; font-weight: 900; color: var(--fg); line-height: 1.16; }
+  .crown-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 12px; border-radius: 999px;
+    background: var(--crown-bg); color: var(--crown-fg);
+    font-size: 16px; font-weight: 900; flex-shrink: 0; opacity: 0;
+  }
+  .crown-pill svg { width: 15px; height: 15px; overflow: visible; flex-shrink: 0; }
+  .org { margin-top: 5px; font-size: 17px; font-weight: 600; color: var(--muted); line-height: 1.2; }
+
+  .bar-zone {
+    flex: 1; position: relative; height: 42px;
+    display: flex; align-items: center;
+  }
+  .bar-track {
+    width: 100%; height: 34px; border-radius: 17px;
+    background: var(--track); position: relative;
+  }
+  .bar-fill {
+    position: absolute; left: 0; top: 0; height: 34px; border-radius: 17px;
+    transform-origin: left center; transform: scaleX(0);
+  }
+
+  .val-col { width: 184px; flex-shrink: 0; text-align: right; }
+  .val-num {
+    font-size: 36px; font-weight: 900; color: var(--fg);
+    font-variant-numeric: tabular-nums; line-height: 1.08;
+  }
+  .row.is-champ .val-num { color: var(--accent); font-size: 40px; }
+  .val-sub { margin-top: 3px; font-size: 16px; font-weight: 700; color: var(--muted); }
+
+  .foot {
+    position: absolute; left: 108px; right: 108px; bottom: 48px;
+    display: flex; align-items: center; justify-content: space-between; z-index: 5;
+  }
+  .foot-src { font-size: 18px; font-weight: 700; color: var(--muted); opacity: 0; }
+  .foot-take { font-size: 23px; font-weight: 800; color: var(--fg-2); opacity: 0; }
+  .foot-take .hl {
+    display: inline-block; padding: 4px 14px; border-radius: 8px;
+    background: var(--hl-bg); color: var(--hl-fg); font-weight: 900; margin: 0 6px;
+  }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%;
+    opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_rank" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="ambient"></div>
+
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="eyebrow" id="eyebrow"></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="meta-box" id="metaBox">
+      <div class="meta-k" id="metaK"></div>
+      <div class="meta-v" id="metaV"></div>
+    </div>
+  </div>
+
+  <div class="board" id="board"></div>
+
+  <div class="foot">
+    <div class="foot-src" id="footSrc"></div>
+    <div class="foot-take" id="footTake"></div>
+  </div>
+
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#090b10","dark":true,"accent":"#60a5fa","eyebrow":"GLOBAL CLOUD & AI COMPUTE · FY2025","titleA":"全球云与 AI 算力版图，","titleB":"头部三强稳居主导","sub":"全球主要云厂商与 AI 基础设施平台年度云业务营收规模排行","metaLabel":"统计口径","metaValue":"年化营收（亿美元）","crownLabel":"规模第一","maxVal":120,"unitPrefix":"$","unitSuffix":"B","decimals":1,"items":[{"name":"AWS","org":"Amazon · 全球最大云基础设施","val":112.4,"sub":"市占率 31.2%"},{"name":"Microsoft Azure","org":"Microsoft · 企业级 AI 云枢纽","val":89.6,"sub":"同比增速 +33%"},{"name":"Google Cloud","org":"Alphabet · TPU 自研全栈云","val":47.8,"sub":"同比增速 +35%"},{"name":"Alibaba Cloud","org":"Alibaba · 亚太核心智算底座","val":16.4,"sub":"AI 相关收入翻倍"},{"name":"Oracle Cloud","org":"Oracle · 高性能 GPU 集群云","val":13.8,"sub":"同比增速 +49%"},{"name":"CoreWeave","org":"专精型 AI 算力云独角兽","val":8.6,"sub":"GPU 租赁增速领跑"}],"source":"资料来源：各厂商最新财季年化云收入及公开算力市场调研","foot":["AI 训推需求重构云厂商座次，","自研芯片与万卡集群"," 成决胜分水岭"],"outWipe":""};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f8f9fa',
+  dark: false,
+  accent: '#1a73e8',
+  eyebrow: 'REASONING BENCHMARK · LEADERBOARD',
+  titleA: '前沿模型深度推理排行，',
+  titleB: '第一梯队断层领跑',
+  sub: 'AIME 2025 + GPQA Diamond 综合推理正确率实测对比',
+  metaLabel: '评测口径',
+  metaValue: '综合得分 / 100',
+  crownLabel: '榜首',
+  maxVal: 100,
+  unitPrefix: '',
+  unitSuffix: '%',
+  decimals: 1,
+  items: [
+    { name: 'Gemini 2.5 Pro', org: 'Google DeepMind · 深度思考', val: 92.4, sub: '+5.8% 领先第二' },
+    { name: 'OpenAI o3-high', org: 'OpenAI · 多步推理链', val: 86.6, sub: '数学竞赛强势' },
+    { name: 'Claude 3.7 Sonnet', org: 'Anthropic · 混合推理', val: 83.2, sub: '代码推理均衡' },
+    { name: 'DeepSeek-R1', org: 'DeepSeek · 开源权重', val: 79.8, sub: '开源最高纪录' },
+    { name: 'Qwen3-235B', org: 'Alibaba · MoE 架构', val: 76.5, sub: '高性价比推理' },
+    { name: 'Llama 4 Maverick', org: 'Meta · 多模态开源', val: 71.2, sub: '原生多模态底座' }
+  ],
+  source: '评测数据：公开基准零样本 Pass@1 综合均值',
+  foot: ['测试时算力扩展带来 ', '推理准确率阶跃突破', ' 开源闭源差距加速收敛'],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const stage = $('stage');
+stage.setAttribute('data-duration', String(DUR));
+
+if (SHOT.dark) stage.classList.add('is-dark');
+const BG = SHOT.bg || (SHOT.dark ? '#090b10' : '#f8f9fa');
+const ACC = SHOT.accent || (SHOT.dark ? '#60a5fa' : '#1a73e8');
+document.documentElement.style.background = BG;
+document.body.style.background = BG;
+stage.style.setProperty('--bg', BG);
+stage.style.setProperty('--accent', ACC);
+if (!SHOT.dark) {
+  stage.style.setProperty('--pill-bg', ACC + '18');
+  stage.style.setProperty('--pill-fg', ACC);
+  stage.style.setProperty('--hl-bg', ACC + '1c');
+  stage.style.setProperty('--hl-fg', ACC);
+}
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+$('eyebrow').textContent = SHOT.eyebrow || 'LEADERBOARD';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('sub').textContent = SHOT.sub || '';
+$('metaK').textContent = SHOT.metaLabel || '';
+$('metaV').textContent = SHOT.metaValue || '';
+$('footSrc').textContent = SHOT.source || '';
+
+const fParts = Array.isArray(SHOT.foot) ? SHOT.foot : ['', '', ''];
+$('footTake').innerHTML = `${fParts[0] || ''}${fParts[1] ? `<span class="hl">${fParts[1]}</span>` : ''}${fParts[2] || ''}`;
+
+const ITEMS = (SHOT.items || []).slice(0, 6);
+const MAXV = Number(SHOT.maxVal) || Math.max(...ITEMS.map(x => Number(x.val) || 0), 100);
+const pfx = SHOT.unitPrefix || '';
+const sfx = SHOT.unitSuffix || '';
+const dec = SHOT.decimals != null ? Number(SHOT.decimals) : 1;
+
+const crownSvg = `<svg viewBox="0 0 20 20" fill="currentColor"><path d="M2.5 14.5L4 6.5l4.2 3.4L10 4.5l1.8 5.4L16 6.5l1.5 8h-15zm1.5 2h12a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2z"/></svg>`;
+
+const board = $('board');
+const rowRefs = [];
+
+ITEMS.forEach((item, i) => {
+  const isChamp = i === 0;
+  const pct = Math.max(6, Math.min(100, (Number(item.val) / MAXV) * 100));
+  const row = document.createElement('div');
+  row.className = 'row' + (isChamp ? ' is-champ' : '');
+
+  // Subtle bar gradient hierarchy
+  let barBg;
+  if (item.color) {
+    barBg = item.color;
+  } else if (isChamp) {
+    barBg = SHOT.dark
+      ? `linear-gradient(90deg, ${ACC} 0%, #93c5fd 100%)`
+      : `linear-gradient(90deg, ${ACC} 0%, #4f8ff7 100%)`;
+  } else if (i === 1) {
+    barBg = SHOT.dark ? '#4b6587' : '#6ea0f5';
+  } else if (i === 2) {
+    barBg = SHOT.dark ? '#3f536e' : '#90b6f8';
+  } else {
+    barBg = SHOT.dark ? '#334155' : '#b7cff9';
+  }
+
+  row.innerHTML = `
+    <div class="rank-badge">#${i + 1}</div>
+    <div class="ident">
+      <div class="ident-top">
+        <div class="name">${item.name}</div>
+        ${isChamp ? `<div class="crown-pill" id="crownPill">${crownSvg}<span>${SHOT.crownLabel || '榜首'}</span></div>` : ''}
+      </div>
+      <div class="org">${item.org || ''}</div>
+    </div>
+    <div class="bar-zone">
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${pct.toFixed(2)}%; background:${barBg};"></div>
+      </div>
+    </div>
+    <div class="val-col">
+      <div class="val-num">${pfx}${(0).toFixed(dec)}${sfx}</div>
+      <div class="val-sub">${item.sub || ''}</div>
+    </div>
+  `;
+  board.appendChild(row);
+  rowRefs.push({
+    row,
+    fill: row.querySelector('.bar-fill'),
+    numEl: row.querySelector('.val-num'),
+    target: Number(item.val) || 0
+  });
+});
+
+if (window.MO && MO.mountFx) MO.mountFx(stage);
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 32, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 32, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.50 * mul, ease: 'power4.out' }, 0.24)
+  .fromTo('#sub', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36 * mul, ease: 'power3.out' }, 0.34)
+  .fromTo('#metaBox', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42 * mul, ease: 'power3.out' }, 0.32);
+
+rowRefs.forEach((r, i) => {
+  const tRow = 0.44 + i * 0.08 * mul;
+  const tRace = 0.86 + i * 0.06 * mul;
+  const counter = { v: 0 };
+
+  tl.fromTo(r.row, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42 * mul, ease: 'power3.out' }, tRow)
+    .to(r.fill, { scaleX: 1, duration: 0.96 * mul, ease: i === 0 ? 'expo.out' : 'power3.out' }, tRace)
+    .to(counter, {
+      v: r.target, duration: 0.96 * mul, ease: 'power3.out',
+      onUpdate: () => { r.numEl.textContent = pfx + counter.v.toFixed(dec) + sfx; }
+    }, tRace);
+});
+
+const tCrown = 1.92;
+if ($('crownPill')) {
+  tl.fromTo('#crownPill', { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.46 * mul, ease: popEase, immediateRender: false }, tCrown);
+}
+
+tl.fromTo('#footSrc', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36 * mul, ease: 'power2.out' }, 2.26)
+  .fromTo('#footTake', { y: 18, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power3.out' }, 2.30);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_rank'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "shot": "v3_mobile",
+  "dur": 5.2,
+  "dark": true,
+  "bg": "#08090c",
+  "accent": "#64a2ff",
+  "eyebrow": "FLAGSHIP TITANIUM · PRO EXPERIENCE",
+  "titleA": "旗舰暗夜端侧智能，",
+  "titleB": "算力与隐私一步到位",
+  "subhead": "专为移动专业创作者打造的深色微距界面，全链路本地神经网络加速",
+  "appGreet": "PRO NEURAL ENGINE · ACTIVE",
+  "appName": "Apex Mobile Pro",
+  "appPill": "NPU 加速",
+  "widgetKicker": "ON-DEVICE INFERENCE",
+  "widgetVal": "38 tok/s",
+  "widgetSub": "本地 4B 模型常驻运行 · 零云端外传",
+  "notifs": [
+    { "icon": "◈", "color": "#64a2ff", "title": "ProRAW 成片调色完成", "sub": "端侧胶片 LUT 批量渲染 24 张原图", "time": "1 秒前" },
+    { "icon": "⚡", "color": "#34d399", "title": "多语种同传已就绪", "sub": "中英日实时离线字幕延迟低于 90 ms", "time": "2 分钟前" },
+    { "icon": "❖", "color": "#a78bfa", "title": "端侧安全沙箱已锁定", "sub": "生物密钥护航，本地上下文绝不上传", "time": "已开启" }
+  ],
+  "features": [
+    { "color": "#64a2ff", "title": "钛金属极暗 OLED 视觉", "desc": "纯黑底色搭配克制高对比层次，长时间夜间创作护眼省电", "tag": "省电 +31%" },
+    { "color": "#34d399", "title": "全离线 NPU 神经推理", "desc": "图像增强与实时翻译全部在芯片本地完成，无惧弱网飞行", "tag": "38 tok/s 本地" },
+    { "color": "#a78bfa", "title": "硬件级隐私计算隔离", "desc": "个人知识库常驻安全 enclave，只有用户本人可解锁访问", "tag": "零数据出端" }
+  ],
+  "foot": ["把专业级算力装进口袋，", "速度与隐私从来不需要二选一", ""]
+}

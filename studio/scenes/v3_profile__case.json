@@ -1,0 +1,48 @@
+{
+  "shot": "v3_profile",
+  "name": "产品案例 · Figma 协同引擎",
+  "dur": 5.2,
+  "bg": "#f6f8fc",
+  "dark": false,
+  "accent": "#4f46e5",
+  "badge": "CASE DOSSIER",
+  "kicker": "PRODUCT ARCHITECTURE · ICONIC STUDY",
+  "code": "CASE NO. 04 / 12",
+  "monogram": "FG",
+  "nameText": "Figma",
+  "role": "浏览器端实时协作设计引擎",
+  "org": "以 WebAssembly + WebGL 重写桌面级创意工具交付范式",
+  "meta": [
+    { "k": "核心护城河", "v": "零安装多人实时协作" },
+    { "k": "关键引擎", "v": "C++ 编译 WASM 渲染管线" }
+  ],
+  "quoteTag": "DESIGN PRINCIPLE",
+  "quote": "“把设计文件从个人硬盘解放到统一链接里，团队协作速度才会发生量变”",
+  "quoteSrc": "Figma 产品演进复盘核心命题",
+  "secTitle": "产品跃迁节点 · PRODUCT MILESTONES",
+  "secSub": "03 INFLECTIONS",
+  "milestones": [
+    {
+      "year": "2016",
+      "tag": "技术破局",
+      "title": "浏览器跑出 60 FPS 矢量画布",
+      "desc": "自研 WebGL 渲染引擎与增量内存同步，打破网页工具不如桌面端流畅的成见"
+    },
+    {
+      "year": "2020",
+      "tag": "网络效应",
+      "title": "组件库与多人光标成行业标配",
+      "desc": "设计、产品与研发共享同一画布，一条链接终结版本文件满天飞的协作摩擦",
+      "highlight": true
+    },
+    {
+      "year": "2023",
+      "tag": "研发闭环",
+      "title": "Dev Mode 打通设计到前端代码",
+      "desc": "直接输出变量 Token、布局规格与差异对比，把交付交接压缩成实时同步"
+    }
+  ],
+  "footLeft": "案例启示 · 真正颠覆老牌软件的不是多几个按钮，而是重写底层的协作拓扑",
+  "footRight": "LINEAR CASE STUDY · 2026",
+  "outWipe": ""
+}

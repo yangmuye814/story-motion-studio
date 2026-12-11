@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 人物与案例档案卡</title>
+<style>
+  @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg, #f6f2eb);
+    font-family: 'HX', 'Noto Sans SC', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f6f2eb); color: var(--fg, #181a1f);
+    --bg: #f6f2eb;
+    --fg: #181a1f;
+    --fg2: #585c66;
+    --accent: #1a73e8;
+    --accent-soft: rgba(26, 115, 232, 0.11);
+    --card-bg: #ffffff;
+    --card-border: rgba(24, 26, 31, 0.14);
+    --card-shadow: 0 22px 44px -26px rgba(24, 26, 31, 0.22);
+    --hairline: rgba(24, 26, 31, 0.14);
+    --grid-line: rgba(24, 26, 31, 0.042);
+    --chip-bg: rgba(24, 26, 31, 0.055);
+  }
+  #stage.is-dark {
+    --fg: #f8fafc;
+    --fg2: #94a3b8;
+    --accent-soft: rgba(99, 102, 241, 0.18);
+    --card-bg: #131826;
+    --card-border: rgba(255, 255, 255, 0.12);
+    --card-shadow: 0 26px 52px -24px rgba(0, 0, 0, 0.68);
+    --hairline: rgba(255, 255, 255, 0.14);
+    --grid-line: rgba(255, 255, 255, 0.04);
+    --chip-bg: rgba(255, 255, 255, 0.07);
+  }
+
+  .bg-grid {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 96px 96px;
+  }
+
+  .frame {
+    position: absolute; left: 96px; right: 96px; top: 58px; bottom: 56px; z-index: 5;
+    display: flex; flex-direction: column;
+  }
+
+  /* Top dossier header */
+  .top-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 18px; border-bottom: 2px solid var(--hairline); opacity: 0;
+  }
+  .top-left { display: flex; align-items: center; gap: 16px; }
+  .dossier-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 18px; border-radius: 999px;
+    background: var(--accent); color: #ffffff;
+    font-size: 17px; font-weight: 900; letter-spacing: 0.14em;
+  }
+  .dossier-kicker { font-size: 19px; font-weight: 700; letter-spacing: 0.12em; color: var(--fg2); }
+  .dossier-code { font-size: 20px; font-weight: 800; letter-spacing: 0.10em; color: var(--fg); font-variant-numeric: tabular-nums; }
+
+  /* 2-column dossier split */
+  .split {
+    flex: 1; display: grid; grid-template-columns: 710px 1fr; gap: 52px;
+    padding-top: 36px; align-items: stretch;
+  }
+
+  /* Left: Identity + Signature Quote card */
+  .profile-card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 40px 42px; border-radius: 24px;
+    background: var(--card-bg); border: 2px solid var(--card-border);
+    box-shadow: var(--card-shadow); opacity: 0;
+  }
+  .id-head { display: flex; align-items: center; gap: 28px; }
+  .avatar-wrap {
+    flex: 0 0 auto; width: 136px; height: 136px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .avatar-svg { position: absolute; inset: 0; width: 136px; height: 136px; }
+  .monogram {
+    position: relative; z-index: 2; font-size: 52px; font-weight: 900;
+    letter-spacing: -0.02em; color: #ffffff;
+  }
+
+  .id-text { display: flex; flex-direction: column; gap: 10px; }
+  .h1 { font-size: 54px; font-weight: 900; line-height: 1.12; letter-spacing: -0.025em; color: var(--fg); }
+  .h1 span { display: inline-block; }
+  .role-pill {
+    display: inline-flex; align-self: flex-start; align-items: center; gap: 8px;
+    padding: 6px 16px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 20px; font-weight: 800; letter-spacing: 0.04em;
+  }
+  .org-line { font-size: 20px; font-weight: 600; color: var(--fg2); }
+
+  .meta-row {
+    margin-top: 28px; padding: 20px 0;
+    border-top: 1.5px solid var(--hairline); border-bottom: 1.5px solid var(--hairline);
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+  }
+  .meta-item { display: flex; flex-direction: column; gap: 6px; }
+  .meta-k { font-size: 16px; font-weight: 800; letter-spacing: 0.12em; color: var(--fg2); }
+  .meta-v { font-size: 22px; font-weight: 800; color: var(--fg); }
+
+  .quote-block {
+    margin-top: 28px; padding-left: 26px; border-left: 6px solid var(--accent);
+    display: flex; flex-direction: column; gap: 14px; opacity: 0;
+  }
+  .quote-tag { font-size: 17px; font-weight: 900; letter-spacing: 0.14em; color: var(--accent); }
+  .quote-text { font-size: 30px; font-weight: 800; line-height: 1.48; letter-spacing: -0.015em; color: var(--fg); }
+  .quote-src { font-size: 19px; font-weight: 600; color: var(--fg2); }
+
+  /* Right: 3 Achievement / Milestone cards */
+  .right-col { display: flex; flex-direction: column; gap: 22px; }
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4px; opacity: 0;
+  }
+  .sec-title { font-size: 22px; font-weight: 900; letter-spacing: 0.12em; color: var(--fg); }
+  .sec-sub { font-size: 18px; font-weight: 700; letter-spacing: 0.10em; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+  .ms-list { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+  .ms-card {
+    flex: 1; display: flex; align-items: center; gap: 28px;
+    padding: 28px 34px; border-radius: 22px;
+    background: var(--card-bg); border: 2px solid var(--card-border);
+    box-shadow: var(--card-shadow); opacity: 0;
+  }
+  .ms-card.is-hi { border-color: var(--accent); }
+  .ms-left {
+    flex: 0 0 156px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+    padding-right: 22px; border-right: 2px solid var(--hairline);
+  }
+  .ms-year {
+    font-size: 42px; font-weight: 900; line-height: 1; letter-spacing: -0.025em;
+    color: var(--accent); font-variant-numeric: tabular-nums;
+  }
+  .ms-tag {
+    padding: 4px 12px; border-radius: 8px;
+    background: var(--chip-bg); color: var(--fg2);
+    font-size: 16px; font-weight: 800; letter-spacing: 0.06em;
+  }
+  .ms-body { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .ms-title { font-size: 30px; font-weight: 900; line-height: 1.24; color: var(--fg); }
+  .ms-desc { font-size: 21px; font-weight: 500; line-height: 1.48; color: var(--fg2); }
+
+  /* Bottom dossier footer */
+  .foot-strip {
+    margin-top: 26px; padding-top: 16px; border-top: 1.5px solid var(--hairline);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 19px; font-weight: 700; color: var(--fg2); opacity: 0;
+  }
+  .foot-verdict { color: var(--fg); font-weight: 800; }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%;
+    opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_profile" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="bg-grid"></div>
+  <div class="frame">
+    <div class="top-bar" id="topBar">
+      <div class="top-left">
+        <div class="dossier-badge" id="dossierBadge"></div>
+        <div class="dossier-kicker" id="kickerTxt"></div>
+      </div>
+      <div class="dossier-code" id="codeTxt"></div>
+    </div>
+
+    <div class="split">
+      <div class="profile-card" id="profileCard">
+        <div>
+          <div class="id-head">
+            <div class="avatar-wrap" id="avatarWrap">
+              <svg class="avatar-svg" viewBox="0 0 136 136">
+                <rect x="4" y="4" width="128" height="128" rx="34" id="avBg" fill="#1a73e8"/>
+                <circle cx="104" cy="32" r="24" fill="#ffffff" fill-opacity="0.18"/>
+                <path d="M 16 116 A 64 64 0 0 1 116 16" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="3"/>
+              </svg>
+              <div class="monogram" id="monogram">GH</div>
+            </div>
+            <div class="id-text">
+              <div class="h1"><span id="nameTxt"></span></div>
+              <div class="role-pill" id="roleTxt"></div>
+              <div class="org-line" id="orgTxt"></div>
+            </div>
+          </div>
+
+          <div class="meta-row" id="metaRow">
+            <div class="meta-item"><div class="meta-k" id="mk0"></div><div class="meta-v" id="mv0"></div></div>
+            <div class="meta-item"><div class="meta-k" id="mk1"></div><div class="meta-v" id="mv1"></div></div>
+          </div>
+        </div>
+
+        <div class="quote-block" id="quoteBlock">
+          <div class="quote-tag" id="quoteTag"></div>
+          <div class="quote-text" id="quoteTxt"></div>
+          <div class="quote-src" id="quoteSrc"></div>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="sec-head" id="secHead">
+          <div class="sec-title" id="secTitle"></div>
+          <div class="sec-sub" id="secSub"></div>
+        </div>
+        <div class="ms-list" id="msList"></div>
+      </div>
+    </div>
+
+    <div class="foot-strip" id="footStrip">
+      <div class="foot-verdict" id="footLeft"></div>
+      <div id="footRight"></div>
+    </div>
+  </div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f6f2eb',
+  dark: false,
+  accent: '#1a73e8',
+  badge: 'PIONEER DOSSIER',
+  kicker: 'RESEARCH PROFILE · AI HISTORY',
+  code: 'FILE NO. 01 / 06',
+  monogram: 'GH',
+  nameText: '杰弗里·辛顿',
+  role: '深度学习奠基人 · 图灵奖得主',
+  org: '多伦多大学荣誉教授 · 反向传播算法核心提出者',
+  meta: [
+    { k: '核心领域', v: '神经网络与表征学习' },
+    { k: '代表荣誉', v: '2018 图灵奖 · 2024 诺贝尔奖' }
+  ],
+  quoteTag: 'SIGNATURE QUOTE',
+  quote: '“不要试图用手工规则教机器看世界，让梯度从海量数据里自己长出表示”',
+  quoteSrc: '摘自多伦多大学深度学习公开演讲',
+  secTitle: '关键里程碑 · KEY MILESTONES',
+  secSub: '03 BREAKTHROUGHS',
+  milestones: [
+    { year: '1986', tag: '算法基石', title: '反向传播算法论文发表', desc: '首次系统证明多层神经网络可通过误差反向传播高效学习内部特征' },
+    { year: '2012', tag: '拐点时刻', title: 'AlexNet 横扫 ImageNet', desc: '率团队用双 GPU 深度卷积网络大幅拉低识别错误率，引爆深度学习浪潮', highlight: true },
+    { year: '2024', tag: '历史定格', title: '获颁诺贝尔物理学奖', desc: '表彰其利用统计物理思想奠定人工神经网络与现代机器学习基础' }
+  ],
+  footLeft: '人物档案 · 在冷板凳上坚持连接主义三十年的长期主义者',
+  footRight: 'STORY MOTION STUDIO · DOSSIER',
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const stage = $('stage');
+const isDark = Boolean(SHOT.dark);
+const BG = SHOT.bg || (isDark ? '#0e1320' : '#f6f2eb');
+const ACC = SHOT.accent || '#1a73e8';
+
+if (isDark) stage.classList.add('is-dark');
+stage.setAttribute('data-duration', String(DUR));
+document.title = SHOT.name || ('档案 · ' + (SHOT.nameText || 'v3_profile'));
+stage.style.setProperty('--bg', BG);
+stage.style.setProperty('--accent', ACC);
+stage.style.setProperty('--accent-soft', ACC + (isDark ? '2e' : '1a'));
+$('avBg').setAttribute('fill', ACC);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('dossierBadge').textContent = SHOT.badge || 'DOSSIER';
+$('kickerTxt').textContent = SHOT.kicker || '';
+$('codeTxt').textContent = SHOT.code || '';
+$('monogram').textContent = SHOT.monogram || 'ID';
+$('nameTxt').textContent = SHOT.nameText || '';
+$('roleTxt').textContent = SHOT.role || '';
+$('orgTxt').textContent = SHOT.org || '';
+
+const meta = SHOT.meta || [];
+if (meta[0]) { $('mk0').textContent = meta[0].k || ''; $('mv0').textContent = meta[0].v || ''; }
+if (meta[1]) { $('mk1').textContent = meta[1].k || ''; $('mv1').textContent = meta[1].v || ''; }
+
+$('quoteTag').textContent = SHOT.quoteTag || 'SIGNATURE QUOTE';
+$('quoteTxt').textContent = SHOT.quote || '';
+$('quoteSrc').textContent = SHOT.quoteSrc || '';
+$('secTitle').textContent = SHOT.secTitle || 'KEY MILESTONES';
+$('secSub').textContent = SHOT.secSub || '03 ITEMS';
+$('footLeft').textContent = SHOT.footLeft || '';
+$('footRight').textContent = SHOT.footRight || '';
+
+const ms = (SHOT.milestones || []).slice(0, 3);
+const list = $('msList');
+ms.forEach((m, i) => {
+  const card = document.createElement('div');
+  card.className = 'ms-card' + (m.highlight ? ' is-hi' : '');
+  card.id = 'ms' + i;
+  card.innerHTML =
+    `<div class="ms-left"><div class="ms-year">${m.year || ''}</div><div class="ms-tag">${m.tag || ''}</div></div>` +
+    `<div class="ms-body"><div class="ms-title">${m.title || ''}</div><div class="ms-desc">${m.desc || ''}</div></div>`;
+  list.appendChild(card);
+});
+
+if (window.MO) MO.mountFx(stage);
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#topBar', { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42 * mul, ease: 'power3.out' }, 0.08)
+  .fromTo('#profileCard', { x: -36, opacity: 0, scale: 0.96 },
+    { x: 0, opacity: 1, scale: 1, duration: 0.58 * mul, ease: popEase }, 0.22)
+  .fromTo('#avatarWrap', { scale: 0.72, rotation: -8 },
+    { scale: 1, rotation: 0, duration: 0.56 * mul, ease: popEase, immediateRender: false }, 0.30)
+  .fromTo('#nameTxt', { y: 26, opacity: 0, clipPath: 'inset(0 0 100% 0)' },
+    { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.50 * mul, ease: 'power4.out' }, 0.36)
+  .fromTo('#quoteBlock', { y: 20, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.52 * mul, ease: 'power3.out' }, 0.66)
+  .fromTo('#secHead', { x: 24, opacity: 0 },
+    { x: 0, opacity: 1, duration: 0.42 * mul, ease: 'power3.out' }, 0.54);
+
+ms.forEach((_, i) => {
+  tl.fromTo('#ms' + i, { x: 44, opacity: 0, scale: 0.96 },
+    { x: 0, opacity: 1, scale: 1, duration: 0.54 * mul, ease: popEase, immediateRender: false },
+    0.72 + i * 0.24 * mul);
+});
+
+tl.fromTo('#footStrip', { y: 14, opacity: 0 },
+  { y: 0, opacity: 1, duration: 0.44 * mul, ease: 'power2.out' }, 1.62);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 },
+    { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_profile'] = tl;
+tl.time(0, false);
+</script>
+</body>
+</html>

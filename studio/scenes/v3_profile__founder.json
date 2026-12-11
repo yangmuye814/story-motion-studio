@@ -1,0 +1,48 @@
+{
+  "shot": "v3_profile",
+  "name": "人物档案 · 杰弗里·辛顿",
+  "dur": 5.2,
+  "bg": "#f6f2eb",
+  "dark": false,
+  "accent": "#1a73e8",
+  "badge": "PIONEER DOSSIER",
+  "kicker": "EDITORIAL PROFILE · AI FOUNDERS",
+  "code": "ARCHIVE NO. 01 / 06",
+  "monogram": "GH",
+  "nameText": "杰弗里·辛顿",
+  "role": "深度学习先驱 · 诺贝尔奖得主",
+  "org": "多伦多大学荣誉教授 · 反向传播与玻尔兹曼机核心提出者",
+  "meta": [
+    { "k": "研究主线", "v": "神经网络与分布式表征" },
+    { "k": "核心荣誉", "v": "图灵奖 · 诺贝尔物理学奖" }
+  ],
+  "quoteTag": "SIGNATURE QUOTE",
+  "quote": "“与其手工编写规则教机器理解世界，不如让梯度从数据里自己长出表征”",
+  "quoteSrc": "摘自多伦多大学深度学习公开演讲",
+  "secTitle": "关键里程碑 · KEY MILESTONES",
+  "secSub": "03 BREAKTHROUGHS",
+  "milestones": [
+    {
+      "year": "1986",
+      "tag": "理论奠基",
+      "title": "反向传播算法引爆多层网络",
+      "desc": "与合作者在 Nature 发表经典论文，证明深层网络可高效学习隐藏层特征"
+    },
+    {
+      "year": "2012",
+      "tag": "行业拐点",
+      "title": "AlexNet 横扫 ImageNet 竞赛",
+      "desc": "用双 GPU 深度卷积架构将识别错误率骤降十余个百分点，开启深度学习时代",
+      "highlight": true
+    },
+    {
+      "year": "2024",
+      "tag": "历史定格",
+      "title": "获颁诺贝尔物理学奖",
+      "desc": "表彰其将统计物理思想引入人工神经网络，奠定现代智能计算的底层基石"
+    }
+  ],
+  "footLeft": "档案注脚 · 在符号主义盛行年代坚守连接主义三十年的长期主义者",
+  "footRight": "EDITORIAL ARCHIVE · PROFILE",
+  "outWipe": ""
+}

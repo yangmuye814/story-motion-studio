@@ -1,0 +1,59 @@
+{
+  "shot": "v3_gauge",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "dark": false,
+  "accent": "#34a853",
+  "eyebrow": "SYSTEM RELIABILITY & ACCURACY MONITOR",
+  "titleA": "企业级 AI 推理服务，",
+  "titleB": "综合健康度达 98.4%",
+  "sub": "核心在线推理集群连续 30 日准确率与服务可靠性全景遥测",
+  "gaugeTitle": "生产系统综合健康评分",
+  "gaugeStatus": "SLA 卓越达标",
+  "value": 98.4,
+  "max": 100,
+  "decimals": 1,
+  "unit": "%",
+  "gaugeLabel": "准确率与高可用综合加权得分",
+  "chips": ["达标红线 ≥ 95.0%", "30 日峰值 99.6%", "零严重故障记录"],
+  "zones": [
+    { "from": 0, "to": 60, "color": "#ea4335" },
+    { "from": 60, "to": 85, "color": "#fbbc04" },
+    { "from": 85, "to": 100, "color": "#34a853" }
+  ],
+  "kpis": [
+    {
+      "name": "P99 端到端延迟",
+      "val": 118,
+      "decimals": 0,
+      "unit": " ms",
+      "pct": 88,
+      "badge": "较上季 -42ms",
+      "sub": "就近路由与动态批处理加速",
+      "color": "#1a73e8"
+    },
+    {
+      "name": "事实校验拦截率",
+      "val": 99.2,
+      "decimals": 1,
+      "unit": "%",
+      "pct": 99.2,
+      "badge": "幻觉 < 0.8%",
+      "sub": "双阶段检索护栏实时校验",
+      "color": "#34a853"
+    },
+    {
+      "name": "月度 SLA 可用性",
+      "val": 99.96,
+      "decimals": 2,
+      "unit": "%",
+      "pct": 99.9,
+      "badge": "三区多活",
+      "sub": "毫秒级跨可用区容灾切换",
+      "color": "#0d9488"
+    }
+  ],
+  "source": "数据来源：生产集群全链路可观测性平台 30 天滚动均值",
+  "foot": ["全链路校验与多活容灾协同，让 AI 服务达到 ", "金融级可靠标准", ""],
+  "outWipe": ""
+}

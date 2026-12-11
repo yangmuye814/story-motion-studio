@@ -347,6 +347,206 @@
    "name": "清单堆叠",
    "status": "planned",
    "dur": 22
+  },
+  {
+   "type": "v3_chapter",
+   "genre": "opening",
+   "engine": "non-blender",
+   "name": "V3 章节大牌",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_kinetictype",
+   "genre": "opening",
+   "engine": "non-blender",
+   "name": "V3 高能动态撞字",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_headline",
+   "genre": "opening",
+   "engine": "non-blender",
+   "name": "V3 报刊头版剪报",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_profile",
+   "genre": "opening",
+   "engine": "non-blender",
+   "name": "V3 人物案例档案",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_cta",
+   "genre": "opening",
+   "engine": "non-blender",
+   "name": "V3 片尾资源落版",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_line",
+   "genre": "data",
+   "engine": "non-blender",
+   "name": "V3 平滑折线面积图",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_rank",
+   "genre": "data",
+   "engine": "non-blender",
+   "name": "V3 动态排名条形榜",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_radar",
+   "genre": "data",
+   "engine": "non-blender",
+   "name": "V3 六维能力雷达图",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_gauge",
+   "genre": "data",
+   "engine": "non-blender",
+   "name": "V3 半圆仪表盘监测",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_waterfall",
+   "genre": "data",
+   "engine": "non-blender",
+   "name": "V3 增减瀑布拆解图",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_matrix",
+   "genre": "compare",
+   "engine": "non-blender",
+   "name": "V3 四象限战略矩阵",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_table",
+   "genre": "compare",
+   "engine": "non-blender",
+   "name": "V3 多列规格对比表",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_venn",
+   "genre": "compare",
+   "engine": "non-blender",
+   "name": "V3 交集韦恩图",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_procon",
+   "genre": "compare",
+   "engine": "non-blender",
+   "name": "V3 正反利弊辩论板",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_tier",
+   "genre": "compare",
+   "engine": "non-blender",
+   "name": "V3 S/A/B/C 梯度榜",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_funnel",
+   "genre": "process",
+   "engine": "non-blender",
+   "name": "V3 四层转化漏斗图",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_cycle",
+   "genre": "process",
+   "engine": "non-blender",
+   "name": "V3 闭环飞轮循环图",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_chat",
+   "genre": "process",
+   "engine": "non-blender",
+   "name": "V3 AI 对话推理流",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_terminal",
+   "genre": "process",
+   "engine": "non-blender",
+   "name": "V3 CLI 终端实录",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_calendar",
+   "genre": "process",
+   "engine": "non-blender",
+   "name": "V3 多泳道甘特路线图",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_diff",
+   "genre": "arch",
+   "engine": "non-blender",
+   "name": "V3 代码红绿 Diff",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_formula",
+   "genre": "arch",
+   "engine": "non-blender",
+   "name": "V3 数学公式视觉拆解",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_browser",
+   "genre": "arch",
+   "engine": "non-blender",
+   "name": "V3 Web 工作台展示",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_mobile",
+   "genre": "arch",
+   "engine": "non-blender",
+   "name": "V3 智能手机 App 展示",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_map",
+   "genre": "arch",
+   "engine": "non-blender",
+   "name": "V3 全球脉冲节点地图",
+   "status": "ready",
+   "dur": 5.2
   }
  ],
  "items": [
@@ -548,6 +748,363 @@
    }
   },
   {
+   "id": "v3_chapter__part1",
+   "type": "v3_chapter",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "章节大牌 · 亮黄撞色",
+   "tag": "明快风",
+   "order": 6,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 章节大牌",
+   "title": "章节大牌 · 亮黄撞色",
+   "titleParts": [
+    "章节大牌 · 亮黄撞色",
+    "",
+    ""
+   ],
+   "mechanism": "超大虚影编号 + 横切彩条 + 双行章节标题与提纲胶囊，适合长视频章节分段与纪录片转幕",
+   "bestFor": [
+    "长视频章节切分",
+    "纪录片幕间过渡",
+    "演讲议程大纲"
+   ],
+   "badFor": [
+    "需要密集数据对比"
+   ],
+   "relations": [
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_chapter__part1.json",
+   "variants": {
+    "paper-violet": "preview/v3_chapter__part1__paper-violet.html",
+    "dark-2d": "preview/v3_chapter__part1__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_chapter__dark",
+   "type": "v3_chapter",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "章节大牌 · 暗夜纪录片",
+   "tag": "暗夜风",
+   "order": 7,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 章节大牌",
+   "title": "章节大牌 · 暗夜纪录片",
+   "titleParts": [
+    "章节大牌 · 暗夜纪录片",
+    "",
+    ""
+   ],
+   "mechanism": "超大虚影编号 + 横切彩条 + 双行章节标题与提纲胶囊，适合长视频章节分段与纪录片转幕",
+   "bestFor": [
+    "长视频章节切分",
+    "纪录片幕间过渡",
+    "演讲议程大纲"
+   ],
+   "badFor": [
+    "需要密集数据对比"
+   ],
+   "relations": [
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_chapter__dark.json",
+   "variants": {
+    "paper-violet": "preview/v3_chapter__dark__paper-violet.html",
+    "dark-2d": "preview/v3_chapter__dark__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_kinetictype__launch",
+   "type": "v3_kinetictype",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "高能撞字 · 黑红宣言",
+   "tag": "高能风",
+   "order": 8,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 高能动态撞字",
+   "title": "高能撞字 · 黑红宣言",
+   "titleParts": [
+    "高能撞字 · 黑红宣言",
+    "",
+    ""
+   ],
+   "mechanism": "4 行超大加粗字错峰飞入 + 荧光高亮框与几何标点爆破，强节奏宣言与黄金 3 秒钩子",
+   "bestFor": [
+    "黄金3秒高能开场",
+    "产品宣言与品牌态度",
+    "快节奏观点暴击"
+   ],
+   "badFor": [
+    "长段落细读讲解"
+   ],
+   "relations": [
+    "assertion",
+    "claim"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_kinetictype__launch.json",
+   "variants": {
+    "paper-violet": "preview/v3_kinetictype__launch__paper-violet.html",
+    "dark-2d": "preview/v3_kinetictype__launch__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_kinetictype__google",
+   "type": "v3_kinetictype",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "高能撞字 · 蓝黄钩子",
+   "tag": "明快风",
+   "order": 9,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 高能动态撞字",
+   "title": "高能撞字 · 蓝黄钩子",
+   "titleParts": [
+    "高能撞字 · 蓝黄钩子",
+    "",
+    ""
+   ],
+   "mechanism": "4 行超大加粗字错峰飞入 + 荧光高亮框与几何标点爆破，强节奏宣言与黄金 3 秒钩子",
+   "bestFor": [
+    "黄金3秒高能开场",
+    "产品宣言与品牌态度",
+    "快节奏观点暴击"
+   ],
+   "badFor": [
+    "长段落细读讲解"
+   ],
+   "relations": [
+    "assertion",
+    "claim"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_kinetictype__google.json",
+   "variants": {
+    "paper-violet": "preview/v3_kinetictype__google__paper-violet.html",
+    "dark-2d": "preview/v3_kinetictype__google__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_headline__paper",
+   "type": "v3_headline",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "报刊头版 · 论文剪报",
+   "tag": "瑞士风",
+   "order": 10,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 报刊头版剪报",
+   "title": "顶会前沿风向：效率革命改写推理范式",
+   "titleParts": [
+    "顶会前沿风向：",
+    "效率革命改写推理范式",
+    ""
+   ],
+   "mechanism": "报头粗双线 + 3 张错峰阶梯新闻/论文剪报依次拍落，带出处、数据徽章与编辑总评",
+   "bestFor": [
+    "热点新闻与顶会论文引入",
+    "财经研报与行业事件回顾",
+    "多源媒体证据并列"
+   ],
+   "badFor": [
+    "单一因果公式推导"
+   ],
+   "relations": [
+    "provenance",
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_headline__paper.json",
+   "variants": {
+    "paper-violet": "preview/v3_headline__paper__paper-violet.html",
+    "dark-2d": "preview/v3_headline__paper__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_headline__finance",
+   "type": "v3_headline",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "报刊头版 · 财经快讯",
+   "tag": "财经暗",
+   "order": 11,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 报刊头版剪报",
+   "title": "资本开支共振：算力基建拉动利润新周期",
+   "titleParts": [
+    "资本开支共振：",
+    "算力基建拉动利润新周期",
+    ""
+   ],
+   "mechanism": "报头粗双线 + 3 张错峰阶梯新闻/论文剪报依次拍落，带出处、数据徽章与编辑总评",
+   "bestFor": [
+    "热点新闻与顶会论文引入",
+    "财经研报与行业事件回顾",
+    "多源媒体证据并列"
+   ],
+   "badFor": [
+    "单一因果公式推导"
+   ],
+   "relations": [
+    "provenance",
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_headline__finance.json",
+   "variants": {
+    "paper-violet": "preview/v3_headline__finance__paper-violet.html",
+    "dark-2d": "preview/v3_headline__finance__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_profile__founder",
+   "type": "v3_profile",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "人物档案 · 科技先锋",
+   "tag": "瑞士风",
+   "order": 12,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 人物案例档案",
+   "title": "人物档案 · 科技先锋",
+   "titleParts": [
+    "人物档案 · 科技先锋",
+    "",
+    ""
+   ],
+   "mechanism": "左侧几何徽标肖像 + 身份头衔 + 代表金句，右侧 3 张核心里程碑成就卡依次滑入",
+   "bestFor": [
+    "科技人物与嘉宾介绍",
+    "企业/产品经典案例复盘",
+    "历史人物速写档案"
+   ],
+   "badFor": [
+    "多维度数值图表"
+   ],
+   "relations": [
+    "decomposition",
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_profile__founder.json",
+   "variants": {
+    "paper-violet": "preview/v3_profile__founder__paper-violet.html",
+    "dark-2d": "preview/v3_profile__founder__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_profile__case",
+   "type": "v3_profile",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "案例档案 · 产品剖析",
+   "tag": "丝绸风",
+   "order": 13,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 人物案例档案",
+   "title": "案例档案 · 产品剖析",
+   "titleParts": [
+    "案例档案 · 产品剖析",
+    "",
+    ""
+   ],
+   "mechanism": "左侧几何徽标肖像 + 身份头衔 + 代表金句，右侧 3 张核心里程碑成就卡依次滑入",
+   "bestFor": [
+    "科技人物与嘉宾介绍",
+    "企业/产品经典案例复盘",
+    "历史人物速写档案"
+   ],
+   "badFor": [
+    "多维度数值图表"
+   ],
+   "relations": [
+    "decomposition",
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_profile__case.json",
+   "variants": {
+    "paper-violet": "preview/v3_profile__case__paper-violet.html",
+    "dark-2d": "preview/v3_profile__case__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_cta__video",
+   "type": "v3_cta",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "片尾引导 · 知识区三连",
+   "tag": "明快风",
+   "order": 14,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 片尾资源落版",
+   "title": "下期继续深挖，别忘了带走全套笔记",
+   "titleParts": [
+    "下期继续深挖，",
+    "别忘了带走全套笔记",
+    ""
+   ],
+   "mechanism": "品牌徽标 + 收束主标题 + 3 枚行动引导卡（订阅/源码/资料）+ 底部开源仓库链接条",
+   "bestFor": [
+    "B站/YouTube知识区片尾",
+    "开源项目与论文资源引导",
+    "系列课程下集预告"
+   ],
+   "badFor": [
+    "开场引入与中段论证"
+   ],
+   "relations": [
+    "launch-showcase"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_cta__video.json",
+   "variants": {
+    "paper-violet": "preview/v3_cta__video__paper-violet.html",
+    "dark-2d": "preview/v3_cta__video__dark-2d.html"
+   }
+  },
+  {
    "id": "v3_blender__swiss",
    "type": "v3_blender",
    "engine": "blender",
@@ -584,6 +1141,45 @@
    "variants": {
     "paper-violet": "preview/v3_blender__swiss__paper-violet.html",
     "dark-2d": "preview/v3_blender__swiss__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_cta__repo",
+   "type": "v3_cta",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "片尾引导 · 开源仓库",
+   "tag": "极客暗",
+   "order": 15,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 片尾资源落版",
+   "title": "全部代码与论文，现已完整开源",
+   "titleParts": [
+    "全部代码与论文，",
+    "现已完整开源",
+    ""
+   ],
+   "mechanism": "品牌徽标 + 收束主标题 + 3 枚行动引导卡（订阅/源码/资料）+ 底部开源仓库链接条",
+   "bestFor": [
+    "B站/YouTube知识区片尾",
+    "开源项目与论文资源引导",
+    "系列课程下集预告"
+   ],
+   "badFor": [
+    "开场引入与中段论证"
+   ],
+   "relations": [
+    "launch-showcase"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_cta__repo.json",
+   "variants": {
+    "paper-violet": "preview/v3_cta__repo__paper-violet.html",
+    "dark-2d": "preview/v3_cta__repo__dark-2d.html"
    }
   },
   {
@@ -626,6 +1222,45 @@
    }
   },
   {
+   "id": "v3_blender__monolith",
+   "type": "v3_blender",
+   "engine": "blender",
+   "genre": "opening",
+   "label": "瑞士建筑碑阵 3D",
+   "tag": "瑞士风",
+   "order": 17,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "建筑感旋转碑阵，确立权威开篇",
+   "titleParts": [
+    "建筑感旋转碑阵，",
+    "确立权威开篇",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__monolith.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__monolith__paper-violet.html",
+    "dark-2d": "preview/v3_blender__monolith__dark-2d.html"
+   }
+  },
+  {
    "id": "showcase__launch",
    "type": "showcase",
    "engine": "non-blender",
@@ -634,7 +1269,7 @@
    "tag": "V2",
    "order": 21,
    "caps": {
-    "skin": true,
+    "skin": false,
     "motion": true,
     "fx": true
    },
@@ -676,7 +1311,7 @@
    "tag": "V2",
    "order": 22,
    "caps": {
-    "skin": true,
+    "skin": false,
     "motion": true,
     "fx": true
    },
@@ -717,7 +1352,7 @@
    "tag": "V2",
    "order": 23,
    "caps": {
-    "skin": true,
+    "skin": false,
     "motion": true,
     "fx": true
    },
@@ -908,6 +1543,406 @@
    }
   },
   {
+   "id": "v3_line__growth",
+   "type": "v3_line",
+   "engine": "non-blender",
+   "genre": "data",
+   "label": "折线面积 · 算力成本降",
+   "tag": "丝绸风",
+   "order": 5,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 平滑折线面积图",
+   "title": "两年推理成本断崖下降，单位价格直降 98%",
+   "titleParts": [
+    "两年推理成本断崖下降，",
+    "单位价格直降 98%",
+    ""
+   ],
+   "mechanism": "NYT/经济学人风平滑曲线逐段描边生长 + 渐变面积填充 + 拐点脉冲标注与峰值气泡",
+   "bestFor": [
+    "时间序列增长趋势",
+    "成本下降与规模拐点",
+    "宏观财经与多年走势"
+   ],
+   "badFor": [
+    "无序分类占比"
+   ],
+   "relations": [
+    "magnitude",
+    "ordered-series"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_line__growth.json",
+   "variants": {
+    "paper-violet": "preview/v3_line__growth__paper-violet.html",
+    "dark-2d": "preview/v3_line__growth__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_line__macro",
+   "type": "v3_line",
+   "engine": "non-blender",
+   "genre": "data",
+   "label": "折线面积 · 宏观资本开支",
+   "tag": "瑞士风",
+   "order": 6,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 平滑折线面积图",
+   "title": "全球算力基建六年狂飙，资本开支增长 4.8 倍",
+   "titleParts": [
+    "全球算力基建六年狂飙，",
+    "资本开支增长 4.8 倍",
+    ""
+   ],
+   "mechanism": "NYT/经济学人风平滑曲线逐段描边生长 + 渐变面积填充 + 拐点脉冲标注与峰值气泡",
+   "bestFor": [
+    "时间序列增长趋势",
+    "成本下降与规模拐点",
+    "宏观财经与多年走势"
+   ],
+   "badFor": [
+    "无序分类占比"
+   ],
+   "relations": [
+    "magnitude",
+    "ordered-series"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_line__macro.json",
+   "variants": {
+    "paper-violet": "preview/v3_line__macro__paper-violet.html",
+    "dark-2d": "preview/v3_line__macro__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_rank__bench",
+   "type": "v3_rank",
+   "engine": "non-blender",
+   "genre": "data",
+   "label": "动态排行 · 大模型跑分",
+   "tag": "明快风",
+   "order": 7,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 动态排名条形榜",
+   "title": "大模型复杂推理榜单，第一梯队突破 90 分",
+   "titleParts": [
+    "大模型复杂推理榜单，",
+    "第一梯队突破 90 分",
+    ""
+   ],
+   "mechanism": "6 行横向排名条自左高速冲出 + 数字实时计数滚动，第 1 名冠军徽章与金框高亮",
+   "bestFor": [
+    "大模型/硬件跑分榜单",
+    "市场份额与营收 Top 榜",
+    "竞品实测成绩排名"
+   ],
+   "badFor": [
+    "少于3项的简单对比"
+   ],
+   "relations": [
+    "magnitude",
+    "selection"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_rank__bench.json",
+   "variants": {
+    "paper-violet": "preview/v3_rank__bench__paper-violet.html",
+    "dark-2d": "preview/v3_rank__bench__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_rank__dark",
+   "type": "v3_rank",
+   "engine": "non-blender",
+   "genre": "data",
+   "label": "动态排行 · 全球云营收",
+   "tag": "钛金风",
+   "order": 8,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 动态排名条形榜",
+   "title": "全球云与 AI 算力版图，头部三强稳居主导",
+   "titleParts": [
+    "全球云与 AI 算力版图，",
+    "头部三强稳居主导",
+    ""
+   ],
+   "mechanism": "6 行横向排名条自左高速冲出 + 数字实时计数滚动，第 1 名冠军徽章与金框高亮",
+   "bestFor": [
+    "大模型/硬件跑分榜单",
+    "市场份额与营收 Top 榜",
+    "竞品实测成绩排名"
+   ],
+   "badFor": [
+    "少于3项的简单对比"
+   ],
+   "relations": [
+    "magnitude",
+    "selection"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_rank__dark.json",
+   "variants": {
+    "paper-violet": "preview/v3_rank__dark__paper-violet.html",
+    "dark-2d": "preview/v3_rank__dark__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_radar__model",
+   "type": "v3_radar",
+   "engine": "non-blender",
+   "genre": "data",
+   "label": "六维雷达 · 双模型对比",
+   "tag": "明快风",
+   "order": 9,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 六维能力雷达图",
+   "title": "新一代旗舰大模型，六大能力全面越级",
+   "titleParts": [
+    "新一代旗舰大模型，",
+    "六大能力全面越级",
+    ""
+   ],
+   "mechanism": "SVG 同心六边形网格 + 双模型多边形自中心展开叠加 + 右侧双总分卡与六维分项条",
+   "bestFor": [
+    "双模型/双产品六维评测",
+    "芯片综合能力画像",
+    "候选方案多维打分"
+   ],
+   "badFor": [
+    "单一指标时间趋势"
+   ],
+   "relations": [
+    "alternatives",
+    "magnitude"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_radar__model.json",
+   "variants": {
+    "paper-violet": "preview/v3_radar__model__paper-violet.html",
+    "dark-2d": "preview/v3_radar__model__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_radar__dark",
+   "type": "v3_radar",
+   "engine": "non-blender",
+   "genre": "data",
+   "label": "六维雷达 · 芯片实测",
+   "tag": "暗夜风",
+   "order": 10,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 六维能力雷达图",
+   "title": "新一代 AI 算力芯片，六维实测刷新天花板",
+   "titleParts": [
+    "新一代 AI 算力芯片，",
+    "六维实测刷新天花板",
+    ""
+   ],
+   "mechanism": "SVG 同心六边形网格 + 双模型多边形自中心展开叠加 + 右侧双总分卡与六维分项条",
+   "bestFor": [
+    "双模型/双产品六维评测",
+    "芯片综合能力画像",
+    "候选方案多维打分"
+   ],
+   "badFor": [
+    "单一指标时间趋势"
+   ],
+   "relations": [
+    "alternatives",
+    "magnitude"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_radar__dark.json",
+   "variants": {
+    "paper-violet": "preview/v3_radar__dark__paper-violet.html",
+    "dark-2d": "preview/v3_radar__dark__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_gauge__health",
+   "type": "v3_gauge",
+   "engine": "non-blender",
+   "genre": "data",
+   "label": "半圆仪表 · 服务健康度",
+   "tag": "明快风",
+   "order": 11,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 半圆仪表盘监测",
+   "title": "企业级 AI 推理服务，综合健康度达 98.4%",
+   "titleParts": [
+    "企业级 AI 推理服务，",
+    "综合健康度达 98.4%",
+    ""
+   ],
+   "mechanism": "大尺寸 SVG 半圆刻度仪表盘 + 指针弹性摆动至目标值 + 右侧 3 张子指标遥测卡",
+   "bestFor": [
+    "系统健康度与准确率",
+    "GPU算力利用率与延迟",
+    "核心达成率与饱和度"
+   ],
+   "badFor": [
+    "多类别历史走势"
+   ],
+   "relations": [
+    "magnitude",
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_gauge__health.json",
+   "variants": {
+    "paper-violet": "preview/v3_gauge__health__paper-violet.html",
+    "dark-2d": "preview/v3_gauge__health__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_gauge__dark",
+   "type": "v3_gauge",
+   "engine": "non-blender",
+   "genre": "data",
+   "label": "半圆仪表 · GPU 遥测",
+   "tag": "暗夜风",
+   "order": 12,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 半圆仪表盘监测",
+   "title": "万卡算力集群遥测，有效利用率达 86.7%",
+   "titleParts": [
+    "万卡算力集群遥测，",
+    "有效利用率达 86.7%",
+    ""
+   ],
+   "mechanism": "大尺寸 SVG 半圆刻度仪表盘 + 指针弹性摆动至目标值 + 右侧 3 张子指标遥测卡",
+   "bestFor": [
+    "系统健康度与准确率",
+    "GPU算力利用率与延迟",
+    "核心达成率与饱和度"
+   ],
+   "badFor": [
+    "多类别历史走势"
+   ],
+   "relations": [
+    "magnitude",
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_gauge__dark.json",
+   "variants": {
+    "paper-violet": "preview/v3_gauge__dark__paper-violet.html",
+    "dark-2d": "preview/v3_gauge__dark__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_waterfall__profit",
+   "type": "v3_waterfall",
+   "engine": "non-blender",
+   "genre": "data",
+   "label": "瀑布拆解 · 营收利润",
+   "tag": "财经白",
+   "order": 13,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 增减瀑布拆解图",
+   "title": "营收至净利润全景拆解，净利率稳守 32%",
+   "titleParts": [
+    "营收至净利润全景拆解，",
+    "净利率稳守 32%",
+    ""
+   ],
+   "mechanism": "起点基线柱 → 绿升/红降浮动桥接柱 → 终点净值柱，带虚线连接与逐项差值标注",
+   "bestFor": [
+    "营收至净利润财务拆解",
+    "延迟/成本逐项优化复盘",
+    "预算增减归因分析"
+   ],
+   "badFor": [
+    "无正负增减关系的并列项"
+   ],
+   "relations": [
+    "difference",
+    "decomposition"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_waterfall__profit.json",
+   "variants": {
+    "paper-violet": "preview/v3_waterfall__profit__paper-violet.html",
+    "dark-2d": "preview/v3_waterfall__profit__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_waterfall__latency",
+   "type": "v3_waterfall",
+   "engine": "non-blender",
+   "genre": "data",
+   "label": "瀑布拆解 · 延迟优化",
+   "tag": "极客暗",
+   "order": 14,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 增减瀑布拆解图",
+   "title": "四步工程栈深度优化，推理延迟压至 140ms",
+   "titleParts": [
+    "四步工程栈深度优化，",
+    "推理延迟压至 140ms",
+    ""
+   ],
+   "mechanism": "起点基线柱 → 绿升/红降浮动桥接柱 → 终点净值柱，带虚线连接与逐项差值标注",
+   "bestFor": [
+    "营收至净利润财务拆解",
+    "延迟/成本逐项优化复盘",
+    "预算增减归因分析"
+   ],
+   "badFor": [
+    "无正负增减关系的并列项"
+   ],
+   "relations": [
+    "difference",
+    "decomposition"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_waterfall__latency.json",
+   "variants": {
+    "paper-violet": "preview/v3_waterfall__latency__paper-violet.html",
+    "dark-2d": "preview/v3_waterfall__latency__dark-2d.html"
+   }
+  },
+  {
    "id": "v3_blender__towers",
    "type": "v3_blender",
    "engine": "blender",
@@ -947,6 +1982,45 @@
    }
   },
   {
+   "id": "v3_blender__radar_ring",
+   "type": "v3_blender",
+   "engine": "blender",
+   "genre": "data",
+   "label": "暗夜三维雷达 3D",
+   "tag": "钛金风",
+   "order": 16,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "暗夜三维雷达，六维指标全景",
+   "titleParts": [
+    "暗夜三维雷达，",
+    "六维指标全景",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__radar_ring.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__radar_ring__paper-violet.html",
+    "dark-2d": "preview/v3_blender__radar_ring__dark-2d.html"
+   }
+  },
+  {
    "id": "budget__film",
    "type": "budget",
    "engine": "non-blender",
@@ -955,7 +2029,7 @@
    "tag": "V2",
    "order": 21,
    "caps": {
-    "skin": true,
+    "skin": false,
     "motion": true,
     "fx": true
    },
@@ -997,7 +2071,7 @@
    "tag": "V2",
    "order": 22,
    "caps": {
-    "skin": true,
+    "skin": false,
     "motion": true,
     "fx": true
    },
@@ -1110,6 +2184,445 @@
    }
   },
   {
+   "id": "v3_matrix__quadrant",
+   "type": "v3_matrix",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "四象限矩阵 · 架构定位",
+   "tag": "明快风",
+   "order": 3,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 四象限战略矩阵",
+   "title": "AI 推理架构：性能与成本全景矩阵",
+   "titleParts": [
+    "AI 推理架构：",
+    "性能与成本",
+    "全景矩阵"
+   ],
+   "mechanism": "十字坐标轴展开 + 四象限分区底色 + 气泡坐标点弹性落位，右上明星象限高亮锁定",
+   "bestFor": [
+    "产品定位与竞争格局",
+    "技术性价比四象限评估",
+    "商业战略优先级矩阵"
+   ],
+   "badFor": [
+    "单维度线性排序"
+   ],
+   "relations": [
+    "classification",
+    "alternatives"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_matrix__quadrant.json",
+   "variants": {
+    "paper-violet": "preview/v3_matrix__quadrant__paper-violet.html",
+    "dark-2d": "preview/v3_matrix__quadrant__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_matrix__swiss",
+   "type": "v3_matrix",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "四象限矩阵 · 商业战略",
+   "tag": "瑞士风",
+   "order": 4,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 四象限战略矩阵",
+   "title": "年度增长路线：业务影响与执行战略象限",
+   "titleParts": [
+    "年度增长路线：",
+    "业务影响与执行",
+    "战略象限"
+   ],
+   "mechanism": "十字坐标轴展开 + 四象限分区底色 + 气泡坐标点弹性落位，右上明星象限高亮锁定",
+   "bestFor": [
+    "产品定位与竞争格局",
+    "技术性价比四象限评估",
+    "商业战略优先级矩阵"
+   ],
+   "badFor": [
+    "单维度线性排序"
+   ],
+   "relations": [
+    "classification",
+    "alternatives"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_matrix__swiss.json",
+   "variants": {
+    "paper-violet": "preview/v3_matrix__swiss__paper-violet.html",
+    "dark-2d": "preview/v3_matrix__swiss__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_table__specs",
+   "type": "v3_table",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "规格横评表 · 工具对比",
+   "tag": "丝绸风",
+   "order": 5,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 多列规格对比表",
+   "title": "三类视频工作流：速度与稳定性全景对比",
+   "titleParts": [
+    "三类视频工作流：",
+    "速度与稳定性",
+    "全景对比"
+   ],
+   "mechanism": "3 列对比矩阵逐行点亮 + 绿勾/红叉/数值徽章弹入，胜出方案列高亮边框突出",
+   "bestFor": [
+    "工具/框架多维横评",
+    "芯片/套餐版本规格表",
+    "方案选型红黑清单"
+   ],
+   "badFor": [
+    "超过6行超密数据表"
+   ],
+   "relations": [
+    "alternatives",
+    "difference"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_table__specs.json",
+   "variants": {
+    "paper-violet": "preview/v3_table__specs__paper-violet.html",
+    "dark-2d": "preview/v3_table__specs__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_table__dark",
+   "type": "v3_table",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "规格横评表 · 硬件档位",
+   "tag": "钛金风",
+   "order": 6,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 多列规格对比表",
+   "title": "三档推理硬件规格：吞吐与显存硬核实测",
+   "titleParts": [
+    "三档推理硬件规格：",
+    "吞吐与显存",
+    "硬核实测"
+   ],
+   "mechanism": "3 列对比矩阵逐行点亮 + 绿勾/红叉/数值徽章弹入，胜出方案列高亮边框突出",
+   "bestFor": [
+    "工具/框架多维横评",
+    "芯片/套餐版本规格表",
+    "方案选型红黑清单"
+   ],
+   "badFor": [
+    "超过6行超密数据表"
+   ],
+   "relations": [
+    "alternatives",
+    "difference"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_table__dark.json",
+   "variants": {
+    "paper-violet": "preview/v3_table__dark__paper-violet.html",
+    "dark-2d": "preview/v3_table__dark__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_venn__sweetspot",
+   "type": "v3_venn",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "交集韦恩 · 黄金甜蜜点",
+   "tag": "明快风",
+   "order": 7,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 交集韦恩图",
+   "title": "爆款信息视频：内容、设计与代码三圈共振",
+   "titleParts": [
+    "爆款信息视频：",
+    "内容、设计与代码",
+    "三圈共振"
+   ],
+   "mechanism": "2-3 枚半透明彩圆对向滑入交叠 + 中央黄金交集区高亮脉冲 + 右侧 3 项定义说明卡",
+   "bestFor": [
+    "跨学科/商业交集定位",
+    "产品差异化甜蜜点",
+    "多技术融合核心区"
+   ],
+   "badFor": [
+    "精确百分比数值占比"
+   ],
+   "relations": [
+    "classification",
+    "decomposition"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_venn__sweetspot.json",
+   "variants": {
+    "paper-violet": "preview/v3_venn__sweetspot__paper-violet.html",
+    "dark-2d": "preview/v3_venn__sweetspot__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_venn__dark",
+   "type": "v3_venn",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "交集韦恩 · 三域融合",
+   "tag": "暗夜风",
+   "order": 8,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 交集韦恩图",
+   "title": "通用具身智能：大模型、本体与仿真三域融合",
+   "titleParts": [
+    "通用具身智能：",
+    "大模型、本体与仿真",
+    "三域融合"
+   ],
+   "mechanism": "2-3 枚半透明彩圆对向滑入交叠 + 中央黄金交集区高亮脉冲 + 右侧 3 项定义说明卡",
+   "bestFor": [
+    "跨学科/商业交集定位",
+    "产品差异化甜蜜点",
+    "多技术融合核心区"
+   ],
+   "badFor": [
+    "精确百分比数值占比"
+   ],
+   "relations": [
+    "classification",
+    "decomposition"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_venn__dark.json",
+   "variants": {
+    "paper-violet": "preview/v3_venn__dark__paper-violet.html",
+    "dark-2d": "preview/v3_venn__dark__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_procon__eval",
+   "type": "v3_procon",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "正反利弊 · 开源 vs API",
+   "tag": "明快风",
+   "order": 9,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 正反利弊辩论板",
+   "title": "开源自托管 vs 闭源 API：收益与代价深度对决",
+   "titleParts": [
+    "开源自托管 vs 闭源 API：",
+    "收益与代价",
+    "深度对决"
+   ],
+   "mechanism": "左侧绿盾优势 3 卡 vs 右侧红警风险 3 卡 + 顶部倾斜平衡条与底部综合裁决",
+   "bestFor": [
+    "深度评测优缺点拆解",
+    "技术路线利弊权衡",
+    "观点辩论正反立论"
+   ],
+   "badFor": [
+    "多于两方的复杂对比"
+   ],
+   "relations": [
+    "alternatives",
+    "difference"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_procon__eval.json",
+   "variants": {
+    "paper-violet": "preview/v3_procon__eval__paper-violet.html",
+    "dark-2d": "preview/v3_procon__eval__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_procon__warm",
+   "type": "v3_procon",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "正反利弊 · 趋势辩论",
+   "tag": "瑞士风",
+   "order": 10,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 正反利弊辩论板",
+   "title": "AI 代理接管业务流：结构性红利与系统性风险",
+   "titleParts": [
+    "AI 代理接管业务流：",
+    "结构性红利与",
+    "系统性风险"
+   ],
+   "mechanism": "左侧绿盾优势 3 卡 vs 右侧红警风险 3 卡 + 顶部倾斜平衡条与底部综合裁决",
+   "bestFor": [
+    "深度评测优缺点拆解",
+    "技术路线利弊权衡",
+    "观点辩论正反立论"
+   ],
+   "badFor": [
+    "多于两方的复杂对比"
+   ],
+   "relations": [
+    "alternatives",
+    "difference"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_procon__warm.json",
+   "variants": {
+    "paper-violet": "preview/v3_procon__warm__paper-violet.html",
+    "dark-2d": "preview/v3_procon__warm__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_tier__tools",
+   "type": "v3_tier",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "梯度榜单 · AI 工具链",
+   "tag": "暗夜风",
+   "order": 11,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 S/A/B/C 梯度榜",
+   "title": "AI 开发者全栈工具：S / A / B / C实战效能排行",
+   "titleParts": [
+    "AI 开发者全栈工具：",
+    "S / A / B / C",
+    "实战效能排行"
+   ],
+   "mechanism": "经典 S/A/B/C 四档色块阶梯排布，每档依次展开并级联弹入代表项目胶囊",
+   "bestFor": [
+    "AI工具与框架分级盘点",
+    "渠道ROI与策略优先级",
+    "科普好物/方案梯度榜"
+   ],
+   "badFor": [
+    "需要精确小数打分"
+   ],
+   "relations": [
+    "classification",
+    "selection"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_tier__tools.json",
+   "variants": {
+    "paper-violet": "preview/v3_tier__tools__paper-violet.html",
+    "dark-2d": "preview/v3_tier__tools__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_tier__light",
+   "type": "v3_tier",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "梯度榜单 · 增长 ROI",
+   "tag": "明快风",
+   "order": 12,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 S/A/B/C 梯度榜",
+   "title": "产品与内容增长渠道：S / A / B / C投入回报排行",
+   "titleParts": [
+    "产品与内容增长渠道：",
+    "S / A / B / C",
+    "投入回报排行"
+   ],
+   "mechanism": "经典 S/A/B/C 四档色块阶梯排布，每档依次展开并级联弹入代表项目胶囊",
+   "bestFor": [
+    "AI工具与框架分级盘点",
+    "渠道ROI与策略优先级",
+    "科普好物/方案梯度榜"
+   ],
+   "badFor": [
+    "需要精确小数打分"
+   ],
+   "relations": [
+    "classification",
+    "selection"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_tier__light.json",
+   "variants": {
+    "paper-violet": "preview/v3_tier__light__paper-violet.html",
+    "dark-2d": "preview/v3_tier__light__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_blender__scales",
+   "type": "v3_blender",
+   "engine": "blender",
+   "genre": "compare",
+   "label": "双盘杠杆天平 3D",
+   "tag": "明快棚拍",
+   "order": 15,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "双盘杠杆对决，胜负一目了然",
+   "titleParts": [
+    "双盘杠杆对决，",
+    "胜负一目了然",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__scales.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__scales__paper-violet.html",
+    "dark-2d": "preview/v3_blender__scales__dark-2d.html"
+   }
+  },
+  {
    "id": "compare__ratio",
    "type": "compare",
    "engine": "non-blender",
@@ -1118,7 +2631,7 @@
    "tag": "V2",
    "order": 21,
    "caps": {
-    "skin": true,
+    "skin": false,
     "motion": true,
     "fx": true
    },
@@ -1162,7 +2675,7 @@
    "tag": "V2",
    "order": 22,
    "caps": {
-    "skin": true,
+    "skin": false,
     "motion": true,
     "fx": true
    },
@@ -1206,7 +2719,7 @@
    "tag": "V2",
    "order": 23,
    "caps": {
-    "skin": true,
+    "skin": false,
     "motion": true,
     "fx": true
    },
@@ -1250,7 +2763,7 @@
    "tag": "V2",
    "order": 24,
    "caps": {
-    "skin": true,
+    "skin": false,
     "motion": true,
     "fx": true
    },
@@ -1294,7 +2807,7 @@
    "tag": "V2",
    "order": 25,
    "caps": {
-    "skin": true,
+    "skin": false,
     "motion": true,
     "fx": true
    },
@@ -1334,7 +2847,7 @@
    "tag": "V2",
    "order": 26,
    "caps": {
-    "skin": true,
+    "skin": false,
     "motion": true,
     "fx": true
    },
@@ -1374,7 +2887,7 @@
    "tag": "V2",
    "order": 27,
    "caps": {
-    "skin": true,
+    "skin": false,
     "motion": true,
     "fx": true
    },
@@ -1523,6 +3036,445 @@
    }
   },
   {
+   "id": "v3_funnel__growth",
+   "type": "v3_funnel",
+   "engine": "non-blender",
+   "genre": "process",
+   "label": "转化漏斗 · 增长激活",
+   "tag": "明快风",
+   "order": 4,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 四层转化漏斗图",
+   "title": "用户增长四级漏斗，找到真正的激活杠杆",
+   "titleParts": [
+    "用户增长四级漏斗，",
+    "找到真正的激活杠杆",
+    ""
+   ],
+   "mechanism": "左侧 4 层居中收窄梯形依次压落 + 转化率数字，右侧 4 张流失/转化归因标注卡对齐展开",
+   "bestFor": [
+    "商业增长与用户转化漏斗",
+    "大模型训练数据清洗筛选",
+    "招聘/销售/候选过滤流程"
+   ],
+   "badFor": [
+    "无逐层衰减的并列步骤"
+   ],
+   "relations": [
+    "stage-transition",
+    "filter"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_funnel__growth.json",
+   "variants": {
+    "paper-violet": "preview/v3_funnel__growth__paper-violet.html",
+    "dark-2d": "preview/v3_funnel__growth__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_funnel__filter",
+   "type": "v3_funnel",
+   "engine": "non-blender",
+   "genre": "process",
+   "label": "转化漏斗 · 语料清洗",
+   "tag": "暗夜风",
+   "order": 5,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 四层转化漏斗图",
+   "title": "大模型语料清洗，百里挑一的密度跃迁",
+   "titleParts": [
+    "大模型语料清洗，",
+    "百里挑一的密度跃迁",
+    ""
+   ],
+   "mechanism": "左侧 4 层居中收窄梯形依次压落 + 转化率数字，右侧 4 张流失/转化归因标注卡对齐展开",
+   "bestFor": [
+    "商业增长与用户转化漏斗",
+    "大模型训练数据清洗筛选",
+    "招聘/销售/候选过滤流程"
+   ],
+   "badFor": [
+    "无逐层衰减的并列步骤"
+   ],
+   "relations": [
+    "stage-transition",
+    "filter"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_funnel__filter.json",
+   "variants": {
+    "paper-violet": "preview/v3_funnel__filter__paper-violet.html",
+    "dark-2d": "preview/v3_funnel__filter__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_cycle__flywheel",
+   "type": "v3_cycle",
+   "engine": "non-blender",
+   "genre": "process",
+   "label": "闭环飞轮 · 数据自循环",
+   "tag": "明快风",
+   "order": 6,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 闭环飞轮循环图",
+   "title": "四大环节自增强，跑通产品数据飞轮",
+   "titleParts": [
+    "四大环节自增强，",
+    "跑通产品数据飞轮",
+    ""
+   ],
+   "mechanism": "SVG 环形轨道 + 4 段发光有向弧箭头 + 四向节点卡与中央核心飞轮脉冲闭环",
+   "bestFor": [
+    "商业增长与数据飞轮",
+    "Agent 规划-执行-反思闭环",
+    "RLHF 迭代训练循环"
+   ],
+   "badFor": [
+    "单向有始有终线性流程"
+   ],
+   "relations": [
+    "stage-transition",
+    "handoff"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_cycle__flywheel.json",
+   "variants": {
+    "paper-violet": "preview/v3_cycle__flywheel__paper-violet.html",
+    "dark-2d": "preview/v3_cycle__flywheel__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_cycle__dark",
+   "type": "v3_cycle",
+   "engine": "non-blender",
+   "genre": "process",
+   "label": "闭环飞轮 · Agent 循环",
+   "tag": "暗夜风",
+   "order": 7,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 闭环飞轮循环图",
+   "title": "从单轮问答到自主执行，智能体四步闭环",
+   "titleParts": [
+    "从单轮问答到自主执行，",
+    "智能体四步闭环",
+    ""
+   ],
+   "mechanism": "SVG 环形轨道 + 4 段发光有向弧箭头 + 四向节点卡与中央核心飞轮脉冲闭环",
+   "bestFor": [
+    "商业增长与数据飞轮",
+    "Agent 规划-执行-反思闭环",
+    "RLHF 迭代训练循环"
+   ],
+   "badFor": [
+    "单向有始有终线性流程"
+   ],
+   "relations": [
+    "stage-transition",
+    "handoff"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_cycle__dark.json",
+   "variants": {
+    "paper-violet": "preview/v3_cycle__dark__paper-violet.html",
+    "dark-2d": "preview/v3_cycle__dark__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_chat__agent",
+   "type": "v3_chat",
+   "engine": "non-blender",
+   "genre": "process",
+   "label": "AI 对话流 · 工具推理",
+   "tag": "丝绸风",
+   "order": 8,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 AI 对话推理流",
+   "title": "一句话触发多工具协作，端到端定位业务异常",
+   "titleParts": [
+    "一句话触发多工具协作，",
+    "端到端定位业务异常",
+    ""
+   ],
+   "mechanism": "现代高质感聊天窗：用户提问 → 思维链/工具调用状态胶囊 → 结构化回答卡片 + 右侧机理标注",
+   "bestFor": [
+    "AI Agent 工具调用演示",
+    "Prompt 工程交互拆解",
+    "智能客服/对话产品展示"
+   ],
+   "badFor": [
+    "纯硬件物理结构演示"
+   ],
+   "relations": [
+    "handoff",
+    "decomposition"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_chat__agent.json",
+   "variants": {
+    "paper-violet": "preview/v3_chat__agent__paper-violet.html",
+    "dark-2d": "preview/v3_chat__agent__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_chat__dark",
+   "type": "v3_chat",
+   "engine": "non-blender",
+   "genre": "process",
+   "label": "AI 对话流 · Prompt 优化",
+   "tag": "暗夜风",
+   "order": 9,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 AI 对话推理流",
+   "title": "结构化提示词工程，把灵感变成稳定输出",
+   "titleParts": [
+    "结构化提示词工程，",
+    "把灵感变成稳定输出",
+    ""
+   ],
+   "mechanism": "现代高质感聊天窗：用户提问 → 思维链/工具调用状态胶囊 → 结构化回答卡片 + 右侧机理标注",
+   "bestFor": [
+    "AI Agent 工具调用演示",
+    "Prompt 工程交互拆解",
+    "智能客服/对话产品展示"
+   ],
+   "badFor": [
+    "纯硬件物理结构演示"
+   ],
+   "relations": [
+    "handoff",
+    "decomposition"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_chat__dark.json",
+   "variants": {
+    "paper-violet": "preview/v3_chat__dark__paper-violet.html",
+    "dark-2d": "preview/v3_chat__dark__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_terminal__cli",
+   "type": "v3_terminal",
+   "engine": "non-blender",
+   "genre": "process",
+   "label": "CLI 终端 · 一键出片流",
+   "tag": "极客暗",
+   "order": 10,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 CLI 终端实录",
+   "title": "一行命令驱动渲染管线，全自动质检出片",
+   "titleParts": [
+    "一行命令驱动渲染管线，",
+    "全自动质检出片",
+    ""
+   ],
+   "mechanism": "macOS 三色窗框 + 命令逐字键入 + 6 行语法高亮日志级联输出 + 进度条 100% DONE",
+   "bestFor": [
+    "CLI工具与开源部署教程",
+    "自动化测试与跑分日志",
+    "开发者工作流演示"
+   ],
+   "badFor": [
+    "纯人文情感故事"
+   ],
+   "relations": [
+    "stage-transition",
+    "provenance"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_terminal__cli.json",
+   "variants": {
+    "paper-violet": "preview/v3_terminal__cli__paper-violet.html",
+    "dark-2d": "preview/v3_terminal__cli__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_terminal__retro",
+   "type": "v3_terminal",
+   "engine": "non-blender",
+   "genre": "process",
+   "label": "CLI 终端 · 评测跑分",
+   "tag": "琥珀暗",
+   "order": 11,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 CLI 终端实录",
+   "title": "自动化基准评测控制台，一分钟跑完核心回归",
+   "titleParts": [
+    "自动化基准评测控制台，",
+    "一分钟跑完核心回归",
+    ""
+   ],
+   "mechanism": "macOS 三色窗框 + 命令逐字键入 + 6 行语法高亮日志级联输出 + 进度条 100% DONE",
+   "bestFor": [
+    "CLI工具与开源部署教程",
+    "自动化测试与跑分日志",
+    "开发者工作流演示"
+   ],
+   "badFor": [
+    "纯人文情感故事"
+   ],
+   "relations": [
+    "stage-transition",
+    "provenance"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_terminal__retro.json",
+   "variants": {
+    "paper-violet": "preview/v3_terminal__retro__paper-violet.html",
+    "dark-2d": "preview/v3_terminal__retro__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_calendar__gantt",
+   "type": "v3_calendar",
+   "engine": "non-blender",
+   "genre": "process",
+   "label": "多泳道甘特 · 季度路线",
+   "tag": "明快风",
+   "order": 12,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 多泳道甘特路线图",
+   "title": "三轨并行互锁，年度模型与产品发布甘特图",
+   "titleParts": [
+    "三轨并行互锁，",
+    "年度模型与产品发布甘特图",
+    ""
+   ],
+   "mechanism": "4 个时间列垂直网格 + 3 条并行彩色泳道进度条自左拉长 + 菱形里程碑节点依次点亮",
+   "bestFor": [
+    "产品季度研发路线图",
+    "科技史多线并行演进",
+    "项目管理里程碑复盘"
+   ],
+   "badFor": [
+    "单一时间线节点"
+   ],
+   "relations": [
+    "ordered-series",
+    "history"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_calendar__gantt.json",
+   "variants": {
+    "paper-violet": "preview/v3_calendar__gantt__paper-violet.html",
+    "dark-2d": "preview/v3_calendar__gantt__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_calendar__history",
+   "type": "v3_calendar",
+   "engine": "non-blender",
+   "genre": "process",
+   "label": "多泳道甘特 · 科技史轴",
+   "tag": "瑞士风",
+   "order": 13,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 多泳道甘特路线图",
+   "title": "四年三条技术脉络，重绘人工智能演进史",
+   "titleParts": [
+    "四年三条技术脉络，",
+    "重绘人工智能演进史",
+    ""
+   ],
+   "mechanism": "4 个时间列垂直网格 + 3 条并行彩色泳道进度条自左拉长 + 菱形里程碑节点依次点亮",
+   "bestFor": [
+    "产品季度研发路线图",
+    "科技史多线并行演进",
+    "项目管理里程碑复盘"
+   ],
+   "badFor": [
+    "单一时间线节点"
+   ],
+   "relations": [
+    "ordered-series",
+    "history"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_calendar__history.json",
+   "variants": {
+    "paper-violet": "preview/v3_calendar__history__paper-violet.html",
+    "dark-2d": "preview/v3_calendar__history__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_blender__funnel",
+   "type": "v3_blender",
+   "engine": "blender",
+   "genre": "process",
+   "label": "三层光学漏斗 3D",
+   "tag": "丝绸风",
+   "order": 15,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "三层光学漏斗，逐级提纯汇聚",
+   "titleParts": [
+    "三层光学漏斗，",
+    "逐级提纯汇聚",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__funnel.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__funnel__paper-violet.html",
+    "dark-2d": "preview/v3_blender__funnel__dark-2d.html"
+   }
+  },
+  {
    "id": "pipe__talk",
    "type": "pipe",
    "engine": "non-blender",
@@ -1531,7 +3483,7 @@
    "tag": "V2",
    "order": 21,
    "caps": {
-    "skin": true,
+    "skin": false,
     "motion": true,
     "fx": true
    },
@@ -1574,7 +3526,7 @@
    "tag": "V2",
    "order": 22,
    "caps": {
-    "skin": true,
+    "skin": false,
     "motion": true,
     "fx": true
    },
@@ -1615,7 +3567,7 @@
    "tag": "V2",
    "order": 23,
    "caps": {
-    "skin": true,
+    "skin": false,
     "motion": true,
     "fx": true
    },
@@ -1804,6 +3756,246 @@
    }
   },
   {
+   "id": "v3_diff__refactor",
+   "type": "v3_diff",
+   "engine": "non-blender",
+   "genre": "arch",
+   "label": "代码 Diff · 算法提速",
+   "tag": "极客暗",
+   "order": 6,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 代码红绿 Diff",
+   "title": "六行重构，嵌套遍历变哈希秒查",
+   "titleParts": [
+    "六行重构，",
+    "嵌套遍历变哈希秒查",
+    ""
+   ],
+   "mechanism": "左右双栏 IDE 对比窗：左侧红底删除旧实现 vs 右侧绿底新增优化代码 + 顶部性能收益徽章",
+   "bestFor": [
+    "代码重构与算法提速对比",
+    "Prompt/配置修改前后对照",
+    "Bug修复前后直观演示"
+   ],
+   "badFor": [
+    "超过10行的长源码文件"
+   ],
+   "relations": [
+    "difference",
+    "provenance"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_diff__refactor.json",
+   "variants": {
+    "paper-violet": "preview/v3_diff__refactor__paper-violet.html",
+    "dark-2d": "preview/v3_diff__refactor__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_diff__prompt",
+   "type": "v3_diff",
+   "engine": "non-blender",
+   "genre": "arch",
+   "label": "代码 Diff · 配置重构",
+   "tag": "丝绸风",
+   "order": 7,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 代码红绿 Diff",
+   "title": "改写配置，模糊指令变结构化契约",
+   "titleParts": [
+    "改写配置，",
+    "模糊指令变结构化契约",
+    ""
+   ],
+   "mechanism": "左右双栏 IDE 对比窗：左侧红底删除旧实现 vs 右侧绿底新增优化代码 + 顶部性能收益徽章",
+   "bestFor": [
+    "代码重构与算法提速对比",
+    "Prompt/配置修改前后对照",
+    "Bug修复前后直观演示"
+   ],
+   "badFor": [
+    "超过10行的长源码文件"
+   ],
+   "relations": [
+    "difference",
+    "provenance"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_diff__prompt.json",
+   "variants": {
+    "paper-violet": "preview/v3_diff__prompt__paper-violet.html",
+    "dark-2d": "preview/v3_diff__prompt__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_formula__bayes",
+   "type": "v3_formula",
+   "engine": "non-blender",
+   "genre": "arch",
+   "label": "公式拆解 · 贝叶斯定理",
+   "tag": "黑板暗",
+   "order": 8,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 数学公式视觉拆解",
+   "title": "一条贝叶斯公式，看懂AI如何更新判断",
+   "titleParts": [
+    "一条贝叶斯公式，",
+    "看懂AI如何更新判断",
+    ""
+   ],
+   "mechanism": "超大优雅排版核心方程 + 3 处分色高亮项与下划线 + 下方 3 张符号白话解释卡一一对应",
+   "bestFor": [
+    "机器学习与物理公式精讲",
+    "贝叶斯/注意力/规模定律拆解",
+    "经济学核心模型讲解"
+   ],
+   "badFor": [
+    "纯列表类无公式内容"
+   ],
+   "relations": [
+    "decomposition",
+    "correspondence"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_formula__bayes.json",
+   "variants": {
+    "paper-violet": "preview/v3_formula__bayes__paper-violet.html",
+    "dark-2d": "preview/v3_formula__bayes__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_formula__paper",
+   "type": "v3_formula",
+   "engine": "non-blender",
+   "genre": "arch",
+   "label": "公式拆解 · 规模定律",
+   "tag": "瑞士风",
+   "order": 9,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 数学公式视觉拆解",
+   "title": "大模型缩放定律，三项拆解算力回报极限",
+   "titleParts": [
+    "大模型缩放定律，",
+    "三项拆解算力回报极限",
+    ""
+   ],
+   "mechanism": "超大优雅排版核心方程 + 3 处分色高亮项与下划线 + 下方 3 张符号白话解释卡一一对应",
+   "bestFor": [
+    "机器学习与物理公式精讲",
+    "贝叶斯/注意力/规模定律拆解",
+    "经济学核心模型讲解"
+   ],
+   "badFor": [
+    "纯列表类无公式内容"
+   ],
+   "relations": [
+    "decomposition",
+    "correspondence"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_formula__paper.json",
+   "variants": {
+    "paper-violet": "preview/v3_formula__paper__paper-violet.html",
+    "dark-2d": "preview/v3_formula__paper__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_browser__saas",
+   "type": "v3_browser",
+   "engine": "non-blender",
+   "genre": "arch",
+   "label": "Web 工作台 · SaaS 亮白",
+   "tag": "丝绸风",
+   "order": 10,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 Web 工作台展示",
+   "title": "现代增长中台，一屏统揽收入与留存",
+   "titleParts": [
+    "现代增长中台，",
+    "一屏统揽收入与留存",
+    ""
+   ],
+   "mechanism": "高保真矢量浏览器窗框 + 内部动态仪表盘骨架（侧栏/KPI/动画柱图）+ 右侧 2 枚功能标注卡",
+   "bestFor": [
+    "SaaS后台与Web产品发布",
+    "AI可观测性与数据大屏演示",
+    "网页功能卖点拆解"
+   ],
+   "badFor": [
+    "纯移动端手机应用"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_browser__saas.json",
+   "variants": {
+    "paper-violet": "preview/v3_browser__saas__paper-violet.html",
+    "dark-2d": "preview/v3_browser__saas__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_browser__dark",
+   "type": "v3_browser",
+   "engine": "non-blender",
+   "genre": "arch",
+   "label": "Web 工作台 · 监控大屏",
+   "tag": "暗夜风",
+   "order": 11,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 Web 工作台展示",
+   "title": "大模型全链路观测，每一毫秒延迟无所遁形",
+   "titleParts": [
+    "大模型全链路观测，",
+    "每一毫秒延迟无所遁形",
+    ""
+   ],
+   "mechanism": "高保真矢量浏览器窗框 + 内部动态仪表盘骨架（侧栏/KPI/动画柱图）+ 右侧 2 枚功能标注卡",
+   "bestFor": [
+    "SaaS后台与Web产品发布",
+    "AI可观测性与数据大屏演示",
+    "网页功能卖点拆解"
+   ],
+   "badFor": [
+    "纯移动端手机应用"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_browser__dark.json",
+   "variants": {
+    "paper-violet": "preview/v3_browser__dark__paper-violet.html",
+    "dark-2d": "preview/v3_browser__dark__dark-2d.html"
+   }
+  },
+  {
    "id": "v3_blender__chips",
    "type": "v3_blender",
    "engine": "blender",
@@ -1840,6 +4032,46 @@
    "variants": {
     "paper-violet": "preview/v3_blender__chips__paper-violet.html",
     "dark-2d": "preview/v3_blender__chips__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_mobile__app",
+   "type": "v3_mobile",
+   "engine": "non-blender",
+   "genre": "arch",
+   "label": "手机 App · 亮彩发布",
+   "tag": "明快风",
+   "order": 12,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 智能手机 App 展示",
+   "title": "随身 AI 助手，把繁琐任务折进三张卡片",
+   "titleParts": [
+    "随身 AI 助手，",
+    "把繁琐任务折进三张卡片",
+    ""
+   ],
+   "mechanism": "左侧圆角旗舰手机机身 + 灵动岛 + 3 张屏内通知/功能卡依次上滑，右侧大标题与 3 卖点卡",
+   "bestFor": [
+    "移动App产品发布",
+    "消费级AI随身体验展示",
+    "小程序/移动端功能演示"
+   ],
+   "badFor": [
+    "复杂桌面端代码IDE"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_mobile__app.json",
+   "variants": {
+    "paper-violet": "preview/v3_mobile__app__paper-violet.html",
+    "dark-2d": "preview/v3_mobile__app__dark-2d.html"
    }
   },
   {
@@ -1882,6 +4114,46 @@
    }
   },
   {
+   "id": "v3_mobile__dark",
+   "type": "v3_mobile",
+   "engine": "non-blender",
+   "genre": "arch",
+   "label": "手机 App · 暗夜旗舰",
+   "tag": "钛金风",
+   "order": 13,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 智能手机 App 展示",
+   "title": "旗舰暗夜端侧智能，算力与隐私一步到位",
+   "titleParts": [
+    "旗舰暗夜端侧智能，",
+    "算力与隐私一步到位",
+    ""
+   ],
+   "mechanism": "左侧圆角旗舰手机机身 + 灵动岛 + 3 张屏内通知/功能卡依次上滑，右侧大标题与 3 卖点卡",
+   "bestFor": [
+    "移动App产品发布",
+    "消费级AI随身体验展示",
+    "小程序/移动端功能演示"
+   ],
+   "badFor": [
+    "复杂桌面端代码IDE"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_mobile__dark.json",
+   "variants": {
+    "paper-violet": "preview/v3_mobile__dark__paper-violet.html",
+    "dark-2d": "preview/v3_mobile__dark__dark-2d.html"
+   }
+  },
+  {
    "id": "v3_blender__hub",
    "type": "v3_blender",
    "engine": "blender",
@@ -1918,6 +4190,46 @@
    "variants": {
     "paper-violet": "preview/v3_blender__hub__paper-violet.html",
     "dark-2d": "preview/v3_blender__hub__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_map__global",
+   "type": "v3_map",
+   "engine": "non-blender",
+   "genre": "arch",
+   "label": "全球地图 · 算力边缘网",
+   "tag": "深海暗",
+   "order": 14,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 全球脉冲节点地图",
+   "title": "五大算力枢纽，织就全球低延迟推理网",
+   "titleParts": [
+    "五大算力枢纽，",
+    "织就全球低延迟推理网",
+    ""
+   ],
+   "mechanism": "极简矢量世界大洲轮廓 + 5 个发光城市/算力枢纽依次点亮与贝塞尔弧线互联 + 右下全球指标卡",
+   "bestFor": [
+    "全球算力与边缘节点分布",
+    "供应链与跨国市场扩张",
+    "地缘宏观与科研中心分布"
+   ],
+   "badFor": [
+    "单一建筑内部空间结构"
+   ],
+   "relations": [
+    "correspondence",
+    "launch-showcase"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_map__global.json",
+   "variants": {
+    "paper-violet": "preview/v3_map__global__paper-violet.html",
+    "dark-2d": "preview/v3_map__global__dark-2d.html"
    }
   },
   {
@@ -1960,6 +4272,85 @@
    }
   },
   {
+   "id": "v3_map__light",
+   "type": "v3_map",
+   "engine": "non-blender",
+   "genre": "arch",
+   "label": "全球地图 · 供应链枢纽",
+   "tag": "瑞士风",
+   "order": 15,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 全球脉冲节点地图",
+   "title": "芯片研发与制造，横跨五大洲的精密协作",
+   "titleParts": [
+    "芯片研发与制造，",
+    "横跨五大洲的精密协作",
+    ""
+   ],
+   "mechanism": "极简矢量世界大洲轮廓 + 5 个发光城市/算力枢纽依次点亮与贝塞尔弧线互联 + 右下全球指标卡",
+   "bestFor": [
+    "全球算力与边缘节点分布",
+    "供应链与跨国市场扩张",
+    "地缘宏观与科研中心分布"
+   ],
+   "badFor": [
+    "单一建筑内部空间结构"
+   ],
+   "relations": [
+    "correspondence",
+    "launch-showcase"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_map__light.json",
+   "variants": {
+    "paper-violet": "preview/v3_map__light__paper-violet.html",
+    "dark-2d": "preview/v3_map__light__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_blender__orbit_globe",
+   "type": "v3_blender",
+   "engine": "blender",
+   "genre": "arch",
+   "label": "悬浮玻璃地球 3D",
+   "tag": "明快棚拍",
+   "order": 16,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "悬浮玻璃地球，多轨全球协同",
+   "titleParts": [
+    "悬浮玻璃地球，",
+    "多轨全球协同",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__orbit_globe.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__orbit_globe__paper-violet.html",
+    "dark-2d": "preview/v3_blender__orbit_globe__dark-2d.html"
+   }
+  },
+  {
    "id": "exploded__arch",
    "type": "exploded",
    "engine": "non-blender",
@@ -1968,7 +4359,7 @@
    "tag": "V2",
    "order": 21,
    "caps": {
-    "skin": true,
+    "skin": false,
     "motion": true,
     "fx": true
    },

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 四节点闭环飞轮</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg, #f8f9fa);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f8f9fa); color: var(--fg, #181c24);
+    --bg: #f8f9fa; --fg: #181c24; --muted: #5b6472; --acc: #34a853;
+    --card-bg: #ffffff; --card-bd: rgba(24,28,36,.09); --card-sh: 0 18px 46px rgba(15,23,42,.08);
+    --core-bg: #ffffff; --core-bd: var(--acc);
+    --pill-bg: rgba(52,168,83,.11); --pill-fg: #1e7e34;
+    --grid-ln: rgba(24,28,36,.04); --track-ln: rgba(24,28,36,.16);
+    --hl-bg: var(--acc); --hl-fg: #ffffff; --tag-bg: #f1f5f9; --tag-fg: #475569;
+  }
+  #stage.is-dark {
+    --fg: #f8fafc; --muted: #94a3b8;
+    --card-bg: rgba(17,22,34,.92); --card-bd: rgba(148,163,184,.18); --card-sh: 0 24px 60px rgba(0,0,0,.48);
+    --core-bg: #111827; --core-bd: var(--acc);
+    --pill-bg: rgba(56,189,248,.14); --pill-fg: var(--acc);
+    --grid-ln: rgba(148,163,184,.055); --track-ln: rgba(148,163,184,.24);
+    --hl-bg: var(--acc); --hl-fg: #08121c; --tag-bg: rgba(255,255,255,.08); --tag-fg: #cbd5e1;
+  }
+
+  .bg-dots {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image: radial-gradient(var(--grid-ln) 1.5px, transparent 1.5px);
+    background-size: 36px 36px;
+  }
+  .bg-aura {
+    position: absolute; left: 50%; top: 584px; width: 760px; height: 760px;
+    margin-left: -380px; margin-top: -380px; border-radius: 50%; pointer-events: none; z-index: 1;
+    opacity: .12; background: radial-gradient(circle, var(--acc) 0%, transparent 66%);
+  }
+  #stage.is-dark .bg-aura { opacity: .20; }
+
+  .hdr {
+    position: absolute; left: 120px; right: 120px; top: 56px; text-align: center; z-index: 6;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px; border-radius: 999px;
+    background: var(--pill-bg); color: var(--pill-fg);
+    font-size: 16px; font-weight: 800; letter-spacing: .12em; margin-bottom: 12px; opacity: 0;
+  }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); display: inline-block; }
+  .h1 { font-size: 52px; font-weight: 900; letter-spacing: -.025em; line-height: 1.12; color: var(--fg); }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--acc); }
+
+  #cycleSvg { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 3; }
+
+  .core-badge {
+    position: absolute; left: 857px; top: 481px; width: 206px; height: 206px; border-radius: 50%;
+    background: var(--core-bg); border: 4px solid var(--core-bd); box-shadow: var(--card-sh);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 18px; z-index: 5; opacity: 0;
+  }
+  .core-kicker {
+    font-size: 15px; font-weight: 900; letter-spacing: .12em; color: var(--acc); margin-bottom: 6px;
+  }
+  .core-title {
+    font-size: 32px; font-weight: 900; color: var(--fg); line-height: 1.15; letter-spacing: -.015em;
+  }
+  .core-sub {
+    margin-top: 6px; font-size: 16px; font-weight: 700; color: var(--muted); line-height: 1.25;
+  }
+
+  .nodes-layer { position: absolute; inset: 0; z-index: 5; }
+  .c-card {
+    position: absolute; border-radius: 24px;
+    background: var(--card-bg); border: 1.5px solid var(--card-bd); box-shadow: var(--card-sh);
+    padding: 20px 26px; display: flex; flex-direction: column; justify-content: center; opacity: 0;
+  }
+  .c-card .top-strip {
+    position: absolute; left: 26px; right: 26px; top: 0; height: 4px; border-radius: 0 0 4px 4px;
+  }
+  .c-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .c-num {
+    display: inline-block; padding: 4px 13px; border-radius: 999px;
+    font-size: 15px; font-weight: 900; letter-spacing: .06em; color: #ffffff;
+    font-variant-numeric: tabular-nums;
+  }
+  .c-tag {
+    display: inline-block; padding: 4px 12px; border-radius: 8px;
+    background: var(--tag-bg); color: var(--tag-fg);
+    font-size: 15px; font-weight: 700; letter-spacing: .03em;
+  }
+  .c-title { font-size: 27px; font-weight: 900; color: var(--fg); line-height: 1.2; letter-spacing: -.015em; }
+  .c-desc { margin-top: 7px; font-size: 19px; font-weight: 500; color: var(--muted); line-height: 1.4; }
+
+  .foot {
+    position: absolute; left: 120px; right: 120px; bottom: 48px; text-align: center;
+    font-size: 23px; font-weight: 700; color: var(--muted); z-index: 6; opacity: 0;
+  }
+  .foot span { display: inline-block; }
+  .foot .hl {
+    display: inline-block; padding: 4px 15px; border-radius: 10px;
+    background: var(--hl-bg); color: var(--hl-fg); font-weight: 900; margin: 0 6px;
+  }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_cycle" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="bg-dots"></div>
+  <div class="bg-aura"></div>
+
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow"><span class="dot"></span><span id="eyebrowTxt"></span></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+  </div>
+
+  <svg id="cycleSvg" viewBox="0 0 1920 1080"></svg>
+
+  <div class="core-badge" id="coreBadge">
+    <div class="core-kicker" id="coreKicker"></div>
+    <div class="core-title" id="coreTitle"></div>
+    <div class="core-sub" id="coreSub"></div>
+  </div>
+
+  <div class="nodes-layer" id="nodesLayer"></div>
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#f8f9fa","dark":false,"accent":"#34a853","eyebrow":"PRODUCT DATA FLYWHEEL","titleA":"四大环节自增强，","titleB":"跑通产品数据飞轮","core":{"kicker":"FLYWHEEL","title":"增长飞轮","sub":"持续正反馈"},"nodes":[{"num":"01","tag":"PRODUCT","title":"产品体验升级","desc":"更低延迟与更高准确率带来自然口碑传播","color":"#1a73e8"},{"num":"02","tag":"ADOPTION","title":"用户高频使用","desc":"日常核心工作流持续放大交互深度与留存","color":"#34a853"},{"num":"03","tag":"DATA LOOP","title":"行为数据沉淀","desc":"真实采纳与修正偏好沉淀为高价值训练样本","color":"#f59e0b"},{"num":"04","tag":"MODELING","title":"模型迭代优化","desc":"定向微调与评测闭环让下代版本全面领先","color":"#0ea5e9"}],"foot":["单点功能终会被复制，只有 ","数据飞轮闭环"," 构成长期护城河"],"outWipe":""};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f8f9fa',
+  dark: false,
+  accent: '#34a853',
+  eyebrow: 'CLOSED-LOOP FLYWHEEL',
+  titleA: '四步正向闭环，',
+  titleB: '驱动产品持续复利增长',
+  core: { kicker: 'FLYWHEEL', title: '数据飞轮', sub: '越用越精准' },
+  nodes: [
+    { num: '01', tag: 'EXPERIENCE', title: '体验跃升吸引用户', desc: '更低门槛与更优结果带来自然口碑扩散', color: '#1a73e8' },
+    { num: '02', tag: 'ENGAGEMENT', title: '高频使用产生交互', desc: '真实业务场景沉淀密集点击与修正信号', color: '#34a853' },
+    { num: '03', tag: 'TELEMETRY', title: '闭环回流优质数据', desc: '脱敏提纯形成高价值评测集与微调样本', color: '#f59e0b' },
+    { num: '04', tag: 'ITERATION', title: '模型升级反哺产品', desc: '新一代能力上线后拉大体验与效率代差', color: '#0ea5e9' }
+  ],
+  foot: ['单点优势容易被追平，唯有 ', '闭环飞轮', ' 能持续拉开代差'],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const DUR = Number(SHOT.dur) || 5.2;
+const stage = $('stage');
+stage.setAttribute('data-duration', String(DUR));
+
+const isDark = Boolean(SHOT.dark);
+if (isDark) stage.classList.add('is-dark');
+if (SHOT.bg) stage.style.setProperty('--bg', SHOT.bg);
+if (SHOT.accent) stage.style.setProperty('--acc', SHOT.accent);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrowTxt').textContent = SHOT.eyebrow || 'CLOSED-LOOP FLYWHEEL';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+const core = SHOT.core || {};
+$('coreKicker').textContent = core.kicker || 'LOOP';
+$('coreTitle').textContent = core.title || '核心闭环';
+$('coreSub').textContent = core.sub || '';
+
+const fParts = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `<span>${fParts[0] || ''}</span>${fParts[1] ? `<span class="hl">${fParts[1]}</span>` : ''}<span>${fParts[2] || ''}</span>`;
+
+const NODES = (SHOT.nodes || []).slice(0, 4);
+const DEF_COLS = isDark
+  ? ['#38bdf8', '#fbbf24', '#34d399', '#a78bfa']
+  : ['#1a73e8', '#34a853', '#f59e0b', '#0ea5e9'];
+
+const svg = $('cycleSvg');
+const addSvg = (tag, attrs, parent = svg) => {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  parent.appendChild(el);
+  return el;
+};
+
+// Geometry centered at (960, 584) with wide clearances so cards never touch each other or core badge
+const CX = 960, CY = 584;
+const RX = 336, RY = 232;
+
+// Subtle base elliptical track + concentric ring around core badge
+const baseTrack = addSvg('ellipse', {
+  cx: CX, cy: CY, rx: RX, ry: RY, fill: 'none',
+  stroke: isDark ? 'rgba(148,163,184,0.22)' : 'rgba(24,28,36,0.13)',
+  'stroke-width': 3, 'stroke-dasharray': '8 10', opacity: 0
+});
+const innerRing = addSvg('circle', {
+  cx: CX, cy: CY, r: 126, fill: 'none',
+  stroke: SHOT.accent || '#34a853', 'stroke-opacity': isDark ? 0.35 : 0.25,
+  'stroke-width': 2, 'stroke-dasharray': '4 8', opacity: 0
+});
+const pulseRing = addSvg('circle', {
+  cx: CX, cy: CY, r: 106, fill: 'none',
+  stroke: SHOT.accent || '#34a853', 'stroke-width': 4, opacity: 0
+});
+
+// Helper for elliptical arc path and tangent arrowhead
+function ptOnEllipse(deg) {
+  const rad = deg * Math.PI / 180;
+  return { x: CX + RX * Math.cos(rad), y: CY + RY * Math.sin(rad) };
+}
+function arcPath(degStart, degEnd) {
+  const p0 = ptOnEllipse(degStart);
+  const p1 = ptOnEllipse(degEnd);
+  return `M ${p0.x.toFixed(1)} ${p0.y.toFixed(1)} A ${RX} ${RY} 0 0 1 ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+}
+function arrowHeadPoints(deg) {
+  const rad = deg * Math.PI / 180;
+  const tip = ptOnEllipse(deg);
+  let tx = -RX * Math.sin(rad);
+  let ty = RY * Math.cos(rad);
+  const len = Math.hypot(tx, ty) || 1;
+  tx /= len; ty /= len;
+  const nx = -ty, ny = tx;
+  const back = 18, halfW = 10;
+  const tipX = tip.x + tx * 4, tipY = tip.y + ty * 4;
+  const b1x = tip.x - tx * back + nx * halfW, b1y = tip.y - ty * back + ny * halfW;
+  const b2x = tip.x - tx * back - nx * halfW, b2y = tip.y - ty * back - ny * halfW;
+  return `${tipX.toFixed(1)},${tipY.toFixed(1)} ${b1x.toFixed(1)},${b1y.toFixed(1)} ${b2x.toFixed(1)},${b2y.toFixed(1)}`;
+}
+
+// 4 directional quadrant arcs (Top->Right, Right->Bottom, Bottom->Left, Left->Top)
+const ARC_SPANS = [
+  [-56, -18],
+  [18, 56],
+  [124, 162],
+  [198, 236]
+];
+
+const arcEls = ARC_SPANS.map((span, i) => {
+  const col = (NODES[i] && NODES[i].color) || DEF_COLS[i % 4];
+  const d = arcPath(span[0], span[1]);
+  // Soft glow halo behind arc
+  const glow = addSvg('path', {
+    d, fill: 'none', stroke: col, 'stroke-width': 13, 'stroke-linecap': 'round',
+    'stroke-opacity': isDark ? 0.24 : 0.16, opacity: 0
+  });
+  const path = addSvg('path', {
+    d, fill: 'none', stroke: col, 'stroke-width': 5.5, 'stroke-linecap': 'round'
+  });
+  const len = path.getTotalLength ? path.getTotalLength() : 220;
+  path.style.strokeDasharray = len.toFixed(1);
+  path.style.strokeDashoffset = len.toFixed(1);
+
+  const head = addSvg('polygon', {
+    points: arrowHeadPoints(span[1]), fill: col, opacity: 0
+  });
+  const startDot = addSvg('circle', {
+    cx: ptOnEllipse(span[0]).x, cy: ptOnEllipse(span[0]).y, r: 5.5, fill: col, opacity: 0
+  });
+  return { glow, path, head, startDot };
+});
+
+// 4 cleanly spaced node cards (Top, Right, Bottom, Left)
+const SLOTS = [
+  { left: 740, top: 206, width: 440, height: 146, fromX: 0, fromY: -28 },
+  { left: 1304, top: 497, width: 448, height: 174, fromX: 34, fromY: 0 },
+  { left: 740, top: 816, width: 440, height: 146, fromX: 0, fromY: 28 },
+  { left: 168, top: 497, width: 448, height: 174, fromX: -34, fromY: 0 }
+];
+
+const nodesHost = $('nodesLayer');
+const cardEls = NODES.map((n, i) => {
+  const sl = SLOTS[i];
+  const col = n.color || DEF_COLS[i % 4];
+  const card = document.createElement('div');
+  card.className = 'c-card';
+  card.style.left = sl.left + 'px';
+  card.style.top = sl.top + 'px';
+  card.style.width = sl.width + 'px';
+  card.style.height = sl.height + 'px';
+  const numFg = col.toLowerCase() === '#fbbf24' || col.toLowerCase() === '#f59e0b' ? '#181c24' : '#ffffff';
+  card.innerHTML = `
+    <div class="top-strip" style="background:${col}"></div>
+    <div class="c-head">
+      <span class="c-num" style="background:${col};color:${numFg}">${n.num || ('0' + (i + 1))}</span>
+      <span class="c-tag">${n.tag || ''}</span>
+    </div>
+    <div class="c-title">${n.title || ''}</div>
+    <div class="c-desc">${n.desc || ''}</div>`;
+  nodesHost.appendChild(card);
+  return { el: card, sl };
+});
+
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 26, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 26, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power4.out' }, 0.24)
+  .to(baseTrack, { opacity: 1, duration: 0.45 * mul, ease: 'power2.out' }, 0.36)
+  .to(innerRing, { opacity: 1, duration: 0.45 * mul, ease: 'power2.out' }, 0.42)
+  .fromTo('#coreBadge', { scale: 0.65, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.52 * mul, ease: popEase }, 0.42);
+
+// Continuous gentle rotation on inner tech ring (deterministic)
+tl.to(innerRing, { rotation: 60, transformOrigin: `${CX}px ${CY}px`, duration: DUR - 0.5, ease: 'none' }, 0.42);
+
+// Clockwise cascade: Node -> Arc -> Next Node -> Closing Arc
+const T0 = 0.72;
+const STEP = 0.56 * mul;
+cardEls.forEach((c, i) => {
+  const t = T0 + i * STEP;
+  const arc = arcEls[i];
+  tl.fromTo(c.el,
+      { x: c.sl.fromX, y: c.sl.fromY, scale: 0.92, opacity: 0 },
+      { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.46 * mul, ease: popEase, immediateRender: false }, t)
+    .to(arc.startDot, { opacity: 1, duration: 0.16 * mul }, t + 0.18)
+    .to(arc.path, { strokeDashoffset: 0, duration: 0.38 * mul, ease: 'power2.inOut' }, t + 0.20)
+    .to(arc.glow, { opacity: 1, duration: 0.30 * mul }, t + 0.26)
+    .fromTo(arc.head, { opacity: 0, scale: 0.4, transformOrigin: 'center center' },
+      { opacity: 1, scale: 1, duration: 0.24 * mul, ease: popEase, immediateRender: false }, t + 0.46);
+});
+
+// Closed-loop activation ripple from core badge
+const tClosed = T0 + 4 * STEP + 0.10;
+tl.fromTo(pulseRing,
+    { scale: 1, opacity: 0.85, transformOrigin: `${CX}px ${CY}px` },
+    { scale: 1.55, opacity: 0, duration: 0.62 * mul, ease: 'power2.out', immediateRender: false }, tClosed)
+  .to('#coreBadge', { scale: 1.06, duration: 0.20 * mul, ease: 'power2.out' }, tClosed)
+  .to('#coreBadge', { scale: 1, duration: 0.36 * mul, ease: popEase }, tClosed + 0.20 * mul);
+
+tl.fromTo('#foot',
+  { y: 18, opacity: 0, clipPath: 'inset(0 0 100% 0)' },
+  { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.44 * mul, ease: 'power3.out' },
+  Math.min(DUR - 1.2, tClosed + 0.08));
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_cycle'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

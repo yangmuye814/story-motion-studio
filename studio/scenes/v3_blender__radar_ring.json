@@ -1,0 +1,19 @@
+{
+  "shot": "v3_blender",
+  "hudStyle": "dark",
+  "bg": "#07080b",
+  "framesDir": "b3d_radar_ring",
+  "frameCount": 90,
+  "eyebrow": "BLENDER 3D · TELEMETRY",
+  "titleA": "暗夜三维雷达，",
+  "titleB": "六维指标全景",
+  "sub": "苹果暗夜钛金风 3D 雷达扫描盘，适配多维评测、算力遥测与性能突破",
+  "callouts": [
+    { "color": "#38bdf8", "title": "高频光束扫描", "sub": "冰蓝指针 360° 巡航监测全维度" },
+    { "color": "#60a5fa", "title": "六棱数据晶柱", "sub": "多维度实测分数立体拔升对比" },
+    { "color": "#94a3b8", "title": "拉丝钛金底盘", "sub": "AgX 高对比暗棚呈现旗舰硬件质感" }
+  ],
+  "footTag": "b3d_radar_ring",
+  "footTxt": "Blender 5.3 暗夜钛金棚拍 · 适配评测与硬核数据镜头",
+  "dur": 5.0
+}

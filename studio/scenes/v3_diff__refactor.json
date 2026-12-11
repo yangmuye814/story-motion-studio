@@ -1,0 +1,37 @@
+{
+  "shot": "v3_diff",
+  "dur": 5.2,
+  "dark": true,
+  "bg": "#0d1117",
+  "accent": "#22c55e",
+  "eyebrow": "ALGORITHM REFACTOR · DIFF",
+  "titleA": "六行重构，",
+  "titleB": "嵌套遍历变哈希秒查",
+  "deltaVal": "-94%",
+  "deltaKicker": "P99 响应延迟",
+  "deltaSub": "O(N²) 降至 O(N)",
+  "filename": "match_orders.py · perf-fix",
+  "beforeTitle": "BEFORE · 双重嵌套循环",
+  "beforeTag": "480 ms · CPU 满载",
+  "afterTitle": "AFTER · 预建哈希索引",
+  "afterTag": "28 ms · 线性扫描",
+  "beforeLines": [
+    { "type": "ctx", "text": "def match_orders(orders, users):" },
+    { "type": "ctx", "text": "    matched = []" },
+    { "type": "del", "text": "    for o in orders:" },
+    { "type": "del", "text": "        for u in users:         # 每次全表扫" },
+    { "type": "del", "text": "            if u.id == o.uid:" },
+    { "type": "del", "text": "                matched.append((o, u))" },
+    { "type": "ctx", "text": "    return matched" }
+  ],
+  "afterLines": [
+    { "type": "ctx", "text": "def match_orders(orders, users):" },
+    { "type": "add", "text": "    umap = {u.id: u for u in users}" },
+    { "type": "add", "text": "    return [" },
+    { "type": "add", "text": "        (o, umap[o.uid])        # O(1) 命中" },
+    { "type": "add", "text": "        for o in orders" },
+    { "type": "add", "text": "        if o.uid in umap" },
+    { "type": "ctx", "text": "    ]" }
+  ],
+  "foot": ["先用 O(N) 建好 ", "HashMap 索引表", " 彻底消灭热路径上的平方级耗时"]
+}

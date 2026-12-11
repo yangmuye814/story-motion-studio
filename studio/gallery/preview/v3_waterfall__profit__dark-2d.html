@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 瀑布拆解桥接图</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f8f7f3);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f8f7f3); color: var(--fg, #1c1917);
+    --bg: #f8f7f3;
+    --fg: #1c1917;
+    --fg-2: #44403c;
+    --muted: #78716c;
+    --card: #ffffff;
+    --card-border: rgba(28, 25, 23, 0.09);
+    --card-shadow: 0 20px 52px rgba(28, 25, 23, 0.06);
+    --grid: rgba(28, 25, 23, 0.08);
+    --axis: rgba(28, 25, 23, 0.28);
+    --conn: rgba(28, 25, 23, 0.36);
+    --start-bar: #334155;
+    --pos-bar: #16a34a;
+    --neg-bar: #dc2626;
+    --accent: #16a34a;
+    --pill-bg: rgba(22, 163, 74, 0.11);
+    --pill-fg: #15803d;
+    --hl-bg: #dcfce7;
+    --hl-fg: #166534;
+    --badge-bg: #14532d;
+    --badge-fg: #ffffff;
+  }
+  #stage.is-dark {
+    --fg: #f8fafc;
+    --fg-2: #cbd5e1;
+    --muted: #94a3b8;
+    --card: #151c29;
+    --card-border: rgba(255, 255, 255, 0.09);
+    --card-shadow: 0 24px 64px rgba(0, 0, 0, 0.50);
+    --grid: rgba(248, 250, 252, 0.08);
+    --axis: rgba(248, 250, 252, 0.24);
+    --conn: rgba(148, 163, 184, 0.48);
+    --start-bar: #64748b;
+    --pos-bar: #22c55e;
+    --neg-bar: #f43f5e;
+    --pill-bg: rgba(56, 189, 248, 0.16);
+    --pill-fg: #38bdf8;
+    --hl-bg: rgba(56, 189, 248, 0.20);
+    --hl-fg: #e0f2fe;
+    --badge-bg: #0284c7;
+    --badge-fg: #ffffff;
+  }
+
+  .bg-tex {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image:
+      linear-gradient(to right, rgba(28, 25, 23, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(28, 25, 23, 0.025) 1px, transparent 1px);
+    background-size: 84px 84px;
+  }
+  #stage.is-dark .bg-tex {
+    background-image:
+      radial-gradient(circle at 80% 74%, rgba(56, 189, 248, 0.12), transparent 44%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 100% 100%, 76px 76px, 76px 76px;
+  }
+
+  .hdr {
+    position: absolute; left: 108px; right: 108px; top: 58px;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 36px; z-index: 5;
+  }
+  .hdr-left { max-width: 1260px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 18px; border-radius: 999px;
+    background: var(--pill-bg); color: var(--pill-fg);
+    font-size: 17px; font-weight: 800; letter-spacing: .12em;
+    margin-bottom: 12px; opacity: 0;
+  }
+  .h1 {
+    font-size: 56px; font-weight: 900; letter-spacing: -.028em; line-height: 1.14; color: var(--fg);
+  }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--accent); }
+  .sub {
+    margin-top: 8px; font-size: 21px; font-weight: 600; color: var(--muted); opacity: 0;
+  }
+
+  .net-chip {
+    flex-shrink: 0; padding: 16px 28px; border-radius: 20px;
+    background: var(--card); border: 1.5px solid var(--card-border);
+    box-shadow: var(--card-shadow); text-align: right; opacity: 0;
+  }
+  .net-lbl { font-size: 17px; font-weight: 800; color: var(--muted); }
+  .net-val {
+    margin-top: 4px; font-size: 46px; font-weight: 900; letter-spacing: -.03em;
+    color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.06;
+  }
+
+  .chart-card {
+    position: absolute; left: 108px; top: 238px; width: 1704px; height: 706px;
+    border-radius: 28px; background: var(--card);
+    border: 1.5px solid var(--card-border); box-shadow: var(--card-shadow);
+    padding: 30px 48px 28px; z-index: 5; opacity: 0;
+  }
+  .chart-top {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
+  }
+  .chart-title-wrap { display: flex; align-items: baseline; gap: 16px; }
+  .chart-title { font-size: 24px; font-weight: 900; color: var(--fg); }
+  .chart-unit { font-size: 18px; font-weight: 700; color: var(--muted); }
+
+  .legend { display: flex; align-items: center; gap: 22px; }
+  .leg { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; color: var(--fg-2); }
+  .leg-sw { width: 14px; height: 14px; border-radius: 4px; }
+
+  .plot-wrap { position: relative; width: 1608px; height: 590px; }
+  .plot-wrap svg { width: 1608px; height: 590px; display: block; overflow: visible; }
+
+  .foot {
+    position: absolute; left: 108px; right: 108px; bottom: 46px;
+    display: flex; align-items: center; justify-content: space-between; z-index: 5;
+  }
+  .foot-src { font-size: 18px; font-weight: 700; color: var(--muted); opacity: 0; }
+  .foot-take { font-size: 22px; font-weight: 800; color: var(--fg-2); opacity: 0; }
+  .foot-take .hl {
+    display: inline-block; padding: 4px 14px; border-radius: 8px;
+    background: var(--hl-bg); color: var(--hl-fg); font-weight: 900; margin: 0 6px;
+  }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%;
+    opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_waterfall" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="bg-tex"></div>
+
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="eyebrow" id="eyebrow"></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="net-chip" id="netChip">
+      <div class="net-lbl" id="netLbl"></div>
+      <div class="net-val" id="netVal"></div>
+    </div>
+  </div>
+
+  <div class="chart-card" id="card">
+    <div class="chart-top">
+      <div class="chart-title-wrap">
+        <div class="chart-title" id="chartTitle"></div>
+        <div class="chart-unit" id="chartUnit"></div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="plot-wrap"><svg id="svg" viewBox="0 0 1608 590"></svg></div>
+  </div>
+
+  <div class="foot">
+    <div class="foot-src" id="footSrc"></div>
+    <div class="foot-take" id="footTake"></div>
+  </div>
+
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#f8f7f3","dark":false,"accent":"#16a34a","eyebrow":"FY2025 FINANCIAL MARGIN WATERFALL","titleA":"营收至净利润全景拆解，","titleB":"净利率稳守 32%","sub":"AI 云软件年度总营收经各项成本扣减与增值收入后的利润桥接","netLabel":"年度净利率","netValue":"32.0%","chartTitle":"年度营收至净利润瀑布拆解","chartUnit":"单位：百万美元（USD Millions）","legend":{"start":"起始营收","pos":"增值增益","neg":"成本费用","end":"最终净利"},"yMax":120,"ySteps":4,"unitPrefix":"$","unitSuffix":"M","endBadge":"净利率 32.0%","steps":[{"label":"年度总营收","sub":"核心订阅主体","val":100,"type":"start","disp":"$100M"},{"label":"算力与云成本","sub":"推理与带宽开销","val":-34,"type":"neg","disp":"-$34M"},{"label":"研发工程投入","sub":"算法与平台迭代","val":-22,"type":"neg","disp":"-$22M"},{"label":"销售与管理","sub":"渠道与日常运营","val":-18,"type":"neg","disp":"-$18M"},{"label":"企业增值服务","sub":"私有化部署收益","val":6,"type":"pos","disp":"+$6M"},{"label":"年度净利润","sub":"最终经营结余","val":32,"type":"end","disp":"$32M"}],"source":"资料来源：FY2025 经审计 Non-GAAP 经营利润结构拆解","foot":["算力成本优化叠加高毛利增值服务，跑出 ","32% 健康利润曲线",""],"outWipe":""};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f8f7f3',
+  dark: false,
+  accent: '#16a34a',
+  eyebrow: 'FINANCIAL WATERFALL BREAKDOWN',
+  titleA: '营收至净利润全拆解，',
+  titleB: '最终净利率守住 32%',
+  sub: 'FY2025 年度核心经营利润桥接分析（单位：百万美元）',
+  netLabel: '年度净利率',
+  netValue: '32.0%',
+  chartTitle: '年度营收至净利润瀑布桥接图',
+  chartUnit: '单位：百万美元（$M）',
+  legend: { start: '起始基准', pos: '正向增益', neg: '成本扣减', end: '最终净值' },
+  yMax: 120,
+  ySteps: 4,
+  unitPrefix: '$',
+  unitSuffix: 'M',
+  endBadge: '净利率 32.0%',
+  steps: [
+    { label: '年度总营收', sub: 'SaaS 订阅主体', val: 100, type: 'start', disp: '$100M' },
+    { label: '算力与云成本', sub: '推理与存储开销', val: -34, type: 'neg', disp: '-$34M' },
+    { label: '研发工程投入', sub: '模型与架构迭代', val: -22, type: 'neg', disp: '-$22M' },
+    { label: '销售与管理', sub: '渠道与运营费用', val: -18, type: 'neg', disp: '-$18M' },
+    { label: '企业增值收入', sub: '私有化定制收益', val: 6, type: 'pos', disp: '+$6M' },
+    { label: '年度净利润', sub: '最终经营结余', val: 32, type: 'end', disp: '$32M' }
+  ],
+  source: '数据口径：FY2025 经审计非通用会计准则（Non-GAAP）利润表拆解',
+  foot: ['推理单位成本持续摊薄，让高研发投入下依然实现 ', '32% 高质量净利率', ''],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const DUR = Number(SHOT.dur) || 5.2;
+const stage = $('stage');
+stage.setAttribute('data-duration', String(DUR));
+
+if (SHOT.dark) stage.classList.add('is-dark');
+const BG = SHOT.bg || (SHOT.dark ? '#0f141e' : '#f8f7f3');
+const ACC = SHOT.accent || (SHOT.dark ? '#38bdf8' : '#16a34a');
+document.documentElement.style.background = BG;
+document.body.style.background = BG;
+stage.style.setProperty('--bg', BG);
+stage.style.setProperty('--accent', ACC);
+if (!SHOT.dark) {
+  stage.style.setProperty('--pill-bg', ACC + '1a');
+  stage.style.setProperty('--pill-fg', ACC);
+  stage.style.setProperty('--hl-bg', ACC + '1f');
+  stage.style.setProperty('--hl-fg', ACC);
+}
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+$('eyebrow').textContent = SHOT.eyebrow || 'WATERFALL';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('sub').textContent = SHOT.sub || '';
+$('netLbl').textContent = SHOT.netLabel || '';
+$('netVal').textContent = SHOT.netValue || '';
+$('chartTitle').textContent = SHOT.chartTitle || '';
+$('chartUnit').textContent = SHOT.chartUnit || '';
+$('footSrc').textContent = SHOT.source || '';
+
+const fParts = Array.isArray(SHOT.foot) ? SHOT.foot : ['', '', ''];
+$('footTake').innerHTML = `${fParts[0] || ''}${fParts[1] ? `<span class="hl">${fParts[1]}</span>` : ''}${fParts[2] || ''}`;
+
+const cs = getComputedStyle(stage);
+const COL_FG = cs.getPropertyValue('--fg').trim() || '#1c1917';
+const COL_MUTED = cs.getPropertyValue('--muted').trim() || '#78716c';
+const COL_GRID = cs.getPropertyValue('--grid').trim() || 'rgba(28,25,23,0.08)';
+const COL_AXIS = cs.getPropertyValue('--axis').trim() || 'rgba(28,25,23,0.28)';
+const COL_CONN = cs.getPropertyValue('--conn').trim() || 'rgba(28,25,23,0.36)';
+const COL_START = SHOT.startColor || cs.getPropertyValue('--start-bar').trim() || '#334155';
+const COL_POS = SHOT.posColor || cs.getPropertyValue('--pos-bar').trim() || '#16a34a';
+const COL_NEG = SHOT.negColor || cs.getPropertyValue('--neg-bar').trim() || '#dc2626';
+const COL_END = SHOT.endColor || ACC;
+const COL_BADGE_BG = cs.getPropertyValue('--badge-bg').trim() || '#14532d';
+const COL_BADGE_FG = cs.getPropertyValue('--badge-fg').trim() || '#ffffff';
+
+const STEPS = (SHOT.steps || []).slice(0, 6);
+const hasPos = STEPS.some(s => s.type === 'pos');
+const hasNeg = STEPS.some(s => s.type === 'neg');
+
+// Build legend dynamically based on used step types
+const legMap = SHOT.legend || {};
+const legHost = $('legend');
+const legItems = [
+  { show: true, col: COL_START, txt: legMap.start || '起始基准' },
+  { show: hasPos, col: COL_POS, txt: legMap.pos || '正向增益' },
+  { show: hasNeg, col: COL_NEG, txt: legMap.neg || '负向扣减' },
+  { show: true, col: COL_END, txt: legMap.end || '最终净值' }
+];
+legItems.filter(x => x.show).forEach(x => {
+  const el = document.createElement('div');
+  el.className = 'leg';
+  el.innerHTML = `<span class="leg-sw" style="background:${x.col}"></span><span>${x.txt}</span>`;
+  legHost.appendChild(el);
+});
+
+// Compute waterfall intervals
+let running = 0;
+const bars = STEPS.map(s => {
+  const v = Number(s.val) || 0;
+  let fromV, toV, closeV;
+  if (s.type === 'start') {
+    fromV = 0; toV = v; running = v; closeV = v;
+  } else if (s.type === 'end') {
+    const endV = s.val != null ? v : running;
+    fromV = 0; toV = endV; running = endV; closeV = endV;
+  } else {
+    fromV = running; toV = running + v; running = toV; closeV = toV;
+  }
+  return {
+    ...s, v, fromV, toV, closeV,
+    hiV: Math.max(fromV, toV),
+    loV: Math.min(fromV, toV)
+  };
+});
+
+const pfx = SHOT.unitPrefix || '';
+const sfx = SHOT.unitSuffix || '';
+const maxData = Math.max(...bars.map(b => b.hiV), 10);
+const yMax = SHOT.yMax != null ? Number(SHOT.yMax) : Math.ceil((maxData * 1.18) / 10) * 10;
+const ySteps = Number(SHOT.ySteps) || 4;
+
+// SVG Plot
+const svg = $('svg');
+const add = (tag, attrs, parent = svg) => {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  parent.appendChild(el);
+  return el;
+};
+
+const PAD_L = 104, PAD_R = 40, PAD_T = 68, PAD_B = 96;
+const W = 1608 - PAD_L - PAD_R;
+const H = 590 - PAD_T - PAD_B;
+const yOf = v => PAD_T + H * (1 - v / yMax);
+const baseY = PAD_T + H;
+
+// Gridlines
+const gridG = add('g', { opacity: 0 });
+for (let i = 0; i <= ySteps; i++) {
+  const val = (yMax * i) / ySteps;
+  const y = yOf(val);
+  add('line', {
+    x1: PAD_L, y1: y.toFixed(1), x2: PAD_L + W, y2: y.toFixed(1),
+    stroke: i === 0 ? COL_AXIS : COL_GRID,
+    'stroke-width': i === 0 ? 2 : 1.5
+  }, gridG);
+  const yt = add('text', {
+    x: PAD_L - 16, y: (y + 6).toFixed(1), 'text-anchor': 'end',
+    fill: COL_MUTED, 'font-size': 18, 'font-weight': 700
+  }, gridG);
+  yt.textContent = pfx + Math.round(val) + sfx;
+}
+
+const n = bars.length;
+const slot = W / n;
+const barW = Math.min(148, slot * 0.56);
+
+const barRefs = [];
+const connEls = [];
+
+bars.forEach((b, i) => {
+  const cx = PAD_L + slot * i + slot / 2;
+  const bx = cx - barW / 2;
+  const topY = yOf(b.hiV);
+  const botY = yOf(b.loV);
+  const fullH = Math.max(8, botY - topY);
+
+  const fillCol = b.color || (
+    b.type === 'start' ? COL_START :
+    b.type === 'pos' ? COL_POS :
+    b.type === 'neg' ? COL_NEG : COL_END
+  );
+  const isDown = b.type === 'neg';
+
+  // Dashed connector from previous bar's closeV to this bar's left edge
+  if (i > 0) {
+    const prevCx = PAD_L + slot * (i - 1) + slot / 2;
+    const x1 = prevCx + barW / 2 + 2;
+    const x2 = bx - 2;
+    const cy = yOf(bars[i - 1].closeV);
+    const cLine = add('line', {
+      x1: x1.toFixed(1), y1: cy.toFixed(1), x2: x2.toFixed(1), y2: cy.toFixed(1),
+      stroke: COL_CONN, 'stroke-width': 2.2, 'stroke-dasharray': '7 5', opacity: 0
+    });
+    connEls.push({ el: cLine, idx: i });
+  }
+
+  // Subtle glow backing for end bar
+  let glowRect = null;
+  if (b.type === 'end') {
+    glowRect = add('rect', {
+      x: (bx - 8).toFixed(1), y: (topY - 8).toFixed(1),
+      width: (barW + 16).toFixed(1), height: (fullH + 16).toFixed(1),
+      rx: 18, fill: fillCol, opacity: 0
+    });
+  }
+
+  // Main bar rect (starts at 0 height from its mathematical anchor)
+  const initY = isDown ? topY : botY;
+  const rect = add('rect', {
+    x: bx.toFixed(1), y: initY.toFixed(1), width: barW.toFixed(1), height: '0',
+    rx: 12, fill: fillCol, opacity: 0
+  });
+
+  // Top value label above bar
+  const valCol = b.type === 'neg' ? COL_NEG : (b.type === 'pos' ? COL_POS : (b.type === 'end' ? COL_END : COL_FG));
+  const vText = add('text', {
+    x: cx.toFixed(1), y: (topY - 16).toFixed(1), 'text-anchor': 'middle',
+    fill: valCol, 'font-size': 26, 'font-weight': 900, opacity: 0
+  });
+  vText.textContent = b.disp || ((b.v > 0 && b.type === 'pos' ? '+' : '') + pfx + b.v + sfx);
+
+  // X-axis label + sub
+  const xLbl = add('text', {
+    x: cx.toFixed(1), y: (baseY + 38).toFixed(1), 'text-anchor': 'middle',
+    fill: b.type === 'end' ? COL_FG : COL_FG, 'font-size': 21, 'font-weight': b.type === 'end' ? 900 : 800, opacity: 0
+  });
+  xLbl.textContent = b.label;
+
+  const xSub = add('text', {
+    x: cx.toFixed(1), y: (baseY + 66).toFixed(1), 'text-anchor': 'middle',
+    fill: COL_MUTED, 'font-size': 16, 'font-weight': 600, opacity: 0
+  });
+  xSub.textContent = b.sub || '';
+
+  // Optional final summary pill neatly above the end bar's value label
+  let endPillG = null;
+  if (b.type === 'end' && SHOT.endBadge) {
+    const pw = 186, ph = 38;
+    const py = Math.max(8, topY - 94);
+    endPillG = add('g', { opacity: 0 });
+    add('rect', {
+      x: (cx - pw / 2).toFixed(1), y: py.toFixed(1), width: pw, height: ph,
+      rx: 19, fill: COL_BADGE_BG
+    }, endPillG);
+    const pt = add('text', {
+      x: cx.toFixed(1), y: (py + 25).toFixed(1), 'text-anchor': 'middle',
+      fill: COL_BADGE_FG, 'font-size': 17, 'font-weight': 900
+    }, endPillG);
+    pt.textContent = SHOT.endBadge;
+  }
+
+  barRefs.push({
+    rect, glowRect, vText, xLbl, xSub, endPillG,
+    topY, botY, fullH, isDown, type: b.type
+  });
+});
+
+if (window.MO && MO.mountFx) MO.mountFx(stage);
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.50 * mul, ease: 'power4.out' }, 0.24)
+  .fromTo('#sub', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36 * mul, ease: 'power3.out' }, 0.34)
+  .fromTo('#netChip', { y: 20, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.46 * mul, ease: popEase }, 0.32)
+  .fromTo('#card', { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.50 * mul, ease: 'power3.out' }, 0.38)
+  .to(gridG, { opacity: 1, duration: 0.40 * mul, ease: 'power2.out' }, 0.56);
+
+// Cascade waterfall bars step-by-step left to right
+barRefs.forEach((b, i) => {
+  const t0 = 0.78 + i * 0.28 * mul;
+  const conn = connEls.find(c => c.idx === i);
+  if (conn) {
+    tl.to(conn.el, { opacity: 1, duration: 0.22 * mul, ease: 'power2.out' }, t0 - 0.08);
+  }
+
+  const state = { p: 0 };
+  tl.to(b.rect, { opacity: 1, duration: 0.10 }, t0)
+    .to(state, {
+      p: 1, duration: 0.54 * mul, ease: b.type === 'end' ? popEase : 'power3.out',
+      onUpdate: () => {
+        const clamped = Math.max(0, state.p);
+        const h = Math.max(0, b.fullH * clamped);
+        const y = b.isDown ? b.topY : (b.botY - h);
+        b.rect.setAttribute('y', y.toFixed(1));
+        b.rect.setAttribute('height', h.toFixed(1));
+      }
+    }, t0)
+    .to([b.xLbl, b.xSub], { opacity: 1, duration: 0.28 * mul }, t0 + 0.04)
+    .fromTo(b.vText, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: popEase, immediateRender: false }, t0 + 0.26);
+
+  if (b.glowRect) {
+    tl.to(b.glowRect, { opacity: SHOT.dark ? 0.20 : 0.14, duration: 0.42 * mul, ease: 'power2.out' }, t0 + 0.22);
+  }
+  if (b.endPillG) {
+    tl.fromTo(b.endPillG, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44 * mul, ease: popEase, immediateRender: false }, t0 + 0.42);
+  }
+});
+
+const tEnd = 0.78 + n * 0.28 * mul + 0.34;
+tl.fromTo('#footSrc', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36 * mul, ease: 'power2.out' }, Math.min(2.95, tEnd))
+  .fromTo('#footTake', { y: 18, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power3.out' }, Math.min(2.99, tEnd + 0.04));
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_waterfall'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 多轨道泳道甘特图与路线图</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg, #f8f9fa);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f8f9fa); color: var(--fg, #181c24);
+    --bg: #f8f9fa; --fg: #181c24; --muted: #5b6472; --acc: #1a73e8;
+    --board-bg: #ffffff; --board-bd: rgba(24,28,36,.10); --board-sh: 0 22px 58px rgba(15,23,42,.08);
+    --head-bg: #f4f6fa; --line: rgba(24,28,36,.09); --vline: rgba(24,28,36,.08);
+    --lane-alt: rgba(24,28,36,.018);
+    --pill-bg: rgba(26,115,232,.10); --pill-fg: var(--acc);
+    --ms-bg: #ffffff; --ms-bd: rgba(24,28,36,.14); --ms-fg: #181c24;
+    --hl-bg: var(--acc); --hl-fg: #ffffff;
+  }
+  #stage.is-warm {
+    --fg: #1c1917; --muted: #57534e;
+    --board-bg: #fdfbf7; --board-bd: rgba(28,25,23,.14); --board-sh: 0 20px 52px rgba(28,25,23,.08);
+    --head-bg: #efe9dc; --line: rgba(28,25,23,.13); --vline: rgba(28,25,23,.11);
+    --lane-alt: rgba(28,25,23,.025);
+    --pill-bg: rgba(217,56,30,.10); --pill-fg: var(--acc);
+    --ms-bg: #fdfbf7; --ms-bd: rgba(28,25,23,.20); --ms-fg: #1c1917;
+  }
+  #stage.is-dark {
+    --fg: #f1f5f9; --muted: #94a3b8;
+    --board-bg: #111622; --board-bd: rgba(148,163,184,.18); --board-sh: 0 28px 70px rgba(0,0,0,.52);
+    --head-bg: #161d2e; --line: rgba(148,163,184,.14); --vline: rgba(148,163,184,.12);
+    --lane-alt: rgba(255,255,255,.022);
+    --pill-bg: rgba(56,189,248,.14); --pill-fg: var(--acc);
+    --ms-bg: #1a2336; --ms-bd: rgba(148,163,184,.28); --ms-fg: #f8fafc;
+    --hl-bg: var(--acc); --hl-fg: #07131d;
+  }
+
+  .bg-rule {
+    position: absolute; left: 96px; right: 96px; top: 186px; height: 2px;
+    background: var(--line); z-index: 2; opacity: 0;
+  }
+
+  .hdr {
+    position: absolute; left: 96px; right: 96px; top: 56px;
+    display: flex; align-items: flex-end; justify-content: space-between; z-index: 5;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px; border-radius: 999px;
+    background: var(--pill-bg); color: var(--pill-fg);
+    font-size: 16px; font-weight: 800; letter-spacing: .12em; margin-bottom: 12px; opacity: 0;
+  }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); display: inline-block; }
+  .h1 { font-size: 52px; font-weight: 900; letter-spacing: -.025em; line-height: 1.12; color: var(--fg); }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--acc); }
+
+  .horizon-pill {
+    padding: 12px 24px; border-radius: 16px; background: var(--board-bg);
+    border: 1.5px solid var(--board-bd); box-shadow: var(--board-sh);
+    font-family: "Consolas", "Cascadia Mono", "HX", monospace;
+    font-size: 18px; font-weight: 900; color: var(--acc); letter-spacing: .06em; opacity: 0;
+  }
+
+  /* Gantt Board */
+  .gantt-board {
+    position: absolute; left: 96px; top: 206px; width: 1728px; height: 746px;
+    border-radius: 26px; background: var(--board-bg);
+    border: 1.5px solid var(--board-bd); box-shadow: var(--board-sh);
+    display: flex; flex-direction: column; z-index: 5; opacity: 0;
+  }
+
+  /* Column Headers */
+  .col-head {
+    height: 82px; display: flex; border-radius: 24px 24px 0 0;
+    background: var(--head-bg); border-bottom: 1.5px solid var(--line);
+  }
+  .axis-corner {
+    width: 320px; flex-shrink: 0; padding: 0 28px;
+    display: flex; flex-direction: column; justify-content: center;
+    border-right: 1.5px solid var(--line);
+  }
+  .axis-k { font-size: 15px; font-weight: 900; letter-spacing: .1em; color: var(--acc); }
+  .axis-v { margin-top: 3px; font-size: 19px; font-weight: 800; color: var(--fg); }
+
+  .time-cols { flex: 1; display: grid; grid-template-columns: repeat(4, 352px); }
+  .t-col {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border-right: 1.5px solid var(--vline); opacity: 0;
+  }
+  .t-col:last-child { border-right: none; }
+  .t-col-main {
+    font-size: 26px; font-weight: 900; color: var(--fg); letter-spacing: .02em;
+    font-variant-numeric: tabular-nums; line-height: 1.1;
+  }
+  .t-col-sub { margin-top: 4px; font-size: 16px; font-weight: 700; color: var(--muted); }
+
+  /* Tracks body */
+  .tracks-wrap { position: relative; height: 594px; display: flex; flex-direction: column; }
+  .vlines-layer {
+    position: absolute; left: 320px; top: 0; width: 1408px; height: 594px;
+    pointer-events: none; z-index: 1;
+  }
+  .v-line {
+    position: absolute; top: 0; bottom: 0; width: 1.5px; background: var(--vline); opacity: 0;
+  }
+  .sweep-bar {
+    position: absolute; top: 0; bottom: 0; width: 3px; left: 0;
+    background: var(--acc); opacity: 0; pointer-events: none; z-index: 2;
+  }
+
+  .lane {
+    position: relative; height: 198px; display: flex;
+    border-bottom: 1.5px solid var(--line); z-index: 3;
+  }
+  .lane:nth-child(even) { background: var(--lane-alt); }
+  .lane:last-child { border-bottom: none; }
+
+  .lane-meta {
+    width: 320px; flex-shrink: 0; padding: 20px 28px;
+    border-right: 1.5px solid var(--line);
+    display: flex; flex-direction: column; justify-content: center; opacity: 0;
+  }
+  .lane-k {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 15px; font-weight: 900; letter-spacing: .09em; margin-bottom: 8px;
+  }
+  .lane-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .lane-title { font-size: 25px; font-weight: 900; color: var(--fg); line-height: 1.2; }
+  .lane-sub { margin-top: 6px; font-size: 17px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+
+  .lane-grid { position: relative; width: 1408px; height: 198px; flex-shrink: 0; }
+
+  /* Rounded Duration Bars */
+  .g-bar {
+    position: absolute; top: 88px; height: 64px;
+    display: flex; align-items: center; z-index: 4;
+  }
+  .g-bar-fill {
+    position: absolute; inset: 0; border-radius: 16px;
+    transform-origin: left center; transform: scaleX(0); opacity: 0;
+  }
+  .g-bar-content {
+    position: relative; z-index: 2; width: 100%; padding: 0 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; opacity: 0;
+  }
+  .g-bar-title { font-size: 20px; font-weight: 900; color: #ffffff; letter-spacing: -.01em; white-space: nowrap; }
+  .g-bar-tag {
+    display: inline-block; padding: 4px 11px; border-radius: 999px;
+    background: rgba(255,255,255,.22); color: #ffffff;
+    font-size: 15px; font-weight: 800; white-space: nowrap;
+  }
+
+  /* Diamond Milestone Markers */
+  .ms-stem {
+    position: absolute; top: 68px; width: 2px; height: 22px; z-index: 5; opacity: 0;
+  }
+  .ms-diamond {
+    position: absolute; top: 53px; width: 18px; height: 18px; border-radius: 3px;
+    transform: rotate(45deg) scale(0.2); border: 3px solid var(--board-bg);
+    z-index: 6; opacity: 0;
+  }
+  .ms-pill {
+    position: absolute; top: 14px; width: 216px; text-align: center;
+    padding: 5px 12px; border-radius: 999px;
+    background: var(--ms-bg); border: 1.5px solid var(--ms-bd); color: var(--ms-fg);
+    font-size: 16px; font-weight: 800; line-height: 1.2; z-index: 6; opacity: 0;
+  }
+
+  /* Legend Strip */
+  .legend-bar {
+    height: 70px; padding: 0 32px; border-top: 1.5px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; opacity: 0;
+  }
+  .leg-l { display: flex; align-items: center; gap: 34px; }
+  .leg-item { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--muted); }
+  .leg-swatch { width: 28px; height: 12px; border-radius: 6px; background: var(--acc); display: inline-block; }
+  .leg-dia { width: 13px; height: 13px; border-radius: 2px; background: var(--acc); transform: rotate(45deg); display: inline-block; }
+  .leg-note { font-size: 17px; font-weight: 800; color: var(--fg); }
+
+  .foot {
+    position: absolute; left: 96px; right: 96px; bottom: 46px; text-align: center;
+    font-size: 23px; font-weight: 700; color: var(--muted); z-index: 5; opacity: 0;
+  }
+  .foot span { display: inline-block; }
+  .foot .hl {
+    display: inline-block; padding: 4px 15px; border-radius: 10px;
+    background: var(--hl-bg); color: var(--hl-fg); font-weight: 900; margin: 0 6px;
+  }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_calendar" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="bg-rule" id="bgRule"></div>
+
+  <div class="hdr">
+    <div>
+      <div class="eyebrow" id="eyebrow"><span class="dot"></span><span id="eyebrowTxt"></span></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+    </div>
+    <div class="horizon-pill" id="horizonPill"></div>
+  </div>
+
+  <div class="gantt-board" id="ganttBoard">
+    <div class="col-head">
+      <div class="axis-corner">
+        <div class="axis-k" id="axisK"></div>
+        <div class="axis-v" id="axisV"></div>
+      </div>
+      <div class="time-cols" id="timeCols"></div>
+    </div>
+
+    <div class="tracks-wrap" id="tracksWrap">
+      <div class="vlines-layer" id="vlinesLayer">
+        <div class="v-line" style="left:352px"></div>
+        <div class="v-line" style="left:704px"></div>
+        <div class="v-line" style="left:1056px"></div>
+        <div class="sweep-bar" id="sweepBar"></div>
+      </div>
+    </div>
+
+    <div class="legend-bar" id="legendBar">
+      <div class="leg-l">
+        <div class="leg-item"><span class="leg-swatch"></span><span id="legBarTxt"></span></div>
+        <div class="leg-item"><span class="leg-dia"></span><span id="legMsTxt"></span></div>
+      </div>
+      <div class="leg-note" id="legNote"></div>
+    </div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#f5f1e8","dark":false,"warm":true,"accent":"#d9381e","eyebrow":"COMPUTING & AI CHRONICLE","titleA":"四年三条技术脉络，","titleB":"重绘人工智能演进史","horizon":"HISTORY · 2022–2025","axisKicker":"DOMAINS","axisLabel":"并行技术演进轨道","columns":[{"label":"2022","sub":"生成式破冰"},{"label":"2023","sub":"开源与多模态"},{"label":"2024","sub":"长思维链推理"},{"label":"2025","sub":"智能体与具身"}],"tracks":[{"kicker":"TRACK 01","name":"大语言与推理模型","sub":"从对话涌现到测试时计算","color":"#d9381e","bars":[{"start":0.12,"end":1.88,"title":"对话对齐与开源基座普及","tag":"RLHF"},{"start":2.1,"end":3.88,"title":"强化学习长思维链推理范式","tag":"Test-Time"}],"milestones":[{"at":0.85,"label":"◆ 对话模型破圈"},{"at":2.85,"label":"◆ 推理模型范式确立"}]},{"kicker":"TRACK 02","name":"多模态与视频生成","sub":"扩散模型走向物理世界模拟","color":"#1e3a8a","bars":[{"start":0.08,"end":1.72,"title":"文生图潜扩散与视觉理解","tag":"DiT"},{"start":1.98,"end":3.82,"title":"原生音视频统一时空建模","tag":"World Sim"}],"milestones":[{"at":1.72,"label":"◆ 原生视觉语言统一"},{"at":3.6,"label":"◆ 电影级可控视频"}]},{"kicker":"TRACK 03","name":"智能体与具身计算","sub":"工具调用到真实物理执行","color":"#2f6f4e","bars":[{"start":0.55,"end":2.25,"title":"代码沙盒与自主工具编排","tag":"Agent"},{"start":2.48,"end":3.92,"title":"视觉语言动作端到端实机控制","tag":"VLA"}],"milestones":[{"at":2.25,"label":"◆ 工程级编码智能体"},{"at":3.75,"label":"◆ 通用机器人进家庭"}]}],"legendBar":"关键范式演进周期","legendMs":"标志性历史节点","legendNote":"语言、视觉与行动三条主线在 2025 年交汇融合","foot":["回顾四年计算史，真正改变世界的是 ","三条主线同频共振"," 的合流时刻"],"outWipe":""};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f8f9fa',
+  dark: false,
+  accent: '#1a73e8',
+  eyebrow: 'PRODUCT ROADMAP',
+  titleA: '三轨并行推进，',
+  titleB: '全年版本与模型发布节奏',
+  horizon: '2025 · Q1 — Q4',
+  axisKicker: 'SWIMLANES',
+  axisLabel: '核心研发轨道',
+  columns: [
+    { label: 'Q1', sub: '底座筑基' },
+    { label: 'Q2', sub: '多模态突破' },
+    { label: 'Q3', sub: '规模化交付' },
+    { label: 'Q4', sub: '生态闭环' }
+  ],
+  tracks: [
+    {
+      kicker: 'TRACK 01', name: '基础模型底座', sub: '预训练与长上下文推理', color: '#1a73e8',
+      bars: [
+        { start: 0.05, end: 1.75, title: 'v3.0 预训练与退火对齐', tag: '128K' },
+        { start: 2.05, end: 3.85, title: 'MoE 稀疏推理加速架构', tag: '2.4x 提速' }
+      ],
+      milestones: [
+        { at: 1.75, label: '◆ v3.0 正式开源' },
+        { at: 3.65, label: '◆ v3.5 旗舰版上线' }
+      ]
+    },
+    {
+      kicker: 'TRACK 02', name: '多模态产品线', sub: '视觉、语音与视频生成', color: '#0f9d58',
+      bars: [
+        { start: 0.35, end: 2.25, title: '实时全双工语音交互引擎', tag: '240ms' },
+        { start: 2.45, end: 3.92, title: '1080p 可控视频生成工作台', tag: 'Studio' }
+      ],
+      milestones: [
+        { at: 2.25, label: '◆ 语音 API 公测' },
+        { at: 3.80, label: '◆ 创作套件全面开放' }
+      ]
+    },
+    {
+      kicker: 'TRACK 03', name: '开发者与商业化', sub: 'SDK、评测平台与企业版', color: '#f59e0b',
+      bars: [
+        { start: 0.15, end: 1.55, title: '统一 SDK 与沙盒工具协议', tag: 'OpenSpec' },
+        { start: 1.85, end: 3.60, title: '企业级私有化部署与计费网关', tag: 'SLA 99.9%' }
+      ],
+      milestones: [
+        { at: 1.55, label: '◆ 插件市场启动' },
+        { at: 3.45, label: '◆ 企业版年度交付' }
+      ]
+    }
+  ],
+  legendBar: '持续研发与交付周期',
+  legendMs: '关键发布里程碑',
+  legendNote: '三轨节奏互锁，确保底层能力无缝落地产品',
+  foot: ['清晰的多轨路线图让团队在 ', '同一时间坐标', ' 上协同冲刺'],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const stage = $('stage');
+stage.setAttribute('data-duration', String(DUR));
+
+const isDark = Boolean(SHOT.dark);
+const bgLow = String(SHOT.bg || '').toLowerCase();
+const isWarm = !isDark && (bgLow === '#f5f1e8' || bgLow === '#f4efe6' || Boolean(SHOT.warm));
+if (isDark) stage.classList.add('is-dark');
+else if (isWarm) stage.classList.add('is-warm');
+if (SHOT.bg) stage.style.setProperty('--bg', SHOT.bg);
+if (SHOT.accent) stage.style.setProperty('--acc', SHOT.accent);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrowTxt').textContent = SHOT.eyebrow || 'ROADMAP';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('horizonPill').textContent = SHOT.horizon || 'Q1 — Q4';
+$('axisK').textContent = SHOT.axisKicker || 'SWIMLANES';
+$('axisV').textContent = SHOT.axisLabel || '并行轨道';
+$('legBarTxt').textContent = SHOT.legendBar || '持续研发周期';
+$('legMsTxt').textContent = SHOT.legendMs || '关键里程碑';
+$('legNote').textContent = SHOT.legendNote || '';
+
+const fParts = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `<span>${fParts[0] || ''}</span>${fParts[1] ? `<span class="hl">${fParts[1]}</span>` : ''}<span>${fParts[2] || ''}</span>`;
+
+// Render 4 time columns
+const colsHost = $('timeCols');
+const colEls = (SHOT.columns || []).slice(0, 4).map(c => {
+  const el = document.createElement('div');
+  el.className = 't-col';
+  el.innerHTML = `<div class="t-col-main">${c.label || ''}</div><div class="t-col-sub">${c.sub || ''}</div>`;
+  colsHost.appendChild(el);
+  return el;
+});
+
+// Render 3 swimlane tracks
+const COL_W = 352;
+const GRID_W = COL_W * 4; // 1408
+const tracksHost = $('tracksWrap');
+const DEF_COLS = isWarm
+  ? ['#d9381e', '#1d4ed8', '#2f6f4e']
+  : ['#1a73e8', '#0f9d58', '#f59e0b'];
+
+const trackAnimGroups = (SHOT.tracks || []).slice(0, 3).map((tr, ti) => {
+  const col = tr.color || DEF_COLS[ti % 3];
+  const lane = document.createElement('div');
+  lane.className = 'lane';
+
+  const meta = document.createElement('div');
+  meta.className = 'lane-meta';
+  meta.innerHTML = `
+    <div class="lane-k" style="color:${col}"><span class="lane-dot" style="background:${col}"></span><span>${tr.kicker || ('TRACK 0' + (ti + 1))}</span></div>
+    <div class="lane-title">${tr.name || ''}</div>
+    <div class="lane-sub">${tr.sub || ''}</div>`;
+
+  const grid = document.createElement('div');
+  grid.className = 'lane-grid';
+
+  const barItems = (tr.bars || []).slice(0, 3).map(b => {
+    const start = Math.max(0, Math.min(3.8, Number(b.start) || 0));
+    const end = Math.max(start + 0.45, Math.min(4.0, Number(b.end) || 1));
+    const left = Math.round(start * COL_W + 10);
+    const width = Math.max(120, Math.round((end - start) * COL_W - 20));
+    const barCol = b.color || col;
+    const isBright = barCol.toLowerCase() === '#f59e0b' || barCol.toLowerCase() === '#fbbf24';
+    const textFg = isBright ? '#181c24' : '#ffffff';
+    const tagBg = isBright ? 'rgba(24,28,36,0.14)' : 'rgba(255,255,255,0.22)';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'g-bar';
+    wrap.style.left = left + 'px';
+    wrap.style.width = width + 'px';
+
+    const fill = document.createElement('div');
+    fill.className = 'g-bar-fill';
+    fill.style.background = barCol;
+
+    const content = document.createElement('div');
+    content.className = 'g-bar-content';
+    content.innerHTML = `<span class="g-bar-title" style="color:${textFg}">${b.title || ''}</span>${b.tag ? `<span class="g-bar-tag" style="background:${tagBg};color:${textFg}">${b.tag}</span>` : ''}`;
+
+    wrap.appendChild(fill);
+    wrap.appendChild(content);
+    grid.appendChild(wrap);
+    return { fill, content, start };
+  });
+
+  const msItems = (tr.milestones || []).slice(0, 3).map(m => {
+    const at = Math.max(0.15, Math.min(3.88, Number(m.at) || 1));
+    const x = Math.round(at * COL_W);
+    const msCol = m.color || col;
+
+    const stem = document.createElement('div');
+    stem.className = 'ms-stem';
+    stem.style.left = (x - 1) + 'px';
+    stem.style.background = msCol;
+
+    const dia = document.createElement('div');
+    dia.className = 'ms-diamond';
+    dia.style.left = (x - 9) + 'px';
+    dia.style.background = msCol;
+
+    const pill = document.createElement('div');
+    pill.className = 'ms-pill';
+    const pillW = 216;
+    const clampedLeft = Math.max(12, Math.min(GRID_W - pillW - 12, x - pillW / 2));
+    pill.style.left = Math.round(clampedLeft) + 'px';
+    pill.textContent = m.label || '';
+
+    grid.appendChild(stem);
+    grid.appendChild(dia);
+    grid.appendChild(pill);
+    return { stem, dia, pill, at };
+  });
+
+  lane.appendChild(meta);
+  lane.appendChild(grid);
+  tracksHost.appendChild(lane);
+
+  return { meta, barItems, msItems };
+});
+
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 26, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 26, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power4.out' }, 0.24)
+  .fromTo('#horizonPill', { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.40 * mul, ease: popEase }, 0.28)
+  .to('#bgRule', { opacity: 1, duration: 0.36 * mul }, 0.30)
+  .fromTo('#ganttBoard', { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.46 * mul, ease: 'power3.out' }, 0.36);
+
+// Columns & crisp vertical gridlines
+colEls.forEach((el, i) => {
+  tl.fromTo(el, { y: -12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32 * mul, ease: 'power2.out', immediateRender: false }, 0.56 + i * 0.08 * mul);
+});
+tl.to('.v-line', { opacity: 1, duration: 0.36 * mul, stagger: 0.07 * mul }, 0.64);
+
+// Swimlanes stagger + duration bars extend left-to-right + diamond milestones pop in
+const T0 = 0.86;
+const LANE_STEP = 0.44 * mul;
+
+trackAnimGroups.forEach((grp, ti) => {
+  const tLane = T0 + ti * LANE_STEP;
+  tl.fromTo(grp.meta, { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.38 * mul, ease: 'power3.out', immediateRender: false }, tLane);
+
+  grp.barItems.forEach((b, bi) => {
+    const tb = tLane + 0.16 + bi * 0.34 * mul;
+    tl.fromTo(b.fill,
+        { scaleX: 0, opacity: 0.2 },
+        { scaleX: 1, opacity: 1, duration: 0.54 * mul, ease: 'power3.out', immediateRender: false }, tb)
+      .fromTo(b.content,
+        { opacity: 0, x: -12 },
+        { opacity: 1, x: 0, duration: 0.32 * mul, ease: 'power2.out', immediateRender: false }, tb + 0.18 * mul);
+  });
+
+  grp.msItems.forEach((m, mi) => {
+    const tm = tLane + 0.52 * mul + mi * 0.36 * mul;
+    tl.to(m.stem, { opacity: 1, duration: 0.18 * mul }, tm)
+      .fromTo(m.dia,
+        { scale: 0.2, opacity: 0, rotation: 45 },
+        { scale: 1, opacity: 1, rotation: 45, duration: 0.38 * mul, ease: popEase, immediateRender: false }, tm + 0.04)
+      .fromTo(m.pill,
+        { y: -10, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.32 * mul, ease: 'power2.out', immediateRender: false }, tm + 0.12);
+  });
+});
+
+// Subtle timeline cursor sweep across the 4 columns
+tl.fromTo('#sweepBar', { x: 0, opacity: 0 }, { x: 0, opacity: 0.28, duration: 0.20, immediateRender: false }, 1.10)
+  .to('#sweepBar', { x: GRID_W - 6, duration: 2.1 * mul, ease: 'power2.inOut' }, 1.15)
+  .to('#sweepBar', { opacity: 0, duration: 0.30 }, 1.15 + 2.05 * mul);
+
+const tTail = Math.min(DUR - 1.2, T0 + 3 * LANE_STEP + 0.95 * mul);
+tl.fromTo('#legendBar', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36 * mul, ease: 'power2.out' }, tTail - 0.18)
+  .fromTo('#foot',
+    { y: 16, opacity: 0, clipPath: 'inset(0 0 100% 0)' },
+    { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.44 * mul, ease: 'power3.out' }, tTail);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_calendar'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "shot": "v3_browser",
+  "dur": 5.2,
+  "dark": true,
+  "bg": "#090b10",
+  "accent": "#38bdf8",
+  "eyebrow": "AI OBSERVABILITY CONSOLE",
+  "titleA": "大模型全链路观测，",
+  "titleB": "每一毫秒延迟无所遁形",
+  "liveText": "TRACE STREAMING · 12K RPS",
+  "url": "https://console.tracegrid.dev/prod/llm-traces",
+  "envBadge": "PROD-US",
+  "brandMark": "T",
+  "brandName": "TraceGrid",
+  "nav": ["链路追踪", "Token 成本", "评测基准", "提示词版本", "限流熔断"],
+  "activeNav": 0,
+  "sideLbl": "推理网关集群",
+  "sideVal": "8 / 8 节点健康",
+  "dashTitle": "Agent 推理追踪控制台",
+  "dateChip": "近 24 小时",
+  "ctaText": "抓取慢查询",
+  "kpis": [
+    { "label": "首字延迟 TTFT", "value": "168 ms", "delta": "-42%" },
+    { "label": "工具调用成功率", "value": "99.4%", "delta": "+2.1%" },
+    { "label": "单次平均成本", "value": "$0.008", "delta": "-36%" }
+  ],
+  "chartTitle": "每小时请求吞吐与高峰压测 (k req/h)",
+  "legendBase": "平稳吞吐",
+  "legendPeak": "流量洪峰",
+  "bars": [
+    { "label": "08:00", "pct": 38, "val": "14k" },
+    { "label": "10:00", "pct": 64, "val": "24k" },
+    { "label": "12:00", "pct": 54, "val": "20k" },
+    { "label": "14:00", "pct": 76, "val": "29k" },
+    { "label": "16:00", "pct": 95, "val": "36k", "peak": true },
+    { "label": "18:00", "pct": 82, "val": "31k" },
+    { "label": "20:00", "pct": 60, "val": "22k" }
+  ],
+  "callouts": [
+    {
+      "num": "01",
+      "kicker": "SPAN PROFILING",
+      "title": "拆解每次检索与推理耗时",
+      "desc": "逐层标记向量召回、上下文拼接与模型首字时间，秒级定位瓶颈",
+      "stat": "P99 延迟压降至 168 ms"
+    },
+    {
+      "num": "02",
+      "kicker": "AUTO GUARDRAIL",
+      "title": "洪峰自动降级与缓存命中",
+      "desc": "下午四点流量暴涨时语义缓存自动兜底，保住 SLA 且不烧爆预算",
+      "stat": "语义缓存命中率 41%"
+    }
+  ],
+  "foot": ["生产级 AI 应用不是黑盒，", "全链路 Trace 可观测性", " 是规模化上线的底气"]
+}

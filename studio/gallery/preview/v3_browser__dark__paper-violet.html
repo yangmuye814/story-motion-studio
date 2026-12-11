@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 浏览器仪表盘产品演示</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f6f8fc);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f6f8fc);
+    color: var(--fg, #0f172a);
+  }
+  /* Linear Silk Cool-White (Light) */
+  #stage {
+    --bg: #f6f8fc;
+    --fg: #0f172a;
+    --muted: #475569;
+    --acc: #4f46e5;
+    --acc-2: #0ea5e9;
+    --acc-soft: rgba(79,70,229,.10);
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --sidebar: #f1f5f9;
+    --border: rgba(15,23,42,.10);
+    --shadow: 0 28px 72px rgba(15,23,42,.10), 0 4px 16px rgba(15,23,42,.05);
+    --bar-muted: rgba(79,70,229,.22);
+    --grid-line: rgba(15,23,42,.07);
+    --pos-bg: rgba(22,163,74,.12);
+    --pos-fg: #15803d;
+    --hl-bg: var(--acc);
+    --hl-fg: #ffffff;
+  }
+  /* Dark Developer Console */
+  #stage.is-dark {
+    --bg: #090b10;
+    --fg: #f1f5f9;
+    --muted: #94a3b8;
+    --acc: #38bdf8;
+    --acc-2: #818cf8;
+    --acc-soft: rgba(56,189,248,.14);
+    --surface: #111520;
+    --surface-2: #161b29;
+    --sidebar: #0d1018;
+    --border: rgba(241,245,249,.11);
+    --shadow: 0 34px 86px rgba(0,0,0,.58), 0 4px 18px rgba(0,0,0,.35);
+    --bar-muted: rgba(56,189,248,.24);
+    --grid-line: rgba(241,245,249,.07);
+    --pos-bg: rgba(52,211,153,.16);
+    --pos-fg: #34d399;
+    --hl-bg: var(--acc);
+    --hl-fg: #06131f;
+  }
+
+  .bg-mesh {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image: radial-gradient(color-mix(in srgb, var(--fg) 7%, transparent) 1.4px, transparent 1.4px);
+    background-size: 34px 34px;
+  }
+  .bg-orb {
+    position: absolute; left: -140px; top: -120px; width: 760px; height: 500px;
+    border-radius: 50%; pointer-events: none; z-index: 1;
+    background: radial-gradient(circle, color-mix(in srgb, var(--acc) 15%, transparent) 0%, transparent 72%);
+  }
+
+  .hdr {
+    position: absolute; left: 88px; right: 88px; top: 56px;
+    display: flex; align-items: flex-end; justify-content: space-between; z-index: 5;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 18px; border-radius: 999px;
+    background: var(--acc-soft); border: 1.5px solid color-mix(in srgb, var(--acc) 32%, transparent);
+    font-size: 16px; font-weight: 800; letter-spacing: .11em; color: var(--acc);
+    margin-bottom: 12px; opacity: 0;
+  }
+  .h1 { font-size: 54px; font-weight: 900; letter-spacing: -.025em; line-height: 1.12; color: var(--fg); }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--acc); }
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 22px; border-radius: 999px;
+    background: var(--surface); border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    font-size: 17px; font-weight: 800; color: var(--fg); opacity: 0;
+  }
+  .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; display: inline-block; }
+
+  .workspace {
+    position: absolute; left: 88px; top: 214px; width: 1744px; height: 736px;
+    display: grid; grid-template-columns: 1180px 528px; gap: 36px; align-items: stretch; z-index: 5;
+  }
+
+  /* Browser Window */
+  .browser {
+    border-radius: 26px; background: var(--surface);
+    border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    display: flex; flex-direction: column; opacity: 0;
+  }
+  .b-chrome {
+    height: 58px; padding: 0 24px;
+    background: var(--surface-2); border-bottom: 1.5px solid var(--border);
+    border-radius: 24px 24px 0 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  }
+  .b-dots { display: flex; gap: 8px; flex-shrink: 0; }
+  .b-dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .b-url {
+    flex: 1; max-width: 580px; height: 34px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: "Consolas", "Cascadia Mono", "HX", monospace;
+    font-size: 15px; font-weight: 700; color: var(--muted); padding: 0 14px;
+  }
+  .b-env {
+    font-size: 14px; font-weight: 800; padding: 5px 12px; border-radius: 8px;
+    background: var(--acc-soft); color: var(--acc); flex-shrink: 0;
+  }
+
+  .b-body {
+    flex: 1; display: grid; grid-template-columns: 214px 1fr;
+  }
+  .b-side {
+    background: var(--sidebar); border-right: 1.5px solid var(--border);
+    border-radius: 0 0 0 24px;
+    padding: 22px 18px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .brand-row { display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px; border-bottom: 1px solid var(--border); }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 9px; background: var(--acc);
+    display: flex; align-items: center; justify-content: center; color: var(--hl-fg);
+    font-size: 16px; font-weight: 900; flex-shrink: 0;
+  }
+  .brand-name { font-size: 18px; font-weight: 900; color: var(--fg); }
+  .nav-list { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 11px;
+    font-size: 16px; font-weight: 700; color: var(--muted);
+  }
+  .nav-item.active {
+    background: var(--acc-soft); color: var(--acc); font-weight: 900;
+  }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .75; flex-shrink: 0; }
+  .side-status {
+    padding: 12px 14px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+  }
+  .ss-lbl { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .ss-val { font-size: 16px; font-weight: 900; color: var(--fg); margin-top: 4px; display: flex; align-items: center; gap: 7px; }
+
+  .b-main {
+    padding: 24px 28px; display: flex; flex-direction: column; gap: 20px;
+  }
+  .m-top { display: flex; align-items: center; justify-content: space-between; }
+  .m-title { font-size: 24px; font-weight: 900; color: var(--fg); }
+  .m-actions { display: flex; align-items: center; gap: 12px; }
+  .m-chip {
+    padding: 7px 14px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 15px; font-weight: 700; color: var(--muted);
+  }
+  .m-btn {
+    padding: 7px 16px; border-radius: 10px;
+    background: var(--acc); color: var(--hl-fg);
+    font-size: 15px; font-weight: 800;
+  }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .kpi-tile {
+    padding: 18px 20px; border-radius: 18px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 8px; opacity: 0;
+  }
+  .k-lbl { font-size: 15px; font-weight: 700; color: var(--muted); }
+  .k-mid { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .k-val { font-size: 32px; font-weight: 900; letter-spacing: -.02em; color: var(--fg); font-variant-numeric: tabular-nums; }
+  .k-delta {
+    font-size: 14px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: var(--pos-bg); color: var(--pos-fg);
+  }
+
+  .chart-panel {
+    flex: 1; border-radius: 20px; background: var(--surface-2);
+    border: 1px solid var(--border); padding: 20px 24px 18px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .ch-top { display: flex; align-items: center; justify-content: space-between; }
+  .ch-title { font-size: 19px; font-weight: 900; color: var(--fg); }
+  .ch-legend { display: flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 700; color: var(--muted); }
+  .lg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .lg-sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  .bars-stage {
+    position: relative; height: 248px; margin-top: 14px;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 18px;
+    padding: 36px 12px 0;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      var(--grid-line) 0px, var(--grid-line) 1px,
+      transparent 1px, transparent 58px
+    );
+  }
+  .bar-col {
+    flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px;
+  }
+  .bar-val {
+    font-size: 14px; font-weight: 800; color: var(--acc);
+    font-variant-numeric: tabular-nums; opacity: 0;
+  }
+  .bar-track {
+    width: 100%; max-width: 64px; height: 168px;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .bar-fill {
+    width: 100%; border-radius: 10px 10px 4px 4px;
+    background: var(--bar-muted); transform-origin: bottom center; transform: scaleY(0);
+  }
+  .bar-fill.peak {
+    background: linear-gradient(180deg, var(--acc) 0%, color-mix(in srgb, var(--acc) 68%, var(--acc-2)) 100%);
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--acc) 32%, transparent);
+  }
+  .bar-lbl { font-size: 14px; font-weight: 700; color: var(--muted); }
+
+  /* Right External Callout Cards (Zero Overlap!) */
+  .callouts {
+    display: flex; flex-direction: column; justify-content: center; gap: 28px;
+  }
+  .callout-card {
+    position: relative; border-radius: 26px; background: var(--surface);
+    border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    padding: 30px 32px; display: flex; flex-direction: column; gap: 14px; opacity: 0;
+  }
+  .callout-stripe {
+    position: absolute; left: 0; top: 30px; bottom: 30px; width: 6px;
+    border-radius: 0 8px 8px 0; background: var(--acc);
+  }
+  .co-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .co-num {
+    padding: 5px 13px; border-radius: 10px;
+    background: var(--acc-soft); color: var(--acc);
+    font-size: 16px; font-weight: 900; letter-spacing: .06em;
+  }
+  .co-kicker { font-size: 15px; font-weight: 800; color: var(--muted); letter-spacing: .06em; }
+  .co-title { font-size: 30px; font-weight: 900; line-height: 1.2; color: var(--fg); letter-spacing: -.02em; }
+  .co-desc { font-size: 20px; font-weight: 600; line-height: 1.52; color: var(--muted); }
+  .co-stat {
+    align-self: flex-start; margin-top: 4px;
+    padding: 8px 16px; border-radius: 12px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 17px; font-weight: 800; color: var(--acc);
+  }
+
+  .foot {
+    position: absolute; left: 88px; right: 88px; bottom: 44px; text-align: center;
+    font-size: 23px; font-weight: 700; color: var(--fg); z-index: 5; opacity: 0;
+  }
+  .foot span { display: inline-block; }
+  .foot .hl {
+    padding: 3px 15px; border-radius: 9px; margin: 0 6px;
+    background: var(--hl-bg); color: var(--hl-fg); font-weight: 900;
+  }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%;
+    opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}:root{--acc-2:color-mix(in srgb, var(--acc) 2%, transparent);}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_browser" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="bg-mesh"></div>
+  <div class="bg-orb"></div>
+
+  <div class="hdr">
+    <div>
+      <div class="eyebrow" id="eyebrow"></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+    </div>
+    <div class="live-pill" id="livePill"><span class="live-dot"></span><span id="liveTxt"></span></div>
+  </div>
+
+  <div class="workspace">
+    <div class="browser" id="browser">
+      <div class="b-chrome">
+        <div class="b-dots">
+          <i style="background:#ef4444"></i>
+          <i style="background:#f59e0b"></i>
+          <i style="background:#22c55e"></i>
+        </div>
+        <div class="b-url">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span id="urlTxt"></span>
+        </div>
+        <div class="b-env" id="envBadge"></div>
+      </div>
+
+      <div class="b-body">
+        <div class="b-side">
+          <div>
+            <div class="brand-row">
+              <div class="brand-mark" id="brandMark"></div>
+              <div class="brand-name" id="brandName"></div>
+            </div>
+            <div class="nav-list" id="navList"></div>
+          </div>
+          <div class="side-status">
+            <div class="ss-lbl" id="sideLbl"></div>
+            <div class="ss-val"><span class="live-dot"></span><span id="sideVal"></span></div>
+          </div>
+        </div>
+
+        <div class="b-main">
+          <div class="m-top">
+            <div class="m-title" id="dashTitle"></div>
+            <div class="m-actions">
+              <div class="m-chip" id="dateChip"></div>
+              <div class="m-btn" id="ctaBtn"></div>
+            </div>
+          </div>
+
+          <div class="kpi-row" id="kpiRow"></div>
+
+          <div class="chart-panel">
+            <div class="ch-top">
+              <div class="ch-title" id="chartTitle"></div>
+              <div class="ch-legend">
+                <span class="lg-item"><i class="lg-sw" style="background:var(--bar-muted)"></i><span id="lgBase"></span></span>
+                <span class="lg-item"><i class="lg-sw" style="background:var(--acc)"></i><span id="lgPeak"></span></span>
+              </div>
+            </div>
+            <div class="bars-stage" id="barsStage"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callouts" id="callouts"></div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"dark":true,"bg":"#090b10","accent":"#38bdf8","eyebrow":"AI OBSERVABILITY CONSOLE","titleA":"大模型全链路观测，","titleB":"每一毫秒延迟无所遁形","liveText":"TRACE STREAMING · 12K RPS","url":"https://console.tracegrid.dev/prod/llm-traces","envBadge":"PROD-US","brandMark":"T","brandName":"TraceGrid","nav":["链路追踪","Token 成本","评测基准","提示词版本","限流熔断"],"activeNav":0,"sideLbl":"推理网关集群","sideVal":"8 / 8 节点健康","dashTitle":"Agent 推理追踪控制台","dateChip":"近 24 小时","ctaText":"抓取慢查询","kpis":[{"label":"首字延迟 TTFT","value":"168 ms","delta":"-42%"},{"label":"工具调用成功率","value":"99.4%","delta":"+2.1%"},{"label":"单次平均成本","value":"$0.008","delta":"-36%"}],"chartTitle":"每小时请求吞吐与高峰压测 (k req/h)","legendBase":"平稳吞吐","legendPeak":"流量洪峰","bars":[{"label":"08:00","pct":38,"val":"14k"},{"label":"10:00","pct":64,"val":"24k"},{"label":"12:00","pct":54,"val":"20k"},{"label":"14:00","pct":76,"val":"29k"},{"label":"16:00","pct":95,"val":"36k","peak":true},{"label":"18:00","pct":82,"val":"31k"},{"label":"20:00","pct":60,"val":"22k"}],"callouts":[{"num":"01","kicker":"SPAN PROFILING","title":"拆解每次检索与推理耗时","desc":"逐层标记向量召回、上下文拼接与模型首字时间，秒级定位瓶颈","stat":"P99 延迟压降至 168 ms"},{"num":"02","kicker":"AUTO GUARDRAIL","title":"洪峰自动降级与缓存命中","desc":"下午四点流量暴涨时语义缓存自动兜底，保住 SLA 且不烧爆预算","stat":"语义缓存命中率 41%"}],"foot":["生产级 AI 应用不是黑盒，","全链路 Trace 可观测性"," 是规模化上线的底气"]};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  dark: false,
+  bg: '#f6f8fc',
+  accent: '#4f46e5',
+  eyebrow: 'PRODUCT WORKSPACE · PREVIEW',
+  titleA: '一眼看清增长，',
+  titleB: '把决策装进同一块大屏',
+  liveText: 'LIVE SYNC · 99.98%',
+  url: 'https://app.pulseboard.io/analytics/overview',
+  envBadge: 'PROD',
+  brandMark: 'P',
+  brandName: 'PulseBoard',
+  nav: ['实时概览', '漏斗转化', '留存队列', '收入归因', '告警策略'],
+  activeNav: 0,
+  sideLbl: '数据管线状态',
+  sideVal: '毫秒级同步中',
+  dashTitle: '核心增长仪表盘',
+  dateChip: '近 7 天',
+  ctaText: '导出周报',
+  kpis: [
+    { label: '月度经常性收入', value: '¥428万', delta: '+24.6%' },
+    { label: '活跃工作区', value: '18,420', delta: '+16.2%' },
+    { label: '次月净留存 NRR', value: '126%', delta: '+4.8 pt' }
+  ],
+  chartTitle: '每日新增付费转化趋势',
+  legendBase: '日常均值',
+  legendPeak: '版本发布峰值',
+  bars: [
+    { label: '周一', pct: 46, val: '312' },
+    { label: '周二', pct: 58, val: '394' },
+    { label: '周三', pct: 52, val: '351' },
+    { label: '周四', pct: 70, val: '476' },
+    { label: '周五', pct: 82, val: '558' },
+    { label: '周六', pct: 96, val: '652', peak: true },
+    { label: '周日', pct: 88, val: '598' }
+  ],
+  callouts: [
+    {
+      num: '01',
+      kicker: 'REAL-TIME KPI',
+      title: '三项核心指标同屏联动',
+      desc: '收入、活跃与留存直接对齐同一时间切片，省去多表来回切换',
+      stat: '排查效率提升 3.4×'
+    },
+    {
+      num: '02',
+      kicker: 'ANOMALY PEAK',
+      title: '峰值异动自动高亮归因',
+      desc: '新版本上线后转化拐点一目了然，直接定位拉动增长的关键动作',
+      stat: '周六单日峰值 +62%'
+    }
+  ],
+  foot: ['把碎片报表收敛为 ', '单一可信决策工作台', ' 让团队 30 秒对齐核心事实'],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const DUR = Number(SHOT.dur) || 5.2;
+stage.setAttribute('data-duration', String(DUR));
+
+if (SHOT.dark) stage.classList.add('is-dark');
+if (SHOT.bg) {
+  stage.style.setProperty('--bg', SHOT.bg);
+  document.body.style.background = SHOT.bg;
+}
+if (SHOT.accent) stage.style.setProperty('--acc', SHOT.accent);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || 'WORKSPACE PREVIEW';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('liveTxt').textContent = SHOT.liveText || 'ONLINE';
+$('urlTxt').textContent = SHOT.url || 'https://app.example.com';
+$('envBadge').textContent = SHOT.envBadge || 'PROD';
+$('brandMark').textContent = SHOT.brandMark || 'A';
+$('brandName').textContent = SHOT.brandName || 'Workspace';
+$('sideLbl').textContent = SHOT.sideLbl || '系统状态';
+$('sideVal').textContent = SHOT.sideVal || '实时运行中';
+$('dashTitle').textContent = SHOT.dashTitle || '监控概览';
+$('dateChip').textContent = SHOT.dateChip || '近 7 天';
+$('ctaBtn').textContent = SHOT.ctaText || '导出';
+$('chartTitle').textContent = SHOT.chartTitle || '趋势分析';
+$('lgBase').textContent = SHOT.legendBase || '基线';
+$('lgPeak').textContent = SHOT.legendPeak || '峰值';
+
+const fParts = SHOT.foot || ['', '', ''];
+$('foot').innerHTML =
+  (fParts[0] ? `<span>${fParts[0]}</span>` : '') +
+  (fParts[1] ? `<span class="hl">${fParts[1]}</span>` : '') +
+  (fParts[2] ? `<span>${fParts[2]}</span>` : '');
+
+const navHost = $('navList');
+const activeIdx = Number(SHOT.activeNav) || 0;
+(SHOT.nav || []).slice(0, 5).forEach((name, i) => {
+  const el = document.createElement('div');
+  el.className = 'nav-item' + (i === activeIdx ? ' active' : '');
+  el.innerHTML = `<span class="nav-dot"></span><span>${name}</span>`;
+  navHost.appendChild(el);
+});
+
+const kpiHost = $('kpiRow');
+const kpiEls = (SHOT.kpis || []).slice(0, 3).map(k => {
+  const el = document.createElement('div');
+  el.className = 'kpi-tile';
+  el.innerHTML = `<div class="k-lbl">${k.label || ''}</div>
+    <div class="k-mid"><div class="k-val">${k.value || ''}</div><div class="k-delta">${k.delta || ''}</div></div>`;
+  kpiHost.appendChild(el);
+  return el;
+});
+
+const barsHost = $('barsStage');
+const barFills = [];
+const barVals = [];
+(SHOT.bars || []).slice(0, 8).forEach(b => {
+  const col = document.createElement('div');
+  col.className = 'bar-col';
+  const pct = Math.max(14, Math.min(100, Number(b.pct) || 50));
+  const pxH = Math.round(164 * pct / 100);
+  col.innerHTML = `
+    <div class="bar-val">${b.val || ''}</div>
+    <div class="bar-track"><div class="bar-fill${b.peak ? ' peak' : ''}" style="height:${pxH}px"></div></div>
+    <div class="bar-lbl">${b.label || ''}</div>
+  `;
+  barsHost.appendChild(col);
+  barFills.push(col.querySelector('.bar-fill'));
+  barVals.push(col.querySelector('.bar-val'));
+});
+
+const coHost = $('callouts');
+const coEls = (SHOT.callouts || []).slice(0, 2).map((c, i) => {
+  const card = document.createElement('div');
+  card.className = 'callout-card';
+  card.id = 'co' + i;
+  card.innerHTML = `
+    <div class="callout-stripe"></div>
+    <div class="co-top">
+      <div class="co-num">${c.num || ('0' + (i + 1))}</div>
+      <div class="co-kicker">${c.kicker || ''}</div>
+    </div>
+    <div class="co-title">${c.title || ''}</div>
+    <div class="co-desc">${c.desc || ''}</div>
+    <div class="co-stat">${c.stat || ''}</div>
+  `;
+  coHost.appendChild(card);
+  return card;
+});
+
+if (window.MO && MO.mountFx) MO.mountFx(stage);
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.48 * mul, ease: 'power4.out' }, 0.24)
+  .fromTo('#livePill', { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.40 * mul, ease: popEase }, 0.28)
+  .fromTo('#browser', { y: 38, scale: 0.96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.56 * mul, ease: popEase }, 0.38);
+
+kpiEls.forEach((el, i) => {
+  tl.fromTo(el, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36 * mul, ease: 'power3.out', immediateRender: false }, 0.74 + i * 0.12);
+});
+
+barFills.forEach((el, i) => {
+  const t = 1.06 + i * 0.09;
+  tl.fromTo(el, { scaleY: 0 }, { scaleY: 1, duration: 0.46 * mul, ease: popEase, immediateRender: false }, t)
+    .fromTo(barVals[i], { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28 * mul, ease: 'power2.out', immediateRender: false }, t + 0.20);
+});
+
+coEls.forEach((el, i) => {
+  tl.fromTo(el, { x: 42, scale: 0.95, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.54 * mul, ease: popEase, immediateRender: false }, 1.62 + i * 0.30);
+});
+
+tl.fromTo('#foot', { y: 18, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power3.out', immediateRender: false }, 2.48);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_browser'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

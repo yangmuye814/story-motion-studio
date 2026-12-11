@@ -1,0 +1,37 @@
+{
+  "shot": "v3_radar",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "dark": false,
+  "accent": "#1a73e8",
+  "accent2": "#34a853",
+  "eyebrow": "6-AXIS MODEL BENCHMARK · 2025",
+  "titleA": "新一代旗舰大模型，",
+  "titleB": "六大能力全面越级",
+  "sub": "统一零样本评测体系下新一代旗舰与上代基线模型的六维对比",
+  "hero": {
+    "name": "Nexus 3.5 Pro",
+    "tag": "新一代旗舰",
+    "avgLabel": "六维综合均分"
+  },
+  "base": {
+    "name": "Nexus 2.5 Base",
+    "tag": "上代基线",
+    "avgLabel": "六维综合均分"
+  },
+  "dimTitle": "六大核心能力细项得分",
+  "dimSub": "百分制实测 · 蓝色新旗舰 vs 绿色基线",
+  "axes": [
+    { "label": "逻辑推理", "hero": 95, "base": 78 },
+    { "label": "代码工程", "hero": 93, "base": 76 },
+    { "label": "多模态感知", "hero": 91, "base": 74 },
+    { "label": "长文本记忆", "hero": 96, "base": 81 },
+    { "label": "工具调用", "hero": 92, "base": 73 },
+    { "label": "指令遵循", "hero": 94, "base": 82 }
+  ],
+  "verdict": ["六维指标无短板跃升，平均领先幅度达 ", "全栈代差优势"],
+  "verdictBadge": "+16.2 分",
+  "footLeft": "数据来源：标准多维度综合基准评测（MMLU-Pro / SWE / MMMU / RULER）",
+  "footRight": "满分 100 分 · 数值越高代表综合能力越强",
+  "outWipe": ""
+}

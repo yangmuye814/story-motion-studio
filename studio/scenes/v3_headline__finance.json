@@ -1,0 +1,50 @@
+{
+  "shot": "v3_headline",
+  "name": "财经终端 · 宏观与财报快讯",
+  "dur": 5.2,
+  "bg": "#0a1612",
+  "dark": true,
+  "accent": "#10b981",
+  "issue": "MARKET WIRE",
+  "kicker": "MACRO & EARNINGS TERMINAL · REAL-TIME BRIEF",
+  "titleA": "资本开支共振：",
+  "titleB": "算力基建拉动利润新周期",
+  "edition": "Q2 2026 · DESK BRIEF",
+  "dateline": "3 条核心财报与宏观信号",
+  "clips": [
+    {
+      "source": "BLOOMBERG",
+      "date": "2026.05",
+      "stat": "+38%",
+      "statLabel": "云巨头资本开支",
+      "headline": "四大云厂商全年算力预算再上调",
+      "excerpt": "液冷机柜与高速光模块订单排至明年，推理侧服务器占比首次过半",
+      "tag": "CAPEX",
+      "idx": "WIRE 01"
+    },
+    {
+      "source": "FINANCIAL TIMES",
+      "date": "2026.05",
+      "stat": "2.4%",
+      "statLabel": "核心通胀环比回落",
+      "headline": "制造业补库存与服务通胀同步降温",
+      "excerpt": "实际利率见顶预期升温，长久期科技成长资产估值中枢迎来修复",
+      "tag": "MACRO",
+      "idx": "WIRE 02"
+    },
+    {
+      "source": "WSJ MARKETS",
+      "date": "2026.06",
+      "stat": "64.8%",
+      "statLabel": "软件业务毛利率",
+      "headline": "企业级 AI 订阅首次兑现正向现金流",
+      "excerpt": "席位续费率与客单价双升，证明商业化已跨过试点验证阶段",
+      "tag": "EARNINGS",
+      "idx": "WIRE 03"
+    }
+  ],
+  "takeawayLabel": "投研结论",
+  "takeaway": "基础设施投入与软件现金流形成闭环，行业正式迈入业绩验证期",
+  "takeawayMeta": "TERMINAL VERIFIED · 3 FEEDS",
+  "outWipe": ""
+}

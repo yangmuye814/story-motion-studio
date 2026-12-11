@@ -1,0 +1,50 @@
+{
+  "shot": "v3_headline",
+  "name": "报刊剪报 · 顶会 AI 论文速览",
+  "dur": 5.2,
+  "bg": "#f4efe6",
+  "dark": false,
+  "accent": "#d9381e",
+  "issue": "PAPER DIGEST",
+  "kicker": "SWISS EDITORIAL · TOP-CONFERENCE CLIPPINGS",
+  "titleA": "顶会前沿风向：",
+  "titleB": "效率革命改写推理范式",
+  "edition": "VOL. 2026 · ISSUE 09",
+  "dateline": "精选 3 篇高引论文核心信号",
+  "clips": [
+    {
+      "source": "NEURIPS ORAL",
+      "date": "2025.12",
+      "stat": "4.2×",
+      "statLabel": "百万上下文吞吐",
+      "headline": "块级稀疏注意力击穿长文本墙",
+      "excerpt": "动态路由跳过九成冗余键值块，长程召回精度几乎零衰减",
+      "tag": "ATTENTION",
+      "idx": "CLIP 01"
+    },
+    {
+      "source": "ICML SPOTLIGHT",
+      "date": "2026.02",
+      "stat": "-62%",
+      "statLabel": "微调显存占用",
+      "headline": "低秩量化联合训练实现单卡复现",
+      "excerpt": "梯度投影与低精度激活重计算协同，显著降低百亿参数微调门槛",
+      "tag": "TRAINING",
+      "idx": "CLIP 02"
+    },
+    {
+      "source": "NATURE MI",
+      "date": "2026.04",
+      "stat": "94.6%",
+      "statLabel": "复杂推演准确率",
+      "headline": "过程验证器取代盲目多数投票",
+      "excerpt": "在关键推理分叉点精准分配测试时算力，小模型也能跑出旗舰表现",
+      "tag": "REASONING",
+      "idx": "CLIP 03"
+    }
+  ],
+  "takeawayLabel": "编辑部洞察",
+  "takeaway": "大模型竞争已从盲目扩张参数，全面转向稀疏计算与测试时扩展",
+  "takeawayMeta": "3 PEER-REVIEWED PAPERS",
+  "outWipe": ""
+}

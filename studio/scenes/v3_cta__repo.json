@@ -1,0 +1,44 @@
+{
+  "shot": "v3_cta",
+  "name": "开源仓库落版 · 源码与论文直达",
+  "dur": 5.2,
+  "bg": "#0d1117",
+  "dark": true,
+  "accent": "#38bdf8",
+  "brand": "OPEN SOURCE RELEASE",
+  "brandTag": "MIT LICENSE · V3.0",
+  "titleA": "全部代码与论文，",
+  "titleB": "现已完整开源",
+  "sub": "克隆仓库即可在本地复现全部基准测试、渲染管线与交互式消融实验",
+  "actions": [
+    {
+      "icon": "star",
+      "color": "#f59e0b",
+      "num": "01",
+      "title": "点亮 Star",
+      "desc": "在 GitHub 关注主干分支更新，第一时间获取新算子与模板发布",
+      "cta": "关注版本演进"
+    },
+    {
+      "icon": "doc",
+      "color": "#34d399",
+      "num": "02",
+      "title": "精读论文",
+      "desc": "获取完整技术报告、公式推导附录与 12 组硬件消融实验表格",
+      "cta": "arXiv 预印本直达"
+    },
+    {
+      "icon": "code",
+      "color": "#38bdf8",
+      "num": "03",
+      "title": "一键复现",
+      "desc": "提供零依赖配置脚本与 Docker 镜像，五分钟跑通完整评估流水线",
+      "cta": "复制下方命令启动",
+      "primary": true
+    }
+  ],
+  "linkBadge": "GIT CLONE",
+  "linkUrl": "git clone https://github.com/story-motion/studio-v3.git",
+  "linkRight": "APACHE 2.0 · DOCS INCLUDED",
+  "outWipe": ""
+}

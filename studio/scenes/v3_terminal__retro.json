@@ -1,0 +1,63 @@
+{
+  "shot": "v3_terminal",
+  "dur": 5.2,
+  "bg": "#0e1015",
+  "dark": true,
+  "accent": "#f59e0b",
+  "eyebrow": "AUTOMATED EVAL SUITE",
+  "titleA": "自动化基准评测控制台，",
+  "titleB": "一分钟跑完核心回归",
+  "specBadge": "EVAL SUITE · 128 TASKS",
+  "windowTitle": "evalctl — benchmark-runner/v3-suite",
+  "tty": "NODE 22 · x16",
+  "prompt": "➜ evalctl",
+  "command": "evalctl run --suite reasoning-v3 --workers 16 --seed 2026",
+  "logs": [
+    {
+      "ts": "00:00.18",
+      "tag": "SEED",
+      "color": "#fbbf24",
+      "msg": "锁定随机种子 2026，加载 128 道多步推理基准题",
+      "metric": "128 tasks"
+    },
+    {
+      "ts": "00:00.92",
+      "tag": "CODE",
+      "color": "#38bdf8",
+      "msg": "沙盒代码生成与单元测试回归套件执行完毕",
+      "metric": "94.5% pass"
+    },
+    {
+      "ts": "00:01.84",
+      "tag": "MATH",
+      "color": "#a78bfa",
+      "msg": "竞赛级多步符号推演与边界条件验证完成",
+      "metric": "91.2% pass"
+    },
+    {
+      "ts": "00:02.96",
+      "tag": "TOOL",
+      "color": "#fb923c",
+      "msg": "长程多工具编排与错误恢复压测全部收敛",
+      "metric": "96.8% pass"
+    },
+    {
+      "ts": "00:03.78",
+      "tag": "DIFF",
+      "color": "#2dd4bf",
+      "msg": "对比上版基线无能力回退，平均延迟下降",
+      "metric": "-18.4% p95"
+    },
+    {
+      "ts": "00:04.40",
+      "tag": "REPORT",
+      "color": "#22c55e",
+      "msg": "综合得分 94.2，已签发准入报告 eval_2026.json",
+      "metric": "+6.4 pts"
+    }
+  ],
+  "progressLabel": "BENCHMARK SUITE",
+  "doneText": "✓ DONE · ALL PASSED",
+  "foot": ["没有自动化评测兜底的迭代只是碰运气，", "确定性回归", " 才是加速前提"],
+  "outWipe": ""
+}

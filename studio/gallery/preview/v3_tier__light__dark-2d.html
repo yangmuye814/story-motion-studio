@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>S/A/B/C 梯度排行榜</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --surface-2: #f1f3f5;
+    --rail-bg: #eef1f5;
+    --ink: #181a1f;
+    --ink-2: #4b5563;
+    --ink-3: #6b7280;
+    --line: rgba(24, 26, 31, .10);
+    --line-strong: rgba(24, 26, 31, .18);
+    --accent: #1a73e8;
+    --accent-soft: rgba(26, 115, 232, .09);
+    --accent-mid: rgba(26, 115, 232, .24);
+    --shadow: 0 14px 32px -18px rgba(15, 23, 42, .14);
+    --s-bg: linear-gradient(135deg, #fbbf24 0%, #f59e0b 65%, #ef4444 140%);
+    --s-ink: #141413;
+    --s-ring: rgba(245, 158, 11, .45);
+    --a-bg: linear-gradient(135deg, #fdba74 0%, #fb923c 100%);
+    --a-ink: #181a1f;
+    --b-bg: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+    --b-ink: #ffffff;
+    --c-bg: linear-gradient(135deg, #64748b 0%, #475569 100%);
+    --c-ink: #ffffff;
+  }
+  html, body, #stage { width: 1920px; height: 1080px; overflow: hidden; }
+  body { background: var(--bg); font-family: 'HX', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; background: var(--bg); color: var(--ink); }
+
+  #stage.is-dark {
+    --surface: #1a1e29;
+    --surface-2: #232838;
+    --rail-bg: #151821;
+    --ink: #f4f6fc;
+    --ink-2: #bac3d8;
+    --ink-3: #8a95ad;
+    --line: rgba(255, 255, 255, .09);
+    --line-strong: rgba(255, 255, 255, .18);
+    --shadow: 0 20px 44px -20px rgba(0, 0, 0, .62);
+  }
+
+  .bg-glow {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: radial-gradient(760px 320px at 18% 22%, var(--accent-soft), transparent 72%);
+  }
+
+  /* Header */
+  .head {
+    position: absolute; left: 96px; right: 96px; top: 52px; z-index: 6;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 36px;
+  }
+  .head-left { display: flex; flex-direction: column; gap: 8px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+    padding: 6px 16px; border-radius: 999px; background: var(--accent-soft);
+    border: 1.5px solid var(--accent-mid); color: var(--accent);
+    font-size: 18px; font-weight: 800; letter-spacing: .10em; opacity: 0;
+  }
+  .h1 {
+    font-size: 54px; font-weight: 900; line-height: 1.14; letter-spacing: -.028em; color: var(--ink);
+  }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--accent); }
+
+  .criteria-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 22px; border-radius: 14px; background: var(--surface);
+    border: 1.5px solid var(--line); box-shadow: var(--shadow);
+    font-size: 20px; font-weight: 700; color: var(--ink-2); opacity: 0;
+  }
+  .criteria-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+  /* Tier Ladder */
+  .tier-board {
+    position: absolute; left: 96px; top: 196px; width: 1728px; height: 732px; z-index: 5;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .tier-row {
+    height: 169px; display: flex; align-items: stretch; gap: 18px;
+  }
+
+  .tier-badge {
+    width: 168px; flex-shrink: 0; border-radius: 20px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    box-shadow: var(--shadow); opacity: 0; transform: scale(0.84);
+  }
+  .tier-row.tier-S .tier-badge { background: var(--s-bg); color: var(--s-ink); box-shadow: 0 16px 34px -12px var(--s-ring); }
+  .tier-row.tier-A .tier-badge { background: var(--a-bg); color: var(--a-ink); }
+  .tier-row.tier-B .tier-badge { background: var(--b-bg); color: var(--b-ink); }
+  .tier-row.tier-C .tier-badge { background: var(--c-bg); color: var(--c-ink); }
+
+  .tier-letter { font-size: 64px; font-weight: 900; line-height: 1; letter-spacing: -.03em; }
+  .tier-sub { font-size: 18px; font-weight: 800; letter-spacing: .06em; opacity: .88; }
+
+  .tier-rail {
+    flex: 1; min-width: 0; border-radius: 20px; padding: 16px 20px;
+    background: var(--rail-bg); border: 1.5px solid var(--line);
+    display: flex; align-items: stretch; gap: 16px; flex-wrap: nowrap;
+    opacity: 0;
+  }
+  .tier-row.tier-S .tier-rail {
+    border-color: rgba(245, 158, 11, .42);
+    background: linear-gradient(90deg, rgba(245, 158, 11, .10), var(--rail-bg) 38%);
+  }
+
+  .chip {
+    flex: 1 1 0; min-width: 0; padding: 18px 22px; border-radius: 16px;
+    background: var(--surface); border: 1.5px solid var(--line); box-shadow: var(--shadow);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    opacity: 0;
+  }
+  .tier-row.tier-S .chip { border-color: rgba(245, 158, 11, .36); }
+
+  .chip-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .chip-name-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .chip-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+  .tier-row.tier-S .chip-dot { background: #f59e0b; }
+  .tier-row.tier-A .chip-dot { background: #f97316; }
+  .tier-row.tier-B .chip-dot { background: #0284c7; }
+  .tier-row.tier-C .chip-dot { background: #64748b; }
+
+  .chip-name {
+    font-size: 24px; font-weight: 900; color: var(--ink); line-height: 1.2; white-space: nowrap;
+  }
+  .chip-tag {
+    padding: 4px 12px; border-radius: 999px; font-size: 16px; font-weight: 800;
+    background: var(--surface-2); color: var(--ink-2); white-space: nowrap; flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .tier-row.tier-S .chip-tag { background: rgba(245, 158, 11, .18); color: #b45309; }
+  #stage.is-dark .tier-row.tier-S .chip-tag { background: rgba(251, 191, 36, .18); color: #fbbf24; }
+  .tier-row.tier-A .chip-tag { background: rgba(249, 115, 22, .14); color: #c2410c; }
+  #stage.is-dark .tier-row.tier-A .chip-tag { background: rgba(251, 146, 60, .16); color: #fb923c; }
+  .tier-row.tier-B .chip-tag { background: rgba(2, 132, 199, .14); color: #0369a1; }
+  #stage.is-dark .tier-row.tier-B .chip-tag { background: rgba(56, 189, 248, .16); color: #38bdf8; }
+
+  .chip-note {
+    font-size: 18px; font-weight: 600; color: var(--ink-2); line-height: 1.38;
+  }
+
+  /* Bottom Bar */
+  .foot-bar {
+    position: absolute; left: 96px; right: 96px; bottom: 48px; height: 70px; z-index: 6;
+    padding: 0 26px; border-radius: 16px; background: var(--surface);
+    border: 1.5px solid var(--line); box-shadow: var(--shadow);
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; opacity: 0;
+  }
+  .foot-l { display: flex; align-items: center; gap: 16px; }
+  .foot-pill {
+    padding: 6px 16px; border-radius: 999px; background: var(--accent); color: #ffffff;
+    font-size: 17px; font-weight: 900; letter-spacing: .08em; white-space: nowrap;
+  }
+  #stage.is-dark .foot-pill { color: #111318; }
+  .foot-txt { font-size: 22px; font-weight: 800; color: var(--ink); }
+  .foot-r { font-size: 18px; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_tier" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="bg-glow"></div>
+
+  <div class="head">
+    <div class="head-left">
+      <div class="eyebrow" id="eyebrow"></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span><span id="t2"></span></div>
+    </div>
+    <div class="criteria-pill" id="criteriaPill">
+      <span class="criteria-dot"></span>
+      <span id="criteriaTxt"></span>
+    </div>
+  </div>
+
+  <div class="tier-board" id="tierBoard"></div>
+
+  <div class="foot-bar" id="footBar">
+    <div class="foot-l">
+      <div class="foot-pill" id="footPill"></div>
+      <div class="foot-txt" id="footTxt"></div>
+    </div>
+    <div class="foot-r" id="footRight"></div>
+  </div>
+
+  <div id="wipe"></div>
+</div>
+
+<script>window.SHOT = {"dur":5.2,"bg":"#f8f9fa","dark":false,"accent":"#1a73e8","eyebrow":"GROWTH ROI · 增长渠道梯队评估","title":["产品与内容增长渠道：","S / A / B / C","投入回报排行"],"criteria":"评估标准 · 获客复利 × 转化 ROI","tiers":[{"rank":"S","label":"核心复利","items":[{"name":"深度图文视频","tag":"ROI 8.4×","note":"长尾搜索持续带来高意向客户"},{"name":"产品内置裂变","tag":"零边际费","note":"导出分享自带品牌水印自然传播"},{"name":"标杆案例口碑","tag":"转化 32%","note":"真实交付成果是最强信任背书"}]},{"rank":"A","label":"稳定放量","items":[{"name":"垂直社群运营","tag":"高复购","note":"沉淀种子用户并持续回收需求"},{"name":"精准搜索投放","tag":"意图明确","note":"锁定明确痛点词快速承接成交"},{"name":"垂直博主共创","tag":"精准破圈","note":"借专业背书压缩用户决策路径"}]},{"rank":"B","label":"战术补充","items":[{"name":"行业峰会路演","tag":"大客触达","note":"适合高客单价方案建立面对面信任"},{"name":"邮件生命周期","tag":"低成本","note":"激活沉睡试用并推进付费升级"},{"name":"联合品牌活动","tag":"流量互换","note":"互补生态共享精准受众池"}]},{"rank":"C","label":"低效慎投","items":[{"name":"泛娱乐信息流","tag":"流失高","note":"点击虚高但精准转化率偏低"},{"name":"盲目硬广刷屏","tag":"获客贵","note":"单次曝光成本攀升且无留存复利"},{"name":"一次性抽奖引流","tag":"羊毛党多","note":"活动结束即取关难以沉淀留存"}]}],"footPill":"预算分配","footText":"将 70% 精力聚焦 S 级复利内容与产品自传播，用 A 级渠道做确定性放大","footRight":"GROWTH CHANNEL ROI · Q4"};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#111318',
+  dark: true,
+  accent: '#f59e0b',
+  eyebrow: 'TIER LIST · 全栈工具梯度榜',
+  title: ['2026 AI 开发者工具链：', 'S / A / B / C', '实战梯度排行'],
+  criteria: '评估维度 · 日均提效 × 生态成熟度',
+  tiers: [
+    {
+      rank: 'S', label: '必选基石',
+      items: [
+        { name: 'AI 编程代理', tag: '提效 5×', note: '多文件重构与端到端排障核心' },
+        { name: '向量混合检索', tag: '毫秒召回', note: '私有知识库精准问答标配底座' },
+        { name: '自动化评测集', tag: '防退化', note: '每次改提示词必跑的回归防线' }
+      ]
+    },
+    {
+      rank: 'A', label: '主力推荐',
+      items: [
+        { name: '多模型网关', tag: '降本 40%', note: '按任务难度自动路由高低配模型' },
+        { name: '结构化输出', tag: '零解析错', note: '强约束 Schema 保障下游稳定' },
+        { name: '观测追踪台', tag: '全链路', note: '实时定位慢调用与异常消耗' },
+        { name: '沙箱执行器', tag: '隔离安全', note: '代码运行与文件读写权限兜底' }
+      ]
+    },
+    {
+      rank: 'B', label: '按需补充',
+      items: [
+        { name: '可视化编排', tag: '低门槛', note: '适合非研发快速搭原型验证' },
+        { name: '语音实时流', tag: '多模态', note: '客服与交互助手场景体验加分' },
+        { name: '轻量微调', tag: '垂直调优', note: '固定格式高并发场景性价比高' }
+      ]
+    },
+    {
+      rank: 'C', label: '谨慎投入',
+      items: [
+        { name: '纯提示词套壳', tag: '易替代', note: '缺少工作流与数据沉淀护城河' },
+        { name: '自训基座模型', tag: '极高成本', note: '中小团队回报远不如精调开源' },
+        { name: '重度多代理网', tag: '难控稳定', note: '环节过多导致延迟与错误叠加' }
+      ]
+    }
+  ],
+  footPill: '选型策略',
+  footText: '优先把 S 级基石与 A 级工程链路打牢，再按业务瓶颈逐项引入 B 级插件',
+  footRight: 'TIER RANKING · 4 LEVELS',
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur || 5.2);
+const stage = $('stage');
+stage.setAttribute('data-duration', String(DUR));
+
+function hexToRgba(hex, a) {
+  const h = String(hex || '#f59e0b').replace('#', '');
+  const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  const n = parseInt(full, 16);
+  if (isNaN(n)) return `rgba(245,158,11,${a})`;
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+
+(function applyHeader() {
+  document.title = SHOT.name || 'v3_tier';
+  if (SHOT.dark) stage.classList.add('is-dark');
+  if (SHOT.bg) stage.style.setProperty('--bg', SHOT.bg);
+  if (SHOT.accent) {
+    stage.style.setProperty('--accent', SHOT.accent);
+    stage.style.setProperty('--accent-soft', hexToRgba(SHOT.accent, SHOT.dark ? 0.16 : 0.09));
+    stage.style.setProperty('--accent-mid', hexToRgba(SHOT.accent, SHOT.dark ? 0.36 : 0.25));
+  }
+  if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+  $('eyebrow').textContent = SHOT.eyebrow || '';
+  const t = Array.isArray(SHOT.title) ? SHOT.title : [String(SHOT.title || ''), '', ''];
+  $('t0').textContent = t[0] || '';
+  $('t1').textContent = t[1] || '';
+  $('t2').textContent = t[2] || '';
+  $('criteriaTxt').textContent = SHOT.criteria || '';
+
+  $('footPill').textContent = SHOT.footPill || '';
+  $('footTxt').textContent = SHOT.footText || '';
+  $('footRight').textContent = SHOT.footRight || '';
+})();
+
+const board = $('tierBoard');
+const rowModels = (SHOT.tiers || []).slice(0, 4).map((tr, idx) => {
+  const rank = String(tr.rank || ['S', 'A', 'B', 'C'][idx]).toUpperCase();
+  const row = document.createElement('div');
+  row.className = `tier-row tier-${rank}`;
+
+  const badge = document.createElement('div');
+  badge.className = 'tier-badge';
+  badge.innerHTML = `<div class="tier-letter">${rank}</div><div class="tier-sub">${tr.label || ''}</div>`;
+
+  const rail = document.createElement('div');
+  rail.className = 'tier-rail';
+
+  const chips = (tr.items || []).slice(0, 4).map(it => {
+    const ch = document.createElement('div');
+    ch.className = 'chip';
+    ch.innerHTML = `
+      <div class="chip-top">
+        <div class="chip-name-wrap">
+          <span class="chip-dot"></span>
+          <div class="chip-name">${it.name || ''}</div>
+        </div>
+        <div class="chip-tag">${it.tag || ''}</div>
+      </div>
+      <div class="chip-note">${it.note || ''}</div>
+    `;
+    rail.appendChild(ch);
+    return ch;
+  });
+
+  row.appendChild(badge);
+  row.appendChild(rail);
+  board.appendChild(row);
+  return { row, badge, rail, chips, rank };
+});
+
+if (window.MO && MO.mountFx) MO.mountFx(stage);
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.40 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.48 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.52 * mul, ease: 'power4.out' }, 0.22)
+  .fromTo('#t2', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.48 * mul, ease: 'power4.out' }, 0.30)
+  .fromTo('#criteriaPill', { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.44 * mul, ease: 'power3.out' }, 0.34);
+
+/* S -> A -> B -> C tier badges pop in, then chips cascade across each row */
+rowModels.forEach((rm, idx) => {
+  const t = 0.48 + idx * 0.40 * mul;
+  tl.fromTo(rm.badge, { scale: 0.72, x: -24, opacity: 0 }, { scale: 1, x: 0, opacity: 1, duration: 0.46 * mul, ease: popEase }, t)
+    .fromTo(rm.rail, { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.38 * mul, ease: 'power2.out' }, t + 0.06);
+
+  rm.chips.forEach((ch, cIdx) => {
+    tl.fromTo(ch, { x: 28, scale: 0.94, opacity: 0 },
+      { x: 0, scale: 1, opacity: 1, duration: 0.40 * mul, ease: popEase }, t + 0.14 + cIdx * 0.08 * mul);
+  });
+});
+
+/* Subtle S-tier emphasis beat + footer */
+const endT = 0.48 + rowModels.length * 0.40 * mul + 0.26;
+if (rowModels[0]) {
+  tl.to(rowModels[0].badge, { scale: 1.045, duration: 0.28 * mul, ease: 'power2.out' }, endT)
+    .to(rowModels[0].badge, { scale: 1, duration: 0.36 * mul, ease: 'power2.inOut' }, endT + 0.28 * mul);
+}
+tl.fromTo('#footBar', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.46 * mul, ease: 'power3.out' }, endT + 0.06);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 28, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_tier'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 数学公式与定律拆解</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #0f1714);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f5f1e8);
+    color: var(--fg, #1c1917);
+  }
+  /* Warm Swiss Editorial Paper (Light) */
+  #stage {
+    --bg: #f5f1e8;
+    --fg: #1c1917;
+    --muted: #57534e;
+    --acc: #d9381e;
+    --acc-soft: rgba(217,56,30,.10);
+    --surface: #fffdf8;
+    --surface-2: #ede7da;
+    --border: rgba(28,25,23,.14);
+    --rule: rgba(28,25,23,.06);
+    --shadow: 0 24px 60px rgba(28,25,23,.09), 0 2px 10px rgba(28,25,23,.05);
+    --eq-fg: #171412;
+    --eq-op: #57534e;
+    --chip-bg: #f5f0e4;
+    --hl-bg: var(--acc);
+    --hl-fg: #ffffff;
+  }
+  /* Deep Blackboard Slate (Dark) */
+  #stage.is-dark {
+    --bg: #0f1714;
+    --fg: #f3f7f5;
+    --muted: #9eb3aa;
+    --acc: #34d399;
+    --acc-soft: rgba(52,211,153,.14);
+    --surface: #16221e;
+    --surface-2: #1d2d27;
+    --border: rgba(243,247,245,.13);
+    --rule: rgba(243,247,245,.05);
+    --shadow: 0 30px 80px rgba(0,0,0,.48), 0 2px 12px rgba(0,0,0,.30);
+    --eq-fg: #f8faf9;
+    --eq-op: #8ba399;
+    --chip-bg: rgba(255,255,255,.06);
+    --hl-bg: var(--acc);
+    --hl-fg: #081c14;
+  }
+
+  .draft-grid {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image:
+      linear-gradient(to right, var(--rule) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .bg-halo {
+    position: absolute; left: 50%; top: 180px; width: 1120px; height: 420px;
+    transform: translateX(-50%); border-radius: 50%; pointer-events: none; z-index: 1;
+    background: radial-gradient(circle, color-mix(in srgb, var(--acc) 14%, transparent) 0%, transparent 72%);
+  }
+
+  .hdr {
+    position: absolute; left: 100px; right: 100px; top: 58px;
+    display: flex; align-items: flex-end; justify-content: space-between; z-index: 5;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 18px; border-radius: 999px;
+    background: var(--acc-soft); border: 1.5px solid color-mix(in srgb, var(--acc) 34%, transparent);
+    font-size: 16px; font-weight: 800; letter-spacing: .12em; color: var(--acc);
+    margin-bottom: 14px; opacity: 0;
+  }
+  .h1 { font-size: 56px; font-weight: 900; letter-spacing: -.025em; line-height: 1.12; color: var(--fg); }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--acc); }
+  .law-badge {
+    padding: 12px 24px; border-radius: 16px;
+    background: var(--surface); border: 1.5px solid var(--border);
+    box-shadow: var(--shadow); font-size: 18px; font-weight: 800; color: var(--muted);
+    letter-spacing: .04em; opacity: 0;
+  }
+
+  .eq-hero {
+    position: absolute; left: 100px; top: 222px; width: 1720px; height: 326px;
+    border-radius: 28px; background: var(--surface);
+    border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 28px 48px; z-index: 5; opacity: 0;
+  }
+  .corner-mark {
+    position: absolute; width: 16px; height: 16px; pointer-events: none;
+    border-color: color-mix(in srgb, var(--acc) 45%, transparent); border-style: solid;
+  }
+  .cm-tl { left: 20px; top: 20px; border-width: 2.5px 0 0 2.5px; }
+  .cm-tr { right: 20px; top: 20px; border-width: 2.5px 2.5px 0 0; }
+  .cm-bl { left: 20px; bottom: 20px; border-width: 0 0 2.5px 2.5px; }
+  .cm-br { right: 20px; bottom: 20px; border-width: 0 2.5px 2.5px 0; }
+
+  .eq-row {
+    display: flex; align-items: center; justify-content: center; gap: 20px;
+    font-family: "Georgia", "Cambria Math", "Times New Roman", "HX", serif;
+    color: var(--eq-fg);
+  }
+  .eq-op {
+    display: inline-block; font-size: 56px; font-weight: 700; color: var(--eq-op);
+    padding: 0 4px; line-height: 1.1; opacity: 0;
+  }
+  .eq-plain {
+    display: inline-flex; align-items: baseline; font-size: 58px; font-weight: 700;
+    color: var(--eq-fg); line-height: 1.1; opacity: 0;
+  }
+  .eq-term {
+    display: inline-flex; flex-direction: column; align-items: center; gap: 10px;
+    padding: 8px 18px 10px; border-radius: 18px; opacity: 0;
+  }
+  .eq-term-math {
+    display: inline-flex; align-items: baseline; font-size: 58px; font-weight: 800;
+    line-height: 1.12; letter-spacing: .01em;
+  }
+  .eq-term-math sub, .eq-plain sub {
+    font-size: 32px; line-height: 0; position: relative; bottom: -8px; margin-left: 2px;
+  }
+  .eq-term-math sup, .eq-plain sup {
+    font-size: 34px; line-height: 0; position: relative; top: -22px; margin-left: 2px;
+  }
+  .eq-uline {
+    width: 100%; height: 6px; border-radius: 999px; transform-origin: left center;
+    transform: scaleX(0);
+  }
+  .eq-frac {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; padding: 0 8px; opacity: 0;
+  }
+  .eq-num, .eq-den {
+    display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+    padding: 0 12px;
+  }
+  .eq-bar {
+    width: 100%; min-width: 160px; height: 4px; border-radius: 999px;
+    background: var(--eq-op); transform-origin: center center;
+  }
+  .eq-frac .eq-term-math { font-size: 50px; }
+  .eq-frac .eq-term-math sup { font-size: 30px; top: -18px; }
+  .eq-frac .eq-term-math sub { font-size: 28px; bottom: -6px; }
+  .eq-frac .eq-op { font-size: 46px; }
+  .eq-frac .eq-plain { font-size: 50px; }
+
+  .cards {
+    position: absolute; left: 100px; top: 584px; width: 1720px; height: 364px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; z-index: 5;
+  }
+  .exp-card {
+    position: relative; border-radius: 26px; background: var(--surface);
+    border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    padding: 28px 32px 26px; display: flex; flex-direction: column; justify-content: space-between;
+    opacity: 0;
+  }
+  .card-bar {
+    position: absolute; left: 32px; right: 32px; top: 0; height: 6px;
+    border-radius: 0 0 8px 8px;
+  }
+  .c-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 6px; }
+  .sym-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 16px; border-radius: 14px;
+    font-family: "Georgia", "Cambria Math", "HX", serif;
+    font-size: 24px; font-weight: 800; line-height: 1.1;
+  }
+  .sym-idx {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: "HX", sans-serif; font-size: 15px; font-weight: 900; color: #ffffff;
+  }
+  .c-role { font-size: 16px; font-weight: 800; letter-spacing: .06em; color: var(--muted); }
+  .c-title { font-size: 31px; font-weight: 900; letter-spacing: -.02em; color: var(--fg); margin-top: 14px; line-height: 1.22; }
+  .c-desc { font-size: 21px; font-weight: 600; color: var(--muted); line-height: 1.5; margin-top: 10px; }
+  .c-example {
+    margin-top: 18px; padding: 10px 16px; border-radius: 12px;
+    background: var(--chip-bg); border: 1px solid var(--border);
+    font-size: 17px; font-weight: 700; color: var(--fg); line-height: 1.35;
+  }
+
+  .foot {
+    position: absolute; left: 100px; right: 100px; bottom: 44px; text-align: center;
+    font-size: 24px; font-weight: 700; color: var(--fg); z-index: 5; opacity: 0;
+  }
+  .foot span { display: inline-block; }
+  .foot .hl {
+    padding: 3px 16px; border-radius: 10px; margin: 0 6px;
+    background: var(--hl-bg); color: var(--hl-fg); font-weight: 900;
+  }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%;
+    opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_formula" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="draft-grid"></div>
+  <div class="bg-halo"></div>
+
+  <div class="hdr">
+    <div>
+      <div class="eyebrow" id="eyebrow"></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+    </div>
+    <div class="law-badge" id="lawBadge"></div>
+  </div>
+
+  <div class="eq-hero" id="eqHero">
+    <span class="corner-mark cm-tl"></span>
+    <span class="corner-mark cm-tr"></span>
+    <span class="corner-mark cm-bl"></span>
+    <span class="corner-mark cm-br"></span>
+    <div class="eq-row" id="eqRow"></div>
+  </div>
+
+  <div class="cards" id="cards"></div>
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"dark":false,"bg":"#f5f1e8","accent":"#d9381e","eyebrow":"CHINCHILLA SCALING LAW · PAPER","titleA":"大模型缩放定律，","titleB":"三项拆解算力回报极限","lawTag":"POWER-LAW SCALING · 经验法则","equation":[{"type":"plain","base":"L(N, D)"},{"type":"op","text":"="},{"type":"frac","num":[{"type":"plain","base":"A"}],"den":[{"type":"term","idx":0,"base":"N","sup":"α"}]},{"type":"op","text":"+"},{"type":"frac","num":[{"type":"plain","base":"B"}],"den":[{"type":"term","idx":1,"base":"D","sup":"β"}]},{"type":"op","text":"+"},{"type":"term","idx":2,"base":"E"}],"terms":[{"symbol":"N^α","role":"PARAMETERS · 参数规模","color":"#d9381e","title":"模型容量的幂律压降","desc":"参数量 N 按指数 α 放大，持续压缩模型表达误差上界","example":"经验值：α ≈ 0.34，参数翻十倍误差稳步下降"},{"symbol":"D^β","role":"DATA TOKENS · 训练语料","color":"#1d4ed8","title":"高质量语料的同步配比","desc":"只扩参数不喂足语料会欠拟合，数据规模必须同频增长","example":"黄金比：每 1B 参数至少匹配 20B 优质 Token"},{"symbol":"E","role":"ENTROPY · 不可约误差","color":"#0f766e","title":"自然语言的固有熵下限","desc":"人类语言本身存在不可预测性，算力再大也无法突破此底线","example":"物理底线：Loss 趋近常数 E ≈ 1.69 时收益见顶"}],"foot":["算力预算有限时，让 ","参数规模与训练语料等比齐升"," 才是全局最优解"]};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  dark: true,
+  bg: '#0f1714',
+  accent: '#34d399',
+  eyebrow: 'PROBABILITY · CORE EQUATION',
+  titleA: '一条公式，',
+  titleB: '看懂贝叶斯如何更新认知',
+  lawTag: 'BAYES THEOREM · 1763',
+  equation: [
+    { type: 'plain', base: 'P(A|B)' },
+    { type: 'op', text: '=' },
+    {
+      type: 'frac',
+      num: [
+        { type: 'term', idx: 0, base: 'P(B|A)' },
+        { type: 'op', text: '·' },
+        { type: 'term', idx: 1, base: 'P(A)' }
+      ],
+      den: [
+        { type: 'term', idx: 2, base: 'P(B)' }
+      ]
+    }
+  ],
+  terms: [
+    {
+      symbol: 'P(B|A)',
+      role: 'LIKELIHOOD · 似然度',
+      color: '#34d399',
+      title: '假设成立时，证据多常见',
+      desc: '如果判断 A 确实为真，当前观测到线索 B 的概率有多高',
+      example: '例：确诊患者检出阳性的灵敏度 98%'
+    },
+    {
+      symbol: 'P(A)',
+      role: 'PRIOR · 先验概率',
+      color: '#38bdf8',
+      title: '看到新证据前的基准信念',
+      desc: '历史经验与基础发生率决定起点，防止被偶然噪音带偏',
+      example: '例：该疾病在人群中的基础患病率 1%'
+    },
+    {
+      symbol: 'P(B)',
+      role: 'EVIDENCE · 边际证据',
+      color: '#f59e0b',
+      title: '所有可能下的归一化分母',
+      desc: '无论假设真假，线索 B 出现的总概率，用来校准真实比例',
+      example: '例：包含真阳性与假阳性的全部检出率'
+    }
+  ],
+  foot: ['理性决策的本质：用 ', '新证据的似然比', ' 持续修正旧先验'],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const DUR = Number(SHOT.dur) || 5.2;
+stage.setAttribute('data-duration', String(DUR));
+
+if (SHOT.dark) stage.classList.add('is-dark');
+if (SHOT.bg) {
+  stage.style.setProperty('--bg', SHOT.bg);
+  document.body.style.background = SHOT.bg;
+}
+if (SHOT.accent) stage.style.setProperty('--acc', SHOT.accent);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || 'EQUATION BREAKDOWN';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('lawBadge').textContent = SHOT.lawTag || 'CORE LAW';
+
+const fParts = SHOT.foot || ['', '', ''];
+$('foot').innerHTML =
+  (fParts[0] ? `<span>${fParts[0]}</span>` : '') +
+  (fParts[1] ? `<span class="hl">${fParts[1]}</span>` : '') +
+  (fParts[2] ? `<span>${fParts[2]}</span>` : '');
+
+const TERMS = (SHOT.terms || []).slice(0, 3);
+const DEFAULT_COLS = ['#34d399', '#38bdf8', '#f59e0b'];
+
+function renderMathText(tok) {
+  let out = String(tok.base || tok.text || '');
+  if (tok.sub) out += `<sub>${tok.sub}</sub>`;
+  if (tok.sup) out += `<sup>${tok.sup}</sup>`;
+  return out;
+}
+
+const eqNodes = [];
+const termEls = [];
+const ulineEls = [];
+
+function buildToken(tok) {
+  if (tok.type === 'op') {
+    const s = document.createElement('span');
+    s.className = 'eq-op';
+    s.textContent = tok.text || '=';
+    eqNodes.push(s);
+    return s;
+  }
+  if (tok.type === 'plain') {
+    const s = document.createElement('span');
+    s.className = 'eq-plain';
+    s.innerHTML = renderMathText(tok);
+    eqNodes.push(s);
+    return s;
+  }
+  if (tok.type === 'term') {
+    const idx = Number(tok.idx) || 0;
+    const tInfo = TERMS[idx] || {};
+    const col = tok.color || tInfo.color || DEFAULT_COLS[idx % 3];
+    const wrap = document.createElement('span');
+    wrap.className = 'eq-term';
+    wrap.style.background = `color-mix(in srgb, ${col} 12%, transparent)`;
+    wrap.innerHTML = `<span class="eq-term-math" style="color:${col}">${renderMathText(tok)}</span><span class="eq-uline" style="background:${col}"></span>`;
+    eqNodes.push(wrap);
+    termEls[idx] = wrap;
+    ulineEls[idx] = wrap.querySelector('.eq-uline');
+    return wrap;
+  }
+  if (tok.type === 'frac') {
+    const f = document.createElement('span');
+    f.className = 'eq-frac';
+    const num = document.createElement('span');
+    num.className = 'eq-num';
+    (tok.num || []).forEach(c => num.appendChild(buildToken(c)));
+    const bar = document.createElement('span');
+    bar.className = 'eq-bar';
+    const den = document.createElement('span');
+    den.className = 'eq-den';
+    (tok.den || []).forEach(c => den.appendChild(buildToken(c)));
+    f.appendChild(num);
+    f.appendChild(bar);
+    f.appendChild(den);
+    eqNodes.push(f);
+    return f;
+  }
+  const s = document.createElement('span');
+  s.className = 'eq-plain';
+  s.textContent = tok.text || '';
+  eqNodes.push(s);
+  return s;
+}
+
+const eqRow = $('eqRow');
+(SHOT.equation || []).forEach(tok => eqRow.appendChild(buildToken(tok)));
+
+const cardsHost = $('cards');
+const cardEls = TERMS.map((t, i) => {
+  const col = t.color || DEFAULT_COLS[i % 3];
+  const card = document.createElement('div');
+  card.className = 'exp-card';
+  card.id = 'ec' + i;
+  card.innerHTML = `
+    <div class="card-bar" style="background:${col}"></div>
+    <div>
+      <div class="c-head">
+        <div class="sym-pill" style="background:color-mix(in srgb, ${col} 14%, transparent); color:${col};">
+          <span class="sym-idx" style="background:${col}">${i + 1}</span>
+          <span>${t.symbol || ''}</span>
+        </div>
+        <div class="c-role">${t.role || ''}</div>
+      </div>
+      <div class="c-title">${t.title || ''}</div>
+      <div class="c-desc">${t.desc || ''}</div>
+    </div>
+    <div class="c-example">${t.example || ''}</div>
+  `;
+  cardsHost.appendChild(card);
+  return card;
+});
+
+if (window.MO && MO.mountFx) MO.mountFx(stage);
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.48 * mul, ease: 'power4.out' }, 0.26)
+  .fromTo('#lawBadge', { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.40 * mul, ease: popEase }, 0.30)
+  .fromTo('#eqHero', { y: 30, scale: 0.97, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.50 * mul, ease: popEase }, 0.42);
+
+eqNodes.forEach((node, i) => {
+  tl.fromTo(node, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36 * mul, ease: 'power3.out', immediateRender: false }, 0.68 + i * 0.08);
+});
+
+const tCards = 1.48;
+cardEls.forEach((card, i) => {
+  const t = tCards + i * 0.34;
+  if (ulineEls[i]) {
+    tl.to(ulineEls[i], { scaleX: 1, duration: 0.36 * mul, ease: 'power3.out' }, t);
+  }
+  if (termEls[i]) {
+    tl.to(termEls[i], { scale: 1.05, duration: 0.18 * mul, ease: 'power2.out' }, t)
+      .to(termEls[i], { scale: 1.0, duration: 0.28 * mul, ease: 'power2.out' }, t + 0.18 * mul);
+  }
+  tl.fromTo(card, { y: 34, scale: 0.95, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.52 * mul, ease: popEase, immediateRender: false }, t + 0.06);
+});
+
+tl.fromTo('#foot', { y: 18, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power3.out', immediateRender: false }, 2.74);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_formula'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

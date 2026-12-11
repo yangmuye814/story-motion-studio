@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 结尾行动召唤与资源导航</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg, #f8f9fa);
+    font-family: 'HX', 'Noto Sans SC', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f8f9fa); color: var(--fg, #202124);
+    --bg: #f8f9fa;
+    --fg: #202124;
+    --fg2: #5f6368;
+    --accent: #1a73e8;
+    --accent-fg: #ffffff;
+    --card-bg: #ffffff;
+    --card-border: #e1e5ea;
+    --card-shadow: 0 22px 46px -26px rgba(32, 33, 36, 0.22);
+    --pill-bg: #ffffff;
+    --pill-border: #dadce0;
+    --grid-line: rgba(32, 33, 36, 0.042);
+    --chip-bg: #f1f3f4;
+  }
+  #stage.is-dark {
+    --fg: #f0f6fc;
+    --fg2: #8b949e;
+    --accent-fg: #06131d;
+    --card-bg: #161b22;
+    --card-border: #30363d;
+    --card-shadow: 0 26px 52px -24px rgba(0, 0, 0, 0.72);
+    --pill-bg: #161b22;
+    --pill-border: rgba(56, 189, 248, 0.42);
+    --grid-line: rgba(240, 246, 252, 0.036);
+    --chip-bg: rgba(255, 255, 255, 0.07);
+  }
+
+  .bg-grid {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 96px 96px;
+  }
+  .bg-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 2; }
+
+  .wrap {
+    position: absolute; left: 108px; right: 108px; top: 68px; bottom: 64px; z-index: 5;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  }
+
+  /* Top brand emblem + hero title */
+  .hero { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .brand-row {
+    display: inline-flex; align-items: center; gap: 18px;
+    padding: 10px 26px 10px 12px; border-radius: 999px;
+    background: var(--card-bg); border: 2px solid var(--card-border);
+    box-shadow: var(--card-shadow); opacity: 0;
+  }
+  .emblem { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; }
+  .brand-name { font-size: 22px; font-weight: 900; letter-spacing: 0.08em; color: var(--fg); }
+  .brand-tag {
+    padding: 4px 12px; border-radius: 999px;
+    background: var(--chip-bg); color: var(--accent);
+    font-size: 16px; font-weight: 800; letter-spacing: 0.10em;
+  }
+
+  .h1 {
+    margin-top: 28px; font-size: 84px; font-weight: 900; line-height: 1.14;
+    letter-spacing: -0.032em; color: var(--fg);
+  }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--accent); }
+  .sub {
+    margin-top: 16px; font-size: 27px; font-weight: 500; line-height: 1.42;
+    color: var(--fg2); opacity: 0;
+  }
+
+  /* Middle 3 Action Cards */
+  .action-grid {
+    width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px;
+    margin-top: 12px;
+  }
+  .act-card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 34px 34px 30px; border-radius: 24px;
+    background: var(--card-bg); border: 2px solid var(--card-border);
+    box-shadow: var(--card-shadow); opacity: 0;
+  }
+  .act-card.is-primary { border-color: var(--accent); }
+  .act-top { display: flex; align-items: center; justify-content: space-between; }
+  .act-ico {
+    width: 66px; height: 66px; border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .act-num {
+    font-size: 20px; font-weight: 900; letter-spacing: 0.12em;
+    color: var(--fg2); font-variant-numeric: tabular-nums;
+  }
+  .act-title { margin-top: 24px; font-size: 34px; font-weight: 900; line-height: 1.2; color: var(--fg); }
+  .act-desc { margin-top: 12px; font-size: 21px; font-weight: 500; line-height: 1.5; color: var(--fg2); }
+  .act-cta {
+    margin-top: 26px; padding-top: 18px; border-top: 1.5px solid var(--card-border);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 20px; font-weight: 800; color: var(--accent);
+  }
+
+  /* Bottom Repo / Link Pill Bar */
+  .link-bar {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 20px 28px 20px 22px; border-radius: 999px;
+    background: var(--pill-bg); border: 2px solid var(--pill-border);
+    box-shadow: var(--card-shadow); opacity: 0;
+  }
+  .link-left { display: flex; align-items: center; gap: 20px; }
+  .link-badge {
+    flex: 0 0 auto; padding: 9px 22px; border-radius: 999px;
+    background: var(--accent); color: var(--accent-fg);
+    font-size: 18px; font-weight: 900; letter-spacing: 0.12em;
+  }
+  .link-url {
+    font-family: ui-monospace, 'Cascadia Code', 'Consolas', 'HX', monospace;
+    font-size: 25px; font-weight: 800; letter-spacing: 0.01em; color: var(--fg);
+  }
+  .link-right {
+    flex: 0 0 auto; padding: 8px 20px; border-radius: 999px;
+    background: var(--chip-bg); color: var(--fg2);
+    font-size: 18px; font-weight: 800; letter-spacing: 0.08em;
+  }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%;
+    opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_cta" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="bg-grid"></div>
+  <svg class="bg-svg" viewBox="0 0 1920 1080">
+    <defs>
+      <radialGradient id="ctaGlow" cx="50%" cy="22%" r="54%">
+        <stop offset="0%" id="glow0" stop-color="#38bdf8" stop-opacity="0.16"/>
+        <stop offset="100%" id="glow1" stop-color="#38bdf8" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect id="glowBg" x="0" y="0" width="1920" height="1080" fill="url(#ctaGlow)" opacity="0"/>
+    <g id="decoLeft" opacity="0">
+      <circle cx="150" cy="210" r="64" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="2" stroke-dasharray="8 10"/>
+    </g>
+    <g id="decoRight" opacity="0">
+      <circle cx="1770" cy="230" r="78" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="2"/>
+    </g>
+  </svg>
+
+  <div class="wrap">
+    <div class="hero">
+      <div class="brand-row" id="brandRow">
+        <div class="emblem">
+          <svg width="52" height="52" viewBox="0 0 52 52">
+            <rect x="2" y="2" width="48" height="48" rx="16" id="embBg" fill="#1a73e8"/>
+            <polygon points="21,16 37,26 21,36" id="embGlyph" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="brand-name" id="brandName"></div>
+        <div class="brand-tag" id="brandTag"></div>
+      </div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+      <div class="sub" id="subTxt"></div>
+    </div>
+
+    <div class="action-grid" id="actionGrid"></div>
+
+    <div class="link-bar" id="linkBar">
+      <div class="link-left">
+        <div class="link-badge" id="linkBadge"></div>
+        <div class="link-url" id="linkUrl"></div>
+      </div>
+      <div class="link-right" id="linkRight"></div>
+    </div>
+  </div>
+
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"name":"开源仓库落版 · 源码与论文直达","dur":5.2,"bg":"#0d1117","dark":true,"accent":"#38bdf8","brand":"OPEN SOURCE RELEASE","brandTag":"MIT LICENSE · V3.0","titleA":"全部代码与论文，","titleB":"现已完整开源","sub":"克隆仓库即可在本地复现全部基准测试、渲染管线与交互式消融实验","actions":[{"icon":"star","color":"#f59e0b","num":"01","title":"点亮 Star","desc":"在 GitHub 关注主干分支更新，第一时间获取新算子与模板发布","cta":"关注版本演进"},{"icon":"doc","color":"#34d399","num":"02","title":"精读论文","desc":"获取完整技术报告、公式推导附录与 12 组硬件消融实验表格","cta":"arXiv 预印本直达"},{"icon":"code","color":"#38bdf8","num":"03","title":"一键复现","desc":"提供零依赖配置脚本与 Docker 镜像，五分钟跑通完整评估流水线","cta":"复制下方命令启动","primary":true}],"linkBadge":"GIT CLONE","linkUrl":"git clone https://github.com/story-motion/studio-v3.git","linkRight":"APACHE 2.0 · DOCS INCLUDED","outWipe":""};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f8f9fa',
+  dark: false,
+  accent: '#1a73e8',
+  brand: '硬核图解实验室',
+  brandTag: 'WEEKLY DEEP DIVE',
+  titleA: '下期继续拆解，',
+  titleB: '记得带走全套资料',
+  sub: '把复杂技术讲成一帧看懂的视觉逻辑，欢迎订阅与交流',
+  actions: [
+    { icon: 'bell', color: '#ea4335', num: '01', title: '订阅频道', desc: '每周更新一期底层原理与工程实战图解，第一时间收到推送', cta: '点击关注不迷路' },
+    { icon: 'thumb', color: '#fbbc04', num: '02', title: '点赞收藏', desc: '把这期硬核笔记收进学习夹，你的支持是持续深耕的最大动力', cta: '一键三连支持' },
+    { icon: 'code', color: '#1a73e8', num: '03', title: '获取源码', desc: '本期演示脚本、图表模板与参考论文清单已全部打包整理完毕', cta: '评论区与简介直达', primary: true }
+  ],
+  linkBadge: 'RESOURCES',
+  linkUrl: 'github.com/story-motion-studio/episodes',
+  linkRight: '全套课件与源码免费开放',
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const stage = $('stage');
+const isDark = Boolean(SHOT.dark);
+const BG = SHOT.bg || (isDark ? '#0d1117' : '#f8f9fa');
+const ACC = SHOT.accent || (isDark ? '#38bdf8' : '#1a73e8');
+
+if (isDark) stage.classList.add('is-dark');
+stage.setAttribute('data-duration', String(DUR));
+document.title = SHOT.name || 'v3_cta';
+stage.style.setProperty('--bg', BG);
+stage.style.setProperty('--accent', ACC);
+$('embBg').setAttribute('fill', ACC);
+$('embGlyph').setAttribute('fill', isDark ? '#06131d' : '#ffffff');
+if (isDark) {
+  $('glow0').setAttribute('stop-color', ACC);
+  $('glow1').setAttribute('stop-color', ACC);
+}
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('brandName').textContent = SHOT.brand || 'CHANNEL';
+$('brandTag').textContent = SHOT.brandTag || '';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('subTxt').textContent = SHOT.sub || '';
+$('linkBadge').textContent = SHOT.linkBadge || 'LINK';
+$('linkUrl').textContent = SHOT.linkUrl || '';
+$('linkRight').textContent = SHOT.linkRight || '';
+
+function iconSvg(kind, col) {
+  const c = col || ACC;
+  const stroke = `stroke="${c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+  if (kind === 'bell') {
+    return `<svg width="34" height="34" viewBox="0 0 32 32"><path ${stroke} d="M16 5a8 8 0 0 0-8 8v5l-2.5 3.5h21L24 18v-5a8 8 0 0 0-8-8Z"/><path ${stroke} d="M13 24a3 3 0 0 0 6 0"/></svg>`;
+  }
+  if (kind === 'thumb') {
+    return `<svg width="34" height="34" viewBox="0 0 32 32"><path ${stroke} d="M10 14v12H6V14h4Zm0 0 4.5-8.5a2.5 2.5 0 0 1 4.5 1.5V12h5.2a2.5 2.5 0 0 1 2.4 3l-1.7 8.5a2.5 2.5 0 0 1-2.4 2H10"/></svg>`;
+  }
+  if (kind === 'doc') {
+    return `<svg width="34" height="34" viewBox="0 0 32 32"><path ${stroke} d="M8 5h11l5 5v17H8V5Z"/><path ${stroke} d="M19 5v5h5M12 16h8M12 21h6"/></svg>`;
+  }
+  if (kind === 'star') {
+    return `<svg width="34" height="34" viewBox="0 0 32 32"><polygon ${stroke} points="16,4 19.6,11.6 28,12.6 21.8,18.4 23.4,26.8 16,22.6 8.6,26.8 10.2,18.4 4,12.6 12.4,11.6"/></svg>`;
+  }
+  /* default: code / repo */
+  return `<svg width="34" height="34" viewBox="0 0 32 32"><polyline ${stroke} points="11,10 5,16 11,22"/><polyline ${stroke} points="21,10 27,16 21,22"/><line ${stroke} x1="18" y1="7" x2="14" y2="25"/></svg>`;
+}
+
+const actions = (SHOT.actions || []).slice(0, 3);
+const grid = $('actionGrid');
+actions.forEach((a, i) => {
+  const col = a.color || ACC;
+  const card = document.createElement('div');
+  card.className = 'act-card' + (a.primary ? ' is-primary' : '');
+  card.id = 'act' + i;
+  card.innerHTML =
+    `<div>` +
+      `<div class="act-top">` +
+        `<div class="act-ico" style="background:${col}1f;border:1.5px solid ${col}44">${iconSvg(a.icon, col)}</div>` +
+        `<div class="act-num">${a.num || ('0' + (i + 1))}</div>` +
+      `</div>` +
+      `<div class="act-title">${a.title || ''}</div>` +
+      `<div class="act-desc">${a.desc || ''}</div>` +
+    `</div>` +
+    `<div class="act-cta" style="color:${col}"><span>${a.cta || ''}</span><span>→</span></div>`;
+  grid.appendChild(card);
+});
+
+if (window.MO) MO.mountFx(stage);
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+const tl = gsap.timeline({ paused: true });
+
+if (isDark) {
+  tl.to('#glowBg', { opacity: 1, duration: 0.9 * mul, ease: 'power2.out' }, 0.04);
+}
+tl.to(['#decoLeft', '#decoRight'], { opacity: 1, duration: 0.65 * mul, ease: 'power2.out' }, 0.08)
+  .fromTo('#brandRow', { y: -22, opacity: 0, scale: 0.92 },
+    { y: 0, opacity: 1, scale: 1, duration: 0.50 * mul, ease: popEase }, 0.12)
+  .fromTo('#t0', { y: 38, opacity: 0, clipPath: 'inset(0 0 100% 0)' },
+    { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.54 * mul, ease: 'power4.out' }, 0.28)
+  .fromTo('#t1', { y: 38, opacity: 0, clipPath: 'inset(0 0 100% 0)' },
+    { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.58 * mul, ease: 'power4.out' }, 0.42)
+  .fromTo('#subTxt', { y: 18, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.48 * mul, ease: 'power3.out' }, 0.66);
+
+actions.forEach((_, i) => {
+  tl.fromTo('#act' + i, { y: 40, opacity: 0, scale: 0.94 },
+    { y: 0, opacity: 1, scale: 1, duration: 0.56 * mul, ease: popEase, immediateRender: false },
+    0.86 + i * 0.18 * mul);
+});
+
+tl.fromTo('#linkBar', { y: 28, opacity: 0, scale: 0.97 },
+  { y: 0, opacity: 1, scale: 1, duration: 0.54 * mul, ease: popEase }, 1.56);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 },
+    { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_cta'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "shot": "v3_venn",
+  "dur": 5.2,
+  "bg": "#0b0d15",
+  "dark": true,
+  "accent": "#818cf8",
+  "eyebrow": "EMBODIED AI · 技术奇点汇聚",
+  "title": ["通用具身智能：", "大模型、本体与仿真", "三域融合"],
+  "kicker": "AURORA CONVERGENCE · 2026",
+  "center": {
+    "kicker": "SINGULARITY",
+    "title": "具身奇点",
+    "pill": "核心突破",
+    "head": "跨场景零样本物理执行",
+    "body": "当认知规划、高自由度执行与海量合成仿真闭环打通，机器人真正走向开放真实世界"
+  },
+  "circles": [
+    {
+      "kicker": "FOUNDATION AI",
+      "short": "多模态大模型",
+      "tag": "认知与规划",
+      "color": "#818cf8",
+      "desc": "将自然语言指令拆解为可执行的时空动作序列与异常恢复策略"
+    },
+    {
+      "kicker": "ROBOTICS",
+      "short": "灵巧机械本体",
+      "tag": "力控与执行",
+      "color": "#34d399",
+      "desc": "高扭矩关节与触觉传感协同，支撑毫秒级精细抓取与柔顺操作"
+    },
+    {
+      "kicker": "SIMULATION",
+      "short": "物理仿真世界",
+      "tag": "数据飞轮",
+      "color": "#38bdf8",
+      "desc": "万倍加速并行生成长尾边缘工况，大幅压缩真机试错训练成本"
+    }
+  ]
+}

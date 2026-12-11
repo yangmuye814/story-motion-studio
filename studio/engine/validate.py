@@ -19,6 +19,11 @@ VALID_SHOTS = {
     "v3_blender", "v3_three", "v3_chart", "v3_squeeze", "v3_compare", "v3_finale",
     "v3_timeline", "v3_bento", "v3_code", "v3_quote", "v3_donut",
     "v3_swiss", "v3_keynote", "v3_linear",
+    "v3_chapter", "v3_kinetictype", "v3_headline", "v3_profile", "v3_cta",
+    "v3_line", "v3_rank", "v3_radar", "v3_gauge", "v3_waterfall",
+    "v3_matrix", "v3_table", "v3_venn", "v3_procon", "v3_tier",
+    "v3_funnel", "v3_cycle", "v3_chat", "v3_terminal", "v3_calendar",
+    "v3_diff", "v3_formula", "v3_browser", "v3_mobile", "v3_map",
 }
 DEFAULT_BG = {
     "v3_hook": "#f8f9fa", "v3_squeeze": "#1a73e8", "v3_compare": "#f8f9fa",

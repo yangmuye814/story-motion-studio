@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 高能动能排版冲击</title>
+<style>
+  @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg, #111215);
+    font-family: 'HX', 'Noto Sans SC', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #111215); color: var(--fg, #ffffff);
+    --bg: #111215;
+    --fg: #ffffff;
+    --fg2: rgba(255, 255, 255, 0.70);
+    --accent: #ef4444;
+    --hi-fg: #ffffff;
+    --hairline: rgba(255, 255, 255, 0.16);
+    --badge-bg: rgba(255, 255, 255, 0.08);
+    --grid-line: rgba(255, 255, 255, 0.045);
+  }
+  #stage:not(.is-dark) {
+    --fg: #141518;
+    --fg2: rgba(20, 21, 24, 0.66);
+    --hairline: rgba(20, 21, 24, 0.16);
+    --badge-bg: rgba(20, 21, 24, 0.06);
+    --grid-line: rgba(20, 21, 24, 0.05);
+  }
+
+  .bg-grid {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 160px 160px;
+  }
+
+  .deco-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 2; }
+
+  /* Top chrome */
+  .top-meta {
+    position: absolute; left: 108px; right: 108px; top: 58px; z-index: 6;
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 16px; border-bottom: 1.5px solid var(--hairline); opacity: 0;
+  }
+  .meta-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 18px; border-radius: 999px;
+    background: var(--badge-bg); border: 1.5px solid var(--hairline);
+    font-size: 18px; font-weight: 800; letter-spacing: 0.14em; color: var(--fg);
+  }
+  .meta-pill .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .beat-dots { display: flex; align-items: center; gap: 10px; }
+  .beat-dots i { width: 28px; height: 6px; border-radius: 3px; background: var(--hairline); display: block; }
+  .beat-dots i.on { background: var(--accent); }
+
+  /* 4 staggered kinetic rows with generous guaranteed vertical spacing */
+  .kinetic-stack {
+    position: absolute; left: 108px; right: 108px; top: 152px; height: 760px; z-index: 6;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .k-row {
+    position: relative; width: 100%; display: flex; align-items: center;
+    min-height: 148px;
+  }
+  .k-row.align-l { justify-content: flex-start; padding-left: 16px; }
+  .k-row.align-r { justify-content: flex-end; padding-right: 16px; }
+
+  .h1 {
+    font-size: 98px; font-weight: 900; line-height: 1.12; letter-spacing: -0.032em;
+    color: var(--fg); white-space: nowrap; opacity: 0;
+  }
+  .h1 span { display: inline-block; vertical-align: baseline; }
+  .h1 .k-muted { opacity: 0.88; }
+
+  /* Highlight styles: pill punch or underline sweep */
+  .h1 .k-pill {
+    display: inline-block; position: relative;
+    padding: 4px 28px 8px; margin: 0 10px; border-radius: 20px;
+    background: var(--accent); color: var(--hi-fg);
+    box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.36);
+  }
+  .h1 .k-ul {
+    display: inline-block; position: relative; color: var(--accent); margin: 0 6px;
+  }
+  .h1 .k-ul-bar {
+    position: absolute; left: 0; right: 0; bottom: -6px; height: 10px; border-radius: 5px;
+    background: var(--accent); transform-origin: left center; transform: scaleX(0);
+  }
+
+  .row-tag {
+    font-size: 20px; font-weight: 800; letter-spacing: 0.14em; color: var(--fg2);
+    font-variant-numeric: tabular-nums; opacity: 0;
+  }
+  .k-row.align-l .row-tag { margin-left: 28px; }
+  .k-row.align-r .row-tag { margin-right: 28px; order: -1; }
+
+  /* Bottom footer stamp */
+  .foot-bar {
+    position: absolute; left: 108px; right: 108px; bottom: 56px; z-index: 6;
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 16px; border-top: 1.5px solid var(--hairline); opacity: 0;
+  }
+  .foot-left { display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 800; color: var(--fg); }
+  .foot-accent { width: 14px; height: 14px; border-radius: 4px; background: var(--accent); display: inline-block; }
+  .foot-right { font-size: 20px; font-weight: 700; letter-spacing: 0.10em; color: var(--fg2); }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%;
+    opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_kinetictype" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="bg-grid"></div>
+  <svg class="deco-svg" viewBox="0 0 1920 1080">
+    <!-- Crisp geometric brackets -->
+    <g id="geoCornerL" opacity="0">
+      <path d="M 108 164 L 108 132 L 154 132" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="3"/>
+    </g>
+    <g id="geoCornerR" opacity="0">
+      <path d="M 1812 896 L 1812 928 L 1766 928" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="3"/>
+    </g>
+    <!-- Geometric punctuation burst anchored safely near lower-right focal accent -->
+    <g id="burst" transform="translate(1660, 760)"></g>
+  </svg>
+
+  <div class="top-meta" id="topMeta">
+    <div class="meta-pill"><span class="dot"></span><span id="kickerTxt"></span></div>
+    <div class="beat-dots" id="beatDots"><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="kinetic-stack" id="stack"></div>
+
+  <div class="foot-bar" id="footBar">
+    <div class="foot-left"><span class="foot-accent"></span><span id="footLeft"></span></div>
+    <div class="foot-right" id="footRight"></div>
+  </div>
+
+  <div id="wipe"></div>
+</div>
+
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#111215',
+  dark: true,
+  accent: '#ef4444',
+  hiFg: '#ffffff',
+  kicker: 'MANIFESTO · KINETIC SLAM',
+  lines: [
+    { pre: '告别', hi: '堆砌特效', post: '', style: 'pill', tag: '01' },
+    { pre: '把每一帧都写进', hi: '物理规律', post: '', style: 'ul', tag: '02' },
+    { pre: '零抖动', hi: '毫秒级', post: '对齐', style: 'ul', tag: '03' },
+    { pre: '这就是', hi: '新一代引擎', post: '', style: 'pill', tag: '04' }
+  ],
+  footLeft: '确定性视频工作流 · 逐帧像素一致',
+  footRight: 'DON’T BLINK · 60 FPS',
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const DUR = Number(SHOT.dur) || 5.2;
+const stage = $('stage');
+const isDark = SHOT.dark !== false;
+const BG = SHOT.bg || '#111215';
+const ACC = SHOT.accent || '#ef4444';
+const HIFG = SHOT.hiFg || (ACC.toLowerCase() === '#fbbc04' ? '#202124' : '#ffffff');
+
+if (isDark) stage.classList.add('is-dark');
+stage.setAttribute('data-duration', String(DUR));
+document.title = SHOT.name || 'v3_kinetictype';
+stage.style.setProperty('--bg', BG);
+stage.style.setProperty('--accent', ACC);
+stage.style.setProperty('--hi-fg', HIFG);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('kickerTxt').textContent = SHOT.kicker || 'KINETIC MANIFESTO';
+$('footLeft').textContent = SHOT.footLeft || '';
+$('footRight').textContent = SHOT.footRight || '';
+
+const lines = (SHOT.lines || []).slice(0, 4);
+const stack = $('stack');
+const rowRefs = [];
+
+lines.forEach((ln, i) => {
+  const row = document.createElement('div');
+  row.className = 'k-row ' + (i % 2 === 0 ? 'align-l' : 'align-r');
+
+  const h1 = document.createElement('div');
+  h1.className = 'h1';
+  h1.id = 'kl' + i;
+
+  let inner = '';
+  if (ln.pre) inner += `<span class="k-muted">${ln.pre}</span>`;
+  if (ln.hi) {
+    if (ln.style === 'ul') {
+      inner += `<span class="k-ul">${ln.hi}<span class="k-ul-bar" id="kub${i}"></span></span>`;
+    } else {
+      inner += `<span class="k-pill" id="kp${i}">${ln.hi}</span>`;
+    }
+  }
+  if (ln.post) inner += `<span class="k-muted">${ln.post}</span>`;
+  h1.innerHTML = inner;
+
+  const fullLen = ((ln.pre || '') + (ln.hi || '') + (ln.post || '')).length;
+  h1.style.fontSize = (fullLen > 12 ? 76 : (fullLen > 9 ? 88 : 98)) + 'px';
+
+  const tag = document.createElement('div');
+  tag.className = 'row-tag';
+  tag.id = 'kt' + i;
+  tag.textContent = ln.tag || ('0' + (i + 1));
+
+  row.appendChild(h1);
+  row.appendChild(tag);
+  stack.appendChild(row);
+  rowRefs.push({ h1, tag, ul: h1.querySelector('.k-ul-bar'), pill: h1.querySelector('.k-pill'), dir: i % 2 === 0 ? -1 : 1 });
+});
+
+/* Geometric punctuation burst around final slam */
+const burstHost = $('burst');
+const burstShapes = [];
+for (let i = 0; i < 10; i++) {
+  const ang = (i / 10) * Math.PI * 2 + 0.18;
+  const el = document.createElementNS(NS, i % 2 === 0 ? 'rect' : 'circle');
+  if (i % 2 === 0) {
+    el.setAttribute('x', '-11'); el.setAttribute('y', '-4');
+    el.setAttribute('width', '22'); el.setAttribute('height', '8'); el.setAttribute('rx', '4');
+  } else {
+    el.setAttribute('r', '7');
+  }
+  el.setAttribute('fill', i % 3 === 0 ? '#ffffff' : ACC);
+  el.setAttribute('opacity', '0');
+  burstHost.appendChild(el);
+  burstShapes.push({ el, ang, dist: 72 + (i % 2) * 32 });
+}
+
+if (window.MO) MO.mountFx(stage);
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+const tl = gsap.timeline({ paused: true });
+const dots = $('beatDots').querySelectorAll('i');
+
+tl.fromTo('#topMeta', { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36 * mul, ease: 'power3.out' }, 0.06)
+  .to(['#geoCornerL', '#geoCornerR'], { opacity: 1, duration: 0.42 * mul, ease: 'power2.out' }, 0.12);
+
+rowRefs.forEach((r, i) => {
+  const t = 0.18 + i * 0.48 * mul;
+  const xStart = r.dir * 68;
+  const clipStart = r.dir < 0 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)';
+
+  tl.fromTo(r.h1,
+      { x: xStart, opacity: 0, scale: 0.94, clipPath: clipStart },
+      { x: 0, opacity: 1, scale: 1, clipPath: 'inset(0 0% 0 0%)', duration: 0.50 * mul, ease: popEase }, t)
+    .fromTo(r.tag,
+      { x: -r.dir * 20, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.34 * mul, ease: 'power2.out' }, t + 0.16 * mul);
+
+  if (dots[i]) {
+    tl.to(dots[i], { backgroundColor: ACC, duration: 0.22 * mul, ease: 'power2.out' }, t + 0.06);
+  }
+  if (r.ul) {
+    tl.to(r.ul, { scaleX: 1, duration: 0.42 * mul, ease: 'expo.out' }, t + 0.20 * mul);
+  }
+  if (r.pill) {
+    tl.fromTo(r.pill, { scale: 0.86 }, { scale: 1, duration: 0.42 * mul, ease: popEase, immediateRender: false }, t + 0.08 * mul);
+  }
+});
+
+const burstT = 0.18 + Math.max(0, rowRefs.length - 1) * 0.48 * mul + 0.24 * mul;
+burstShapes.forEach((b) => {
+  tl.fromTo(b.el,
+      { x: 0, y: 0, scale: 0.3, opacity: 0, rotation: 0 },
+      { x: Math.cos(b.ang) * b.dist, y: Math.sin(b.ang) * b.dist, scale: 1.05, opacity: 0.92, rotation: 40,
+        duration: 0.38 * mul, ease: 'power3.out', immediateRender: false }, burstT)
+    .to(b.el, { scale: 0, opacity: 0, duration: 0.36 * mul, ease: 'power2.in' }, burstT + 0.40 * mul);
+});
+
+tl.fromTo('#footBar', { y: 16, opacity: 0 },
+  { y: 0, opacity: 1, duration: 0.46 * mul, ease: 'power3.out' }, burstT + 0.18 * mul);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 },
+    { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_kinetictype'] = tl;
+tl.time(0, false);
+</script>
+</body>
+</html>

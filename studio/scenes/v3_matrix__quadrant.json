@@ -1,0 +1,86 @@
+{
+  "shot": "v3_matrix",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "dark": false,
+  "accent": "#1a73e8",
+  "eyebrow": "AI ARCHITECTURE · 性能成本象限",
+  "title": ["AI 推理架构：", "性能与成本", "全景矩阵"],
+  "legend": "右上象限 · 生产级甜点区",
+  "xLabel": "单位 Token 成本效率",
+  "xLow": "高算力开销",
+  "xHigh": "极致低成本",
+  "yLabel": "复杂推理能力",
+  "yLow": "基础分类",
+  "yHigh": "前沿推理",
+  "quadrants": {
+    "tl": "高价旗舰区",
+    "tr": "★ 黄金甜点区",
+    "bl": "低效淘汰区",
+    "br": "轻量工具区"
+  },
+  "nodes": [
+    {
+      "code": "S1",
+      "name": "MoE 稀疏专家",
+      "meta": "延迟 36ms · 性价比最优",
+      "x": 68,
+      "y": 82,
+      "size": 62,
+      "star": true,
+      "color": "#1a73e8",
+      "labelPos": "bottom"
+    },
+    {
+      "code": "S2",
+      "name": "端侧蒸馏小模型",
+      "meta": "本地零 API 费率",
+      "x": 84,
+      "y": 60,
+      "size": 56,
+      "star": true,
+      "color": "#16a34a",
+      "labelPos": "bottom"
+    },
+    {
+      "code": "A1",
+      "name": "闭源超大参数",
+      "meta": "能力天花板 · 单价高",
+      "x": 18,
+      "y": 78,
+      "size": 58,
+      "color": "#6366f1",
+      "labelPos": "bottom"
+    },
+    {
+      "code": "A2",
+      "name": "传统稠密大模型",
+      "meta": "显存与吞吐压力大",
+      "x": 38,
+      "y": 59,
+      "size": 50,
+      "color": "#7c3aed",
+      "labelPos": "bottom"
+    },
+    {
+      "code": "B1",
+      "name": "INT4 量化快推",
+      "meta": "高频摘要与检索利器",
+      "x": 74,
+      "y": 24,
+      "size": 52,
+      "color": "#0891b2",
+      "labelPos": "bottom"
+    },
+    {
+      "code": "C1",
+      "name": "静态规则引擎",
+      "meta": "泛化受限 · 维护偏贵",
+      "x": 24,
+      "y": 24,
+      "size": 48,
+      "color": "#64748b",
+      "labelPos": "bottom"
+    }
+  ]
+}

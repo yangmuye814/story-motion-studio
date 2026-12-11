@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · AI 对话与推理链演示</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg, #f6f8fc);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f6f8fc); color: var(--fg, #141824);
+    --bg: #f6f8fc; --fg: #141824; --muted: #5a6578; --acc: #4f46e5;
+    --win-bg: #ffffff; --win-bd: rgba(20,24,36,.09); --win-sh: 0 24px 64px rgba(15,23,42,.09);
+    --bar-bg: #f8fafc; --bar-bd: rgba(20,24,36,.07);
+    --user-bg: var(--acc); --user-fg: #ffffff;
+    --think-bg: #f1f5fe; --think-bd: rgba(79,70,229,.22);
+    --chip-bg: #ffffff; --chip-bd: rgba(79,70,229,.20); --chip-fg: #3730a3;
+    --ans-bg: #f8fafc; --ans-bd: rgba(20,24,36,.08);
+    --item-bg: #ffffff; --item-bd: rgba(20,24,36,.07);
+    --card-bg: #ffffff; --card-bd: rgba(20,24,36,.08); --card-sh: 0 14px 36px rgba(15,23,42,.06);
+    --pill-bg: rgba(79,70,229,.10); --pill-fg: var(--acc);
+    --hl-bg: var(--acc); --hl-fg: #ffffff; --grid-ln: rgba(20,24,36,.038);
+  }
+  #stage.is-dark {
+    --fg: #f1f5f9; --muted: #94a3b8;
+    --win-bg: #111622; --win-bd: rgba(148,163,184,.16); --win-sh: 0 28px 72px rgba(0,0,0,.54);
+    --bar-bg: #151c2c; --bar-bd: rgba(148,163,184,.12);
+    --user-bg: var(--acc); --user-fg: #07131d;
+    --think-bg: rgba(56,189,248,.09); --think-bd: rgba(56,189,248,.28);
+    --chip-bg: rgba(15,23,42,.85); --chip-bd: rgba(56,189,248,.32); --chip-fg: #7dd3fc;
+    --ans-bg: #151c2b; --ans-bd: rgba(148,163,184,.14);
+    --item-bg: #1a2336; --item-bd: rgba(148,163,184,.12);
+    --card-bg: #121826; --card-bd: rgba(148,163,184,.15); --card-sh: 0 18px 46px rgba(0,0,0,.42);
+    --pill-bg: rgba(56,189,248,.14); --pill-fg: var(--acc);
+    --hl-bg: var(--acc); --hl-fg: #07131d; --grid-ln: rgba(148,163,184,.05);
+  }
+
+  .bg-grid {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image:
+      linear-gradient(to right, var(--grid-ln) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-ln) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-glow {
+    position: absolute; right: -100px; top: -120px; width: 880px; height: 880px; border-radius: 50%;
+    pointer-events: none; z-index: 1; opacity: .14;
+    background: radial-gradient(circle, var(--acc) 0%, transparent 66%);
+  }
+
+  .hdr {
+    position: absolute; left: 100px; right: 100px; top: 56px;
+    display: flex; align-items: flex-end; justify-content: space-between; z-index: 5;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px; border-radius: 999px;
+    background: var(--pill-bg); color: var(--pill-fg);
+    font-size: 16px; font-weight: 800; letter-spacing: .12em; margin-bottom: 12px; opacity: 0;
+  }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); display: inline-block; }
+  .h1 { font-size: 52px; font-weight: 900; letter-spacing: -.025em; line-height: 1.12; color: var(--fg); }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--acc); }
+
+  .model-pill {
+    padding: 11px 22px; border-radius: 14px; background: var(--card-bg);
+    border: 1.5px solid var(--card-bd); box-shadow: var(--card-sh);
+    font-family: "Consolas", "Cascadia Mono", "HX", monospace;
+    font-size: 17px; font-weight: 800; color: var(--acc); letter-spacing: .04em; opacity: 0;
+  }
+
+  .workspace {
+    position: absolute; left: 100px; top: 204px; width: 1720px; height: 752px;
+    display: grid; grid-template-columns: 1170px 506px; gap: 44px; z-index: 5;
+  }
+
+  /* Chat window */
+  .chat-win {
+    height: 752px; border-radius: 26px; background: var(--win-bg);
+    border: 1.5px solid var(--win-bd); box-shadow: var(--win-sh);
+    display: flex; flex-direction: column; opacity: 0;
+  }
+  .win-top {
+    height: 58px; padding: 0 28px; border-radius: 24px 24px 0 0;
+    background: var(--bar-bg); border-bottom: 1.5px solid var(--bar-bd);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .win-l { display: flex; align-items: center; gap: 14px; }
+  .win-dots { display: flex; gap: 8px; }
+  .win-dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .win-title { font-size: 18px; font-weight: 800; color: var(--fg); letter-spacing: .01em; }
+  .win-status {
+    display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 999px;
+    background: var(--pill-bg); color: var(--pill-fg); font-size: 15px; font-weight: 800; letter-spacing: .06em;
+  }
+  .win-status .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); display: inline-block; }
+
+  .chat-body {
+    flex: 1; padding: 24px 32px; display: flex; flex-direction: column; gap: 18px;
+  }
+
+  /* 1. User Prompt Bubble */
+  .msg-user-row { display: flex; justify-content: flex-end; align-items: flex-start; gap: 14px; opacity: 0; }
+  .user-bubble {
+    max-width: 860px; padding: 15px 24px; border-radius: 20px 20px 6px 20px;
+    background: var(--user-bg); color: var(--user-fg);
+    font-size: 22px; font-weight: 700; line-height: 1.42;
+  }
+  .avatar {
+    width: 42px; height: 42px; border-radius: 14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 900; letter-spacing: .02em;
+  }
+  .avatar.u { background: var(--bar-bg); border: 1.5px solid var(--win-bd); color: var(--fg); }
+  .avatar.ai { background: var(--acc); color: var(--user-fg); }
+
+  /* 2. Thinking / Tool Call Status Pill */
+  .msg-think-row { display: flex; align-items: flex-start; gap: 14px; opacity: 0; }
+  .think-pill {
+    flex: 1; padding: 15px 22px; border-radius: 18px;
+    background: var(--think-bg); border: 1.5px solid var(--think-bd);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .think-hd { display: flex; align-items: center; justify-content: space-between; }
+  .think-l { display: flex; align-items: center; gap: 10px; }
+  .think-chev {
+    display: inline-block; font-size: 16px; font-weight: 900; color: var(--acc);
+  }
+  .think-title { font-size: 18px; font-weight: 800; color: var(--fg); }
+  .think-meta {
+    font-family: "Consolas", "Cascadia Mono", monospace;
+    font-size: 16px; font-weight: 700; color: var(--acc); font-variant-numeric: tabular-nums;
+  }
+  .tool-chips { display: flex; align-items: center; gap: 12px; flex-wrap: nowrap; }
+  .t-chip {
+    display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 10px;
+    background: var(--chip-bg); border: 1.5px solid var(--chip-bd); color: var(--chip-fg);
+    font-family: "Consolas", "Cascadia Mono", "HX", monospace;
+    font-size: 16px; font-weight: 700; opacity: 0;
+  }
+  .t-chip .ok { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; }
+
+  /* 3. Structured Assistant Answer Card */
+  .msg-ans-row { display: flex; align-items: flex-start; gap: 14px; flex: 1; opacity: 0; }
+  .ans-card {
+    flex: 1; padding: 20px 24px; border-radius: 22px;
+    background: var(--ans-bg); border: 1.5px solid var(--ans-bd);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .ans-lead { font-size: 22px; font-weight: 800; color: var(--fg); line-height: 1.32; }
+  .ans-list { display: flex; flex-direction: column; gap: 11px; }
+  .ans-item {
+    display: flex; align-items: center; gap: 16px; padding: 13px 18px; border-radius: 14px;
+    background: var(--item-bg); border: 1.5px solid var(--item-bd); opacity: 0;
+  }
+  .ans-badge {
+    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900; color: #ffffff; font-variant-numeric: tabular-nums;
+  }
+  .ans-txt { display: flex; flex-direction: column; gap: 3px; }
+  .ans-k { font-size: 20px; font-weight: 900; color: var(--fg); line-height: 1.2; }
+  .ans-v { font-size: 18px; font-weight: 500; color: var(--muted); line-height: 1.3; }
+
+  /* Right-side annotation column */
+  .notes-col { display: flex; flex-direction: column; justify-content: space-between; height: 752px; }
+  .note-card {
+    position: relative; height: 228px; border-radius: 22px; padding: 24px 28px 24px 32px;
+    background: var(--card-bg); border: 1.5px solid var(--card-bd); box-shadow: var(--card-sh);
+    display: flex; flex-direction: column; justify-content: center; opacity: 0;
+  }
+  .note-bar {
+    position: absolute; left: 0; top: 26px; bottom: 26px; width: 6px; border-radius: 0 4px 4px 0;
+  }
+  .note-kicker {
+    display: inline-block; font-size: 15px; font-weight: 900; letter-spacing: .1em;
+    color: var(--acc); margin-bottom: 10px;
+  }
+  .note-title { font-size: 26px; font-weight: 900; color: var(--fg); line-height: 1.22; }
+  .note-desc { margin-top: 10px; font-size: 19px; font-weight: 500; color: var(--muted); line-height: 1.45; }
+
+  .foot {
+    position: absolute; left: 100px; right: 100px; bottom: 48px; text-align: center;
+    font-size: 23px; font-weight: 700; color: var(--muted); z-index: 5; opacity: 0;
+  }
+  .foot span { display: inline-block; }
+  .foot .hl {
+    display: inline-block; padding: 4px 15px; border-radius: 10px;
+    background: var(--hl-bg); color: var(--hl-fg); font-weight: 900; margin: 0 6px;
+  }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_chat" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <div class="hdr">
+    <div>
+      <div class="eyebrow" id="eyebrow"><span class="dot"></span><span id="eyebrowTxt"></span></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+    </div>
+    <div class="model-pill" id="modelPill"></div>
+  </div>
+
+  <div class="workspace">
+    <div class="chat-win" id="chatWin">
+      <div class="win-top">
+        <div class="win-l">
+          <div class="win-dots">
+            <i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i>
+          </div>
+          <div class="win-title" id="winTitle"></div>
+        </div>
+        <div class="win-status"><span class="pulse"></span><span id="winStatus"></span></div>
+      </div>
+
+      <div class="chat-body">
+        <div class="msg-user-row" id="msgUser">
+          <div class="user-bubble" id="userPrompt"></div>
+          <div class="avatar u">U</div>
+        </div>
+
+        <div class="msg-think-row" id="msgThink">
+          <div class="avatar ai">AI</div>
+          <div class="think-pill">
+            <div class="think-hd">
+              <div class="think-l">
+                <span class="think-chev">▾</span>
+                <span class="think-title" id="thinkTitle"></span>
+              </div>
+              <span class="think-meta" id="thinkMeta"></span>
+            </div>
+            <div class="tool-chips" id="toolChips"></div>
+          </div>
+        </div>
+
+        <div class="msg-ans-row" id="msgAns">
+          <div class="avatar ai" style="opacity:0">AI</div>
+          <div class="ans-card">
+            <div class="ans-lead" id="ansLead"></div>
+            <div class="ans-list" id="ansList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes-col" id="notesCol"></div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#0c0f16","dark":true,"accent":"#38bdf8","eyebrow":"STRUCTURED PROMPTING","titleA":"结构化提示词工程，","titleB":"把灵感变成稳定输出","modelBadge":"JSON SCHEMA · STRICT","sessionTitle":"Prompt 工程实验室 · 契约模式","sessionStatus":"SCHEMA VALID","userPrompt":"以资深架构师身份评审这段缓存方案：先列边界条件，再按 JSON Schema 输出风险等级与改写建议","thinkingTitle":"已激活角色约束、思维链推演与 Schema 校验","thinkingMeta":"1.42s · Strict JSON","tools":["role:architect","cot:edge_cases","validate:json_schema"],"answerLead":"评审通过：发现两处高危缓存击穿隐患，已生成标准契约结果","bullets":[{"key":"边界条件显式枚举（CoT 校验）","val":"覆盖热点 Key 过期瞬间并发、空值穿透与主从延迟三大极端场景","color":"#38bdf8"},{"key":"风险等级与字段强类型约束","val":"severity 严格限定 P0/P1/P2 枚举值，下游流水线零报错解析","color":"#a78bfa"},{"key":"附带最小可落地补丁","val":"引入 SingleFlight 互斥锁与随机 TTL 抖动，消除雪崩共振","color":"#34d399"}],"annotations":[{"kicker":"01 · 角色与边界","title":"锚定专业视角","desc":"明确专家身份与审查清单，显著收敛模型回答的发散区间","color":"#38bdf8"},{"kicker":"02 · 隐式思维链","title":"先推演再定论","desc":"强制模型先列出边界条件与反例，大幅降低复杂架构漏判率","color":"#a78bfa"},{"kicker":"03 · 输出契约","title":"可直接接入系统","desc":"严格遵循 JSON Schema 约束，让大模型从聊天框走进生产管线","color":"#34d399"}],"foot":["决定提示词上限的不是玄学咒语，而是 ","清晰的约束与输出契约",""],"outWipe":""};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f6f8fc',
+  dark: false,
+  accent: '#4f46e5',
+  eyebrow: 'AI AGENT WORKFLOW',
+  titleA: '一次自然语言提问，',
+  titleB: '自动串联多工具推理交付',
+  modelBadge: 'AGENT · TOOL USE v2',
+  sessionTitle: '智能分析助手 · Q3 增长排查',
+  sessionStatus: 'VERIFIED',
+  userPrompt: '排查本周新客次日留存下滑 6.2% 的主因，并给出三条可执行修复方案',
+  thinkingTitle: '已深度思考并完成多工具调用',
+  thinkingMeta: '1.8s · 3 Tools',
+  tools: ['query_retention()', 'diff_release_logs()', 'verify_funnel_drop()'],
+  answerLead: '定位完毕：核心归因于新版引导页超时与邮件触达延迟',
+  bullets: [
+    { key: '首屏引导耗时翻倍', val: 'v3.4 同步拉取模板接口导致 38% 用户提前退出', color: '#4f46e5' },
+    { key: '激活邮件队列积压', val: '华东节点重试策略异常，延迟 42 分钟才送达', color: '#0ea5e9' },
+    { key: '即时修复与回滚建议', val: '切换异步骨架屏并扩容消费队列，预计回补 5.4%', color: '#10b981' }
+  ],
+  annotations: [
+    { kicker: 'STEP 01 · 意图解析', title: '结构化拆解目标', desc: '将模糊业务提问拆解为数据查询、版本比对与归因验证三项子任务', color: '#4f46e5' },
+    { kicker: 'STEP 02 · 工具编排', title: '可观测推理链', desc: '实时展示每次只读查询与日志比对过程，避免黑盒幻觉结论', color: '#0ea5e9' },
+    { kicker: 'STEP 03 · 结论交付', title: '直接可执行建议', desc: '输出带量化影响与优先级的行动清单，缩短决策到落地路径', color: '#10b981' }
+  ],
+  foot: ['好用的 AI 交互不是输出长篇废话，而是呈现 ', '可验证的推理过程', ' 与行动结论'],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const stage = $('stage');
+stage.setAttribute('data-duration', String(DUR));
+
+const isDark = Boolean(SHOT.dark);
+if (isDark) stage.classList.add('is-dark');
+if (SHOT.bg) stage.style.setProperty('--bg', SHOT.bg);
+if (SHOT.accent) stage.style.setProperty('--acc', SHOT.accent);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrowTxt').textContent = SHOT.eyebrow || 'AI CHAT WORKFLOW';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('modelPill').textContent = SHOT.modelBadge || 'AGENT ENGINE';
+$('winTitle').textContent = SHOT.sessionTitle || 'AI Reasoning Session';
+$('winStatus').textContent = SHOT.sessionStatus || 'READY';
+$('userPrompt').textContent = SHOT.userPrompt || '';
+$('thinkTitle').textContent = SHOT.thinkingTitle || '';
+$('thinkMeta').textContent = SHOT.thinkingMeta || '';
+$('ansLead').textContent = SHOT.answerLead || '';
+
+const fParts = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `<span>${fParts[0] || ''}</span>${fParts[1] ? `<span class="hl">${fParts[1]}</span>` : ''}<span>${fParts[2] || ''}</span>`;
+
+// Tool chips
+const chipHost = $('toolChips');
+const chipEls = (SHOT.tools || []).slice(0, 3).map(t => {
+  const el = document.createElement('div');
+  el.className = 't-chip';
+  el.innerHTML = `<span class="ok"></span><span>${t}</span>`;
+  chipHost.appendChild(el);
+  return el;
+});
+
+// 3 Structured bullet takeaways
+const DEF_COLS = isDark ? ['#38bdf8', '#a78bfa', '#34d399'] : ['#4f46e5', '#0ea5e9', '#10b981'];
+const ansHost = $('ansList');
+const bulletEls = (SHOT.bullets || []).slice(0, 3).map((b, i) => {
+  const col = b.color || DEF_COLS[i % 3];
+  const row = document.createElement('div');
+  row.className = 'ans-item';
+  row.innerHTML = `
+    <div class="ans-badge" style="background:${col}">${i + 1}</div>
+    <div class="ans-txt">
+      <div class="ans-k">${b.key || ''}</div>
+      <div class="ans-v">${b.val || ''}</div>
+    </div>`;
+  ansHost.appendChild(row);
+  return row;
+});
+
+// 3 Right-side annotation cards
+const notesHost = $('notesCol');
+const noteEls = (SHOT.annotations || []).slice(0, 3).map((n, i) => {
+  const col = n.color || DEF_COLS[i % 3];
+  const card = document.createElement('div');
+  card.className = 'note-card';
+  card.innerHTML = `
+    <div class="note-bar" style="background:${col}"></div>
+    <div class="note-kicker" style="color:${col}">${n.kicker || ''}</div>
+    <div class="note-title">${n.title || ''}</div>
+    <div class="note-desc">${n.desc || ''}</div>`;
+  notesHost.appendChild(card);
+  return card;
+});
+
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 26, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 26, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power4.out' }, 0.24)
+  .fromTo('#modelPill', { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42 * mul, ease: popEase }, 0.30)
+  .fromTo('#chatWin', { y: 30, scale: 0.97, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.48 * mul, ease: popEase }, 0.38);
+
+// Phase 1: User Prompt + Note 1
+tl.fromTo('#msgUser', { x: 34, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42 * mul, ease: popEase, immediateRender: false }, 0.68);
+if (noteEls[0]) {
+  tl.fromTo(noteEls[0], { x: 32, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42 * mul, ease: popEase, immediateRender: false }, 0.82);
+}
+
+// Phase 2: Thinking / Tool Call pill + sequential tool chips + Note 2
+const tThink = 1.24;
+tl.fromTo('#msgThink', { y: 18, opacity: 0, clipPath: 'inset(0 0 100% 0)' },
+  { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.44 * mul, ease: 'power3.out', immediateRender: false }, tThink);
+
+chipEls.forEach((ch, i) => {
+  tl.fromTo(ch, { y: 10, scale: 0.9, opacity: 0 },
+    { y: 0, scale: 1, opacity: 1, duration: 0.30 * mul, ease: popEase, immediateRender: false }, tThink + 0.24 + i * 0.18 * mul);
+});
+if (noteEls[1]) {
+  tl.fromTo(noteEls[1], { x: 32, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42 * mul, ease: popEase, immediateRender: false }, tThink + 0.34);
+}
+
+// Phase 3: Structured Assistant Answer Card + 3 cascading bullets + Note 3
+const tAns = tThink + 0.92 * mul;
+tl.fromTo('#msgAns', { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44 * mul, ease: 'power3.out', immediateRender: false }, tAns);
+
+bulletEls.forEach((b, i) => {
+  tl.fromTo(b, { x: -20, opacity: 0 },
+    { x: 0, opacity: 1, duration: 0.36 * mul, ease: popEase, immediateRender: false }, tAns + 0.22 + i * 0.20 * mul);
+});
+if (noteEls[2]) {
+  tl.fromTo(noteEls[2], { x: 32, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42 * mul, ease: popEase, immediateRender: false }, tAns + 0.36);
+}
+
+tl.fromTo('#foot',
+  { y: 16, opacity: 0, clipPath: 'inset(0 0 100% 0)' },
+  { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.44 * mul, ease: 'power3.out' },
+  Math.min(DUR - 1.15, tAns + 0.96 * mul));
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_chat'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

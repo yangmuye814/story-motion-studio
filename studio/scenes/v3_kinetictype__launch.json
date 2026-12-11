@@ -1,0 +1,19 @@
+{
+  "shot": "v3_kinetictype",
+  "name": "动能宣言 · 新一代产品发布",
+  "dur": 5.2,
+  "bg": "#111215",
+  "dark": true,
+  "accent": "#ef4444",
+  "hiFg": "#ffffff",
+  "kicker": "PRODUCT MANIFESTO · RELEASE 4.0",
+  "lines": [
+    { "pre": "告别", "hi": "繁琐堆砌", "post": "", "style": "pill", "tag": "01 / ZERO BLOAT" },
+    { "pre": "把每一帧写进", "hi": "物理规律", "post": "", "style": "ul", "tag": "02 / PHYSICS" },
+    { "pre": "毫秒级", "hi": "精准对齐", "post": "", "style": "ul", "tag": "03 / SYNC" },
+    { "pre": "这就是", "hi": "新一代创作引擎", "post": "", "style": "pill", "tag": "04 / NEXT GEN" }
+  ],
+  "footLeft": "确定性图形引擎 · 让每个镜头都经得起逐帧审视",
+  "footRight": "DON’T BLINK · LAUNCH EDITION",
+  "outWipe": ""
+}

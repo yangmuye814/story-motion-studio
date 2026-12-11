@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 报刊新闻剪报矩阵</title>
+<style>
+  @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg, #f4efe6);
+    font-family: 'HX', 'Noto Sans SC', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f4efe6); color: var(--fg, #181715);
+    --bg: #f4efe6;
+    --fg: #181715;
+    --fg2: #524f49;
+    --accent: #d9381e;
+    --accent-fg: #ffffff;
+    --card-bg: #fffdf9;
+    --card-border: #181715;
+    --card-muted-border: rgba(24, 23, 21, 0.16);
+    --card-shadow: 8px 10px 0 rgba(24, 23, 21, 0.10);
+    --rule: #181715;
+    --grid-line: rgba(24, 23, 21, 0.045);
+    --take-bg: #181715;
+    --take-fg: #f4efe6;
+  }
+  #stage.is-dark {
+    --fg: #ecfdf5;
+    --fg2: #94b3a6;
+    --accent-fg: #04120d;
+    --card-bg: #10241d;
+    --card-border: rgba(16, 185, 129, 0.36);
+    --card-muted-border: rgba(16, 185, 129, 0.18);
+    --card-shadow: 0 24px 48px -22px rgba(0, 0, 0, 0.72);
+    --rule: rgba(16, 185, 129, 0.48);
+    --grid-line: rgba(16, 185, 129, 0.05);
+    --take-bg: rgba(16, 185, 129, 0.13);
+    --take-fg: #ecfdf5;
+  }
+
+  .paper-grid {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 96px 96px;
+  }
+
+  .frame {
+    position: absolute; left: 96px; right: 96px; top: 58px; bottom: 56px; z-index: 5;
+    display: flex; flex-direction: column;
+  }
+
+  /* Masthead */
+  .masthead {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    padding-bottom: 18px; border-bottom: 4px solid var(--rule); opacity: 0;
+  }
+  .mh-left { display: flex; flex-direction: column; gap: 10px; }
+  .mh-top { display: flex; align-items: center; gap: 16px; }
+  .issue-badge {
+    padding: 5px 15px; border-radius: 6px;
+    background: var(--accent); color: var(--accent-fg);
+    font-size: 17px; font-weight: 900; letter-spacing: 0.14em;
+  }
+  .kicker { font-size: 19px; font-weight: 700; letter-spacing: 0.12em; color: var(--fg2); }
+  .h1 { font-size: 56px; font-weight: 900; line-height: 1.12; letter-spacing: -0.025em; color: var(--fg); }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--accent); }
+  .mh-right { text-align: right; display: flex; flex-direction: column; gap: 6px; }
+  .edition { font-size: 21px; font-weight: 900; letter-spacing: 0.08em; color: var(--fg); font-variant-numeric: tabular-nums; }
+  .dateline { font-size: 18px; font-weight: 600; color: var(--fg2); }
+
+  .rule-thin { height: 2px; background: var(--rule); opacity: 0.45; margin-top: 5px; transform-origin: left center; transform: scaleX(0); }
+
+  /* 3-column stepped non-overlapping press clipping grid */
+  .clip-grid {
+    flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px;
+    align-items: start; padding-top: 34px;
+  }
+  .clip-card {
+    display: flex; flex-direction: column;
+    padding: 28px 30px 26px; border-radius: 14px;
+    background: var(--card-bg); border: 2px solid var(--card-border);
+    box-shadow: var(--card-shadow); opacity: 0;
+  }
+  .clip-card.step-0 { margin-top: 0; }
+  .clip-card.step-1 { margin-top: 28px; }
+  .clip-card.step-2 { margin-top: 10px; }
+
+  .clip-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 14px; border-bottom: 1.5px solid var(--card-muted-border);
+  }
+  .pub-name { font-size: 20px; font-weight: 900; letter-spacing: 0.08em; color: var(--fg); }
+  .pub-date { font-size: 17px; font-weight: 700; color: var(--fg2); font-variant-numeric: tabular-nums; }
+
+  /* Highlighted stat badge */
+  .stat-row {
+    margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 14px 18px; border-radius: 10px;
+    background: var(--accent); color: var(--accent-fg);
+  }
+  .stat-val { font-size: 38px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .stat-lbl { font-size: 18px; font-weight: 800; line-height: 1.25; text-align: right; }
+
+  .clip-hl {
+    margin-top: 22px; font-size: 32px; font-weight: 900; line-height: 1.28;
+    letter-spacing: -0.02em; color: var(--fg);
+  }
+  .clip-excerpt {
+    margin-top: 16px; font-size: 20px; font-weight: 500; line-height: 1.52;
+    color: var(--fg2);
+  }
+  .clip-foot {
+    margin-top: 22px; padding-top: 14px; border-top: 1.5px dashed var(--card-muted-border);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 17px; font-weight: 800; letter-spacing: 0.06em; color: var(--fg2);
+  }
+  .clip-tag { color: var(--accent); }
+
+  /* Bottom Editorial Takeaway */
+  .takeaway {
+    margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 22px 30px; border-radius: 14px;
+    background: var(--take-bg); color: var(--take-fg);
+    border: 1.5px solid var(--card-border); opacity: 0;
+  }
+  .take-left { display: flex; align-items: center; gap: 20px; }
+  .take-badge {
+    flex: 0 0 auto; padding: 7px 16px; border-radius: 8px;
+    background: var(--accent); color: var(--accent-fg);
+    font-size: 18px; font-weight: 900; letter-spacing: 0.10em;
+  }
+  .take-text { font-size: 25px; font-weight: 800; line-height: 1.32; color: var(--take-fg); }
+  .take-right {
+    flex: 0 0 auto; font-size: 18px; font-weight: 800; letter-spacing: 0.12em;
+    opacity: 0.78; font-variant-numeric: tabular-nums;
+  }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%;
+    opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_headline" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="paper-grid"></div>
+  <div class="frame">
+    <div class="masthead" id="masthead">
+      <div class="mh-left">
+        <div class="mh-top">
+          <div class="issue-badge" id="issueBadge"></div>
+          <div class="kicker" id="kickerTxt"></div>
+        </div>
+        <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+      </div>
+      <div class="mh-right">
+        <div class="edition" id="editionTxt"></div>
+        <div class="dateline" id="dateTxt"></div>
+      </div>
+    </div>
+    <div class="rule-thin" id="ruleThin"></div>
+
+    <div class="clip-grid" id="clipGrid"></div>
+
+    <div class="takeaway" id="takeaway">
+      <div class="take-left">
+        <div class="take-badge" id="takeBadge"></div>
+        <div class="take-text" id="takeText"></div>
+      </div>
+      <div class="take-right" id="takeRight"></div>
+    </div>
+  </div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f4efe6',
+  dark: false,
+  accent: '#d9381e',
+  issue: 'PRESS BRIEFING',
+  kicker: 'EDITORIAL CLIPPINGS · TOP RESEARCH SIGNALS',
+  titleA: '三大顶会前沿：',
+  titleB: '推理效率正在重写规则',
+  edition: 'VOL. 2026 · NO. 08',
+  dateline: '精选 3 篇高引论文速览',
+  clips: [
+    {
+      source: 'NEURIPS ORAL',
+      date: '2025.12',
+      stat: '4.2×',
+      statLabel: '长上下文吞吐提升',
+      headline: '稀疏注意力突破百万词元墙',
+      excerpt: '通过块级动态路由跳过冗余键值计算，精度损失控制在千分之三以内',
+      tag: 'ARCHITECTURE',
+      idx: 'CLIP 01'
+    },
+    {
+      source: 'ICML SPOTLIGHT',
+      date: '2026.02',
+      stat: '-61%',
+      statLabel: '微调显存占用下降',
+      headline: '低秩量化联合训练落地单卡',
+      excerpt: '梯度压缩与激活重计算协同调度，消费级显卡也能复现百亿参数微调',
+      tag: 'SYSTEMS',
+      idx: 'CLIP 02'
+    },
+    {
+      source: 'NATURE MI',
+      date: '2026.04',
+      stat: '94.6%',
+      statLabel: '复杂数学推演胜率',
+      headline: '验证器引导搜索取代盲目采样',
+      excerpt: '把测试时算力集中到关键推理分叉点，小模型也能跑出旗舰级准确率',
+      tag: 'REASONING',
+      idx: 'CLIP 03'
+    }
+  ],
+  takeawayLabel: '编辑部共识',
+  takeaway: '竞争焦点已从盲目堆参数，全面转向推理效率与测试时扩展',
+  takeawayMeta: '3 VERIFIED SOURCES',
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const stage = $('stage');
+const isDark = Boolean(SHOT.dark);
+const BG = SHOT.bg || (isDark ? '#0a1612' : '#f4efe6');
+const ACC = SHOT.accent || (isDark ? '#10b981' : '#d9381e');
+
+if (isDark) stage.classList.add('is-dark');
+stage.setAttribute('data-duration', String(DUR));
+document.title = SHOT.name || 'v3_headline';
+stage.style.setProperty('--bg', BG);
+stage.style.setProperty('--accent', ACC);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('issueBadge').textContent = SHOT.issue || 'PRESS BRIEFING';
+$('kickerTxt').textContent = SHOT.kicker || '';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('editionTxt').textContent = SHOT.edition || '';
+$('dateTxt').textContent = SHOT.dateline || '';
+$('takeBadge').textContent = SHOT.takeawayLabel || '核心结论';
+$('takeText').textContent = SHOT.takeaway || '';
+$('takeRight').textContent = SHOT.takeawayMeta || '';
+
+const clips = (SHOT.clips || []).slice(0, 3);
+const grid = $('clipGrid');
+clips.forEach((c, i) => {
+  const el = document.createElement('div');
+  el.className = 'clip-card step-' + i;
+  el.id = 'clip' + i;
+  el.innerHTML =
+    `<div class="clip-top"><div class="pub-name">${c.source || ''}</div><div class="pub-date">${c.date || ''}</div></div>` +
+    `<div class="stat-row"><div class="stat-val">${c.stat || ''}</div><div class="stat-lbl">${c.statLabel || ''}</div></div>` +
+    `<div class="clip-hl">${c.headline || ''}</div>` +
+    `<div class="clip-excerpt">${c.excerpt || ''}</div>` +
+    `<div class="clip-foot"><span class="clip-tag">${c.tag || ''}</span><span>${c.idx || ('0' + (i + 1))}</span></div>`;
+  grid.appendChild(el);
+});
+
+if (window.MO) MO.mountFx(stage);
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#masthead', { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42 * mul, ease: 'power3.out' }, 0.08)
+  .to('#ruleThin', { scaleX: 1, duration: 0.56 * mul, ease: 'expo.out' }, 0.18)
+  .fromTo('#t0', { y: 26, opacity: 0, clipPath: 'inset(0 0 100% 0)' },
+    { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.48 * mul, ease: 'power4.out' }, 0.22)
+  .fromTo('#t1', { y: 26, opacity: 0, clipPath: 'inset(0 0 100% 0)' },
+    { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.52 * mul, ease: 'power4.out' }, 0.34);
+
+const tilt = [-2.2, 1.8, -1.5];
+clips.forEach((_, i) => {
+  const t = 0.56 + i * 0.28 * mul;
+  tl.fromTo('#clip' + i,
+    { y: -38, scale: 1.05, rotation: tilt[i % 3], opacity: 0 },
+    { y: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.54 * mul, ease: popEase, immediateRender: false }, t);
+});
+
+tl.fromTo('#takeaway', { y: 26, opacity: 0 },
+  { y: 0, opacity: 1, duration: 0.52 * mul, ease: 'power3.out' }, 1.56);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 },
+    { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_headline'] = tl;
+tl.time(0, false);
+</script>
+</body>
+</html>

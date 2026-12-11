@@ -1,0 +1,61 @@
+{
+  "shot": "v3_chat",
+  "dur": 5.2,
+  "bg": "#f6f8fc",
+  "dark": false,
+  "accent": "#4f46e5",
+  "eyebrow": "AI AGENT WORKFLOW",
+  "titleA": "一句话触发多工具协作，",
+  "titleB": "端到端定位业务异常",
+  "modelBadge": "AGENT · TOOL USE v2.4",
+  "sessionTitle": "运维与增长智能体 · 实时会话",
+  "sessionStatus": "3 TOOLS PASSED",
+  "userPrompt": "排查本周新客次日留存下滑 6.2% 的根本原因，并整理成可直接落地的修复清单",
+  "thinkingTitle": "已完成推理规划并并行调用 3 个只读工具",
+  "thinkingMeta": "1.84s · 3 Tools",
+  "tools": [
+    "query_retention(7d)",
+    "diff_release_v34()",
+    "trace_mail_queue()"
+  ],
+  "answerLead": "归因确认：由新版首屏接口阻塞与邮件队列积压共同引发",
+  "bullets": [
+    {
+      "key": "首屏引导耗时翻倍（贡献 -4.1%）",
+      "val": "v3.4 同步加载全量模板导致 38% 新客在加载态直接流失",
+      "color": "#4f46e5"
+    },
+    {
+      "key": "激活邮件延迟 42 分钟（贡献 -2.1%）",
+      "val": "华东重试队列阻塞，错失注册后前十分钟黄金回访窗口",
+      "color": "#0ea5e9"
+    },
+    {
+      "key": "两项高优热修复建议",
+      "val": "首屏切换异步骨架屏并扩容消费组，预计次日回补 5.5%",
+      "color": "#10b981"
+    }
+  ],
+  "annotations": [
+    {
+      "kicker": "01 · 意图拆解",
+      "title": "自然语言转任务图",
+      "desc": "自动识别指标口径、时间窗口与归因维度，无需手写复杂查询语句",
+      "color": "#4f46e5"
+    },
+    {
+      "kicker": "02 · 透明推理",
+      "title": "可审计工具链",
+      "desc": "每一步只读 SQL 与发布日志比对皆可回溯，彻底告别无据臆测",
+      "color": "#0ea5e9"
+    },
+    {
+      "kicker": "03 · 结构交付",
+      "title": "结论直连行动",
+      "desc": "按影响权重排序输出量化归因与热修复方案，研发可直接认领",
+      "color": "#10b981"
+    }
+  ],
+  "foot": ["新一代 AI 助手的价值在于 ", "真实工具调用", " 与可验证的结构化交付"],
+  "outWipe": ""
+}

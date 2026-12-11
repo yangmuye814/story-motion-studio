@@ -76,6 +76,8 @@ def beat_foley_events(stype, t0, dur, has_wipe):
         ev += [("tick", t0 + 0.80), ("tick", t0 + 1.14), ("tick", t0 + 1.48), ("ding", t0 + 2.10)]
     elif stype == "v3_finale":
         ev += [("boing", t0 + 0.45), ("ding", t0 + 1.35)]
+    else:
+        ev += [("pop", t0 + 0.45), ("tick", t0 + 1.05), ("tick", t0 + 1.55), ("ding", t0 + 2.25)]
     if has_wipe:
         ev.append(("whoosh", t0 + max(0.5, dur - 0.85)))
     return ev

@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 全球脉冲节点网络地图</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #08101c);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f4f2ec);
+    color: var(--fg, #1c1917);
+  }
+  /* Warm Swiss Editorial Light */
+  #stage {
+    --bg: #f4f2ec;
+    --fg: #1c1917;
+    --muted: #57534e;
+    --acc: #d9381e;
+    --acc-2: #0f766e;
+    --acc-soft: rgba(217,56,30,.10);
+    --surface: #fcfbf8;
+    --surface-2: #f1ede4;
+    --border: rgba(28,25,23,.13);
+    --shadow: 0 24px 62px rgba(28,25,23,.10), 0 4px 16px rgba(28,25,23,.05);
+    --land-fill: #e4dfd3;
+    --land-stroke: rgba(28,25,23,.18);
+    --grid-stroke: rgba(28,25,23,.08);
+    --arc-glow: rgba(217,56,30,.22);
+    --pill-bg: #ffffff;
+    --hl-bg: var(--acc);
+    --hl-fg: #ffffff;
+  }
+  /* Deep Ocean Navy Dark */
+  #stage.is-dark {
+    --bg: #08101c;
+    --fg: #f0f7ff;
+    --muted: #8ea5c4;
+    --acc: #38bdf8;
+    --acc-2: #34d399;
+    --acc-soft: rgba(56,189,248,.14);
+    --surface: #0d1829;
+    --surface-2: #122036;
+    --border: rgba(148,187,233,.16);
+    --shadow: 0 34px 86px rgba(0,0,0,.55), 0 4px 18px rgba(0,0,0,.35);
+    --land-fill: #15253d;
+    --land-stroke: rgba(125,180,245,.26);
+    --grid-stroke: rgba(125,180,245,.10);
+    --arc-glow: rgba(56,189,248,.30);
+    --pill-bg: #112038;
+    --hl-bg: var(--acc);
+    --hl-fg: #051320;
+  }
+
+  .hdr {
+    position: absolute; left: 88px; right: 88px; top: 54px;
+    display: flex; align-items: flex-end; justify-content: space-between; z-index: 6;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 18px; border-radius: 999px;
+    background: var(--acc-soft); border: 1.5px solid color-mix(in srgb, var(--acc) 34%, transparent);
+    font-size: 16px; font-weight: 800; letter-spacing: .12em; color: var(--acc);
+    margin-bottom: 12px; opacity: 0;
+  }
+  .h1 { font-size: 54px; font-weight: 900; letter-spacing: -.025em; line-height: 1.12; color: var(--fg); }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--acc); }
+
+  .net-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 22px; border-radius: 999px;
+    background: var(--surface); border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    font-size: 17px; font-weight: 800; color: var(--fg); opacity: 0;
+  }
+  .net-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--acc); display: inline-block; }
+
+  .map-frame {
+    position: absolute; left: 88px; top: 206px; width: 1744px; height: 744px;
+    border-radius: 28px; background: var(--surface);
+    border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    z-index: 4; opacity: 0;
+  }
+  .map-svg {
+    position: absolute; inset: 0; width: 1744px; height: 744px; display: block; pointer-events: none;
+  }
+
+  .hub-layer {
+    position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  }
+  .hub-pin {
+    position: absolute; width: 0; height: 0;
+  }
+  .pin-ring {
+    position: absolute; left: -24px; top: -24px; width: 48px; height: 48px;
+    border-radius: 50%; border: 2.5px solid var(--acc); opacity: 0;
+    transform: scale(0.4);
+  }
+  .pin-halo {
+    position: absolute; left: -14px; top: -14px; width: 28px; height: 28px;
+    border-radius: 50%; background: color-mix(in srgb, var(--acc) 26%, transparent);
+    opacity: 0;
+  }
+  .pin-core {
+    position: absolute; left: -8px; top: -8px; width: 16px; height: 16px;
+    border-radius: 50%; background: var(--acc);
+    border: 3px solid var(--surface);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--acc) 70%, transparent);
+    opacity: 0;
+  }
+
+  .hub-label {
+    position: absolute;
+    padding: 9px 16px; border-radius: 14px;
+    background: var(--pill-bg); border: 1.5px solid color-mix(in srgb, var(--acc) 36%, var(--border));
+    box-shadow: 0 14px 32px rgba(0,0,0,.18);
+    display: flex; flex-direction: column; gap: 3px;
+    white-space: nowrap; opacity: 0;
+  }
+  .hl-top { display: flex; align-items: center; gap: 8px; }
+  .hl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); flex-shrink: 0; }
+  .hl-city { font-size: 18px; font-weight: 900; color: var(--fg); line-height: 1.15; }
+  .hl-meta { font-size: 14px; font-weight: 700; color: var(--muted); line-height: 1.15; }
+
+  /* Bottom-Right 3-Metric Global Summary Card */
+  .summary-card {
+    position: absolute; right: 26px; bottom: 26px; width: 650px; height: 146px;
+    border-radius: 22px; background: var(--pill-bg);
+    border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    padding: 20px 26px; display: grid; grid-template-columns: repeat(3, 1fr);
+    align-items: center; z-index: 8; opacity: 0;
+  }
+  .sum-item {
+    display: flex; flex-direction: column; gap: 6px; padding: 0 16px;
+  }
+  .sum-item + .sum-item { border-left: 1.5px solid var(--border); }
+  .sum-item:first-child { padding-left: 4px; }
+  .sum-lbl { font-size: 15px; font-weight: 700; color: var(--muted); }
+  .sum-val { font-size: 34px; font-weight: 900; letter-spacing: -.02em; color: var(--acc); font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .sum-sub { font-size: 14px; font-weight: 700; color: var(--fg); }
+
+  .legend-chip {
+    position: absolute; left: 26px; bottom: 26px;
+    padding: 12px 20px; border-radius: 16px;
+    background: var(--pill-bg); border: 1.5px solid var(--border);
+    display: flex; align-items: center; gap: 18px; z-index: 8; opacity: 0;
+  }
+  .lc-item { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; color: var(--muted); }
+  .lc-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .lc-line { width: 24px; height: 3px; border-radius: 999px; display: inline-block; }
+
+  .foot {
+    position: absolute; left: 88px; right: 88px; bottom: 44px; text-align: center;
+    font-size: 23px; font-weight: 700; color: var(--fg); z-index: 6; opacity: 0;
+  }
+  .foot span { display: inline-block; }
+  .foot .hl {
+    padding: 3px 15px; border-radius: 9px; margin: 0 6px;
+    background: var(--hl-bg); color: var(--hl-fg); font-weight: 900;
+  }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%;
+    opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_map" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="hdr">
+    <div>
+      <div class="eyebrow" id="eyebrow"></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+    </div>
+    <div class="net-badge" id="netBadge"><span class="net-dot"></span><span id="netTxt"></span></div>
+  </div>
+
+  <div class="map-frame" id="mapFrame">
+    <svg class="map-svg" viewBox="0 0 1744 744" xmlns="http://www.w3.org/2000/svg">
+      <!-- Graticule Gridlines -->
+      <g stroke="var(--grid-stroke)" stroke-width="1.2" stroke-dasharray="4 8" fill="none">
+        <line x1="0" y1="148" x2="1744" y2="148"/>
+        <line x1="0" y1="296" x2="1744" y2="296"/>
+        <line x1="0" y1="444" x2="1744" y2="444"/>
+        <line x1="0" y1="592" x2="1744" y2="592"/>
+        <line x1="290" y1="0" x2="290" y2="744"/>
+        <line x1="580" y1="0" x2="580" y2="744"/>
+        <line x1="872" y1="0" x2="872" y2="744"/>
+        <line x1="1162" y1="0" x2="1162" y2="744"/>
+        <line x1="1452" y1="0" x2="1452" y2="744"/>
+      </g>
+      <!-- Stylized World Continents Silhouettes -->
+      <g fill="var(--land-fill)" stroke="var(--land-stroke)" stroke-width="1.6" stroke-linejoin="round">
+        <!-- North America -->
+        <path d="M120 142 L212 112 L348 118 L434 148 L496 196 L526 244 L486 286 L444 304 L410 342 L364 366 L342 392 L308 380 L282 342 L238 314 L204 274 L172 222 L126 194 Z"/>
+        <!-- Greenland -->
+        <path d="M518 74 L608 66 L646 106 L608 158 L544 152 L512 112 Z"/>
+        <!-- South America -->
+        <path d="M372 414 L444 408 L516 446 L562 504 L536 576 L484 646 L446 694 L414 684 L402 612 L384 538 L354 470 Z"/>
+        <!-- Europe -->
+        <path d="M768 134 L848 110 L934 118 L992 148 L982 204 L938 232 L898 258 L854 252 L826 272 L788 262 L768 228 L784 188 Z"/>
+        <!-- UK & Ireland -->
+        <path d="M744 188 L766 184 L772 216 L746 222 Z"/>
+        <!-- Africa -->
+        <path d="M776 300 L862 290 L948 314 L1004 366 L1026 426 L986 492 L958 564 L912 622 L866 618 L836 544 L824 468 L766 420 L748 356 Z"/>
+        <!-- Madagascar -->
+        <path d="M1018 532 L1038 524 L1042 574 L1018 584 Z"/>
+        <!-- Asia -->
+        <path d="M998 132 L1148 106 L1336 112 L1494 134 L1586 176 L1546 224 L1484 268 L1456 324 L1392 368 L1342 426 L1292 434 L1254 388 L1204 416 L1164 382 L1116 332 L1056 338 L1012 308 L992 242 Z"/>
+        <!-- Japan -->
+        <path d="M1496 244 L1520 236 L1532 276 L1506 298 L1488 282 Z"/>
+        <!-- Maritime SE Asia -->
+        <path d="M1324 462 L1394 456 L1428 480 L1378 494 L1328 484 Z"/>
+        <!-- Australia -->
+        <path d="M1356 534 L1466 518 L1554 552 L1568 622 L1510 668 L1424 662 L1366 624 L1346 574 Z"/>
+        <!-- New Zealand -->
+        <path d="M1616 644 L1640 634 L1648 672 L1620 684 Z"/>
+      </g>
+      <!-- Dynamic Arcs Layer -->
+      <g id="arcsLayer" fill="none"></g>
+      <!-- Leader Stems Layer -->
+      <g id="stemsLayer" fill="none"></g>
+    </svg>
+
+    <div class="hub-layer" id="hubLayer"></div>
+
+    <div class="legend-chip" id="legendChip">
+      <span class="lc-item"><i class="lc-dot" style="background:var(--acc)"></i><span id="legHub"></span></span>
+      <span class="lc-item"><i class="lc-line" style="background:var(--acc)"></i><span id="legArc"></span></span>
+    </div>
+
+    <div class="summary-card" id="summaryCard"></div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"dark":false,"bg":"#f4f2ec","accent":"#d9381e","eyebrow":"GLOBAL SUPPLY CHAIN & R&D HUBS","titleA":"芯片研发与制造，","titleB":"横跨五大洲的精密协作","netBadge":"5 大产业重镇 · 协同网络","legendHub":"核心研发 / 制造重镇","legendArc":"技术与供应链动脉","hubs":[{"name":"湾区硅谷","meta":"架构设计 · EDA","x":268,"y":286,"dir":"bottom"},{"name":"波士顿","meta":"基础算法 · 实验室","x":478,"y":256,"dir":"top"},{"name":"埃因霍温","meta":"光刻设备 · 光学系统","x":856,"y":218,"dir":"top"},{"name":"新竹深圳","meta":"先进制程 · 封测枢纽","x":1324,"y":388,"dir":"left"},{"name":"东京京都","meta":"精密材料 · 光刻胶","x":1484,"y":274,"dir":"top"}],"arcs":[[0,1,-72],[1,2,-96],[2,3,-52],[2,4,-108],[3,4,-38]],"metrics":[{"label":"跨国协作工序","value":"1,200+","sub":"颗芯片流转节点"},{"label":"核心研发枢纽","value":"5 大区","sub":"欧美亚深度互补"},{"label":"前沿专利占比","value":"88%","sub":"高度集聚效应"}],"foot":["一颗旗舰算力芯片背后，是 ","跨越欧美亚五大研发制造重镇"," 的极致分工"]};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  dark: true,
+  bg: '#08101c',
+  accent: '#38bdf8',
+  eyebrow: 'GLOBAL COMPUTE NETWORK · TOPOLOGY',
+  titleA: '五大算力枢纽，',
+  titleB: '织就全球毫秒级推理网',
+  netBadge: '5 大核心区域 · 实时互联',
+  legendHub: '核心边缘集群',
+  legendArc: '专线骨干链路',
+  hubs: [
+    { name: '硅谷枢纽', meta: 'US-West · 14 ms', x: 268, y: 286, dir: 'bottom' },
+    { name: '纽约节点', meta: 'US-East · 18 ms', x: 472, y: 260, dir: 'top' },
+    { name: '法兰克福', meta: 'EU-Central · 21 ms', x: 876, y: 224, dir: 'top' },
+    { name: '新加坡港', meta: 'AP-South · 19 ms', x: 1298, y: 434, dir: 'left' },
+    { name: '东京枢纽', meta: 'AP-East · 16 ms', x: 1474, y: 282, dir: 'top' }
+  ],
+  arcs: [
+    [0, 1, -76],
+    [1, 2, -96],
+    [2, 3, -44],
+    [2, 4, -108],
+    [3, 4, -36]
+  ],
+  metrics: [
+    { label: '全球边缘节点', value: '240+', sub: '覆盖 5 大洲' },
+    { label: '端到端中位延迟', value: '19 ms', sub: '智能就近路由' },
+    { label: '年度服务可用性', value: '99.99%', sub: '多活自动容灾' }
+  ],
+  foot: ['算力跟随用户分布，用 ', '全球多活骨干网', ' 把跨洋推理压进 20 毫秒'],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const DUR = Number(SHOT.dur) || 5.2;
+stage.setAttribute('data-duration', String(DUR));
+
+if (SHOT.dark) stage.classList.add('is-dark');
+if (SHOT.bg) {
+  stage.style.setProperty('--bg', SHOT.bg);
+  document.body.style.background = SHOT.bg;
+}
+if (SHOT.accent) stage.style.setProperty('--acc', SHOT.accent);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || 'GLOBAL NETWORK';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('netTxt').textContent = SHOT.netBadge || 'GLOBAL MESH';
+$('legHub').textContent = SHOT.legendHub || '核心节点';
+$('legArc').textContent = SHOT.legendArc || '互联骨干';
+
+const fParts = SHOT.foot || ['', '', ''];
+$('foot').innerHTML =
+  (fParts[0] ? `<span>${fParts[0]}</span>` : '') +
+  (fParts[1] ? `<span class="hl">${fParts[1]}</span>` : '') +
+  (fParts[2] ? `<span>${fParts[2]}</span>` : '');
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const HUBS = (SHOT.hubs || []).slice(0, 5);
+const ARCS = SHOT.arcs || [[0,1,-76],[1,2,-96],[2,3,-44],[2,4,-108],[3,4,-36]];
+
+const arcsLayer = $('arcsLayer');
+const stemsLayer = $('stemsLayer');
+const hubLayer = $('hubLayer');
+
+const arcPairs = [];
+ARCS.forEach(a => {
+  const h1 = HUBS[a[0]], h2 = HUBS[a[1]];
+  if (!h1 || !h2) return;
+  const lift = a[2] != null ? Number(a[2]) : -72;
+  const mx = (h1.x + h2.x) / 2;
+  const my = (h1.y + h2.y) / 2 + lift;
+  const d = `M ${h1.x} ${h1.y} Q ${mx} ${my} ${h2.x} ${h2.y}`;
+
+  const glow = document.createElementNS(SVG_NS, 'path');
+  glow.setAttribute('d', d);
+  glow.setAttribute('stroke', 'var(--arc-glow)');
+  glow.setAttribute('stroke-width', '8');
+  glow.setAttribute('stroke-linecap', 'round');
+
+  const line = document.createElementNS(SVG_NS, 'path');
+  line.setAttribute('d', d);
+  line.setAttribute('stroke', 'var(--acc)');
+  line.setAttribute('stroke-width', '2.8');
+  line.setAttribute('stroke-linecap', 'round');
+
+  arcsLayer.appendChild(glow);
+  arcsLayer.appendChild(line);
+  const len = line.getTotalLength();
+  glow.style.strokeDasharray = String(len);
+  glow.style.strokeDashoffset = String(len);
+  line.style.strokeDasharray = String(len);
+  line.style.strokeDashoffset = String(len);
+  arcPairs.push({ glow, line, len });
+});
+
+const pinItems = HUBS.map((h, i) => {
+  const pin = document.createElement('div');
+  pin.className = 'hub-pin';
+  pin.style.left = h.x + 'px';
+  pin.style.top = h.y + 'px';
+  pin.innerHTML = `<div class="pin-ring"></div><div class="pin-halo"></div><div class="pin-core"></div>`;
+  hubLayer.appendChild(pin);
+
+  const lbl = document.createElement('div');
+  lbl.className = 'hub-label';
+  lbl.innerHTML = `<div class="hl-top"><span class="hl-dot"></span><span class="hl-city">${h.name || ''}</span></div>
+    <div class="hl-meta">${h.meta || ''}</div>`;
+
+  const dir = h.dir || 'top';
+  let stemX2 = h.x, stemY2 = h.y;
+  if (dir === 'top') {
+    lbl.style.left = h.x + 'px';
+    lbl.style.top = (h.y - 38) + 'px';
+    lbl.style.transform = 'translate(-50%, -100%)';
+    stemY2 = h.y - 38;
+  } else if (dir === 'bottom') {
+    lbl.style.left = h.x + 'px';
+    lbl.style.top = (h.y + 38) + 'px';
+    lbl.style.transform = 'translate(-50%, 0)';
+    stemY2 = h.y + 38;
+  } else if (dir === 'left') {
+    lbl.style.left = (h.x - 36) + 'px';
+    lbl.style.top = h.y + 'px';
+    lbl.style.transform = 'translate(-100%, -50%)';
+    stemX2 = h.x - 36;
+  } else {
+    lbl.style.left = (h.x + 36) + 'px';
+    lbl.style.top = h.y + 'px';
+    lbl.style.transform = 'translate(0, -50%)';
+    stemX2 = h.x + 36;
+  }
+  hubLayer.appendChild(lbl);
+
+  const stem = document.createElementNS(SVG_NS, 'line');
+  stem.setAttribute('x1', String(h.x));
+  stem.setAttribute('y1', String(h.y));
+  stem.setAttribute('x2', String(stemX2));
+  stem.setAttribute('y2', String(stemY2));
+  stem.setAttribute('stroke', 'var(--acc)');
+  stem.setAttribute('stroke-width', '1.8');
+  stem.setAttribute('stroke-dasharray', '3 3');
+  stem.setAttribute('opacity', '0');
+  stemsLayer.appendChild(stem);
+
+  return {
+    ring: pin.querySelector('.pin-ring'),
+    halo: pin.querySelector('.pin-halo'),
+    core: pin.querySelector('.pin-core'),
+    lbl,
+    stem
+  };
+});
+
+const sumHost = $('summaryCard');
+(SHOT.metrics || []).slice(0, 3).forEach(m => {
+  const el = document.createElement('div');
+  el.className = 'sum-item';
+  el.innerHTML = `<div class="sum-lbl">${m.label || ''}</div>
+    <div class="sum-val">${m.value || ''}</div>
+    <div class="sum-sub">${m.sub || ''}</div>`;
+  sumHost.appendChild(el);
+});
+
+if (window.MO && MO.mountFx) MO.mountFx(stage);
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.48 * mul, ease: 'power4.out' }, 0.24)
+  .fromTo('#netBadge', { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.40 * mul, ease: popEase }, 0.28)
+  .fromTo('#mapFrame', { y: 30, scale: 0.98, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.50 * mul, ease: 'power3.out' }, 0.36);
+
+// 5 hub pins pop + pulse sequentially
+pinItems.forEach((p, i) => {
+  const t = 0.72 + i * 0.24;
+  tl.fromTo(p.core, { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36 * mul, ease: popEase, immediateRender: false }, t)
+    .fromTo(p.halo, { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36 * mul, ease: 'power2.out', immediateRender: false }, t + 0.04)
+    .fromTo(p.ring, { scale: 0.45, opacity: 0.85 }, { scale: 2.2, opacity: 0, duration: 0.85, ease: 'power2.out', immediateRender: false }, t + 0.06)
+    .fromTo(p.ring, { scale: 0.45, opacity: 0.65 }, { scale: 2.1, opacity: 0, duration: 0.85, ease: 'power2.out', immediateRender: false }, t + 1.55)
+    .to(p.stem, { opacity: 0.75, duration: 0.24 * mul }, t + 0.08)
+    .fromTo(p.lbl, { opacity: 0, scale: 0.90 }, { opacity: 1, scale: 1, duration: 0.42 * mul, ease: popEase, immediateRender: false }, t + 0.10);
+});
+
+// Curved SVG connection arcs draw across hubs
+arcPairs.forEach((ap, i) => {
+  const t = 1.05 + i * 0.22;
+  tl.to(ap.glow, { strokeDashoffset: 0, duration: 0.66 * mul, ease: 'power2.inOut' }, t)
+    .to(ap.line, { strokeDashoffset: 0, duration: 0.62 * mul, ease: 'power2.inOut' }, t);
+});
+
+tl.fromTo('#legendChip', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42 * mul, ease: 'power3.out', immediateRender: false }, 2.02)
+  .fromTo('#summaryCard', { y: 26, scale: 0.95, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.52 * mul, ease: popEase, immediateRender: false }, 2.16)
+  .fromTo('#foot', { y: 18, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power3.out', immediateRender: false }, 2.52);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_map'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

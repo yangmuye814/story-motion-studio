@@ -1,0 +1,69 @@
+{
+  "shot": "v3_calendar",
+  "dur": 5.2,
+  "bg": "#f5f1e8",
+  "dark": false,
+  "warm": true,
+  "accent": "#d9381e",
+  "eyebrow": "COMPUTING & AI CHRONICLE",
+  "titleA": "四年三条技术脉络，",
+  "titleB": "重绘人工智能演进史",
+  "horizon": "HISTORY · 2022–2025",
+  "axisKicker": "DOMAINS",
+  "axisLabel": "并行技术演进轨道",
+  "columns": [
+    { "label": "2022", "sub": "生成式破冰" },
+    { "label": "2023", "sub": "开源与多模态" },
+    { "label": "2024", "sub": "长思维链推理" },
+    { "label": "2025", "sub": "智能体与具身" }
+  ],
+  "tracks": [
+    {
+      "kicker": "TRACK 01",
+      "name": "大语言与推理模型",
+      "sub": "从对话涌现到测试时计算",
+      "color": "#d9381e",
+      "bars": [
+        { "start": 0.12, "end": 1.88, "title": "对话对齐与开源基座普及", "tag": "RLHF" },
+        { "start": 2.10, "end": 3.88, "title": "强化学习长思维链推理范式", "tag": "Test-Time" }
+      ],
+      "milestones": [
+        { "at": 0.85, "label": "◆ 对话模型破圈" },
+        { "at": 2.85, "label": "◆ 推理模型范式确立" }
+      ]
+    },
+    {
+      "kicker": "TRACK 02",
+      "name": "多模态与视频生成",
+      "sub": "扩散模型走向物理世界模拟",
+      "color": "#1e3a8a",
+      "bars": [
+        { "start": 0.08, "end": 1.72, "title": "文生图潜扩散与视觉理解", "tag": "DiT" },
+        { "start": 1.98, "end": 3.82, "title": "原生音视频统一时空建模", "tag": "World Sim" }
+      ],
+      "milestones": [
+        { "at": 1.72, "label": "◆ 原生视觉语言统一" },
+        { "at": 3.60, "label": "◆ 电影级可控视频" }
+      ]
+    },
+    {
+      "kicker": "TRACK 03",
+      "name": "智能体与具身计算",
+      "sub": "工具调用到真实物理执行",
+      "color": "#2f6f4e",
+      "bars": [
+        { "start": 0.55, "end": 2.25, "title": "代码沙盒与自主工具编排", "tag": "Agent" },
+        { "start": 2.48, "end": 3.92, "title": "视觉语言动作端到端实机控制", "tag": "VLA" }
+      ],
+      "milestones": [
+        { "at": 2.25, "label": "◆ 工程级编码智能体" },
+        { "at": 3.75, "label": "◆ 通用机器人进家庭" }
+      ]
+    }
+  ],
+  "legendBar": "关键范式演进周期",
+  "legendMs": "标志性历史节点",
+  "legendNote": "语言、视觉与行动三条主线在 2025 年交汇融合",
+  "foot": ["回顾四年计算史，真正改变世界的是 ", "三条主线同频共振", " 的合流时刻"],
+  "outWipe": ""
+}

@@ -1,0 +1,37 @@
+{
+  "shot": "v3_diff",
+  "dur": 5.2,
+  "dark": false,
+  "bg": "#f6f8fc",
+  "accent": "#4f46e5",
+  "eyebrow": "PROMPT ENGINEERING · DIFF",
+  "titleA": "改写配置，",
+  "titleB": "模糊指令变结构化契约",
+  "deltaVal": "+82%",
+  "deltaKicker": "JSON 一次解析率",
+  "deltaSub": "零幻觉字段漂移",
+  "filename": "agent_prompt.json · v2.4",
+  "beforeTitle": "BEFORE · 口语化提示词",
+  "beforeTag": "格式漂移 · 频繁重试",
+  "afterTitle": "AFTER · Schema 硬约束",
+  "afterTag": "确定输出 · 稳定解析",
+  "beforeLines": [
+    { "type": "ctx", "text": "{" },
+    { "type": "del", "text": "  \"role\": \"请帮我分析这份财报\"," },
+    { "type": "del", "text": "  \"format\": \"尽量返回 JSON\"," },
+    { "type": "del", "text": "  \"temperature\": 0.9," },
+    { "type": "del", "text": "  \"fallback\": \"自行发挥补充\"," },
+    { "type": "del", "text": "  \"strict\": false" },
+    { "type": "ctx", "text": "}" }
+  ],
+  "afterLines": [
+    { "type": "ctx", "text": "{" },
+    { "type": "add", "text": "  \"role\": \"资深财务审计分析师\"," },
+    { "type": "add", "text": "  \"response_schema\": \"AuditReportV2\"," },
+    { "type": "add", "text": "  \"temperature\": 0.1," },
+    { "type": "add", "text": "  \"missing_field\": \"return null\"," },
+    { "type": "add", "text": "  \"strict\": true" },
+    { "type": "ctx", "text": "}" }
+  ],
+  "foot": ["把口头叮嘱升级为 ", "Strict JSON Schema", " 让大模型输出像 API 一样稳定"]
+}

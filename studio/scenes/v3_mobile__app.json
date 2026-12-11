@@ -1,0 +1,28 @@
+{
+  "shot": "v3_mobile",
+  "dur": 5.2,
+  "dark": false,
+  "bg": "#f4f7fc",
+  "accent": "#1a73e8",
+  "eyebrow": "CONSUMER AI APP · 2026 LAUNCH",
+  "titleA": "随身 AI 助手，",
+  "titleB": "把繁琐任务折进三张卡片",
+  "subhead": "不用打开聊天框反复追问，高频出行、会议与速记在桌面主动就位",
+  "appGreet": "上午好 · 场景感知已开启",
+  "appName": "Lumi 随身助手",
+  "appPill": "实时同步",
+  "widgetKicker": "TODAY AUTOPILOT",
+  "widgetVal": "14 项已办",
+  "widgetSub": "今日已为你节省 48 分钟琐碎处理",
+  "notifs": [
+    { "icon": "✦", "color": "#1a73e8", "title": "晨会纪要已提炼", "sub": "提炼 3 条关键结论并建好日程提醒", "time": "刚刚" },
+    { "icon": "✈", "color": "#0f9d58", "title": "登机口临时变更", "sub": "T3 航站楼 B14 改至 C08，已重算步程", "time": "3 分钟前" },
+    { "icon": "◎", "color": "#f59e0b", "title": "灵感语音已归档", "sub": "自动打标签并同步至产品需求文档", "time": "12 分钟前" }
+  ],
+  "features": [
+    { "color": "#1a73e8", "title": "情境感知主动卡片", "desc": "结合日程与定位提前预判需求，把下一步动作推到指尖", "tag": "零输入直达" },
+    { "color": "#0f9d58", "title": "端侧语音毫秒转写", "desc": "本地量化模型 0.2 秒起字，断网环境与私密会议同样安心", "tag": "200 ms 响应" },
+    { "color": "#ea4335", "title": "跨应用一键闭环", "desc": "直连日历、航旅与云笔记，一句话完成多步协作流转", "tag": "打通 24+ App" }
+  ],
+  "foot": ["下一代消费级 AI 不在对话框里，而在 ", "随手可得的动态意图卡片", ""]
+}

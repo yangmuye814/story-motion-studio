@@ -1,0 +1,19 @@
+{
+  "shot": "v3_blender",
+  "hudStyle": "bright",
+  "bg": "#eef2f6",
+  "framesDir": "b3d_scales",
+  "frameCount": 90,
+  "eyebrow": "BLENDER 3D · COMPARE",
+  "titleA": "双盘杠杆对决，",
+  "titleB": "胜负一目了然",
+  "sub": "明快棚拍双盘天平 3D，适配技术选型、新旧方案对比与商业权衡讲解",
+  "callouts": [
+    { "color": "#ea4335", "title": "旧方案基线", "sub": "左盘红铜砝码呈现历史包袱" },
+    { "color": "#1a73e8", "title": "新方案跃升", "sub": "右盘蓝金晶块压下形成决定性优势" },
+    { "color": "#f59e0b", "title": "阻尼物理回弹", "sub": "真实重力倾角传递直观结论" }
+  ],
+  "footTag": "b3d_scales",
+  "footTxt": "Blender 5.3 明快棚拍 · 720p 轻量预烘焙（支持 --hq 升 1080p）",
+  "dur": 5.0
+}

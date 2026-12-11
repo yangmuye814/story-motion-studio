@@ -1,0 +1,19 @@
+{
+  "shot": "v3_blender",
+  "hudStyle": "bright",
+  "bg": "#eef2f6",
+  "framesDir": "b3d_orbit_globe",
+  "frameCount": 90,
+  "eyebrow": "BLENDER 3D · GLOBAL NETWORK",
+  "titleA": "悬浮玻璃地球，",
+  "titleB": "多轨全球协同",
+  "sub": "明快棚拍全球节点 3D，适配分布式系统、边缘算力网与出海市场叙事",
+  "callouts": [
+    { "color": "#4285f4", "title": "磨砂通透球核", "sub": "内外双层折射呈现全球业务底座" },
+    { "color": "#34a853", "title": "三轨倾斜公转", "sub": "四色卫星节点模拟跨区同步协同" },
+    { "color": "#fbbc04", "title": "广角平滑推镜", "sub": "零抖动 3D 空间透视提升国际质感" }
+  ],
+  "footTag": "b3d_orbit_globe",
+  "footTxt": "Blender 5.3 明快棚拍 · 适配全球网络与分布式架构",
+  "dur": 5.0
+}

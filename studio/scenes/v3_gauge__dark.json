@@ -1,0 +1,59 @@
+{
+  "shot": "v3_gauge",
+  "dur": 5.2,
+  "bg": "#0b0f17",
+  "dark": true,
+  "accent": "#f59e0b",
+  "eyebrow": "GPU CLUSTER COCKPIT TELEMETRY · LIVE",
+  "titleA": "万卡算力集群遥测，",
+  "titleB": "有效利用率达 86.7%",
+  "sub": "16,384 卡液冷算力底座实时算力利用率、互联带宽与延迟监控",
+  "gaugeTitle": "集群有效算力利用率（MFU）",
+  "gaugeStatus": "满载稳定运行",
+  "value": 86.7,
+  "max": 100,
+  "decimals": 1,
+  "unit": "%",
+  "gaugeLabel": "混合精度训推集群实时算力效率",
+  "chips": ["行业均值 54.0%", "峰值负载 91.2%", "液冷温控 58°C"],
+  "zones": [
+    { "from": 0, "to": 55, "color": "#475569" },
+    { "from": 55, "to": 80, "color": "#38bdf8" },
+    { "from": 80, "to": 100, "color": "#f59e0b" }
+  ],
+  "kpis": [
+    {
+      "name": "单卡互联有效带宽",
+      "val": 782,
+      "decimals": 0,
+      "unit": " GB/s",
+      "pct": 87,
+      "badge": "NVLink 满速",
+      "sub": "全互联拓扑零拥塞通信",
+      "color": "#38bdf8"
+    },
+    {
+      "name": "单 Token 生成延迟",
+      "val": 24.6,
+      "decimals": 1,
+      "unit": " ms",
+      "pct": 91,
+      "badge": "40.6 tok/s",
+      "sub": "FP8 量化与流水并行优化",
+      "color": "#f59e0b"
+    },
+    {
+      "name": "计算节点在线率",
+      "val": 99.94,
+      "decimals": 2,
+      "unit": "%",
+      "pct": 99.9,
+      "badge": "自动热备",
+      "sub": "故障卡 12 秒无感摘除",
+      "color": "#22c55e"
+    }
+  ],
+  "source": "遥测口径：万卡集群调度系统实时硬件计数器采样",
+  "foot": ["通信计算深度重叠调度，将集群有效利用率推升至 ", "行业领先水位", ""],
+  "outWipe": ""
+}

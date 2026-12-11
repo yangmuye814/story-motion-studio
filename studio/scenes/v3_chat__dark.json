@@ -1,0 +1,61 @@
+{
+  "shot": "v3_chat",
+  "dur": 5.2,
+  "bg": "#0c0f16",
+  "dark": true,
+  "accent": "#38bdf8",
+  "eyebrow": "STRUCTURED PROMPTING",
+  "titleA": "结构化提示词工程，",
+  "titleB": "把灵感变成稳定输出",
+  "modelBadge": "JSON SCHEMA · STRICT",
+  "sessionTitle": "Prompt 工程实验室 · 契约模式",
+  "sessionStatus": "SCHEMA VALID",
+  "userPrompt": "以资深架构师身份评审这段缓存方案：先列边界条件，再按 JSON Schema 输出风险等级与改写建议",
+  "thinkingTitle": "已激活角色约束、思维链推演与 Schema 校验",
+  "thinkingMeta": "1.42s · Strict JSON",
+  "tools": [
+    "role:architect",
+    "cot:edge_cases",
+    "validate:json_schema"
+  ],
+  "answerLead": "评审通过：发现两处高危缓存击穿隐患，已生成标准契约结果",
+  "bullets": [
+    {
+      "key": "边界条件显式枚举（CoT 校验）",
+      "val": "覆盖热点 Key 过期瞬间并发、空值穿透与主从延迟三大极端场景",
+      "color": "#38bdf8"
+    },
+    {
+      "key": "风险等级与字段强类型约束",
+      "val": "severity 严格限定 P0/P1/P2 枚举值，下游流水线零报错解析",
+      "color": "#a78bfa"
+    },
+    {
+      "key": "附带最小可落地补丁",
+      "val": "引入 SingleFlight 互斥锁与随机 TTL 抖动，消除雪崩共振",
+      "color": "#34d399"
+    }
+  ],
+  "annotations": [
+    {
+      "kicker": "01 · 角色与边界",
+      "title": "锚定专业视角",
+      "desc": "明确专家身份与审查清单，显著收敛模型回答的发散区间",
+      "color": "#38bdf8"
+    },
+    {
+      "kicker": "02 · 隐式思维链",
+      "title": "先推演再定论",
+      "desc": "强制模型先列出边界条件与反例，大幅降低复杂架构漏判率",
+      "color": "#a78bfa"
+    },
+    {
+      "kicker": "03 · 输出契约",
+      "title": "可直接接入系统",
+      "desc": "严格遵循 JSON Schema 约束，让大模型从聊天框走进生产管线",
+      "color": "#34d399"
+    }
+  ],
+  "foot": ["决定提示词上限的不是玄学咒语，而是 ", "清晰的约束与输出契约", ""],
+  "outWipe": ""
+}

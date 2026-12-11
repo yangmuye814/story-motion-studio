@@ -1,0 +1,44 @@
+{
+  "shot": "v3_cta",
+  "name": "知识频道落版 · 订阅点赞与源码",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "dark": false,
+  "accent": "#1a73e8",
+  "brand": "硬核图解实验室",
+  "brandTag": "BILIBILI · YOUTUBE",
+  "titleA": "下期继续深挖，",
+  "titleB": "别忘了带走全套笔记",
+  "sub": "每周把一篇硬核论文或系统架构，拆成 5 分钟一眼看懂的动态图解",
+  "actions": [
+    {
+      "icon": "bell",
+      "color": "#ea4335",
+      "num": "01",
+      "title": "订阅频道",
+      "desc": "打开更新提醒，不错过下一期大模型推理与系统架构拆解",
+      "cta": "点击关注不迷路"
+    },
+    {
+      "icon": "thumb",
+      "color": "#fbbc04",
+      "num": "02",
+      "title": "点赞收藏",
+      "desc": "把这期图解收进学习列表，你的鼓励是持续打磨内容的动力",
+      "cta": "一键三连支持"
+    },
+    {
+      "icon": "code",
+      "color": "#1a73e8",
+      "num": "03",
+      "title": "获取源码",
+      "desc": "本期动画脚本、实验数据与延伸阅读论文清单已全部归档",
+      "cta": "简介与置顶评论直达",
+      "primary": true
+    }
+  ],
+  "linkBadge": "EPISODE PACK",
+  "linkUrl": "github.com/hardcore-lab/visual-notes",
+  "linkRight": "图解原图与复现代码免费领",
+  "outWipe": ""
+}

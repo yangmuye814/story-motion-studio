@@ -1,0 +1,56 @@
+{
+  "shot": "v3_funnel",
+  "dur": 5.2,
+  "bg": "#0a0d16",
+  "dark": true,
+  "accent": "#06b6d4",
+  "eyebrow": "LLM PRETRAINING PIPELINE",
+  "titleA": "大模型语料清洗，",
+  "titleB": "百里挑一的密度跃迁",
+  "summaryLabel": "高纯度精选留存",
+  "summaryValue": "2.0%",
+  "stages": [
+    {
+      "step": "STAGE 01 · 采集",
+      "name": "原始多源网页快照",
+      "value": "10T",
+      "pct": "100%",
+      "drop": "原始 Token",
+      "title": "全网多模态文本归档",
+      "desc": "汇聚公开网页、学术论文与开源代码仓库",
+      "color": "#1d4ed8"
+    },
+    {
+      "step": "STAGE 02 · 去重",
+      "name": "模糊去重与启发过滤",
+      "value": "3.8T",
+      "pct": "38.0%",
+      "drop": "剔除 62.0%",
+      "title": "MinHash 语义级查重",
+      "desc": "清除模板广告、乱码片段与重复镜像页面",
+      "color": "#0284c7"
+    },
+    {
+      "step": "STAGE 03 · 评分",
+      "name": "质量分类器精细筛查",
+      "value": "920B",
+      "pct": "9.2%",
+      "drop": "剔除 75.8%",
+      "title": "教育价值与逻辑打分",
+      "desc": "小模型打分保留高信息熵的推理与科学语料",
+      "color": "#0891b2"
+    },
+    {
+      "step": "STAGE 04 · 精炼",
+      "name": "退火阶段黄金语料",
+      "value": "200B",
+      "pct": "2.0%",
+      "drop": "最终保留 2.0%",
+      "title": "知识密度决定上限",
+      "desc": "高纯度数学代码与合成推理数据收口训练",
+      "color": "#06b6d4"
+    }
+  ],
+  "foot": ["同等算力预算下，", "200B 黄金语料", " 往往胜过十倍低质噪声"],
+  "outWipe": ""
+}

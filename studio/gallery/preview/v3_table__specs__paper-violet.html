@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>多列规格特性对比表</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f6f8fc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --ink: #0f172a;
+    --ink-2: #475569;
+    --ink-3: #64748b;
+    --line: rgba(15, 23, 42, .10);
+    --line-strong: rgba(15, 23, 42, .18);
+    --accent: #4f46e5;
+    --accent-soft: rgba(79, 70, 229, .07);
+    --accent-mid: rgba(79, 70, 229, .22);
+    --ok: #15803d;
+    --ok-bg: rgba(22, 163, 74, .12);
+    --no: #dc2626;
+    --no-bg: rgba(220, 38, 38, .10);
+    --shadow: 0 22px 54px -26px rgba(15, 23, 42, .16);
+    --win-shadow: 0 24px 48px -20px rgba(79, 70, 229, .24);
+  }
+  html, body, #stage { width: 1920px; height: 1080px; overflow: hidden; }
+  body { background: var(--bg); font-family: 'HX', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; background: var(--bg); color: var(--ink); }
+
+  #stage.is-dark {
+    --surface: #12151e;
+    --surface-2: #191e2b;
+    --ink: #f4f7fc;
+    --ink-2: #b6c0d4;
+    --ink-3: #8793ab;
+    --line: rgba(255, 255, 255, .09);
+    --line-strong: rgba(255, 255, 255, .18);
+    --ok: #34d399;
+    --ok-bg: rgba(52, 211, 153, .14);
+    --no: #f87171;
+    --no-bg: rgba(248, 113, 113, .14);
+    --shadow: 0 28px 70px -24px rgba(0, 0, 0, .68);
+    --win-shadow: 0 24px 56px -22px rgba(100, 162, 255, .32);
+  }
+
+  /* Subtle Ambient Top Glow */
+  .ambient {
+    position: absolute; left: 320px; top: -180px; width: 1280px; height: 420px;
+    border-radius: 50%; pointer-events: none; z-index: 1;
+    background: radial-gradient(ellipse at center, var(--accent-soft) 0%, transparent 72%);
+  }
+
+  /* Header */
+  .head {
+    position: absolute; left: 96px; right: 96px; top: 56px; z-index: 6;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 36px;
+  }
+  .head-left { display: flex; flex-direction: column; gap: 10px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+    padding: 6px 16px; border-radius: 999px; background: var(--accent-soft);
+    border: 1.5px solid var(--accent-mid); color: var(--accent);
+    font-size: 18px; font-weight: 800; letter-spacing: .10em; opacity: 0;
+  }
+  .h1 {
+    font-size: 54px; font-weight: 900; line-height: 1.14; letter-spacing: -.028em; color: var(--ink);
+  }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--accent); }
+
+  .meta-chip {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 22px; border-radius: 14px; background: var(--surface);
+    border: 1.5px solid var(--line); font-size: 20px; font-weight: 700;
+    color: var(--ink-2); box-shadow: var(--shadow); opacity: 0;
+  }
+  .meta-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+  /* Table Shell */
+  .table-shell {
+    position: absolute; left: 96px; top: 218px; width: 1728px; z-index: 5;
+    border-radius: 26px; background: var(--surface); border: 1.5px solid var(--line);
+    box-shadow: var(--shadow); opacity: 0;
+  }
+
+  /* Winning Column Frame Overlay (behind text, crisp outline) */
+  .win-frame {
+    position: absolute; top: -14px; bottom: -10px; width: 429px;
+    border-radius: 24px; border: 3px solid var(--accent);
+    background: var(--accent-soft); box-shadow: var(--win-shadow);
+    z-index: 2; pointer-events: none; opacity: 0; transform-origin: center top;
+  }
+  .win-crown {
+    position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+    padding: 6px 20px; border-radius: 999px; background: var(--accent); color: #ffffff;
+    font-size: 17px; font-weight: 900; letter-spacing: .08em; white-space: nowrap;
+    box-shadow: 0 10px 22px -8px var(--accent); opacity: 0; z-index: 9;
+  }
+
+  .t-grid {
+    position: relative; z-index: 4;
+    display: grid; grid-template-columns: 441px 429px 429px 429px;
+    width: 1728px;
+  }
+
+  /* Table Header Row */
+  .t-head {
+    height: 122px; border-bottom: 1.5px solid var(--line-strong);
+    align-items: center;
+  }
+  .th-cell {
+    height: 100%; padding: 20px 28px;
+    display: flex; flex-direction: column; justify-content: center;
+    opacity: 0;
+  }
+  .th-cell.is-opt { align-items: center; text-align: center; border-left: 1px solid var(--line); }
+  .th-kicker { font-size: 17px; font-weight: 800; letter-spacing: .08em; color: var(--ink-3); text-transform: uppercase; }
+  .th-main { font-size: 26px; font-weight: 900; color: var(--ink); margin-top: 4px; }
+  .th-name { font-size: 28px; font-weight: 900; color: var(--ink); letter-spacing: -.015em; }
+  .th-sub { font-size: 18px; font-weight: 700; color: var(--ink-3); margin-top: 5px; }
+  .th-cell.is-win .th-name { color: var(--accent); }
+
+  /* Feature Rows */
+  .t-rows { position: relative; z-index: 4; }
+  .t-row {
+    display: grid; grid-template-columns: 441px 429px 429px 429px;
+    height: 114px; align-items: center;
+    border-bottom: 1px solid var(--line); opacity: 0;
+  }
+  .t-row:last-child { border-bottom: none; }
+
+  .td-feat { padding: 0 28px; display: flex; flex-direction: column; gap: 4px; }
+  .feat-name { font-size: 24px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+  .feat-hint { font-size: 17px; font-weight: 600; color: var(--ink-3); line-height: 1.25; }
+
+  .td-val {
+    height: 100%; padding: 0 22px; border-left: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+  }
+
+  /* Cell Types */
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 9px 18px; border-radius: 12px; font-size: 21px; font-weight: 800;
+  }
+  .status-pill.is-check { background: var(--ok-bg); color: var(--ok); }
+  .status-pill.is-cross { background: var(--no-bg); color: var(--no); }
+  .status-icon { width: 24px; height: 24px; flex-shrink: 0; }
+
+  .num-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px 22px; border-radius: 12px; background: var(--surface-2);
+    border: 1.5px solid var(--line); font-size: 24px; font-weight: 900;
+    color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em;
+  }
+  .td-val.is-win .num-badge {
+    background: var(--accent); color: #ffffff; border-color: var(--accent);
+    box-shadow: 0 8px 18px -8px var(--accent);
+  }
+  .val-text {
+    font-size: 22px; font-weight: 700; color: var(--ink-2);
+  }
+  .td-val.is-win .val-text { color: var(--ink); font-weight: 800; }
+
+  /* Footer Bar */
+  .foot-bar {
+    position: absolute; left: 96px; right: 96px; bottom: 48px; z-index: 6;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 28px; border-radius: 16px; background: var(--surface);
+    border: 1.5px solid var(--line); opacity: 0;
+  }
+  .foot-left { display: flex; align-items: center; gap: 16px; }
+  .foot-tag {
+    padding: 6px 16px; border-radius: 999px; background: var(--accent); color: #ffffff;
+    font-size: 18px; font-weight: 900; letter-spacing: .06em;
+  }
+  .foot-txt { font-size: 23px; font-weight: 800; color: var(--ink); }
+  .foot-right { font-size: 19px; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_table" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="ambient"></div>
+
+  <div class="head">
+    <div class="head-left">
+      <div class="eyebrow" id="eyebrow"></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span><span id="t2"></span></div>
+    </div>
+    <div class="meta-chip" id="metaChip">
+      <span class="meta-dot"></span>
+      <span id="metaTxt"></span>
+    </div>
+  </div>
+
+  <div class="table-shell" id="tableShell">
+    <div class="win-frame" id="winFrame"></div>
+    <div class="win-crown" id="winCrown"></div>
+
+    <div class="t-grid t-head" id="tHead">
+      <div class="th-cell" id="thCorner">
+        <div class="th-kicker" id="cornerKicker"></div>
+        <div class="th-main" id="cornerMain"></div>
+      </div>
+    </div>
+    <div class="t-rows" id="tRows"></div>
+  </div>
+
+  <div class="foot-bar" id="footBar">
+    <div class="foot-left">
+      <div class="foot-tag" id="footTag"></div>
+      <div class="foot-txt" id="footTxt"></div>
+    </div>
+    <div class="foot-right" id="footRight"></div>
+  </div>
+
+  <div id="wipe"></div>
+</div>
+
+<script>window.SHOT = {"dur":5.2,"bg":"#f6f8fc","dark":false,"accent":"#4f46e5","eyebrow":"WORKFLOW SPECS · 视频工具横评","title":["三类视频工作流：","速度与稳定性","全景对比"],"meta":"实测 1080P 60fps 交付链路","cornerKicker":"DIMENSIONS","cornerMain":"核心评估维度","winnerIndex":2,"winnerBadge":"★ 团队量产首选","columns":[{"name":"传统非线性剪辑","sub":"手动关键帧调优"},{"name":"云端模板工具","sub":"预设套版替换"},{"name":"参数化动效引擎","sub":"数据驱动 · 自动质检"}],"rows":[{"feature":"单镜修改重出耗时","hint":"替换文案至导出成片","values":[{"type":"badge","text":"45 分钟"},{"type":"badge","text":"8 分钟"},{"type":"badge","text":"12 秒"}]},{"feature":"长短文案防重叠校验","hint":"越界与裁切自动拦截","values":[{"type":"cross","text":"全靠肉眼"},{"type":"cross","text":"偶发截断"},{"type":"check","text":"自动质检"}]},{"feature":"主题与物理节奏切换","hint":"明暗皮肤与缓动解耦","values":[{"type":"cross","text":"需重做工程"},{"type":"text","text":"仅改配色"},{"type":"check","text":"全局热切换"}]},{"feature":"逐帧确定性渲染","hint":"多机复现零像素偏差","values":[{"type":"check","text":"本地稳定"},{"type":"cross","text":"排队偶发抖动"},{"type":"check","text":"100% 确定"}]},{"feature":"百条批量生产能力","hint":"JSON 批量装配输出","values":[{"type":"badge","text":"1× 基准"},{"type":"badge","text":"4× 提速"},{"type":"badge","text":"50× 量产"}]}],"footTag":"核心结论","footText":"参数化引擎把一次性手工作业升级为可复用、零错位的工业流水线","footRight":"LINEAR SPEC · 5 CRITERIA"};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f6f8fc',
+  dark: false,
+  accent: '#4f46e5',
+  eyebrow: 'SPEC COMPARISON · 核心规格横评',
+  title: ['三代视频工作流：', '效率与一致性', '硬核对比'],
+  meta: '5 项核心指标实测',
+  cornerKicker: 'EVALUATION',
+  cornerMain: '关键能力维度',
+  winnerIndex: 2,
+  winnerBadge: '★ 综合首选方案',
+  columns: [
+    { name: '传统手剪软件', sub: '单人逐帧精修' },
+    { name: '在线模板平台', sub: '套壳拖拽生成' },
+    { name: '参数化动效引擎', sub: '代码驱动 · 自动质检' }
+  ],
+  rows: [
+    {
+      feature: '单镜成片耗时', hint: '从改文案到输出 MP4',
+      values: [
+        { type: 'badge', text: '45 分钟' },
+        { type: 'badge', text: '8 分钟' },
+        { type: 'badge', text: '12 秒' }
+      ]
+    },
+    {
+      feature: '文案改动零错位', hint: '换字自动适配安全边距',
+      values: [
+        { type: 'cross', text: '需手动重排' },
+        { type: 'cross', text: '偶发裁切' },
+        { type: 'check', text: '自动校验' }
+      ]
+    },
+    {
+      feature: '批量换肤与动效', hint: '明暗主题与物理预设解耦',
+      values: [
+        { type: 'cross', text: '不支持' },
+        { type: 'text', text: '有限色板' },
+        { type: 'check', text: '一键切换' }
+      ]
+    },
+    {
+      feature: '确定性逐帧渲染', hint: '同输入永不漂移抖动',
+      values: [
+        { type: 'check', text: '稳定可控' },
+        { type: 'cross', text: '云端波动' },
+        { type: 'check', text: '100% 确定' }
+      ]
+    },
+    {
+      feature: '团队规模化复用', hint: 'JSON 数据驱动百条量产',
+      values: [
+        { type: 'badge', text: '低 · 强依赖人' },
+        { type: 'badge', text: '中 · 手动导出' },
+        { type: 'badge', text: '极高 · 流水线' }
+      ]
+    }
+  ],
+  footTag: '选型结论',
+  footText: '参数化动效引擎在交付速度与版面稳定性上全面领先',
+  footRight: 'BENCHMARK · 2026 Q4',
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur || 5.2);
+const stage = $('stage');
+stage.setAttribute('data-duration', String(DUR));
+
+function hexToRgba(hex, a) {
+  const h = String(hex || '#4f46e5').replace('#', '');
+  const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  const n = parseInt(full, 16);
+  if (isNaN(n)) return `rgba(79,70,229,${a})`;
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+
+const WIN_IDX = Math.max(0, Math.min(2, Number(SHOT.winnerIndex ?? 2)));
+
+(function applyShot() {
+  document.title = SHOT.name || 'v3_table';
+  if (SHOT.dark) stage.classList.add('is-dark');
+  if (SHOT.bg) stage.style.setProperty('--bg', SHOT.bg);
+  if (SHOT.accent) {
+    stage.style.setProperty('--accent', SHOT.accent);
+    stage.style.setProperty('--accent-soft', hexToRgba(SHOT.accent, SHOT.dark ? 0.14 : 0.075));
+    stage.style.setProperty('--accent-mid', hexToRgba(SHOT.accent, SHOT.dark ? 0.34 : 0.22));
+    stage.style.setProperty('--win-shadow', `0 24px 52px -20px ${hexToRgba(SHOT.accent, SHOT.dark ? 0.42 : 0.26)}`);
+  }
+  if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+  $('eyebrow').textContent = SHOT.eyebrow || '';
+  const t = Array.isArray(SHOT.title) ? SHOT.title : [String(SHOT.title || ''), '', ''];
+  $('t0').textContent = t[0] || '';
+  $('t1').textContent = t[1] || '';
+  $('t2').textContent = t[2] || '';
+  $('metaTxt').textContent = SHOT.meta || '';
+  $('cornerKicker').textContent = SHOT.cornerKicker || '';
+  $('cornerMain').textContent = SHOT.cornerMain || '';
+  $('winCrown').textContent = SHOT.winnerBadge || '★ 推荐首选';
+  $('footTag').textContent = SHOT.footTag || '';
+  $('footTxt').textContent = SHOT.footText || '';
+  $('footRight').textContent = SHOT.footRight || '';
+
+  const winLeft = 441 + WIN_IDX * 429;
+  $('winFrame').style.left = winLeft + 'px';
+  $('winCrown').style.left = (winLeft + 214.5) + 'px';
+})();
+
+const CHECK_SVG = `<svg class="status-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.18"/><path d="M7.5 12.4L10.6 15.5L16.8 8.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CROSS_SVG = `<svg class="status-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.18"/><path d="M9 9L15 15M15 9L9 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+
+const headHost = $('tHead');
+const thCells = [$('thCorner')];
+(SHOT.columns || []).slice(0, 3).forEach((col, i) => {
+  const el = document.createElement('div');
+  el.className = 'th-cell is-opt' + (i === WIN_IDX ? ' is-win' : '');
+  el.innerHTML = `<div class="th-name">${col.name || ''}</div><div class="th-sub">${col.sub || ''}</div>`;
+  headHost.appendChild(el);
+  thCells.push(el);
+});
+
+const rowsHost = $('tRows');
+const rowEls = (SHOT.rows || []).slice(0, 5).map(r => {
+  const row = document.createElement('div');
+  row.className = 't-row';
+
+  const fCell = document.createElement('div');
+  fCell.className = 'td-feat';
+  fCell.innerHTML = `<div class="feat-name">${r.feature || ''}</div><div class="feat-hint">${r.hint || ''}</div>`;
+  row.appendChild(fCell);
+
+  (r.values || []).slice(0, 3).forEach((v, cIdx) => {
+    const td = document.createElement('div');
+    td.className = 'td-val' + (cIdx === WIN_IDX ? ' is-win' : '');
+    const type = (v && v.type) || 'text';
+    const txt = (v && v.text) || '';
+    if (type === 'check') {
+      td.innerHTML = `<div class="status-pill is-check">${CHECK_SVG}<span>${txt}</span></div>`;
+    } else if (type === 'cross') {
+      td.innerHTML = `<div class="status-pill is-cross">${CROSS_SVG}<span>${txt}</span></div>`;
+    } else if (type === 'badge') {
+      td.innerHTML = `<div class="num-badge">${txt}</div>`;
+    } else {
+      td.innerHTML = `<div class="val-text">${txt}</div>`;
+    }
+    row.appendChild(td);
+  });
+
+  rowsHost.appendChild(row);
+  return row;
+});
+
+if (window.MO && MO.mountFx) MO.mountFx(stage);
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.40 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.48 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.52 * mul, ease: 'power4.out' }, 0.22)
+  .fromTo('#t2', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.48 * mul, ease: 'power4.out' }, 0.30)
+  .fromTo('#metaChip', { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.44 * mul, ease: 'power3.out' }, 0.34)
+
+  .fromTo('#tableShell', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.50 * mul, ease: 'power3.out' }, 0.44)
+  .fromTo(thCells, { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42 * mul, stagger: 0.08 * mul, ease: 'power3.out' }, 0.56);
+
+rowEls.forEach((row, idx) => {
+  const t = 0.92 + idx * 0.24 * mul;
+  tl.fromTo(row, { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.44 * mul, ease: 'power3.out' }, t);
+  const pills = row.querySelectorAll('.status-pill, .num-badge');
+  if (pills.length) {
+    tl.fromTo(pills, { scale: 0.86 }, { scale: 1, duration: 0.38 * mul, stagger: 0.05, ease: popEase }, t + 0.08);
+  }
+});
+
+const winTime = 0.92 + rowEls.length * 0.24 * mul + 0.18;
+tl.fromTo('#winFrame', { scaleY: 0.92, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.56 * mul, ease: 'expo.out' }, winTime)
+  .fromTo('#winCrown', { y: -18, scale: 0.72, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.52 * mul, ease: popEase }, winTime + 0.14)
+  .fromTo('#footBar', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.46 * mul, ease: 'power3.out' }, winTime + 0.30);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 28, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_table'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

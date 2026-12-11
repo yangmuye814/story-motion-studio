@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 六维能力对比雷达图</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f8f9fa);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg, #f8f9fa); color: var(--fg, #202124);
+    --bg: #f8f9fa;
+    --fg: #1e293b;
+    --fg-2: #334155;
+    --muted: #64748b;
+    --card: #ffffff;
+    --card-border: rgba(15, 23, 42, 0.08);
+    --card-shadow: 0 18px 46px rgba(15, 23, 42, 0.07);
+    --web-stroke: rgba(15, 23, 42, 0.12);
+    --web-fill-alt: rgba(15, 23, 42, 0.022);
+    --accent: #1a73e8;
+    --accent-2: #34a853;
+    --pill-bg: rgba(26, 115, 232, 0.10);
+    --pill-fg: #1a73e8;
+    --delta-bg: #dcfce7;
+    --delta-fg: #15803d;
+    --verdict-bg: #eff6ff;
+    --verdict-border: rgba(26, 115, 232, 0.28);
+    --track: #edf2f7;
+    --dot-bg: #ffffff;
+  }
+  #stage.is-dark {
+    --fg: #f8fafc;
+    --fg-2: #cbd5e1;
+    --muted: #94a3b8;
+    --card: #111622;
+    --card-border: rgba(255, 255, 255, 0.09);
+    --card-shadow: 0 24px 60px rgba(0, 0, 0, 0.50);
+    --web-stroke: rgba(148, 163, 184, 0.20);
+    --web-fill-alt: rgba(255, 255, 255, 0.024);
+    --pill-bg: rgba(6, 182, 212, 0.16);
+    --pill-fg: #22d3ee;
+    --delta-bg: rgba(6, 182, 212, 0.18);
+    --delta-fg: #22d3ee;
+    --verdict-bg: rgba(6, 182, 212, 0.10);
+    --verdict-border: rgba(6, 182, 212, 0.34);
+    --track: rgba(255, 255, 255, 0.08);
+    --dot-bg: #0a0d14;
+  }
+
+  .ambient {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0;
+    background: radial-gradient(circle at 28% 55%, rgba(6, 182, 212, 0.13), transparent 46%),
+                radial-gradient(circle at 75% 24%, rgba(168, 85, 247, 0.11), transparent 44%);
+  }
+  #stage.is-dark .ambient { opacity: 1; }
+
+  .hdr {
+    position: absolute; left: 108px; right: 108px; top: 58px;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 36px; z-index: 5;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 18px; border-radius: 999px;
+    background: var(--pill-bg); color: var(--pill-fg);
+    font-size: 17px; font-weight: 800; letter-spacing: .12em;
+    margin-bottom: 12px; opacity: 0;
+  }
+  .h1 {
+    font-size: 56px; font-weight: 900; letter-spacing: -.028em; line-height: 1.14; color: var(--fg);
+  }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--accent); }
+  .sub {
+    margin-top: 8px; font-size: 21px; font-weight: 600; color: var(--muted); opacity: 0;
+  }
+
+  .main {
+    position: absolute; left: 108px; top: 236px; width: 1704px; height: 710px;
+    display: grid; grid-template-columns: 820px 1fr; gap: 44px; z-index: 5;
+  }
+
+  .radar-card {
+    width: 820px; height: 710px; border-radius: 28px;
+    background: var(--card); border: 1.5px solid var(--card-border);
+    box-shadow: var(--card-shadow); position: relative; opacity: 0;
+  }
+  .radar-card svg { width: 820px; height: 710px; display: block; overflow: visible; }
+
+  .right-col {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 20px; height: 710px;
+  }
+
+  .score-pair {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px; height: 174px; flex-shrink: 0;
+  }
+  .score-card {
+    border-radius: 24px; background: var(--card);
+    border: 1.5px solid var(--card-border); box-shadow: var(--card-shadow);
+    padding: 22px 26px; display: flex; flex-direction: column; justify-content: space-between; opacity: 0;
+  }
+  .score-card.is-hero { border: 2px solid var(--accent); }
+  .sc-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .sc-name-wrap { display: flex; align-items: center; gap: 10px; }
+  .sc-dot { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
+  .sc-name { font-size: 23px; font-weight: 900; color: var(--fg); }
+  .sc-tag {
+    padding: 4px 12px; border-radius: 999px; font-size: 15px; font-weight: 800;
+    background: var(--pill-bg); color: var(--pill-fg); flex-shrink: 0;
+  }
+  .sc-tag.base { background: var(--track); color: var(--muted); }
+  .sc-bottom { display: flex; align-items: baseline; justify-content: space-between; }
+  .sc-num {
+    font-size: 54px; font-weight: 900; letter-spacing: -.03em; line-height: 1.04;
+    font-variant-numeric: tabular-nums;
+  }
+  .sc-lbl { font-size: 17px; font-weight: 700; color: var(--muted); }
+
+  .dim-card {
+    flex: 1; border-radius: 24px; background: var(--card);
+    border: 1.5px solid var(--card-border); box-shadow: var(--card-shadow);
+    padding: 22px 28px; display: flex; flex-direction: column; justify-content: space-between; opacity: 0;
+  }
+  .dim-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 10px; border-bottom: 1.5px solid var(--card-border);
+  }
+  .dim-title { font-size: 20px; font-weight: 900; color: var(--fg); }
+  .dim-sub { font-size: 16px; font-weight: 700; color: var(--muted); }
+
+  .dim-list { display: flex; flex-direction: column; justify-content: space-between; flex: 1; padding-top: 12px; gap: 10px; }
+  .dim-row {
+    display: grid; grid-template-columns: 146px 1fr 122px 76px;
+    align-items: center; gap: 16px; opacity: 0;
+  }
+  .dim-name { font-size: 19px; font-weight: 800; color: var(--fg-2); }
+  .dim-bars { display: flex; flex-direction: column; gap: 5px; }
+  .mini-track { width: 100%; height: 9px; border-radius: 5px; background: var(--track); position: relative; }
+  .mini-fill { position: absolute; left: 0; top: 0; height: 9px; border-radius: 5px; transform-origin: left center; transform: scaleX(0); }
+  .dim-scores {
+    text-align: right; font-size: 18px; font-weight: 800; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .dim-scores strong { color: var(--fg); font-weight: 900; }
+  .dim-delta {
+    text-align: center; padding: 4px 10px; border-radius: 8px;
+    background: var(--delta-bg); color: var(--delta-fg);
+    font-size: 16px; font-weight: 900; font-variant-numeric: tabular-nums;
+  }
+
+  .verdict {
+    height: 82px; flex-shrink: 0; border-radius: 20px;
+    background: var(--verdict-bg); border: 1.5px solid var(--verdict-border);
+    padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; opacity: 0;
+  }
+  .verdict-txt { font-size: 22px; font-weight: 800; color: var(--fg); }
+  .verdict-txt .hi { color: var(--accent); font-weight: 900; }
+  .verdict-badge {
+    padding: 8px 18px; border-radius: 12px; background: var(--accent); color: #ffffff;
+    font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+
+  .foot {
+    position: absolute; left: 108px; right: 108px; bottom: 46px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 18px; font-weight: 700; color: var(--muted); z-index: 5; opacity: 0;
+  }
+
+  #wipe {
+    position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%;
+    opacity: 0; z-index: 50; pointer-events: none;
+  }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_radar" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="ambient"></div>
+
+  <div class="hdr">
+    <div>
+      <div class="eyebrow" id="eyebrow"></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+      <div class="sub" id="sub"></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="radar-card" id="radarCard">
+      <svg id="svg" viewBox="0 0 820 710"></svg>
+    </div>
+
+    <div class="right-col">
+      <div class="score-pair">
+        <div class="score-card is-hero" id="cardHero">
+          <div class="sc-top">
+            <div class="sc-name-wrap">
+              <div class="sc-dot" id="dotHero"></div>
+              <div class="sc-name" id="nameHero"></div>
+            </div>
+            <div class="sc-tag" id="tagHero"></div>
+          </div>
+          <div class="sc-bottom">
+            <div class="sc-num" id="scoreHero">0.0</div>
+            <div class="sc-lbl" id="lblHero"></div>
+          </div>
+        </div>
+
+        <div class="score-card" id="cardBase">
+          <div class="sc-top">
+            <div class="sc-name-wrap">
+              <div class="sc-dot" id="dotBase"></div>
+              <div class="sc-name" id="nameBase"></div>
+            </div>
+            <div class="sc-tag base" id="tagBase"></div>
+          </div>
+          <div class="sc-bottom">
+            <div class="sc-num" id="scoreBase">0.0</div>
+            <div class="sc-lbl" id="lblBase"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dim-card" id="dimCard">
+        <div class="dim-head">
+          <div class="dim-title" id="dimTitle"></div>
+          <div class="dim-sub" id="dimSub"></div>
+        </div>
+        <div class="dim-list" id="dimList"></div>
+      </div>
+
+      <div class="verdict" id="verdict">
+        <div class="verdict-txt" id="verdictTxt"></div>
+        <div class="verdict-badge" id="verdictBadge"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot" id="foot">
+    <span id="footLeft"></span>
+    <span id="footRight"></span>
+  </div>
+
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#f8f9fa","dark":false,"accent":"#1a73e8","accent2":"#34a853","eyebrow":"6-AXIS MODEL BENCHMARK · 2025","titleA":"新一代旗舰大模型，","titleB":"六大能力全面越级","sub":"统一零样本评测体系下新一代旗舰与上代基线模型的六维对比","hero":{"name":"Nexus 3.5 Pro","tag":"新一代旗舰","avgLabel":"六维综合均分"},"base":{"name":"Nexus 2.5 Base","tag":"上代基线","avgLabel":"六维综合均分"},"dimTitle":"六大核心能力细项得分","dimSub":"百分制实测 · 蓝色新旗舰 vs 绿色基线","axes":[{"label":"逻辑推理","hero":95,"base":78},{"label":"代码工程","hero":93,"base":76},{"label":"多模态感知","hero":91,"base":74},{"label":"长文本记忆","hero":96,"base":81},{"label":"工具调用","hero":92,"base":73},{"label":"指令遵循","hero":94,"base":82}],"verdict":["六维指标无短板跃升，平均领先幅度达 ","全栈代差优势"],"verdictBadge":"+16.2 分","footLeft":"数据来源：标准多维度综合基准评测（MMLU-Pro / SWE / MMMU / RULER）","footRight":"满分 100 分 · 数值越高代表综合能力越强","outWipe":""};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f8f9fa',
+  dark: false,
+  accent: '#1a73e8',
+  accent2: '#34a853',
+  eyebrow: '6-AXIS CAPABILITY RADAR',
+  titleA: '新一代旗舰模型，',
+  titleB: '六大维度全面越级',
+  sub: '基于标准化能力评测集的新旧两代模型多维度实测对比',
+  hero: { name: 'Model v3 Pro', tag: '新一代旗舰', avgLabel: '六维综合均分' },
+  base: { name: 'Model v2 Base', tag: '上代基线', avgLabel: '六维综合均分' },
+  dimTitle: '六项核心能力细项拆解',
+  dimSub: '满分为 100 分 · 新版 vs 基线',
+  axes: [
+    { label: '逻辑推理', hero: 95, base: 78 },
+    { label: '代码工程', hero: 93, base: 76 },
+    { label: '多模态理解', hero: 91, base: 74 },
+    { label: '超长上下文', hero: 96, base: 81 },
+    { label: '工具调用', hero: 92, base: 73 },
+    { label: '指令遵循', hero: 94, base: 82 }
+  ],
+  verdict: ['六项核心指标全线领先，', '综合能力跃升'],
+  verdictBadge: '+16.2 分',
+  footLeft: '评测标准：统一零样本评测协议与人工盲测加权',
+  footRight: '满分 100 · 数值越高代表能力越强',
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const DUR = Number(SHOT.dur) || 5.2;
+const stage = $('stage');
+stage.setAttribute('data-duration', String(DUR));
+
+if (SHOT.dark) stage.classList.add('is-dark');
+const BG = SHOT.bg || (SHOT.dark ? '#0a0d14' : '#f8f9fa');
+const ACC = SHOT.accent || (SHOT.dark ? '#06b6d4' : '#1a73e8');
+const ACC2 = SHOT.accent2 || (SHOT.dark ? '#a855f7' : '#34a853');
+document.documentElement.style.background = BG;
+document.body.style.background = BG;
+stage.style.setProperty('--bg', BG);
+stage.style.setProperty('--accent', ACC);
+stage.style.setProperty('--accent-2', ACC2);
+if (!SHOT.dark) {
+  stage.style.setProperty('--pill-bg', ACC + '16');
+  stage.style.setProperty('--pill-fg', ACC);
+  stage.style.setProperty('--verdict-bg', ACC + '10');
+  stage.style.setProperty('--verdict-border', ACC + '38');
+}
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.58)' : (mId === 'kinetic' ? 'expo.out' : 'back.out(1.45)'));
+
+$('eyebrow').textContent = SHOT.eyebrow || 'RADAR BENCHMARK';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('sub').textContent = SHOT.sub || '';
+
+const AXES = (SHOT.axes || []).slice(0, 6);
+const heroAvg = AXES.reduce((s, a) => s + Number(a.hero || 0), 0) / (AXES.length || 1);
+const baseAvg = AXES.reduce((s, a) => s + Number(a.base || 0), 0) / (AXES.length || 1);
+
+$('dotHero').style.background = ACC;
+$('nameHero').textContent = (SHOT.hero && SHOT.hero.name) || '新方案';
+$('tagHero').textContent = (SHOT.hero && SHOT.hero.tag) || '旗舰';
+$('lblHero').textContent = (SHOT.hero && SHOT.hero.avgLabel) || '综合均分';
+$('scoreHero').style.color = ACC;
+
+$('dotBase').style.background = ACC2;
+$('nameBase').textContent = (SHOT.base && SHOT.base.name) || '基线方案';
+$('tagBase').textContent = (SHOT.base && SHOT.base.tag) || '基线';
+$('lblBase').textContent = (SHOT.base && SHOT.base.avgLabel) || '综合均分';
+$('scoreBase').style.color = ACC2;
+
+$('dimTitle').textContent = SHOT.dimTitle || '六维能力明细';
+$('dimSub').textContent = SHOT.dimSub || '';
+const vParts = Array.isArray(SHOT.verdict) ? SHOT.verdict : [String(SHOT.verdict || ''), ''];
+$('verdictTxt').innerHTML = `${vParts[0] || ''}<span class="hi">${vParts[1] || ''}</span>`;
+$('verdictBadge').textContent = SHOT.verdictBadge || `+${(heroAvg - baseAvg).toFixed(1)}`;
+$('footLeft').textContent = SHOT.footLeft || '';
+$('footRight').textContent = SHOT.footRight || '';
+
+// Build SVG Radar
+const svg = $('svg');
+const add = (tag, attrs, parent = svg) => {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  parent.appendChild(el);
+  return el;
+};
+
+const cs = getComputedStyle(stage);
+const COL_FG = cs.getPropertyValue('--fg').trim() || '#1e293b';
+const COL_MUTED = cs.getPropertyValue('--muted').trim() || '#64748b';
+const COL_WEB = cs.getPropertyValue('--web-stroke').trim() || 'rgba(15,23,42,0.12)';
+const COL_WEB_ALT = cs.getPropertyValue('--web-fill-alt').trim() || 'rgba(15,23,42,0.02)';
+const COL_DOT_BG = cs.getPropertyValue('--dot-bg').trim() || '#ffffff';
+
+const CX = 410, CY = 356, R = 216;
+const N = 6;
+const angleAt = i => (-90 + i * 60) * Math.PI / 180;
+const ptAt = (i, frac) => {
+  const a = angleAt(i);
+  return [CX + Math.cos(a) * R * frac, CY + Math.sin(a) * R * frac];
+};
+const polyStr = pts => pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+
+// Defs for subtle hero polygon glow
+const defs = add('defs', {});
+const heroGrad = add('radialGradient', { id: 'heroRad', cx: '50%', cy: '50%', r: '60%' }, defs);
+add('stop', { offset: '0%', 'stop-color': ACC, 'stop-opacity': SHOT.dark ? '0.16' : '0.10' }, heroGrad);
+add('stop', { offset: '100%', 'stop-color': ACC, 'stop-opacity': SHOT.dark ? '0.36' : '0.26' }, heroGrad);
+
+// Concentric hexagons (100%, 75%, 50%, 25%)
+const webG = add('g', { opacity: 0 });
+[1.0, 0.75, 0.5, 0.25].forEach((f, idx) => {
+  const pts = Array.from({ length: N }, (_, i) => ptAt(i, f));
+  add('polygon', {
+    points: polyStr(pts),
+    fill: idx % 2 === 0 ? COL_WEB_ALT : 'none',
+    stroke: COL_WEB,
+    'stroke-width': idx === 0 ? 2 : 1.4
+  }, webG);
+});
+
+// 6 Spokes
+for (let i = 0; i < N; i++) {
+  const [vx, vy] = ptAt(i, 1.0);
+  add('line', {
+    x1: CX, y1: CY, x2: vx.toFixed(1), y2: vy.toFixed(1),
+    stroke: COL_WEB, 'stroke-width': 1.5
+  }, webG);
+}
+
+// Ring scale numerals along -60 deg bisector (between vertex 0 and vertex 1)
+const scaleAngle = -60 * Math.PI / 180;
+[25, 50, 75, 100].forEach(val => {
+  const f = val / 100;
+  const sx = CX + Math.cos(scaleAngle) * (R * f * 0.866);
+  const sy = CY + Math.sin(scaleAngle) * (R * f * 0.866);
+  const st = add('text', {
+    x: (sx + 4).toFixed(1), y: (sy + 5).toFixed(1), 'text-anchor': 'middle',
+    fill: COL_MUTED, 'font-size': 15, 'font-weight': 700
+  }, webG);
+  st.textContent = String(val);
+});
+
+// Vertex Labels cleanly placed outside radius
+const lblEls = [];
+AXES.forEach((ax, i) => {
+  const a = angleAt(i);
+  const cosA = Math.cos(a), sinA = Math.sin(a);
+  let lx, ly, anchor;
+  if (i === 0) {
+    lx = CX; ly = CY - R - 46; anchor = 'middle';
+  } else if (i === 3) {
+    lx = CX; ly = CY + R + 38; anchor = 'middle';
+  } else if (cosA > 0) {
+    lx = CX + cosA * R + 28; ly = CY + sinA * R - 4; anchor = 'start';
+  } else {
+    lx = CX + cosA * R - 28; ly = CY + sinA * R - 4; anchor = 'end';
+  }
+
+  const lg = add('g', { opacity: 0 });
+  const t1 = add('text', {
+    x: lx.toFixed(1), y: ly.toFixed(1), 'text-anchor': anchor,
+    fill: COL_FG, 'font-size': 21, 'font-weight': 900
+  }, lg);
+  t1.textContent = ax.label;
+
+  const t2 = add('text', {
+    x: lx.toFixed(1), y: (ly + 25).toFixed(1), 'text-anchor': anchor,
+    fill: ACC, 'font-size': 17, 'font-weight': 800
+  }, lg);
+  t2.textContent = `${ax.hero} vs ${ax.base}`;
+  lblEls.push(lg);
+});
+
+// Baseline Polygon + Vertex Dots
+const basePts = AXES.map((ax, i) => ptAt(i, Math.max(0.05, Number(ax.base) / 100)));
+const basePoly = add('polygon', {
+  points: polyStr(AXES.map(() => [CX, CY])),
+  fill: ACC2, 'fill-opacity': SHOT.dark ? '0.20' : '0.16',
+  stroke: ACC2, 'stroke-width': 3.2, 'stroke-dasharray': '7 5',
+  'stroke-linejoin': 'round', opacity: 0
+});
+const baseDots = AXES.map(() => add('circle', {
+  cx: CX, cy: CY, r: 6, fill: COL_DOT_BG, stroke: ACC2, 'stroke-width': 3, opacity: 0
+}));
+
+// Hero Polygon + Vertex Dots
+const heroPts = AXES.map((ax, i) => ptAt(i, Math.max(0.05, Number(ax.hero) / 100)));
+const heroPoly = add('polygon', {
+  points: polyStr(AXES.map(() => [CX, CY])),
+  fill: 'url(#heroRad)',
+  stroke: ACC, 'stroke-width': 4.4,
+  'stroke-linejoin': 'round', opacity: 0
+});
+const heroDots = AXES.map(() => add('circle', {
+  cx: CX, cy: CY, r: 7.5, fill: ACC, stroke: COL_DOT_BG, 'stroke-width': 3, opacity: 0
+}));
+
+function setPolyProgress(polyEl, dotArr, targetPts, p) {
+  const cur = targetPts.map(([tx, ty]) => [CX + (tx - CX) * p, CY + (ty - CY) * p]);
+  polyEl.setAttribute('points', polyStr(cur));
+  cur.forEach(([x, y], idx) => {
+    dotArr[idx].setAttribute('cx', x.toFixed(1));
+    dotArr[idx].setAttribute('cy', y.toFixed(1));
+  });
+}
+
+// Build Right-side 6-Dimension Breakdown Rows
+const dimHost = $('dimList');
+const dimRows = [];
+AXES.forEach(ax => {
+  const delta = Number(ax.hero) - Number(ax.base);
+  const row = document.createElement('div');
+  row.className = 'dim-row';
+  row.innerHTML = `
+    <div class="dim-name">${ax.label}</div>
+    <div class="dim-bars">
+      <div class="mini-track"><div class="mini-fill fill-h" style="width:${Math.min(100, ax.hero)}%; background:${ACC};"></div></div>
+      <div class="mini-track"><div class="mini-fill fill-b" style="width:${Math.min(100, ax.base)}%; background:${ACC2}; opacity:.75;"></div></div>
+    </div>
+    <div class="dim-scores"><strong>${ax.hero}</strong> / ${ax.base}</div>
+    <div class="dim-delta">${delta >= 0 ? '+' : ''}${delta}</div>
+  `;
+  dimHost.appendChild(row);
+  dimRows.push({
+    row,
+    fh: row.querySelector('.fill-h'),
+    fb: row.querySelector('.fill-b')
+  });
+});
+
+if (window.MO && MO.mountFx) MO.mountFx(stage);
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.46 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.50 * mul, ease: 'power4.out' }, 0.24)
+  .fromTo('#sub', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36 * mul, ease: 'power3.out' }, 0.34)
+  .fromTo('#radarCard', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48 * mul, ease: 'power3.out' }, 0.36)
+  .to(webG, { opacity: 1, duration: 0.46 * mul, ease: 'power2.out' }, 0.52);
+
+lblEls.forEach((lg, i) => {
+  tl.to(lg, { opacity: 1, duration: 0.30 * mul, ease: 'power2.out' }, 0.62 + i * 0.05);
+});
+
+// Animate Baseline Polygon first
+const baseState = { p: 0 };
+tl.to(basePoly, { opacity: 1, duration: 0.22 }, 0.84)
+  .to(baseDots, { opacity: 1, duration: 0.28 }, 0.92)
+  .to(baseState, {
+    p: 1, duration: 0.78 * mul, ease: 'power3.out',
+    onUpdate: () => setPolyProgress(basePoly, baseDots, basePts, baseState.p)
+  }, 0.84);
+
+// Animate Hero Polygon sweeping out dramatically
+const heroState = { p: 0 };
+tl.to(heroPoly, { opacity: 1, duration: 0.24 }, 1.24)
+  .to(heroDots, { opacity: 1, duration: 0.28 }, 1.32)
+  .to(heroState, {
+    p: 1, duration: 0.92 * mul, ease: popEase,
+    onUpdate: () => setPolyProgress(heroPoly, heroDots, heroPts, heroState.p)
+  }, 1.24);
+
+// Right cards & counters
+const cHero = { v: 0 }, cBase = { v: 0 };
+const elHero = $('scoreHero'), elBase = $('scoreBase');
+tl.fromTo('#cardHero', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.46 * mul, ease: 'power3.out' }, 0.56)
+  .fromTo('#cardBase', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.46 * mul, ease: 'power3.out' }, 0.66)
+  .to(cHero, { v: heroAvg, duration: 0.96 * mul, ease: 'power3.out', onUpdate: () => { elHero.textContent = cHero.v.toFixed(1); } }, 0.78)
+  .to(cBase, { v: baseAvg, duration: 0.90 * mul, ease: 'power3.out', onUpdate: () => { elBase.textContent = cBase.v.toFixed(1); } }, 0.84)
+  .fromTo('#dimCard', { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48 * mul, ease: 'power3.out' }, 0.88);
+
+dimRows.forEach((d, i) => {
+  const tr = 1.12 + i * 0.08 * mul;
+  tl.fromTo(d.row, { x: 18, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34 * mul, ease: 'power2.out' }, tr)
+    .to(d.fb, { scaleX: 1, duration: 0.56 * mul, ease: 'power3.out' }, tr + 0.06)
+    .to(d.fh, { scaleX: 1, duration: 0.68 * mul, ease: 'expo.out' }, tr + 0.12);
+});
+
+tl.fromTo('#verdict', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.46 * mul, ease: popEase }, 2.18)
+  .to('#foot', { opacity: 1, duration: 0.38 * mul, ease: 'power2.out' }, 2.38);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.2 }, DUR - 0.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_radar'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

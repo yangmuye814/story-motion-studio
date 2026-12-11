@@ -1,0 +1,19 @@
+{
+  "shot": "v3_blender",
+  "hudStyle": "warm",
+  "bg": "#f3eee4",
+  "framesDir": "b3d_monolith",
+  "frameCount": 90,
+  "eyebrow": "BLENDER 3D · ARCHITECTURAL",
+  "titleA": "建筑感旋转碑阵，",
+  "titleB": "确立权威开篇",
+  "sub": "瑞士美术馆暖纸风 3D 雕塑，适配深度科普、社科财经与章节大幕开场",
+  "callouts": [
+    { "color": "#1e1e20", "title": "黑曜石主碑", "sub": "稳重几何体量奠定核心论点基调" },
+    { "color": "#c89b3c", "title": "拉丝黄铜光环", "sub": "极简建筑光影营造出版物高级感" },
+    { "color": "#d9381e", "title": "朱砂红焦点球", "sub": "高饱和视觉锚点迅速聚焦注意力" }
+  ],
+  "footTag": "b3d_monolith",
+  "footTxt": "Blender 5.3 瑞士暖纸棚拍 · 适配权威开场与深度观点",
+  "dur": 5.0
+}
