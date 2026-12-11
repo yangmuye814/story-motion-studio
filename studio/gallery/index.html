@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>动效目录 · story-motion-studio</title>
-<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="gallery.css?v=2">
 </head>
 <body>
 
@@ -28,11 +28,11 @@
   </div>
   <div class="hero-r">
     <div class="stats">
-      <div class="stat"><b id="sTypes">7</b><span>种版面已就绪</span></div>
-      <div class="stat"><b id="sItems">12</b><span>个实例可播放</span></div>
-      <div class="stat"><b>4×6</b><span>动效 × 视觉积木</span></div>
+      <div class="stat"><b id="sItems">41</b><span>个实例可播放</span></div>
+      <div class="stat"><b id="sNonBlender">34</b><span>非 Blender（纯代码）</span></div>
+      <div class="stat"><b id="sBlender">7</b><span>Blender 3D（棚拍）</span></div>
     </div>
-    <p class="hero-note">页面里放的<b>不是录好的视频</b>，是 <code>build.py</code> 现装的整页模板。现在支持按视频类型筛选，并实时拆解拼接 <b>4 套动效配方 × 6 块视觉积木 × 2 套色板</b>。</p>
+    <p class="hero-note">页面里放的<b>不是录好的视频</b>，是 <code>build.py</code> 现装的整页模板。先按<b>大类（非 Blender / Blender 3D）</b>再按<b>5 大叙事功能</b>筛选，点击即实时预览。</p>
   </div>
 </section>
 
@@ -40,16 +40,16 @@
   <aside class="side">
     <div class="search">
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-      <input id="q" placeholder="搜索标题、版面" autocomplete="off">
+      <input id="q" placeholder="搜索名称、功能、风格、Blender" autocomplete="off">
     </div>
 
-    <div class="side-h">视频类型</div>
+    <div class="side-h">渲染大类</div>
+    <div class="engines" id="engines"></div>
+
+    <div class="side-h">按功能筛选</div>
     <div class="genres" id="genres"></div>
 
-    <div class="side-h">版面分类</div>
-    <div class="cats" id="cats"></div>
-
-    <div class="side-h" id="hItems">本类实例</div>
+    <div class="side-h" id="hItems">模板清单</div>
     <div class="items" id="items"></div>
 
     <div class="side-foot">
@@ -61,10 +61,11 @@
   <section class="board">
     <div class="board-h">
       <span class="idx" id="idx">01</span>
+      <span class="eng-pill" id="engPill">非 Blender</span>
       <span class="cat" id="cat">—</span>
       <h2 id="title">载入中</h2>
       <div class="seg skin" id="skin"></div>
-      <span class="badge">模板 · 可拼装</span>
+      <span class="badge" id="typeCode">模板</span>
     </div>
 
     <div class="mixer" id="mixer">
@@ -127,6 +128,6 @@
   </section>
 </main>
 
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

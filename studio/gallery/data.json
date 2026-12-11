@@ -5,26 +5,36 @@
   "height": 1080,
   "fps": 30
  },
+ "engines": [
+  {
+   "id": "non-blender",
+   "label": "非 Blender"
+  },
+  {
+   "id": "blender",
+   "label": "Blender 3D"
+  }
+ ],
  "genres": [
   {
-   "id": "v3-buck",
-   "label": "谷歌明快 V3"
-  },
-  {
-   "id": "style-pack",
-   "label": "多风格大师库"
-  },
-  {
-   "id": "explainer",
-   "label": "知识讲解"
+   "id": "opening",
+   "label": "开场与观点"
   },
   {
    "id": "data",
-   "label": "数据复盘"
+   "label": "数据与指标"
   },
   {
-   "id": "launch",
-   "label": "产品发布"
+   "id": "compare",
+   "label": "对比与筛选"
+  },
+  {
+   "id": "process",
+   "label": "流程与演进"
+  },
+  {
+   "id": "arch",
+   "label": "架构与机理"
   }
  ],
  "motions": [
@@ -93,209 +103,239 @@
   {
    "type": "budget",
    "genre": "data",
+   "engine": "non-blender",
    "name": "预算挤压",
    "status": "ready",
    "dur": 26
   },
   {
    "type": "pipe",
-   "genre": "explainer",
+   "genre": "process",
+   "engine": "non-blender",
    "name": "递减管道",
    "status": "ready",
    "dur": 28
   },
   {
    "type": "card",
-   "genre": "explainer",
+   "genre": "compare",
+   "engine": "non-blender",
    "name": "占位替换",
    "status": "ready",
    "dur": 24
   },
   {
    "type": "statement",
-   "genre": "launch",
+   "genre": "opening",
+   "engine": "non-blender",
    "name": "断言卡",
    "status": "ready",
    "dur": 7.6
   },
   {
    "type": "compare",
-   "genre": "data",
+   "genre": "compare",
+   "engine": "non-blender",
    "name": "双值对比",
    "status": "ready",
    "dur": 14
   },
   {
    "type": "cull",
-   "genre": "explainer",
+   "genre": "compare",
+   "engine": "non-blender",
    "name": "删减筛选",
    "status": "ready",
    "dur": 15
   },
   {
    "type": "showcase",
-   "genre": "launch",
+   "genre": "opening",
+   "engine": "non-blender",
    "name": "发布展板",
    "status": "ready",
    "dur": 12
   },
   {
    "type": "exploded",
-   "genre": "launch",
+   "genre": "arch",
+   "engine": "non-blender",
    "name": "3D分层炸开",
    "status": "ready",
    "dur": 14
   },
   {
    "type": "isometric",
-   "genre": "explainer",
+   "genre": "process",
+   "engine": "non-blender",
    "name": "2.5D立体流",
    "status": "ready",
    "dur": 15
   },
   {
    "type": "branch",
-   "genre": "explainer",
+   "genre": "compare",
+   "engine": "non-blender",
    "name": "脉冲决策树",
    "status": "ready",
    "dur": 14
   },
   {
    "type": "morph",
-   "genre": "data",
+   "genre": "process",
+   "engine": "non-blender",
    "name": "几何变形",
    "status": "ready",
    "dur": 14
   },
   {
    "type": "v3_hook",
-   "genre": "v3-buck",
+   "genre": "opening",
+   "engine": "non-blender",
    "name": "V3 几何开场",
    "status": "ready",
    "dur": 4.6
   },
   {
    "type": "v3_squeeze",
-   "genre": "v3-buck",
+   "genre": "data",
+   "engine": "non-blender",
    "name": "V3 蓝底挤压",
    "status": "ready",
    "dur": 5.2
   },
   {
    "type": "v3_compare",
-   "genre": "v3-buck",
+   "genre": "compare",
+   "engine": "non-blender",
    "name": "V3 撞色对比",
    "status": "ready",
    "dur": 5.0
   },
   {
    "type": "v3_finale",
-   "genre": "v3-buck",
+   "genre": "opening",
+   "engine": "non-blender",
    "name": "V3 包豪斯落版",
    "status": "ready",
    "dur": 5.0
   },
   {
    "type": "v3_chart",
-   "genre": "v3-buck",
+   "genre": "data",
+   "engine": "non-blender",
    "name": "V3 数据生长图",
    "status": "ready",
    "dur": 5.4
   },
   {
    "type": "v3_steps",
-   "genre": "v3-buck",
+   "genre": "process",
+   "engine": "non-blender",
    "name": "V3 三步接力流",
    "status": "ready",
    "dur": 5.4
   },
   {
    "type": "v3_metric",
-   "genre": "v3-buck",
+   "genre": "data",
+   "engine": "non-blender",
    "name": "V3 大数字爆点",
    "status": "ready",
    "dur": 4.8
   },
   {
    "type": "v3_cull",
-   "genre": "v3-buck",
+   "genre": "compare",
+   "engine": "non-blender",
    "name": "V3 逐条消去",
    "status": "ready",
    "dur": 5.2
   },
   {
    "type": "v3_blender",
-   "genre": "v3-buck",
+   "genre": "arch",
+   "engine": "blender",
    "name": "V3 Blender 3D 棚拍",
    "status": "ready",
    "dur": 5.0
   },
   {
    "type": "v3_three",
-   "genre": "v3-buck",
+   "genre": "arch",
+   "engine": "non-blender",
    "name": "V3 实时 3D 棚拍",
    "status": "ready",
    "dur": 5.0
   },
   {
    "type": "v3_timeline",
-   "genre": "v3-buck",
+   "genre": "process",
+   "engine": "non-blender",
    "name": "V3 里程碑时间轴",
    "status": "ready",
    "dur": 5.4
   },
   {
    "type": "v3_bento",
-   "genre": "v3-buck",
+   "genre": "arch",
+   "engine": "non-blender",
    "name": "V3 四格亮点 Bento",
    "status": "ready",
    "dur": 5.2
   },
   {
    "type": "v3_code",
-   "genre": "v3-buck",
+   "genre": "arch",
+   "engine": "non-blender",
    "name": "V3 代码聚光聚焦",
    "status": "ready",
    "dur": 5.4
   },
   {
    "type": "v3_quote",
-   "genre": "v3-buck",
+   "genre": "opening",
+   "engine": "non-blender",
    "name": "V3 金句反转大字",
    "status": "ready",
    "dur": 4.6
   },
   {
    "type": "v3_donut",
-   "genre": "v3-buck",
+   "genre": "data",
+   "engine": "non-blender",
    "name": "V3 构成占比环图",
    "status": "ready",
    "dur": 5.2
   },
   {
    "type": "v3_swiss",
-   "genre": "style-pack",
+   "genre": "opening",
+   "engine": "non-blender",
    "name": "瑞士编辑报纸风",
    "status": "ready",
    "dur": 5.2
   },
   {
    "type": "v3_keynote",
-   "genre": "style-pack",
+   "genre": "opening",
+   "engine": "non-blender",
    "name": "苹果暗夜钛金风",
    "status": "ready",
    "dur": 5.2
   },
   {
    "type": "v3_linear",
-   "genre": "style-pack",
+   "genre": "process",
+   "engine": "non-blender",
    "name": "Linear 极光丝绸风",
    "status": "ready",
    "dur": 5.2
   },
   {
    "type": "source",
-   "genre": "explainer",
+   "genre": "opening",
+   "engine": "non-blender",
    "name": "原文满屏",
    "status": "planned",
    "dur": 24
@@ -303,6 +343,7 @@
   {
    "type": "stack",
    "genre": "data",
+   "engine": "non-blender",
    "name": "清单堆叠",
    "status": "planned",
    "dur": 22
@@ -310,39 +351,534 @@
  ],
  "items": [
   {
-   "id": "branch__routing",
-   "type": "branch",
-   "genre": "explainer",
-   "typeName": "脉冲决策树",
-   "title": "一条内容进来，两道判定精确落到最对的镜头",
+   "id": "v3_hook__brand",
+   "type": "v3_hook",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "几何弹跳开场",
+   "tag": "V3",
+   "order": 1,
+   "typeName": "V3 几何开场",
+   "title": "好动效，不靠运气",
    "titleParts": [
-    "一条内容进来，",
-    "两道判定",
-    "精确落到最对的镜头"
+    "好动效，",
+    "不靠运气",
+    ""
    ],
-   "mechanism": "发光信号彗星沿贝塞尔光纤高速穿梭，抵达判断网关后闪烁评估并路由至胜出叶节点，触发撞击光环同时压暗未命中支路。",
+   "mechanism": "云白纸底 + 四色几何块真实重力挤压落地（Squash & Stretch）→ 磁吸列阵 → 遮罩大字滑出 → 可选蓝色几何球撑满全屏无缝接力转场。",
    "bestFor": [
-    "条件分流与规则路由",
-    "决策树与算法判定逻辑",
-    "多选项排他落点说明"
+    "品牌片高能开场",
+    "Google 明快风格章节引入",
+    "需要无缝衔接蓝底下一镜的片头"
    ],
    "badFor": [
-    "所有分支同时成立（用 showcase）"
+    "需要放大量细节表格数据"
    ],
    "relations": [
-    "conditional"
+    "assertion",
+    "claim"
    ],
-   "dur": 14.0,
-   "source": "scenes/branch__routing.json",
+   "dur": 4.6,
+   "source": "scenes/v3_hook__brand.json",
    "variants": {
-    "paper-violet": "preview/branch__routing__paper-violet.html",
-    "dark-2d": "preview/branch__routing__dark-2d.html"
+    "paper-violet": "preview/v3_hook__brand__paper-violet.html",
+    "dark-2d": "preview/v3_hook__brand__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_quote__insight",
+   "type": "v3_quote",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "金句观点反转",
+   "tag": "V3",
+   "order": 2,
+   "typeName": "V3 金句反转大字",
+   "title": "决定上限的不是算力，多模态常识迁移到物理世界",
+   "titleParts": [
+    "决定上限的不是算力，",
+    "多模态常识迁移到物理世界",
+    ""
+   ],
+   "mechanism": "全屏 Google 绿/红/黄高饱和撞色世界，巨型引号弹性砸落，双行核心观点遮罩错峰冲出并配荧光高光胶囊与出处徽章。",
+   "bestFor": [
+    "章节转折与观点反转暴击",
+    "论文核心洞察与大牛原话引用"
+   ],
+   "badFor": [
+    "需要多维度数据论证的镜头"
+   ],
+   "relations": [
+    "assertion",
+    "claim"
+   ],
+   "dur": 4.6,
+   "source": "scenes/v3_quote__insight.json",
+   "variants": {
+    "paper-violet": "preview/v3_quote__insight__paper-violet.html",
+    "dark-2d": "preview/v3_quote__insight__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_finale__stable",
+   "type": "v3_finale",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "包豪斯收尾落版",
+   "tag": "V3",
+   "order": 3,
+   "typeName": "V3 包豪斯落版",
+   "title": "每一条视频都稳定好看",
+   "titleParts": [
+    "每一条视频",
+    "都稳定好看",
+    ""
+   ],
+   "mechanism": "四枚 Google 包豪斯纯色几何体沿弧线磁吸拼入旋转细轨，右侧大字遮罩滑出配 Google 黄扫笔高光与三枚特征胶囊收束全片。",
+   "bestFor": [
+    "全片品牌收尾落版",
+    "核心价值三点总结",
+    "发布会高质感结语"
+   ],
+   "badFor": [
+    "复杂步骤流程拆解"
+   ],
+   "relations": [
+    "assertion",
+    "launch-showcase"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_finale__stable.json",
+   "variants": {
+    "paper-violet": "preview/v3_finale__stable__paper-violet.html",
+    "dark-2d": "preview/v3_finale__stable__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_swiss__editorial",
+   "type": "v3_swiss",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "瑞士编辑报纸版面",
+   "tag": "瑞士风",
+   "order": 4,
+   "typeName": "瑞士编辑报纸风",
+   "title": "深度解析：结构决定上限",
+   "titleParts": [
+    "深度解析：",
+    "结构决定上限",
+    ""
+   ],
+   "mechanism": "象牙暖纸网格底 + 报刊粗黑头线 + 超大朱砂红索引与双栏深度拆解，右侧 3 条实心进度证据链依次拉满，极简理性出版物美学。",
+   "bestFor": [
+    "深度科普、论文精读、财经复盘与杂志评论",
+    "搭配 b3d_swiss_geo 雕塑 3D 形成完整瑞士风"
+   ],
+   "badFor": [
+    "强娱乐感、高饱和潮玩风"
+   ],
+   "relations": [
+    "decomposition",
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_swiss__editorial.json",
+   "variants": {
+    "paper-violet": "preview/v3_swiss__editorial__paper-violet.html",
+    "dark-2d": "preview/v3_swiss__editorial__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_keynote__titanium",
+   "type": "v3_keynote",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "暗夜钛金旗舰发布",
+   "tag": "钛金风",
+   "order": 5,
+   "typeName": "苹果暗夜钛金风",
+   "title": "重新定义精密性能",
+   "titleParts": [
+    "重新定义精密性能",
+    "",
+    ""
+   ],
+   "mechanism": "纯净石墨黑暗场配极克制冰蓝顶光，钛金属渐变超窄字距大字从遮罩滑出，底部 3 张微反光暗玻璃参数大卡依次亮起。",
+   "bestFor": [
+    "旗舰模型发布、芯片硬件算力与基准跑分突破",
+    "搭配 b3d_titanium_chip 钛金芯片 3D"
+   ],
+   "badFor": [
+    "轻松温暖的生活日常科普"
+   ],
+   "relations": [
+    "launch-showcase",
+    "magnitude"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_keynote__titanium.json",
+   "variants": {
+    "paper-violet": "preview/v3_keynote__titanium__paper-violet.html",
+    "dark-2d": "preview/v3_keynote__titanium__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_blender__swiss",
+   "type": "v3_blender",
+   "engine": "blender",
+   "genre": "opening",
+   "label": "瑞士黄铜天平 3D",
+   "tag": "瑞士风",
+   "order": 15,
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "权衡与杠杆，动态寻回平衡",
+   "titleParts": [
+    "权衡与杠杆，",
+    "动态寻回平衡",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__swiss.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__swiss__paper-violet.html",
+    "dark-2d": "preview/v3_blender__swiss__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_blender__silk",
+   "type": "v3_blender",
+   "engine": "blender",
+   "genre": "opening",
+   "label": "极光流体环结 3D",
+   "tag": "丝绸风",
+   "order": 16,
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "极光流体环结，折射柔美质感",
+   "titleParts": [
+    "极光流体环结，",
+    "折射柔美质感",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__silk.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__silk__paper-violet.html",
+    "dark-2d": "preview/v3_blender__silk__dark-2d.html"
+   }
+  },
+  {
+   "id": "showcase__launch",
+   "type": "showcase",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "液态玻璃发布展板",
+   "tag": "V2",
+   "order": 21,
+   "typeName": "发布展板",
+   "title": "动效与视觉，自由拆解任意拼接",
+   "titleParts": [
+    "动效与视觉，",
+    "自由拆解",
+    "任意拼接"
+   ],
+   "mechanism": "居中高能徽章与标题开场，非对称 1+3 Liquid Glass Bento 网格联动演绎：主圆环仪表、动态脉冲折线、进度条与能力标签齐发，配事件撞击环与棱镜扫光。",
+   "bestFor": [
+    "产品发布特性总览",
+    "版本升级亮点展示",
+    "多维度指标一屏高能呈现",
+    "科技宣发主视觉"
+   ],
+   "badFor": [
+    "单一线性因果推导（用 pipe）",
+    "长段原文拆解（用 card）"
+   ],
+   "relations": [
+    "parallel",
+    "launch-showcase"
+   ],
+   "dur": 12.0,
+   "source": "scenes/showcase__launch.json",
+   "variants": {
+    "paper-violet": "preview/showcase__launch__paper-violet.html",
+    "dark-2d": "preview/showcase__launch__dark-2d.html"
+   }
+  },
+  {
+   "id": "statement__open",
+   "type": "statement",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "极简断言开场",
+   "tag": "V2",
+   "order": 22,
+   "typeName": "断言卡",
+   "title": "一条提示词的旅程",
+   "titleParts": [
+    "一条",
+    "提示词",
+    "的旅程"
+   ],
+   "mechanism": "纯排版：横线展开 → 小标 → 标题逐字 → 副标 → 若干数据点。无插图。",
+   "bestFor": [
+    "章节开场",
+    "章末落点",
+    "单独一句结论",
+    "转场喘息"
+   ],
+   "badFor": [
+    "需要展示过程或对比"
+   ],
+   "relations": [
+    "assertion",
+    "claim"
+   ],
+   "dur": 7.6,
+   "source": "scenes/statement__open.json",
+   "variants": {
+    "paper-violet": "preview/statement__open__paper-violet.html",
+    "dark-2d": "preview/statement__open__dark-2d.html"
+   }
+  },
+  {
+   "id": "statement__chapter2",
+   "type": "statement",
+   "engine": "non-blender",
+   "genre": "opening",
+   "label": "章节过渡断言",
+   "tag": "V2",
+   "order": 23,
+   "typeName": "断言卡",
+   "title": "同样的 5 秒，装不下同样的东西",
+   "titleParts": [
+    "同样的 5 秒，",
+    "装不下",
+    "同样的东西"
+   ],
+   "mechanism": "纯排版：横线展开 → 小标 → 标题逐字 → 副标 → 若干数据点。无插图。",
+   "bestFor": [
+    "章节开场",
+    "章末落点",
+    "单独一句结论",
+    "转场喘息"
+   ],
+   "badFor": [
+    "需要展示过程或对比"
+   ],
+   "relations": [
+    "assertion",
+    "claim"
+   ],
+   "dur": 8.5,
+   "source": "scenes/statement__chapter2.json",
+   "variants": {
+    "paper-violet": "preview/statement__chapter2__paper-violet.html",
+    "dark-2d": "preview/statement__chapter2__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_metric__cotrain",
+   "type": "v3_metric",
+   "engine": "non-blender",
+   "genre": "data",
+   "label": "巨型大数字爆点",
+   "tag": "V3",
+   "order": 1,
+   "typeName": "V3 大数字爆点",
+   "title": "97.6% · 训练数据并非来自目标移动机器人",
+   "titleParts": [
+    "",
+    "97.6%",
+    " · 训练数据并非来自目标移动机器人"
+   ],
+   "mechanism": "全屏 Google 黄/红/蓝高饱和世界，236px 巨型数字高速弹性计数并在定格瞬间炸出几何彩纸与底部 3 枚解释胶囊。",
+   "bestFor": [
+    "震撼单指标爆点（如 97.6% / 100 户）",
+    "节奏中段提神撞色卡点"
+   ],
+   "badFor": [
+    "需要多指标并列展示"
+   ],
+   "relations": [
+    "assertion",
+    "magnitude"
+   ],
+   "dur": 4.8,
+   "source": "scenes/v3_metric__cotrain.json",
+   "variants": {
+    "paper-violet": "preview/v3_metric__cotrain__paper-violet.html",
+    "dark-2d": "preview/v3_metric__cotrain__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_chart__scaling",
+   "type": "v3_chart",
+   "engine": "non-blender",
+   "genre": "data",
+   "label": "弹性柱图与趋势线",
+   "tag": "V3",
+   "order": 2,
+   "typeName": "V3 数据生长图",
+   "title": "训练家庭越多，陌生环境泛化越强",
+   "titleParts": [
+    "训练家庭越多，",
+    "陌生环境泛化越强",
+    ""
+   ],
+   "mechanism": "全屏 Google 绿/自定义撞色世界中的圆润柱图物理弹性生长，叠加平滑趋势曲线与红色参考上限虚线，直观呈现规模定律与趋势跃升。",
+   "bestFor": [
+    "规模定律与实验指标对比",
+    "增长曲线与上限逼近展示",
+    "绿底/亮色撞色高潮镜"
+   ],
+   "badFor": [
+    "超过 8 根柱子的高密度时间序列"
+   ],
+   "relations": [
+    "magnitude",
+    "difference"
+   ],
+   "dur": 5.4,
+   "source": "scenes/v3_chart__scaling.json",
+   "variants": {
+    "paper-violet": "preview/v3_chart__scaling__paper-violet.html",
+    "dark-2d": "preview/v3_chart__scaling__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_donut__mix",
+   "type": "v3_donut",
+   "engine": "non-blender",
+   "genre": "data",
+   "label": "构成占比圆环图",
+   "tag": "V3",
+   "order": 3,
+   "typeName": "V3 构成占比环图",
+   "title": "训练数据配比，一眼看清迁移核心",
+   "titleParts": [
+    "训练数据配比，",
+    "一眼看清迁移核心",
+    ""
+   ],
+   "mechanism": "左侧厚实圆润的 Google 四色分段圆环依次扫出，中央巨型数值高速滚动定格，右侧 3–4 张大圆角图例卡同步滑入展示占比构成。",
+   "bestFor": [
+    "训练数据配比、成本结构、市场份额与消融占比",
+    "强对比组成拆分（如 97.6% vs 2.4%）"
+   ],
+   "badFor": [
+    "超过 5 个极细碎扇区"
+   ],
+   "relations": [
+    "magnitude",
+    "decomposition"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_donut__mix.json",
+   "variants": {
+    "paper-violet": "preview/v3_donut__mix__paper-violet.html",
+    "dark-2d": "preview/v3_donut__mix__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_squeeze__budget",
+   "type": "v3_squeeze",
+   "engine": "non-blender",
+   "genre": "data",
+   "label": "蓝底上限压缩",
+   "tag": "V3",
+   "order": 4,
+   "typeName": "V3 蓝底挤压",
+   "title": "内容变了，版面自己算",
+   "titleParts": [
+    "内容变了，",
+    "版面自己算",
+    ""
+   ],
+   "mechanism": "全屏纯净 Google 蓝反差舞台：3–6 根圆润 Material 胶囊块弹性弹出超限，蓄力后同步阻尼弹簧压缩卡入 100% 白线，红块转绿打勾并可径向纯白扩散无缝转场。",
+   "bestFor": [
+    "容量/时长/预算超限与自动压缩",
+    "明亮风数据可视化主镜",
+    "与云白镜形成强色彩反差"
+   ],
+   "badFor": [
+    "条目超过 6 条（胶囊会过窄）"
+   ],
+   "relations": [
+    "magnitude",
+    "waiting"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_squeeze__budget.json",
+   "variants": {
+    "paper-violet": "preview/v3_squeeze__budget__paper-violet.html",
+    "dark-2d": "preview/v3_squeeze__budget__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_blender__towers",
+   "type": "v3_blender",
+   "engine": "blender",
+   "genre": "data",
+   "label": "五阶实体柱塔 3D",
+   "tag": "明快棚拍",
+   "order": 15,
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "五阶实体柱塔，见证指标跃升",
+   "titleParts": [
+    "五阶实体柱塔，",
+    "见证指标跃升",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__towers.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__towers__paper-violet.html",
+    "dark-2d": "preview/v3_blender__towers__dark-2d.html"
    }
   },
   {
    "id": "budget__film",
    "type": "budget",
+   "engine": "non-blender",
    "genre": "data",
+   "label": "预算挤压 · 时长",
+   "tag": "V2",
+   "order": 21,
    "typeName": "预算挤压",
    "title": "脚本要 7.2 秒，模型只给 5.0 秒",
    "titleParts": [
@@ -375,7 +911,11 @@
   {
    "id": "budget__opex",
    "type": "budget",
+   "engine": "non-blender",
    "genre": "data",
+   "label": "预算挤压 · 成本",
+   "tag": "V2",
+   "order": 22,
    "typeName": "预算挤压",
    "title": "这个月要做的事一共 12.6 万，账上只有 9.0 万",
    "titleParts": [
@@ -406,71 +946,82 @@
    }
   },
   {
-   "id": "card__film",
-   "type": "card",
-   "genre": "explainer",
-   "typeName": "占位替换",
-   "title": "越具体的形容，越落不到 参数 上",
+   "id": "v3_compare__speed",
+   "type": "v3_compare",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "撞色双卡倍率对比",
+   "tag": "V3",
+   "order": 1,
+   "typeName": "V3 撞色对比",
+   "title": "换一段文案，差距一眼见底",
    "titleParts": [
-    "越具体的形容，越落不到 ",
-    "参数",
-    " 上"
+    "换一段文案，",
+    "差距一眼见底",
+    ""
    ],
-   "mechanism": "左侧一张长文本卡，右侧数个虚线空槽；空槽被实心候选卡逐个替换，最后只有一个被选中并留下。",
+   "mechanism": "云白底双色圆润大块对向弹性撞入，中央 Google 黄差值徽章炸开礼花，胜出块微放大突出，底部用黄底高光一句话落锤。",
    "bestFor": [
-    "抽象词 → 具体项",
-    "方案候选对比",
-    "模板填充",
-    "一个输入多种解法"
+    "改前 vs 改后强反差对比",
+    "效率倍率与核心指标胜出",
+    "极简大字冲击对比"
    ],
    "badFor": [
-    "候选之间没有可比性"
+    "三项以上多方案并列对比"
    ],
    "relations": [
-    "decomposition"
+    "alternatives",
+    "difference"
    ],
-   "dur": 24.0,
-   "source": "scenes/card__film.json",
+   "dur": 5.0,
+   "source": "scenes/v3_compare__speed.json",
    "variants": {
-    "paper-violet": "preview/card__film__paper-violet.html",
-    "dark-2d": "preview/card__film__dark-2d.html"
+    "paper-violet": "preview/v3_compare__speed__paper-violet.html",
+    "dark-2d": "preview/v3_compare__speed__dark-2d.html"
    }
   },
   {
-   "id": "card__metric",
-   "type": "card",
-   "genre": "explainer",
-   "typeName": "占位替换",
-   "title": "「体验差」这三个字，落不到指标上",
+   "id": "v3_cull__paradigm",
+   "type": "v3_cull",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "痛点逐条划掉淘汰",
+   "tag": "V3",
+   "order": 2,
+   "typeName": "V3 逐条消去",
+   "title": "传统机器人进陌生家，为什么频频宕机",
    "titleParts": [
-    "「体验差」这三个字，落不到",
-    "指标",
-    "上"
+    "传统机器人进陌生家，",
+    "为什么频频宕机",
+    ""
    ],
-   "mechanism": "左侧一张长文本卡，右侧数个虚线空槽；空槽被实心候选卡逐个替换，最后只有一个被选中并留下。",
+   "mechanism": "全屏 Google 红痛点舞台上 4 条方案卡片依次滑入，随后非保留项被鲜红粗线逐条划掉后退，唯独保留项绿框弹升成为破局答案。",
    "bestFor": [
-    "抽象词 → 具体项",
-    "方案候选对比",
-    "模板填充",
-    "一个输入多种解法"
+    "痛点排除与旧范式证伪",
+    "多方案筛选只留唯一正解"
    ],
    "badFor": [
-    "候选之间没有可比性"
+    "条目超过 5 条"
    ],
    "relations": [
-    "decomposition"
+    "selection",
+    "filter"
    ],
-   "dur": 25.0,
-   "source": "scenes/card__metric.json",
+   "dur": 5.2,
+   "source": "scenes/v3_cull__paradigm.json",
    "variants": {
-    "paper-violet": "preview/card__metric__paper-violet.html",
-    "dark-2d": "preview/card__metric__dark-2d.html"
+    "paper-violet": "preview/v3_cull__paradigm__paper-violet.html",
+    "dark-2d": "preview/v3_cull__paradigm__dark-2d.html"
    }
   },
   {
    "id": "compare__ratio",
    "type": "compare",
-   "genre": "data",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "双值对比 · 比例",
+   "tag": "V2",
+   "order": 21,
    "typeName": "双值对比",
    "title": "要的是 16 : 9，模型给的是 7 : 4",
    "titleParts": [
@@ -505,7 +1056,11 @@
   {
    "id": "compare__spend",
    "type": "compare",
-   "genre": "data",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "双值对比 · 支出",
+   "tag": "V2",
+   "order": 22,
    "typeName": "双值对比",
    "title": "预算是 120 万，十一个月花掉了 147 万",
    "titleParts": [
@@ -540,7 +1095,11 @@
   {
    "id": "cull__actions",
    "type": "cull",
-   "genre": "explainer",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "横排筛选 · 动作",
+   "tag": "V2",
+   "order": 23,
    "typeName": "删减筛选",
    "title": "8 个动作里，只有 5 个 能进画面",
    "titleParts": [
@@ -575,7 +1134,11 @@
   {
    "id": "cull__shots",
    "type": "cull",
-   "genre": "explainer",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "横排筛选 · 镜头",
+   "tag": "V2",
+   "order": 24,
    "typeName": "删减筛选",
    "title": "9 个候选镜头，只有 6 个 进这一章",
    "titleParts": [
@@ -608,106 +1171,220 @@
    }
   },
   {
-   "id": "exploded__arch",
-   "type": "exploded",
-   "genre": "launch",
-   "typeName": "3D分层炸开",
-   "title": "四层独立解耦，像硬件一样严丝合缝",
+   "id": "card__film",
+   "type": "card",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "占位择优 · 剧本",
+   "tag": "V2",
+   "order": 25,
+   "typeName": "占位替换",
+   "title": "越具体的形容，越落不到 参数 上",
    "titleParts": [
-    "四层独立解耦，",
-    "像硬件一样",
-    "严丝合缝"
+    "越具体的形容，越落不到 ",
+    "参数",
+    " 上"
    ],
-   "mechanism": "四块真 3D 透视玻璃板先紧密合体，随后沿 Z 轴弹性炸开露出垂直激光光柱与上升能量光包，右侧引线逐层点亮并同步展开解说卡。",
+   "mechanism": "左侧一张长文本卡，右侧数个虚线空槽；空槽被实心候选卡逐个替换，最后只有一个被选中并留下。",
    "bestFor": [
-    "系统分层架构拆解",
-    "硬件/软件栈层级展开",
-    "多模块解耦关系展示",
-    "产品发布技术架构页"
+    "抽象词 → 具体项",
+    "方案候选对比",
+    "模板填充",
+    "一个输入多种解法"
    ],
    "badFor": [
-    "超过 4 层（立体空间会过挤）",
-    "单纯两个数值对比（用 compare）"
+    "候选之间没有可比性"
    ],
    "relations": [
-    "hierarchy",
-    "detail-scale"
+    "decomposition"
    ],
-   "dur": 14.0,
-   "source": "scenes/exploded__arch.json",
+   "dur": 24.0,
+   "source": "scenes/card__film.json",
    "variants": {
-    "paper-violet": "preview/exploded__arch__paper-violet.html",
-    "dark-2d": "preview/exploded__arch__dark-2d.html"
+    "paper-violet": "preview/card__film__paper-violet.html",
+    "dark-2d": "preview/card__film__dark-2d.html"
    }
   },
   {
-   "id": "isometric__pipeline",
-   "type": "isometric",
-   "genre": "explainer",
-   "typeName": "2.5D立体流",
-   "title": "一份结构化脚本，穿过三座工位自动变成成片",
+   "id": "card__metric",
+   "type": "card",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "占位择优 · 指标",
+   "tag": "V2",
+   "order": 26,
+   "typeName": "占位替换",
+   "title": "「体验差」这三个字，落不到指标上",
    "titleParts": [
-    "一份结构化脚本，",
-    "穿过三座工位",
-    "自动变成成片"
+    "「体验差」这三个字，落不到",
+    "指标",
+    "上"
    ],
-   "mechanism": "三座等轴测 3D 立体机台从地面弹性升起，中央核心旋转能量环与扫描激光启动，多颗 3D 数据立方体沿立体轨道连续运送并在核心转化变色。",
+   "mechanism": "左侧一张长文本卡，右侧数个虚线空槽；空槽被实心候选卡逐个替换，最后只有一个被选中并留下。",
    "bestFor": [
-    "端到端生产流水线演示",
-    "输入 → 加工 → 输出转化机制",
-    "系统工程自动化流程",
-    "字段映射与数据加工"
+    "抽象词 → 具体项",
+    "方案候选对比",
+    "模板填充",
+    "一个输入多种解法"
    ],
    "badFor": [
-    "无明显阶段转化的静态列举"
+    "候选之间没有可比性"
    ],
    "relations": [
-    "correspondence",
-    "recovery"
+    "decomposition"
    ],
-   "dur": 15.0,
-   "source": "scenes/isometric__pipeline.json",
+   "dur": 25.0,
+   "source": "scenes/card__metric.json",
    "variants": {
-    "paper-violet": "preview/isometric__pipeline__paper-violet.html",
-    "dark-2d": "preview/isometric__pipeline__dark-2d.html"
+    "paper-violet": "preview/card__metric__paper-violet.html",
+    "dark-2d": "preview/card__metric__dark-2d.html"
    }
   },
   {
-   "id": "morph__evolution",
-   "type": "morph",
-   "genre": "data",
-   "typeName": "几何变形",
-   "title": "不是换张幻灯片，是系统形态的四次连续蜕变",
+   "id": "branch__routing",
+   "type": "branch",
+   "engine": "non-blender",
+   "genre": "compare",
+   "label": "脉冲决策树路由",
+   "tag": "V2",
+   "order": 27,
+   "typeName": "脉冲决策树",
+   "title": "一条内容进来，两道判定精确落到最对的镜头",
    "titleParts": [
-    "不是换张幻灯片，",
-    "是系统形态的",
-    "四次连续蜕变"
+    "一条内容进来，",
+    "两道判定",
+    "精确落到最对的镜头"
    ],
-   "mechanism": "64 顶点闭合 SVG 轮廓在四种几何形态间带弹性过冲平滑变形，伴随旋转卫星轨道与 Google 四色能量流转，联动右侧四步演进轨。",
+   "mechanism": "发光信号彗星沿贝塞尔光纤高速穿梭，抵达判断网关后闪烁评估并路由至胜出叶节点，触发撞击光环同时压暗未命中支路。",
    "bestFor": [
-    "版本与形态连续演进",
-    "概念从混沌到有序的蜕变",
-    "四阶段成长与升级复盘"
+    "条件分流与规则路由",
+    "决策树与算法判定逻辑",
+    "多选项排他落点说明"
    ],
    "badFor": [
-    "需要精确到小数点的数值对比（用 compare / budget）"
+    "所有分支同时成立（用 showcase）"
    ],
    "relations": [
-    "layout-change",
-    "ordered-series",
-    "history"
+    "conditional"
    ],
    "dur": 14.0,
-   "source": "scenes/morph__evolution.json",
+   "source": "scenes/branch__routing.json",
    "variants": {
-    "paper-violet": "preview/morph__evolution__paper-violet.html",
-    "dark-2d": "preview/morph__evolution__dark-2d.html"
+    "paper-violet": "preview/branch__routing__paper-violet.html",
+    "dark-2d": "preview/branch__routing__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_steps__vla",
+   "type": "v3_steps",
+   "engine": "non-blender",
+   "genre": "process",
+   "label": "三步接力架构流",
+   "tag": "V3",
+   "order": 1,
+   "typeName": "V3 三步接力流",
+   "title": "一个统一模型，三步接力完成长程任务",
+   "titleParts": [
+    "一个统一模型，",
+    "三步接力完成长程任务",
+    ""
+   ],
+   "mechanism": "全屏 Google 蓝/自定义底色上三张大圆角白卡依次弹性弹出，中间由矢量粗箭头接力串联，呈现清晰的三阶段系统架构或分层推理。",
+   "bestFor": [
+    "模型架构三阶段拆解",
+    "分层推理/系统流水线讲解",
+    "方法论三步走"
+   ],
+   "badFor": [
+    "4 步以上超长流程"
+   ],
+   "relations": [
+    "stage-transition",
+    "handoff"
+   ],
+   "dur": 5.4,
+   "source": "scenes/v3_steps__vla.json",
+   "variants": {
+    "paper-violet": "preview/v3_steps__vla__paper-violet.html",
+    "dark-2d": "preview/v3_steps__vla__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_timeline__roadmap",
+   "type": "v3_timeline",
+   "engine": "non-blender",
+   "genre": "process",
+   "label": "发光弹珠里程碑轴",
+   "tag": "V3",
+   "order": 2,
+   "typeName": "V3 里程碑时间轴",
+   "title": "从单任务到通用，四代能力跃迁",
+   "titleParts": [
+    "从单任务到通用，",
+    "四代能力跃迁",
+    ""
+   ],
+   "mechanism": "发光进度弹珠沿粗圆角轨道依次滑过 3–4 个 Google 四色里程碑节点，上下错峰弹出大圆角版本卡片并在终点炸出星芒。",
+   "bestFor": [
+    "技术演进史与版本迭代路线图",
+    "论文发展脉络与阶段性突破"
+   ],
+   "badFor": [
+    "超过 5 个节点的密集日程表"
+   ],
+   "relations": [
+    "stage-transition",
+    "handoff"
+   ],
+   "dur": 5.4,
+   "source": "scenes/v3_timeline__roadmap.json",
+   "variants": {
+    "paper-violet": "preview/v3_timeline__roadmap__paper-violet.html",
+    "dark-2d": "preview/v3_timeline__roadmap__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_linear__workflow",
+   "type": "v3_linear",
+   "engine": "non-blender",
+   "genre": "process",
+   "label": "极光丝绸工作流",
+   "tag": "丝绸风",
+   "order": 3,
+   "typeName": "Linear 极光丝绸风",
+   "title": "自动化 Agent 流水线，毫秒级丝滑流转",
+   "titleParts": [
+    "自动化 Agent 流水线，",
+    "毫秒级丝滑流转",
+    ""
+   ],
+   "mechanism": "极净冷灰白配靛蓝/湖青/兰紫漫反射极光，居中半透明浮层工作流面板依次激活 3 条带状态徽章与毫秒耗时的任务流。",
+   "bestFor": [
+    "AI Agent 工作流、开发者工具与现代 SaaS 产品演示",
+    "搭配 b3d_silk_prism 流体环结 3D"
+   ],
+   "badFor": [
+    "复古传统纸媒风格"
+   ],
+   "relations": [
+    "stage-transition",
+    "handoff"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_linear__workflow.json",
+   "variants": {
+    "paper-violet": "preview/v3_linear__workflow__paper-violet.html",
+    "dark-2d": "preview/v3_linear__workflow__dark-2d.html"
    }
   },
   {
    "id": "pipe__talk",
    "type": "pipe",
-   "genre": "explainer",
+   "engine": "non-blender",
+   "genre": "process",
+   "label": "递减漏斗管道",
+   "tag": "V2",
+   "order": 21,
    "typeName": "递减管道",
    "title": "二十四分钟到十八分钟，靠四道删减",
    "titleParts": [
@@ -739,111 +1416,90 @@
    }
   },
   {
-   "id": "showcase__launch",
-   "type": "showcase",
-   "genre": "launch",
-   "typeName": "发布展板",
-   "title": "动效与视觉，自由拆解任意拼接",
+   "id": "isometric__pipeline",
+   "type": "isometric",
+   "engine": "non-blender",
+   "genre": "process",
+   "label": "2.5D 立体流水线",
+   "tag": "V2",
+   "order": 22,
+   "typeName": "2.5D立体流",
+   "title": "一份结构化脚本，穿过三座工位自动变成成片",
    "titleParts": [
-    "动效与视觉，",
-    "自由拆解",
-    "任意拼接"
+    "一份结构化脚本，",
+    "穿过三座工位",
+    "自动变成成片"
    ],
-   "mechanism": "居中高能徽章与标题开场，非对称 1+3 Liquid Glass Bento 网格联动演绎：主圆环仪表、动态脉冲折线、进度条与能力标签齐发，配事件撞击环与棱镜扫光。",
+   "mechanism": "三座等轴测 3D 立体机台从地面弹性升起，中央核心旋转能量环与扫描激光启动，多颗 3D 数据立方体沿立体轨道连续运送并在核心转化变色。",
    "bestFor": [
-    "产品发布特性总览",
-    "版本升级亮点展示",
-    "多维度指标一屏高能呈现",
-    "科技宣发主视觉"
+    "端到端生产流水线演示",
+    "输入 → 加工 → 输出转化机制",
+    "系统工程自动化流程",
+    "字段映射与数据加工"
    ],
    "badFor": [
-    "单一线性因果推导（用 pipe）",
-    "长段原文拆解（用 card）"
+    "无明显阶段转化的静态列举"
    ],
    "relations": [
-    "parallel",
-    "launch-showcase"
+    "correspondence",
+    "recovery"
    ],
-   "dur": 12.0,
-   "source": "scenes/showcase__launch.json",
+   "dur": 15.0,
+   "source": "scenes/isometric__pipeline.json",
    "variants": {
-    "paper-violet": "preview/showcase__launch__paper-violet.html",
-    "dark-2d": "preview/showcase__launch__dark-2d.html"
+    "paper-violet": "preview/isometric__pipeline__paper-violet.html",
+    "dark-2d": "preview/isometric__pipeline__dark-2d.html"
    }
   },
   {
-   "id": "statement__chapter2",
-   "type": "statement",
-   "genre": "launch",
-   "typeName": "断言卡",
-   "title": "同样的 5 秒，装不下同样的东西",
+   "id": "morph__evolution",
+   "type": "morph",
+   "engine": "non-blender",
+   "genre": "process",
+   "label": "64 顶点几何演进",
+   "tag": "V2",
+   "order": 23,
+   "typeName": "几何变形",
+   "title": "不是换张幻灯片，是系统形态的四次连续蜕变",
    "titleParts": [
-    "同样的 5 秒，",
-    "装不下",
-    "同样的东西"
+    "不是换张幻灯片，",
+    "是系统形态的",
+    "四次连续蜕变"
    ],
-   "mechanism": "纯排版：横线展开 → 小标 → 标题逐字 → 副标 → 若干数据点。无插图。",
+   "mechanism": "64 顶点闭合 SVG 轮廓在四种几何形态间带弹性过冲平滑变形，伴随旋转卫星轨道与 Google 四色能量流转，联动右侧四步演进轨。",
    "bestFor": [
-    "章节开场",
-    "章末落点",
-    "单独一句结论",
-    "转场喘息"
+    "版本与形态连续演进",
+    "概念从混沌到有序的蜕变",
+    "四阶段成长与升级复盘"
    ],
    "badFor": [
-    "需要展示过程或对比"
+    "需要精确到小数点的数值对比（用 compare / budget）"
    ],
    "relations": [
-    "assertion",
-    "claim"
+    "layout-change",
+    "ordered-series",
+    "history"
    ],
-   "dur": 8.5,
-   "source": "scenes/statement__chapter2.json",
+   "dur": 14.0,
+   "source": "scenes/morph__evolution.json",
    "variants": {
-    "paper-violet": "preview/statement__chapter2__paper-violet.html",
-    "dark-2d": "preview/statement__chapter2__dark-2d.html"
-   }
-  },
-  {
-   "id": "statement__open",
-   "type": "statement",
-   "genre": "launch",
-   "typeName": "断言卡",
-   "title": "一条提示词的旅程",
-   "titleParts": [
-    "一条",
-    "提示词",
-    "的旅程"
-   ],
-   "mechanism": "纯排版：横线展开 → 小标 → 标题逐字 → 副标 → 若干数据点。无插图。",
-   "bestFor": [
-    "章节开场",
-    "章末落点",
-    "单独一句结论",
-    "转场喘息"
-   ],
-   "badFor": [
-    "需要展示过程或对比"
-   ],
-   "relations": [
-    "assertion",
-    "claim"
-   ],
-   "dur": 7.6,
-   "source": "scenes/statement__open.json",
-   "variants": {
-    "paper-violet": "preview/statement__open__paper-violet.html",
-    "dark-2d": "preview/statement__open__dark-2d.html"
+    "paper-violet": "preview/morph__evolution__paper-violet.html",
+    "dark-2d": "preview/morph__evolution__dark-2d.html"
    }
   },
   {
    "id": "v3_bento__features",
    "type": "v3_bento",
-   "genre": "v3-buck",
+   "engine": "non-blender",
+   "genre": "arch",
+   "label": "四格亮点 Bento",
+   "tag": "V3",
+   "order": 1,
    "typeName": "V3 四格亮点 Bento",
-   "title": "",
+   "title": "四大硬核能力，装进同一套引擎",
    "titleParts": [
-    "",
-    "",
+    "四大硬核能力，",
+    "装进同一套引擎",
     ""
    ],
    "mechanism": "全屏 Google 蓝底色上 4 张大圆角 Bento 网格卡片（含 1 张炭黑金字主卡）从四向弹性挤入，内置动态矢量图标与核心 KPI 大数。",
@@ -866,255 +1522,18 @@
    }
   },
   {
-   "id": "v3_blender__chips",
-   "type": "v3_blender",
-   "genre": "v3-buck",
-   "typeName": "V3 Blender 3D 棚拍",
-   "title": "",
-   "titleParts": [
-    "",
-    "",
-    ""
-   ],
-   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
-   "bestFor": [
-    "机械臂/硬件/空间轨迹等真 3D 演示",
-    "论文核心机制的电影感高光镜"
-   ],
-   "badFor": [
-    "纯文字观点陈述"
-   ],
-   "relations": [
-    "launch-showcase",
-    "decomposition"
-   ],
-   "dur": 5.0,
-   "source": "scenes/v3_blender__chips.json",
-   "variants": {
-    "paper-violet": "preview/v3_blender__chips__paper-violet.html",
-    "dark-2d": "preview/v3_blender__chips__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_blender__hub",
-   "type": "v3_blender",
-   "genre": "v3-buck",
-   "typeName": "V3 Blender 3D 棚拍",
-   "title": "",
-   "titleParts": [
-    "",
-    "",
-    ""
-   ],
-   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
-   "bestFor": [
-    "机械臂/硬件/空间轨迹等真 3D 演示",
-    "论文核心机制的电影感高光镜"
-   ],
-   "badFor": [
-    "纯文字观点陈述"
-   ],
-   "relations": [
-    "launch-showcase",
-    "decomposition"
-   ],
-   "dur": 5.0,
-   "source": "scenes/v3_blender__hub.json",
-   "variants": {
-    "paper-violet": "preview/v3_blender__hub__paper-violet.html",
-    "dark-2d": "preview/v3_blender__hub__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_blender__pi05",
-   "type": "v3_blender",
-   "genre": "v3-buck",
-   "typeName": "V3 Blender 3D 棚拍",
-   "title": "",
-   "titleParts": [
-    "",
-    "",
-    ""
-   ],
-   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
-   "bestFor": [
-    "机械臂/硬件/空间轨迹等真 3D 演示",
-    "论文核心机制的电影感高光镜"
-   ],
-   "badFor": [
-    "纯文字观点陈述"
-   ],
-   "relations": [
-    "launch-showcase",
-    "decomposition"
-   ],
-   "dur": 5.0,
-   "source": "scenes/v3_blender__pi05.json",
-   "variants": {
-    "paper-violet": "preview/v3_blender__pi05__paper-violet.html",
-    "dark-2d": "preview/v3_blender__pi05__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_blender__silk",
-   "type": "v3_blender",
-   "genre": "v3-buck",
-   "typeName": "V3 Blender 3D 棚拍",
-   "title": "",
-   "titleParts": [
-    "",
-    "",
-    ""
-   ],
-   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
-   "bestFor": [
-    "机械臂/硬件/空间轨迹等真 3D 演示",
-    "论文核心机制的电影感高光镜"
-   ],
-   "badFor": [
-    "纯文字观点陈述"
-   ],
-   "relations": [
-    "launch-showcase",
-    "decomposition"
-   ],
-   "dur": 5.0,
-   "source": "scenes/v3_blender__silk.json",
-   "variants": {
-    "paper-violet": "preview/v3_blender__silk__paper-violet.html",
-    "dark-2d": "preview/v3_blender__silk__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_blender__swiss",
-   "type": "v3_blender",
-   "genre": "v3-buck",
-   "typeName": "V3 Blender 3D 棚拍",
-   "title": "",
-   "titleParts": [
-    "",
-    "",
-    ""
-   ],
-   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
-   "bestFor": [
-    "机械臂/硬件/空间轨迹等真 3D 演示",
-    "论文核心机制的电影感高光镜"
-   ],
-   "badFor": [
-    "纯文字观点陈述"
-   ],
-   "relations": [
-    "launch-showcase",
-    "decomposition"
-   ],
-   "dur": 5.0,
-   "source": "scenes/v3_blender__swiss.json",
-   "variants": {
-    "paper-violet": "preview/v3_blender__swiss__paper-violet.html",
-    "dark-2d": "preview/v3_blender__swiss__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_blender__titanium",
-   "type": "v3_blender",
-   "genre": "v3-buck",
-   "typeName": "V3 Blender 3D 棚拍",
-   "title": "",
-   "titleParts": [
-    "",
-    "",
-    ""
-   ],
-   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
-   "bestFor": [
-    "机械臂/硬件/空间轨迹等真 3D 演示",
-    "论文核心机制的电影感高光镜"
-   ],
-   "badFor": [
-    "纯文字观点陈述"
-   ],
-   "relations": [
-    "launch-showcase",
-    "decomposition"
-   ],
-   "dur": 5.0,
-   "source": "scenes/v3_blender__titanium.json",
-   "variants": {
-    "paper-violet": "preview/v3_blender__titanium__paper-violet.html",
-    "dark-2d": "preview/v3_blender__titanium__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_blender__towers",
-   "type": "v3_blender",
-   "genre": "v3-buck",
-   "typeName": "V3 Blender 3D 棚拍",
-   "title": "",
-   "titleParts": [
-    "",
-    "",
-    ""
-   ],
-   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
-   "bestFor": [
-    "机械臂/硬件/空间轨迹等真 3D 演示",
-    "论文核心机制的电影感高光镜"
-   ],
-   "badFor": [
-    "纯文字观点陈述"
-   ],
-   "relations": [
-    "launch-showcase",
-    "decomposition"
-   ],
-   "dur": 5.0,
-   "source": "scenes/v3_blender__towers.json",
-   "variants": {
-    "paper-violet": "preview/v3_blender__towers__paper-violet.html",
-    "dark-2d": "preview/v3_blender__towers__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_chart__scaling",
-   "type": "v3_chart",
-   "genre": "v3-buck",
-   "typeName": "V3 数据生长图",
-   "title": "",
-   "titleParts": [
-    "",
-    "",
-    ""
-   ],
-   "mechanism": "全屏 Google 绿/自定义撞色世界中的圆润柱图物理弹性生长，叠加平滑趋势曲线与红色参考上限虚线，直观呈现规模定律与趋势跃升。",
-   "bestFor": [
-    "规模定律与实验指标对比",
-    "增长曲线与上限逼近展示",
-    "绿底/亮色撞色高潮镜"
-   ],
-   "badFor": [
-    "超过 8 根柱子的高密度时间序列"
-   ],
-   "relations": [
-    "magnitude",
-    "difference"
-   ],
-   "dur": 5.4,
-   "source": "scenes/v3_chart__scaling.json",
-   "variants": {
-    "paper-violet": "preview/v3_chart__scaling__paper-violet.html",
-    "dark-2d": "preview/v3_chart__scaling__dark-2d.html"
-   }
-  },
-  {
    "id": "v3_code__mechanism",
    "type": "v3_code",
-   "genre": "v3-buck",
+   "engine": "non-blender",
+   "genre": "arch",
+   "label": "代码逐行聚光讲解",
+   "tag": "V3",
+   "order": 2,
    "typeName": "V3 代码聚光聚焦",
-   "title": "",
+   "title": "核心机制，六行伪代码看懂",
    "titleParts": [
-    "",
-    "",
+    "核心机制，",
+    "六行伪代码看懂",
     ""
    ],
    "mechanism": "深炭极净代码窗逐行浮现核心算法/伪代码，随后 Google 黄聚光条锁定关键行、其余行退暗，右侧同步弹出彩色大白解释卡。",
@@ -1137,379 +1556,18 @@
    }
   },
   {
-   "id": "v3_compare__speed",
-   "type": "v3_compare",
-   "genre": "v3-buck",
-   "typeName": "V3 撞色对比",
-   "title": "换一段文案，差距一眼见底",
-   "titleParts": [
-    "换一段文案，",
-    "差距一眼见底",
-    ""
-   ],
-   "mechanism": "云白底双色圆润大块对向弹性撞入，中央 Google 黄差值徽章炸开礼花，胜出块微放大突出，底部用黄底高光一句话落锤。",
-   "bestFor": [
-    "改前 vs 改后强反差对比",
-    "效率倍率与核心指标胜出",
-    "极简大字冲击对比"
-   ],
-   "badFor": [
-    "三项以上多方案并列对比"
-   ],
-   "relations": [
-    "alternatives",
-    "difference"
-   ],
-   "dur": 5.0,
-   "source": "scenes/v3_compare__speed.json",
-   "variants": {
-    "paper-violet": "preview/v3_compare__speed__paper-violet.html",
-    "dark-2d": "preview/v3_compare__speed__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_cull__paradigm",
-   "type": "v3_cull",
-   "genre": "v3-buck",
-   "typeName": "V3 逐条消去",
-   "title": "",
-   "titleParts": [
-    "",
-    "",
-    ""
-   ],
-   "mechanism": "全屏 Google 红痛点舞台上 4 条方案卡片依次滑入，随后非保留项被鲜红粗线逐条划掉后退，唯独保留项绿框弹升成为破局答案。",
-   "bestFor": [
-    "痛点排除与旧范式证伪",
-    "多方案筛选只留唯一正解"
-   ],
-   "badFor": [
-    "条目超过 5 条"
-   ],
-   "relations": [
-    "selection",
-    "filter"
-   ],
-   "dur": 5.2,
-   "source": "scenes/v3_cull__paradigm.json",
-   "variants": {
-    "paper-violet": "preview/v3_cull__paradigm__paper-violet.html",
-    "dark-2d": "preview/v3_cull__paradigm__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_donut__mix",
-   "type": "v3_donut",
-   "genre": "v3-buck",
-   "typeName": "V3 构成占比环图",
-   "title": "",
-   "titleParts": [
-    "",
-    "",
-    ""
-   ],
-   "mechanism": "左侧厚实圆润的 Google 四色分段圆环依次扫出，中央巨型数值高速滚动定格，右侧 3–4 张大圆角图例卡同步滑入展示占比构成。",
-   "bestFor": [
-    "训练数据配比、成本结构、市场份额与消融占比",
-    "强对比组成拆分（如 97.6% vs 2.4%）"
-   ],
-   "badFor": [
-    "超过 5 个极细碎扇区"
-   ],
-   "relations": [
-    "magnitude",
-    "decomposition"
-   ],
-   "dur": 5.2,
-   "source": "scenes/v3_donut__mix.json",
-   "variants": {
-    "paper-violet": "preview/v3_donut__mix__paper-violet.html",
-    "dark-2d": "preview/v3_donut__mix__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_finale__stable",
-   "type": "v3_finale",
-   "genre": "v3-buck",
-   "typeName": "V3 包豪斯落版",
-   "title": "每一条视频都稳定好看",
-   "titleParts": [
-    "每一条视频",
-    "都稳定好看",
-    ""
-   ],
-   "mechanism": "四枚 Google 包豪斯纯色几何体沿弧线磁吸拼入旋转细轨，右侧大字遮罩滑出配 Google 黄扫笔高光与三枚特征胶囊收束全片。",
-   "bestFor": [
-    "全片品牌收尾落版",
-    "核心价值三点总结",
-    "发布会高质感结语"
-   ],
-   "badFor": [
-    "复杂步骤流程拆解"
-   ],
-   "relations": [
-    "assertion",
-    "launch-showcase"
-   ],
-   "dur": 5.0,
-   "source": "scenes/v3_finale__stable.json",
-   "variants": {
-    "paper-violet": "preview/v3_finale__stable__paper-violet.html",
-    "dark-2d": "preview/v3_finale__stable__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_hook__brand",
-   "type": "v3_hook",
-   "genre": "v3-buck",
-   "typeName": "V3 几何开场",
-   "title": "好动效，不靠运气",
-   "titleParts": [
-    "好动效，",
-    "不靠运气",
-    ""
-   ],
-   "mechanism": "云白纸底 + 四色几何块真实重力挤压落地（Squash & Stretch）→ 磁吸列阵 → 遮罩大字滑出 → 可选蓝色几何球撑满全屏无缝接力转场。",
-   "bestFor": [
-    "品牌片高能开场",
-    "Google 明快风格章节引入",
-    "需要无缝衔接蓝底下一镜的片头"
-   ],
-   "badFor": [
-    "需要放大量细节表格数据"
-   ],
-   "relations": [
-    "assertion",
-    "claim"
-   ],
-   "dur": 4.6,
-   "source": "scenes/v3_hook__brand.json",
-   "variants": {
-    "paper-violet": "preview/v3_hook__brand__paper-violet.html",
-    "dark-2d": "preview/v3_hook__brand__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_keynote__titanium",
-   "type": "v3_keynote",
-   "genre": "style-pack",
-   "typeName": "苹果暗夜钛金风",
-   "title": "重新定义精密性能",
-   "titleParts": [
-    "重新定义精密性能",
-    "",
-    ""
-   ],
-   "mechanism": "纯净石墨黑暗场配极克制冰蓝顶光，钛金属渐变超窄字距大字从遮罩滑出，底部 3 张微反光暗玻璃参数大卡依次亮起。",
-   "bestFor": [
-    "旗舰模型发布、芯片硬件算力与基准跑分突破",
-    "搭配 b3d_titanium_chip 钛金芯片 3D"
-   ],
-   "badFor": [
-    "轻松温暖的生活日常科普"
-   ],
-   "relations": [
-    "launch-showcase",
-    "magnitude"
-   ],
-   "dur": 5.2,
-   "source": "scenes/v3_keynote__titanium.json",
-   "variants": {
-    "paper-violet": "preview/v3_keynote__titanium__paper-violet.html",
-    "dark-2d": "preview/v3_keynote__titanium__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_linear__workflow",
-   "type": "v3_linear",
-   "genre": "style-pack",
-   "typeName": "Linear 极光丝绸风",
-   "title": "",
-   "titleParts": [
-    "",
-    "",
-    ""
-   ],
-   "mechanism": "极净冷灰白配靛蓝/湖青/兰紫漫反射极光，居中半透明浮层工作流面板依次激活 3 条带状态徽章与毫秒耗时的任务流。",
-   "bestFor": [
-    "AI Agent 工作流、开发者工具与现代 SaaS 产品演示",
-    "搭配 b3d_silk_prism 流体环结 3D"
-   ],
-   "badFor": [
-    "复古传统纸媒风格"
-   ],
-   "relations": [
-    "stage-transition",
-    "handoff"
-   ],
-   "dur": 5.2,
-   "source": "scenes/v3_linear__workflow.json",
-   "variants": {
-    "paper-violet": "preview/v3_linear__workflow__paper-violet.html",
-    "dark-2d": "preview/v3_linear__workflow__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_metric__cotrain",
-   "type": "v3_metric",
-   "genre": "v3-buck",
-   "typeName": "V3 大数字爆点",
-   "title": "",
-   "titleParts": [
-    "",
-    "",
-    ""
-   ],
-   "mechanism": "全屏 Google 黄/红/蓝高饱和世界，236px 巨型数字高速弹性计数并在定格瞬间炸出几何彩纸与底部 3 枚解释胶囊。",
-   "bestFor": [
-    "震撼单指标爆点（如 97.6% / 100 户）",
-    "节奏中段提神撞色卡点"
-   ],
-   "badFor": [
-    "需要多指标并列展示"
-   ],
-   "relations": [
-    "assertion",
-    "magnitude"
-   ],
-   "dur": 4.8,
-   "source": "scenes/v3_metric__cotrain.json",
-   "variants": {
-    "paper-violet": "preview/v3_metric__cotrain__paper-violet.html",
-    "dark-2d": "preview/v3_metric__cotrain__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_quote__insight",
-   "type": "v3_quote",
-   "genre": "v3-buck",
-   "typeName": "V3 金句反转大字",
-   "title": "",
-   "titleParts": [
-    "",
-    "",
-    ""
-   ],
-   "mechanism": "全屏 Google 绿/红/黄高饱和撞色世界，巨型引号弹性砸落，双行核心观点遮罩错峰冲出并配荧光高光胶囊与出处徽章。",
-   "bestFor": [
-    "章节转折与观点反转暴击",
-    "论文核心洞察与大牛原话引用"
-   ],
-   "badFor": [
-    "需要多维度数据论证的镜头"
-   ],
-   "relations": [
-    "assertion",
-    "claim"
-   ],
-   "dur": 4.6,
-   "source": "scenes/v3_quote__insight.json",
-   "variants": {
-    "paper-violet": "preview/v3_quote__insight__paper-violet.html",
-    "dark-2d": "preview/v3_quote__insight__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_squeeze__budget",
-   "type": "v3_squeeze",
-   "genre": "v3-buck",
-   "typeName": "V3 蓝底挤压",
-   "title": "内容变了，版面自己算",
-   "titleParts": [
-    "内容变了，",
-    "版面自己算",
-    ""
-   ],
-   "mechanism": "全屏纯净 Google 蓝反差舞台：3–6 根圆润 Material 胶囊块弹性弹出超限，蓄力后同步阻尼弹簧压缩卡入 100% 白线，红块转绿打勾并可径向纯白扩散无缝转场。",
-   "bestFor": [
-    "容量/时长/预算超限与自动压缩",
-    "明亮风数据可视化主镜",
-    "与云白镜形成强色彩反差"
-   ],
-   "badFor": [
-    "条目超过 6 条（胶囊会过窄）"
-   ],
-   "relations": [
-    "magnitude",
-    "waiting"
-   ],
-   "dur": 5.2,
-   "source": "scenes/v3_squeeze__budget.json",
-   "variants": {
-    "paper-violet": "preview/v3_squeeze__budget__paper-violet.html",
-    "dark-2d": "preview/v3_squeeze__budget__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_steps__vla",
-   "type": "v3_steps",
-   "genre": "v3-buck",
-   "typeName": "V3 三步接力流",
-   "title": "",
-   "titleParts": [
-    "",
-    "",
-    ""
-   ],
-   "mechanism": "全屏 Google 蓝/自定义底色上三张大圆角白卡依次弹性弹出，中间由矢量粗箭头接力串联，呈现清晰的三阶段系统架构或分层推理。",
-   "bestFor": [
-    "模型架构三阶段拆解",
-    "分层推理/系统流水线讲解",
-    "方法论三步走"
-   ],
-   "badFor": [
-    "4 步以上超长流程"
-   ],
-   "relations": [
-    "stage-transition",
-    "handoff"
-   ],
-   "dur": 5.4,
-   "source": "scenes/v3_steps__vla.json",
-   "variants": {
-    "paper-violet": "preview/v3_steps__vla__paper-violet.html",
-    "dark-2d": "preview/v3_steps__vla__dark-2d.html"
-   }
-  },
-  {
-   "id": "v3_swiss__editorial",
-   "type": "v3_swiss",
-   "genre": "style-pack",
-   "typeName": "瑞士编辑报纸风",
-   "title": "",
-   "titleParts": [
-    "",
-    "",
-    ""
-   ],
-   "mechanism": "象牙暖纸网格底 + 报刊粗黑头线 + 超大朱砂红索引与双栏深度拆解，右侧 3 条实心进度证据链依次拉满，极简理性出版物美学。",
-   "bestFor": [
-    "深度科普、论文精读、财经复盘与杂志评论",
-    "搭配 b3d_swiss_geo 雕塑 3D 形成完整瑞士风"
-   ],
-   "badFor": [
-    "强娱乐感、高饱和潮玩风"
-   ],
-   "relations": [
-    "decomposition",
-    "assertion"
-   ],
-   "dur": 5.2,
-   "source": "scenes/v3_swiss__editorial.json",
-   "variants": {
-    "paper-violet": "preview/v3_swiss__editorial__paper-violet.html",
-    "dark-2d": "preview/v3_swiss__editorial__dark-2d.html"
-   }
-  },
-  {
    "id": "v3_three__layers",
    "type": "v3_three",
-   "genre": "v3-buck",
+   "engine": "non-blender",
+   "genre": "arch",
+   "label": "实时 3D 四层架构",
+   "tag": "Three.js",
+   "order": 4,
    "typeName": "V3 实时 3D 棚拍",
-   "title": "",
+   "title": "四层系统架构，立体浮空拆解",
    "titleParts": [
-    "",
-    "",
+    "四层系统架构，",
+    "立体浮空拆解",
     ""
    ],
    "mechanism": "零 Blender 依赖的纯浏览器 Three.js 明快棚拍 3D：内置 robot（机械臂流轨迹）/ layers（四层架构浮空炸开）/ orbit（多节点三维轨道簇）三套参数化场景，跨电脑改 JSON 即实时重渲染。",
@@ -1534,12 +1592,16 @@
   {
    "id": "v3_three__robot",
    "type": "v3_three",
-   "genre": "v3-buck",
+   "engine": "non-blender",
+   "genre": "arch",
+   "label": "实时 3D 机械臂",
+   "tag": "Three.js",
+   "order": 5,
    "typeName": "V3 实时 3D 棚拍",
-   "title": "",
+   "title": "不装 Blender，也能实时出 3D",
    "titleParts": [
-    "",
-    "",
+    "不装 Blender，",
+    "也能实时出 3D",
     ""
    ],
    "mechanism": "零 Blender 依赖的纯浏览器 Three.js 明快棚拍 3D：内置 robot（机械臂流轨迹）/ layers（四层架构浮空炸开）/ orbit（多节点三维轨道簇）三套参数化场景，跨电脑改 JSON 即实时重渲染。",
@@ -1562,33 +1624,176 @@
    }
   },
   {
-   "id": "v3_timeline__roadmap",
-   "type": "v3_timeline",
-   "genre": "v3-buck",
-   "typeName": "V3 里程碑时间轴",
-   "title": "",
+   "id": "v3_blender__chips",
+   "type": "v3_blender",
+   "engine": "blender",
+   "genre": "arch",
+   "label": "四层芯片炸开 3D",
+   "tag": "明快棚拍",
+   "order": 12,
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "四层架构模块，立体分层拆解",
    "titleParts": [
-    "",
-    "",
+    "四层架构模块，",
+    "立体分层拆解",
     ""
    ],
-   "mechanism": "发光进度弹珠沿粗圆角轨道依次滑过 3–4 个 Google 四色里程碑节点，上下错峰弹出大圆角版本卡片并在终点炸出星芒。",
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
    "bestFor": [
-    "技术演进史与版本迭代路线图",
-    "论文发展脉络与阶段性突破"
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
    ],
    "badFor": [
-    "超过 5 个节点的密集日程表"
+    "纯文字观点陈述"
    ],
    "relations": [
-    "stage-transition",
-    "handoff"
+    "launch-showcase",
+    "decomposition"
    ],
-   "dur": 5.4,
-   "source": "scenes/v3_timeline__roadmap.json",
+   "dur": 5.0,
+   "source": "scenes/v3_blender__chips.json",
    "variants": {
-    "paper-violet": "preview/v3_timeline__roadmap__paper-violet.html",
-    "dark-2d": "preview/v3_timeline__roadmap__dark-2d.html"
+    "paper-violet": "preview/v3_blender__chips__paper-violet.html",
+    "dark-2d": "preview/v3_blender__chips__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_blender__titanium",
+   "type": "v3_blender",
+   "engine": "blender",
+   "genre": "arch",
+   "label": "暗夜钛金芯片 3D",
+   "tag": "钛金风",
+   "order": 13,
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "暗夜钛金芯片，精密光学呈现",
+   "titleParts": [
+    "暗夜钛金芯片，",
+    "精密光学呈现",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__titanium.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__titanium__paper-violet.html",
+    "dark-2d": "preview/v3_blender__titanium__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_blender__hub",
+   "type": "v3_blender",
+   "engine": "blender",
+   "genre": "arch",
+   "label": "脉冲网络核心 3D",
+   "tag": "明快棚拍",
+   "order": 14,
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "多节点脉冲协同，织成智慧网络",
+   "titleParts": [
+    "多节点脉冲协同，",
+    "织成智慧网络",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__hub.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__hub__paper-violet.html",
+    "dark-2d": "preview/v3_blender__hub__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_blender__pi05",
+   "type": "v3_blender",
+   "engine": "blender",
+   "genre": "arch",
+   "label": "机械臂流轨迹 3D",
+   "tag": "明快棚拍",
+   "order": 15,
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "从语义指令到连续三维动作",
+   "titleParts": [
+    "从语义指令到",
+    "连续三维动作",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__pi05.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__pi05__paper-violet.html",
+    "dark-2d": "preview/v3_blender__pi05__dark-2d.html"
+   }
+  },
+  {
+   "id": "exploded__arch",
+   "type": "exploded",
+   "engine": "non-blender",
+   "genre": "arch",
+   "label": "CSS 3D 玻璃炸开",
+   "tag": "V2",
+   "order": 21,
+   "typeName": "3D分层炸开",
+   "title": "四层独立解耦，像硬件一样严丝合缝",
+   "titleParts": [
+    "四层独立解耦，",
+    "像硬件一样",
+    "严丝合缝"
+   ],
+   "mechanism": "四块真 3D 透视玻璃板先紧密合体，随后沿 Z 轴弹性炸开露出垂直激光光柱与上升能量光包，右侧引线逐层点亮并同步展开解说卡。",
+   "bestFor": [
+    "系统分层架构拆解",
+    "硬件/软件栈层级展开",
+    "多模块解耦关系展示",
+    "产品发布技术架构页"
+   ],
+   "badFor": [
+    "超过 4 层（立体空间会过挤）",
+    "单纯两个数值对比（用 compare）"
+   ],
+   "relations": [
+    "hierarchy",
+    "detail-scale"
+   ],
+   "dur": 14.0,
+   "source": "scenes/exploded__arch.json",
+   "variants": {
+    "paper-violet": "preview/exploded__arch__paper-violet.html",
+    "dark-2d": "preview/exploded__arch__dark-2d.html"
    }
   }
  ]

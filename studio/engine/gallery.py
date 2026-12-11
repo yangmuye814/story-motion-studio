@@ -86,6 +86,83 @@ BRIDGE = """
 
 
 
+# 每个实例的功能分类覆写、清晰中文短名、风格标签与排序权重
+# （特别是 v3_blender 下 7 套 3D 场景分属不同功能，在这里精准分流）
+SCENE_META = {
+    # --- Blender 3D 类 (7) ---
+    "v3_blender__swiss":    {"genre": "opening", "label": "瑞士黄铜天平 3D",   "tag": "瑞士风",  "order": 15},
+    "v3_blender__silk":     {"genre": "opening", "label": "极光流体环结 3D",   "tag": "丝绸风",  "order": 16},
+    "v3_blender__towers":   {"genre": "data",    "label": "五阶实体柱塔 3D",   "tag": "明快棚拍", "order": 15},
+    "v3_blender__chips":    {"genre": "arch",    "label": "四层芯片炸开 3D",   "tag": "明快棚拍", "order": 12},
+    "v3_blender__titanium": {"genre": "arch",    "label": "暗夜钛金芯片 3D",   "tag": "钛金风",  "order": 13},
+    "v3_blender__hub":      {"genre": "arch",    "label": "脉冲网络核心 3D",   "tag": "明快棚拍", "order": 14},
+    "v3_blender__pi05":     {"genre": "arch",    "label": "机械臂流轨迹 3D",   "tag": "明快棚拍", "order": 15},
+    # --- 非 Blender · 开场与观点 (8) ---
+    "v3_hook__brand":       {"genre": "opening", "label": "几何弹跳开场",      "tag": "V3",     "order": 1},
+    "v3_quote__insight":    {"genre": "opening", "label": "金句观点反转",      "tag": "V3",     "order": 2},
+    "v3_finale__stable":    {"genre": "opening", "label": "包豪斯收尾落版",    "tag": "V3",     "order": 3},
+    "v3_swiss__editorial":  {"genre": "opening", "label": "瑞士编辑报纸版面",  "tag": "瑞士风",  "order": 4},
+    "v3_keynote__titanium": {"genre": "opening", "label": "暗夜钛金旗舰发布",  "tag": "钛金风",  "order": 5},
+    "showcase__launch":     {"genre": "opening", "label": "液态玻璃发布展板",  "tag": "V2",     "order": 21},
+    "statement__open":      {"genre": "opening", "label": "极简断言开场",      "tag": "V2",     "order": 22},
+    "statement__chapter2":  {"genre": "opening", "label": "章节过渡断言",      "tag": "V2",     "order": 23},
+    # --- 非 Blender · 数据与指标 (6) ---
+    "v3_metric__cotrain":   {"genre": "data",    "label": "巨型大数字爆点",    "tag": "V3",     "order": 1},
+    "v3_chart__scaling":    {"genre": "data",    "label": "弹性柱图与趋势线",  "tag": "V3",     "order": 2},
+    "v3_donut__mix":        {"genre": "data",    "label": "构成占比圆环图",    "tag": "V3",     "order": 3},
+    "v3_squeeze__budget":   {"genre": "data",    "label": "蓝底上限压缩",      "tag": "V3",     "order": 4},
+    "budget__film":         {"genre": "data",    "label": "预算挤压 · 时长",   "tag": "V2",     "order": 21},
+    "budget__opex":         {"genre": "data",    "label": "预算挤压 · 成本",   "tag": "V2",     "order": 22},
+    # --- 非 Blender · 对比与筛选 (9) ---
+    "v3_compare__speed":    {"genre": "compare", "label": "撞色双卡倍率对比",  "tag": "V3",     "order": 1},
+    "v3_cull__paradigm":    {"genre": "compare", "label": "痛点逐条划掉淘汰",  "tag": "V3",     "order": 2},
+    "compare__ratio":       {"genre": "compare", "label": "双值对比 · 比例",   "tag": "V2",     "order": 21},
+    "compare__spend":       {"genre": "compare", "label": "双值对比 · 支出",   "tag": "V2",     "order": 22},
+    "cull__actions":        {"genre": "compare", "label": "横排筛选 · 动作",   "tag": "V2",     "order": 23},
+    "cull__shots":          {"genre": "compare", "label": "横排筛选 · 镜头",   "tag": "V2",     "order": 24},
+    "card__film":           {"genre": "compare", "label": "占位择优 · 剧本",   "tag": "V2",     "order": 25},
+    "card__metric":         {"genre": "compare", "label": "占位择优 · 指标",   "tag": "V2",     "order": 26},
+    "branch__routing":      {"genre": "compare", "label": "脉冲决策树路由",    "tag": "V2",     "order": 27},
+    # --- 非 Blender · 流程与演进 (6) ---
+    "v3_steps__vla":        {"genre": "process", "label": "三步接力架构流",    "tag": "V3",     "order": 1},
+    "v3_timeline__roadmap": {"genre": "process", "label": "发光弹珠里程碑轴",  "tag": "V3",     "order": 2},
+    "v3_linear__workflow":  {"genre": "process", "label": "极光丝绸工作流",    "tag": "丝绸风",  "order": 3},
+    "pipe__talk":           {"genre": "process", "label": "递减漏斗管道",      "tag": "V2",     "order": 21},
+    "isometric__pipeline":  {"genre": "process", "label": "2.5D 立体流水线",   "tag": "V2",     "order": 22},
+    "morph__evolution":     {"genre": "process", "label": "64 顶点几何演进",   "tag": "V2",     "order": 23},
+    # --- 非 Blender · 架构与机理 (5) ---
+    "v3_bento__features":   {"genre": "arch",    "label": "四格亮点 Bento",    "tag": "V3",     "order": 1},
+    "v3_code__mechanism":   {"genre": "arch",    "label": "代码逐行聚光讲解",  "tag": "V3",     "order": 2},
+    "v3_three__layers":     {"genre": "arch",    "label": "实时 3D 四层架构",  "tag": "Three.js", "order": 4},
+    "v3_three__robot":      {"genre": "arch",    "label": "实时 3D 机械臂",    "tag": "Three.js", "order": 5},
+    "exploded__arch":       {"genre": "arch",    "label": "CSS 3D 玻璃炸开",   "tag": "V2",     "order": 21},
+}
+
+
+def extract_title_parts(payload, fallback=""):
+    t = payload.get("title")
+    if isinstance(t, list) and any(str(x).strip() for x in t):
+        return (list(t) + ["", "", ""])[:3]
+    if isinstance(t, str) and t.strip():
+        return [t.strip(), "", ""]
+    ta = str(payload.get("titleA") or "").strip()
+    tb = str(payload.get("titleB") or "").strip()
+    if ta or tb:
+        return [ta, tb, ""]
+    hl = str(payload.get("headline") or "").strip()
+    if hl:
+        val = payload.get("value")
+        unit = payload.get("unit") or ""
+        if val is not None:
+            return ["", f"{val}{unit}", f" · {hl}"]
+        return [hl, "", ""]
+    l1 = str(payload.get("line1") or "").strip()
+    l2 = str(payload.get("line2Hi") or "").strip()
+    if l1 or l2:
+        return [l1, l2, ""]
+    return [fallback, "", ""]
+
+
 def scene_files():
     return sorted(f for f in os.listdir(SCENES) if f.endswith(".json"))
 
@@ -127,17 +204,23 @@ def main():
                 f.write(html)
             variants[theme] = "preview/%s__%s.html" % (stem, theme)
 
-        parts = payload.get("title") or ["", "", ""]
-        if isinstance(parts, str):
-            parts = [parts, "", ""]
-        parts = (list(parts) + ["", "", ""])[:3]
+        meta = SCENE_META.get(stem, {})
+        engine = "blender" if stype == "v3_blender" else "non-blender"
+        genre = meta.get("genre") or spec.get("genre") or "opening"
+        label = meta.get("label") or (spec.get("title") or stype)
+        tag = meta.get("tag") or ("Blender" if engine == "blender" else ("Three.js" if stype == "v3_three" else ("V3" if stype.startswith("v3_") else "V2")))
+        parts = extract_title_parts(payload, fallback=label)
 
         items.append({
             "id": stem,
             "type": stype,
-            "genre": spec.get("genre") or "explainer",
+            "engine": engine,
+            "genre": genre,
+            "label": label,
+            "tag": tag,
+            "order": meta.get("order", 50),
             "typeName": spec.get("title") or stype,
-            "title": "".join(parts).strip(),
+            "title": "".join(parts).strip() or label,
             "titleParts": parts,
             "mechanism": spec.get("mechanism", ""),
             "bestFor": spec.get("best_for", []),
@@ -148,14 +231,22 @@ def main():
             "variants": variants,
         })
 
+    genre_order = {g["id"]: i for i, g in enumerate(B.REG.get("genres", []))}
+    items.sort(key=lambda x: (genre_order.get(x["genre"], 99), x["order"], x["id"]))
+
     data = {
         "generated": __import__("datetime").date.today().isoformat(),
         "canvas": B.REG.get("canvas", {"width": 1920, "height": 1080, "fps": 30}),
+        "engines": B.REG.get("engines", [
+            {"id": "non-blender", "label": "非 Blender"},
+            {"id": "blender", "label": "Blender 3D"},
+        ]),
         "genres": B.REG.get("genres", []),
         "motions": B.REG.get("motions", []),
         "fxModules": B.REG.get("fx_modules", []),
         "themes": B.REG.get("themes", []),
-        "types": [{"type": s["type"], "genre": s.get("genre") or "explainer",
+        "types": [{"type": s["type"], "genre": s.get("genre") or "opening",
+                   "engine": s.get("engine") or ("blender" if s["type"] == "v3_blender" else "non-blender"),
                    "name": s.get("title") or s["type"],
                    "status": s.get("status"), "dur": s.get("dur")}
                   for s in B.REG["shots"]],

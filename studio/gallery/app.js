@@ -2,7 +2,7 @@
    与预览页之间只走 postMessage，因此跨源、file:// 打开都不会失效。 */
 (function () {
   var S = {
-    data: null, items: [], genre: 'all', cat: 'all', q: '',
+    data: null, items: [], engine: 'all', genre: 'all', q: '',
     theme: 'dark-2d', motion: 'spring',
     fx: ['aurora', 'glass', 'grid', 'particles', 'sweep', 'impact'],
     cur: null, dur: 0, t: 0, playing: true, speed: 1
@@ -26,83 +26,140 @@
   if (window.ResizeObserver) new ResizeObserver(fit).observe(frame);
   window.addEventListener('resize', fit);
 
-  /* ---------- 侧栏 ---------- */
-  // 计数按"搜索命中的全集"算，不受分类影响；否则选中某类后其它类会全变 0
-  function qMatch(it) {
-    if (S.genre !== 'all' && it.genre !== S.genre) return false;
+  /* ---------- 侧栏：大类（非 Blender / Blender 3D）× 功能分类 ---------- */
+  function textMatch(it) {
     var q = S.q.trim().toLowerCase();
     if (!q) return true;
-    return (it.title + ' ' + it.typeName + ' ' + it.type + ' ' + it.id + ' ' + (it.genre || '')).toLowerCase().indexOf(q) >= 0;
-  }
-  function counts() {
-    var m = {}, all = 0;
-    S.items.filter(qMatch).forEach(function (it) { m[it.type] = (m[it.type] || 0) + 1; all++; });
-    return { m: m, all: all };
+    var hay = [it.label, it.title, it.typeName, it.type, it.id, it.genre, it.engine, it.tag,
+      it.engine === 'blender' ? 'blender 3d 棚拍' : '非blender html gsap'].join(' ').toLowerCase();
+    return hay.indexOf(q) >= 0;
   }
 
-  function renderGenres() {
+  function genreLabel(id) {
     var gs = (S.data && S.data.genres) || [];
-    var html = '<button data-g="all" class="' + (S.genre === 'all' ? 'on' : '') + '">全部</button>';
-    gs.forEach(function (g) {
-      html += '<button data-g="' + g.id + '" class="' + (S.genre === g.id ? 'on' : '') + '">' + esc(g.label) + '</button>';
-    });
-    $('genres').innerHTML = html;
-    Array.prototype.forEach.call($('genres').children, function (b) {
-      b.onclick = function () {
-        if (b.dataset.g === S.genre) return;
-        S.genre = b.dataset.g;
-        S.cat = 'all';
-        renderGenres(); renderList();
-      };
-    });
-  }
-
-  function renderCats() {
-    var c = counts(), html = '';
-    html += '<div class="cat-item' + (S.cat === 'all' ? ' on' : '') + '" data-cat="all">'
-      + '<span class="k"></span>全部实例<span class="n">' + c.all + '</span></div>';
-    S.data.types.forEach(function (t) {
-      if (!c.m[t.type]) return;
-      html += '<div class="cat-item' + (S.cat === t.type ? ' on' : '') + '" data-cat="' + t.type + '">'
-        + '<span class="k"></span>' + t.name + '<span class="n">' + c.m[t.type] + '</span></div>';
-    });
-    $('cats').innerHTML = html;
-    Array.prototype.forEach.call($('cats').children, function (el) {
-      el.onclick = function () { S.cat = el.dataset.cat; renderCats(); renderList(); };
-    });
+    for (var i = 0; i < gs.length; i++) if (gs[i].id === id) return gs[i].label;
+    return id || '—';
   }
 
   function filtered() {
     return S.items.filter(function (it) {
-      return qMatch(it) && (S.cat === 'all' || it.type === S.cat);
+      if (!textMatch(it)) return false;
+      if (S.engine !== 'all' && it.engine !== S.engine) return false;
+      if (S.genre !== 'all' && it.genre !== S.genre) return false;
+      return true;
     });
   }
 
-  function renderList() {
-    var list = filtered();
-    if (!list.length) { renderCats(); renderItems(); return; }
-    renderCats();
-    if (!S.cur || list.indexOf(S.cur) < 0) load(list[0]);
-    else renderItems();
+  function renderEngines() {
+    var base = S.items.filter(textMatch);
+    var nAll = base.length;
+    var nNon = base.filter(function (x) { return x.engine === 'non-blender'; }).length;
+    var nBld = base.filter(function (x) { return x.engine === 'blender'; }).length;
+    var opts = [
+      { id: 'all', label: '全部', n: nAll },
+      { id: 'non-blender', label: '非 Blender', n: nNon },
+      { id: 'blender', label: 'Blender 3D', n: nBld }
+    ];
+    $('engines').innerHTML = opts.map(function (o) {
+      return '<button data-e="' + o.id + '" class="eng-btn ' + (o.id === 'blender' ? 'is-b ' : '') + (S.engine === o.id ? 'on' : '') + '">'
+        + '<span>' + o.label + '</span><b>' + o.n + '</b></button>';
+    }).join('');
+    Array.prototype.forEach.call($('engines').children, function (b) {
+      b.onclick = function () {
+        if (b.dataset.e === S.engine) return;
+        S.engine = b.dataset.e;
+        // 如果当前功能在新大类下为空，则自动切回全部功能
+        if (S.genre !== 'all') {
+          var has = S.items.some(function (x) {
+            return textMatch(x) && (S.engine === 'all' || x.engine === S.engine) && x.genre === S.genre;
+          });
+          if (!has) S.genre = 'all';
+        }
+        renderSidebar(true);
+      };
+    });
   }
 
-  // 同类下往往有多个实例（budget 有 film / opex），必须能逐个点
+  function renderGenres() {
+    var gs = (S.data && S.data.genres) || [];
+    var pool = S.items.filter(function (it) {
+      return textMatch(it) && (S.engine === 'all' || it.engine === S.engine);
+    });
+    var cnt = {};
+    pool.forEach(function (it) { cnt[it.genre] = (cnt[it.genre] || 0) + 1; });
+
+    var html = '<button data-g="all" class="' + (S.genre === 'all' ? 'on' : '') + '">'
+      + '<span>全部功能</span><em>' + pool.length + '</em></button>';
+    gs.forEach(function (g) {
+      var n = cnt[g.id] || 0;
+      html += '<button data-g="' + g.id + '" class="' + (S.genre === g.id ? 'on' : '') + (n === 0 ? ' zero' : '') + '"'
+        + (n === 0 ? ' disabled' : '') + '><span>' + esc(g.label) + '</span><em>' + n + '</em></button>';
+    });
+    $('genres').innerHTML = html;
+    Array.prototype.forEach.call($('genres').children, function (b) {
+      b.onclick = function () {
+        if (b.disabled || b.dataset.g === S.genre) return;
+        S.genre = b.dataset.g;
+        renderSidebar(true);
+      };
+    });
+  }
+
   function renderItems() {
     var list = filtered();
-    $('hItems').textContent = '本类实例 · ' + list.length;
-    $('items').innerHTML = list.map(function (it) {
-      // 只写变体名会出现两个 film（budget/card 各一个），所以带上类型
-      var v = it.id.replace('__', '/');
-      return '<div class="item' + (it === S.cur ? ' on' : '') + '" data-id="' + it.id + '">'
-        + '<span class="v">' + esc(v) + '</span>'
-        + '<span class="n">' + String(S.items.indexOf(it) + 1).padStart(2, '0') + '</span></div>';
-    }).join('');
-    Array.prototype.forEach.call($('items').children, function (el) {
+    var engName = S.engine === 'blender' ? 'Blender 3D' : (S.engine === 'non-blender' ? '非 Blender' : '全部');
+    $('hItems').textContent = engName + ' · ' + list.length + ' 项';
+
+    if (!list.length) {
+      $('items').innerHTML = '<div class="empty">没有匹配的模板</div>';
+      return;
+    }
+
+    var gs = (S.data && S.data.genres) || [];
+    var showGroups = (S.genre === 'all');
+    var html = '';
+
+    function itemRow(it) {
+      var isB = it.engine === 'blender';
+      var is3 = it.type === 'v3_three';
+      var pillCls = isB ? 'pill-b' : (is3 ? 'pill-3d' : (it.tag === 'V2' ? 'pill-v2' : 'pill-v3'));
+      var pillTxt = isB ? (S.engine === 'blender' ? (it.tag || 'Blender') : 'Blender') : (it.tag || 'V3');
+      return '<div class="item' + (it === S.cur ? ' on' : '') + (isB ? ' is-b' : '') + '" data-id="' + it.id + '">'
+        + '<span class="k"></span>'
+        + '<span class="v">' + esc(it.label || it.typeName) + '</span>'
+        + '<span class="pill ' + pillCls + '">' + esc(pillTxt) + '</span>'
+        + '</div>';
+    }
+
+    if (showGroups) {
+      gs.forEach(function (g) {
+        var sub = list.filter(function (x) { return x.genre === g.id; });
+        if (!sub.length) return;
+        html += '<div class="grp-h"><span>' + esc(g.label) + '</span><i>' + sub.length + '</i></div>';
+        html += sub.map(itemRow).join('');
+      });
+    } else {
+      html = list.map(itemRow).join('');
+    }
+
+    $('items').innerHTML = html;
+    Array.prototype.forEach.call($('items').querySelectorAll('.item'), function (el) {
       el.onclick = function () {
         var it = S.items.filter(function (x) { return x.id === el.dataset.id; })[0];
         if (it) load(it);
       };
     });
+  }
+
+  function renderSidebar(autoLoad) {
+    renderEngines();
+    renderGenres();
+    var list = filtered();
+    if (autoLoad && list.length && (!S.cur || list.indexOf(S.cur) < 0)) {
+      load(list[0]);
+    } else {
+      renderItems();
+    }
   }
 
   function previewUrl(item) {
@@ -129,7 +186,15 @@
     S.cur = item; S.t = 0; S.dur = item.dur;
     veil.classList.remove('hide');
     $('idx').textContent = String(S.items.indexOf(item) + 1).padStart(2, '0');
-    $('cat').textContent = item.typeName;
+    var ep = $('engPill');
+    if (ep) {
+      var isB = item.engine === 'blender';
+      ep.textContent = isB ? 'Blender 3D' : '非 Blender';
+      ep.className = 'eng-pill ' + (isB ? 'is-b' : 'is-non');
+    }
+    $('cat').textContent = genreLabel(item.genre) + ' · ' + (item.label || item.typeName);
+    var tc = $('typeCode');
+    if (tc) tc.textContent = item.type + (item.tag ? ' · ' + item.tag : '');
     $('title').innerHTML = item.titleParts.map(function (p, i) {
       return i === 1 ? '<em style="font-style:normal;color:var(--accL)">' + esc(p) + '</em>' : esc(p);
     }).join('');
@@ -287,7 +352,7 @@
     });
   }
 
-  $('q').addEventListener('input', function (e) { S.q = e.target.value; renderList(); });
+  $('q').addEventListener('input', function (e) { S.q = e.target.value; renderSidebar(true); });
 
   function toggleZen() {
     var on = document.body.classList.toggle('zen');
@@ -310,13 +375,17 @@
   });
 
   /* ---------- 启动 ---------- */
-  fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
+  fetch('data.json?v=2', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
     S.data = d; S.items = d.items;
-    $('sTypes').textContent = d.types.filter(function (t) { return t.status === 'ready'; }).length;
-    $('sItems').textContent = d.items.length;
+    var nBld = d.items.filter(function (x) { return x.engine === 'blender'; }).length;
+    var nNon = d.items.length - nBld;
+    if ($('sItems')) $('sItems').textContent = d.items.length;
+    if ($('sNonBlender')) $('sNonBlender').textContent = nNon;
+    if ($('sBlender')) $('sBlender').textContent = nBld;
     $('topCount').textContent = String(d.items.length).padStart(2, '0');
-    renderGenres(); renderCats(); renderSkin(); renderMotion(); renderFx(); fit();
-    var first = S.items.filter(function (x) { return x.type === 'showcase'; })[0] || S.items[0];
+    renderSkin(); renderMotion(); renderFx(); fit();
+    renderSidebar(false);
+    var first = S.items.filter(function (x) { return x.id === 'v3_hook__brand'; })[0] || S.items[0];
     load(first);
   }).catch(function (err) {
     $('title').textContent = '读不到 data.json';

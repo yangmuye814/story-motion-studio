@@ -67,11 +67,12 @@
       "relations": [
         "magnitude",
         "waiting"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "pipe",
-      "genre": "explainer",
+      "genre": "process",
       "title": "递减管道",
       "file": "shots/pipe.html",
       "src": "../hf/index_L13.html",
@@ -114,11 +115,12 @@
         "provenance",
         "stage-transition",
         "handoff"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "card",
-      "genre": "explainer",
+      "genre": "compare",
       "title": "占位替换",
       "file": "shots/card.html",
       "src": "../hf/index_L14.html",
@@ -155,11 +157,12 @@
       ],
       "relations": [
         "decomposition"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "statement",
-      "genre": "launch",
+      "genre": "opening",
       "title": "断言卡",
       "src": "../hf/index_s0_fx.html",
       "dur": 7.6,
@@ -190,11 +193,12 @@
       "relations": [
         "assertion",
         "claim"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "compare",
-      "genre": "data",
+      "genre": "compare",
       "title": "双值对比",
       "src": "../hf/index_s4_violet.html",
       "file": "shots/compare.html",
@@ -240,11 +244,12 @@
         "alternatives",
         "difference",
         "same-position"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "cull",
-      "genre": "explainer",
+      "genre": "compare",
       "title": "删减筛选",
       "src": "../hf/index_s3_violet.html",
       "file": "shots/cull.html",
@@ -287,11 +292,12 @@
         "filter",
         "consolidation",
         "classification"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "showcase",
-      "genre": "launch",
+      "genre": "opening",
       "title": "发布展板",
       "file": "shots/showcase.html",
       "dur": 12,
@@ -324,11 +330,12 @@
       "relations": [
         "parallel",
         "launch-showcase"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "exploded",
-      "genre": "launch",
+      "genre": "arch",
       "title": "3D分层炸开",
       "file": "shots/exploded.html",
       "dur": 14,
@@ -359,11 +366,12 @@
       "relations": [
         "hierarchy",
         "detail-scale"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "isometric",
-      "genre": "explainer",
+      "genre": "process",
       "title": "2.5D立体流",
       "file": "shots/isometric.html",
       "dur": 15,
@@ -394,11 +402,12 @@
       "relations": [
         "correspondence",
         "recovery"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "branch",
-      "genre": "explainer",
+      "genre": "compare",
       "title": "脉冲决策树",
       "file": "shots/branch.html",
       "dur": 14,
@@ -427,11 +436,12 @@
       ],
       "relations": [
         "conditional"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "morph",
-      "genre": "data",
+      "genre": "process",
       "title": "几何变形",
       "file": "shots/morph.html",
       "dur": 14,
@@ -461,11 +471,12 @@
         "layout-change",
         "ordered-series",
         "history"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_hook",
-      "genre": "v3-buck",
+      "genre": "opening",
       "title": "V3 几何开场",
       "file": "shots/v3_hook.html",
       "dur": 4.6,
@@ -491,11 +502,12 @@
       "relations": [
         "assertion",
         "claim"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_squeeze",
-      "genre": "v3-buck",
+      "genre": "data",
       "title": "V3 蓝底挤压",
       "file": "shots/v3_squeeze.html",
       "dur": 5.2,
@@ -523,11 +535,12 @@
       "relations": [
         "magnitude",
         "waiting"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_compare",
-      "genre": "v3-buck",
+      "genre": "compare",
       "title": "V3 撞色对比",
       "file": "shots/v3_compare.html",
       "dur": 5.0,
@@ -555,11 +568,12 @@
       "relations": [
         "alternatives",
         "difference"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_finale",
-      "genre": "v3-buck",
+      "genre": "opening",
       "title": "V3 包豪斯落版",
       "file": "shots/v3_finale.html",
       "dur": 5.0,
@@ -585,11 +599,12 @@
       "relations": [
         "assertion",
         "launch-showcase"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_chart",
-      "genre": "v3-buck",
+      "genre": "data",
       "title": "V3 数据生长图",
       "file": "shots/v3_chart.html",
       "dur": 5.4,
@@ -619,11 +634,12 @@
       "relations": [
         "magnitude",
         "difference"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_steps",
-      "genre": "v3-buck",
+      "genre": "process",
       "title": "V3 三步接力流",
       "file": "shots/v3_steps.html",
       "dur": 5.4,
@@ -652,11 +668,12 @@
       "relations": [
         "stage-transition",
         "handoff"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_metric",
-      "genre": "v3-buck",
+      "genre": "data",
       "title": "V3 大数字爆点",
       "file": "shots/v3_metric.html",
       "dur": 4.8,
@@ -685,11 +702,12 @@
       "relations": [
         "assertion",
         "magnitude"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_cull",
-      "genre": "v3-buck",
+      "genre": "compare",
       "title": "V3 逐条消去",
       "file": "shots/v3_cull.html",
       "dur": 5.2,
@@ -717,11 +735,12 @@
       "relations": [
         "selection",
         "filter"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_blender",
-      "genre": "v3-buck",
+      "genre": "arch",
       "title": "V3 Blender 3D 棚拍",
       "file": "shots/v3_blender.html",
       "dur": 5.0,
@@ -755,11 +774,12 @@
       "relations": [
         "launch-showcase",
         "decomposition"
-      ]
+      ],
+      "engine": "blender"
     },
     {
       "type": "v3_three",
-      "genre": "v3-buck",
+      "genre": "arch",
       "title": "V3 实时 3D 棚拍",
       "file": "shots/v3_three.html",
       "dur": 5.0,
@@ -792,11 +812,12 @@
       "relations": [
         "launch-showcase",
         "decomposition"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_timeline",
-      "genre": "v3-buck",
+      "genre": "process",
       "title": "V3 里程碑时间轴",
       "file": "shots/v3_timeline.html",
       "dur": 5.4,
@@ -824,11 +845,12 @@
       "relations": [
         "stage-transition",
         "handoff"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_bento",
-      "genre": "v3-buck",
+      "genre": "arch",
       "title": "V3 四格亮点 Bento",
       "file": "shots/v3_bento.html",
       "dur": 5.2,
@@ -856,11 +878,12 @@
       "relations": [
         "decomposition",
         "launch-showcase"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_code",
-      "genre": "v3-buck",
+      "genre": "arch",
       "title": "V3 代码聚光聚焦",
       "file": "shots/v3_code.html",
       "dur": 5.4,
@@ -892,11 +915,12 @@
       "relations": [
         "decomposition",
         "provenance"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_quote",
-      "genre": "v3-buck",
+      "genre": "opening",
       "title": "V3 金句反转大字",
       "file": "shots/v3_quote.html",
       "dur": 4.6,
@@ -924,11 +948,12 @@
       "relations": [
         "assertion",
         "claim"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_donut",
-      "genre": "v3-buck",
+      "genre": "data",
       "title": "V3 构成占比环图",
       "file": "shots/v3_donut.html",
       "dur": 5.2,
@@ -959,11 +984,12 @@
       "relations": [
         "magnitude",
         "decomposition"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_swiss",
-      "genre": "style-pack",
+      "genre": "opening",
       "title": "瑞士编辑报纸风",
       "file": "shots/v3_swiss.html",
       "dur": 5.2,
@@ -992,11 +1018,12 @@
       "relations": [
         "decomposition",
         "assertion"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_keynote",
-      "genre": "style-pack",
+      "genre": "opening",
       "title": "苹果暗夜钛金风",
       "file": "shots/v3_keynote.html",
       "dur": 5.2,
@@ -1024,11 +1051,12 @@
       "relations": [
         "launch-showcase",
         "magnitude"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "v3_linear",
-      "genre": "style-pack",
+      "genre": "process",
       "title": "Linear 极光丝绸风",
       "file": "shots/v3_linear.html",
       "dur": 5.2,
@@ -1057,11 +1085,12 @@
       "relations": [
         "stage-transition",
         "handoff"
-      ]
+      ],
+      "engine": "non-blender"
     },
     {
       "type": "source",
-      "genre": "explainer",
+      "genre": "opening",
       "title": "原文满屏",
       "dur": 24,
       "status": "planned",
@@ -1079,7 +1108,8 @@
       "bad_for": [
         "屏幕小、观看距离远"
       ],
-      "relations": []
+      "relations": [],
+      "engine": "non-blender"
     },
     {
       "type": "stack",
@@ -1101,29 +1131,89 @@
       "bad_for": [
         "条目需要并列比较"
       ],
-      "relations": []
+      "relations": [],
+      "engine": "non-blender"
     }
   ],
   "genres": [
-    { "id": "v3-buck",    "label": "谷歌明快 V3" },
-    { "id": "style-pack", "label": "多风格大师库" },
-    { "id": "explainer",  "label": "知识讲解" },
-    { "id": "data",       "label": "数据复盘" },
-    { "id": "launch",     "label": "产品发布" }
+    {
+      "id": "opening",
+      "label": "开场与观点"
+    },
+    {
+      "id": "data",
+      "label": "数据与指标"
+    },
+    {
+      "id": "compare",
+      "label": "对比与筛选"
+    },
+    {
+      "id": "process",
+      "label": "流程与演进"
+    },
+    {
+      "id": "arch",
+      "label": "架构与机理"
+    }
+  ],
+  "engines": [
+    {
+      "id": "non-blender",
+      "label": "非 Blender"
+    },
+    {
+      "id": "blender",
+      "label": "Blender 3D"
+    }
   ],
   "motions": [
-    { "id": "spring",    "label": "弹性活力", "note": "蓄力过冲回弹 back.out，苹果/谷歌发布会感" },
-    { "id": "kinetic",   "label": "高能卡点", "note": "expo.out 凌厉切入、缩放冲击、强光效反馈" },
-    { "id": "playful",   "label": "轻快弹跳", "note": "elastic 弹跳 + 轻盈微倾入场，灵动科普感" },
-    { "id": "editorial", "label": "克制编辑", "note": "沉稳 power2.out，纯信息图解节奏" }
+    {
+      "id": "spring",
+      "label": "弹性活力",
+      "note": "蓄力过冲回弹 back.out，苹果/谷歌发布会感"
+    },
+    {
+      "id": "kinetic",
+      "label": "高能卡点",
+      "note": "expo.out 凌厉切入、缩放冲击、强光效反馈"
+    },
+    {
+      "id": "playful",
+      "label": "轻快弹跳",
+      "note": "elastic 弹跳 + 轻盈微倾入场，灵动科普感"
+    },
+    {
+      "id": "editorial",
+      "label": "克制编辑",
+      "note": "沉稳 power2.out，纯信息图解节奏"
+    }
   ],
   "fx_modules": [
-    { "id": "aurora",    "label": "极光光场" },
-    { "id": "glass",     "label": "液态玻璃" },
-    { "id": "grid",      "label": "参考网格" },
-    { "id": "particles", "label": "彩色微尘" },
-    { "id": "sweep",     "label": "棱镜扫光" },
-    { "id": "impact",    "label": "撞击波纹" }
+    {
+      "id": "aurora",
+      "label": "极光光场"
+    },
+    {
+      "id": "glass",
+      "label": "液态玻璃"
+    },
+    {
+      "id": "grid",
+      "label": "参考网格"
+    },
+    {
+      "id": "particles",
+      "label": "彩色微尘"
+    },
+    {
+      "id": "sweep",
+      "label": "棱镜扫光"
+    },
+    {
+      "id": "impact",
+      "label": "撞击波纹"
+    }
   ],
   "themes": [
     {
