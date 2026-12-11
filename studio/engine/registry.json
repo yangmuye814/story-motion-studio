@@ -789,6 +789,173 @@
       ]
     },
     {
+      "type": "v3_timeline",
+      "genre": "v3-buck",
+      "title": "V3 里程碑时间轴",
+      "file": "shots/v3_timeline.html",
+      "dur": 5.4,
+      "status": "ready",
+      "mechanism": "发光进度弹珠沿粗圆角轨道依次滑过 3–4 个 Google 四色里程碑节点，上下错峰弹出大圆角版本卡片并在终点炸出星芒。",
+      "slots": {
+        "bg": "底色（默认 #f8f9fa）",
+        "eyebrow": "顶部胶囊",
+        "titleA": "主标题前缀",
+        "titleB": "高亮主标题",
+        "milestones": "[{badge, title, desc, color}] 3–4 条",
+        "foot": "[前, 高亮, 后]",
+        "outWipe": "可选：收尾径向转场色"
+      },
+      "best_for": [
+        "技术演进史与版本迭代路线图",
+        "论文发展脉络与阶段性突破"
+      ],
+      "bad_for": [
+        "超过 5 个节点的密集日程表"
+      ],
+      "examples": [
+        "scenes/v3_timeline__roadmap.json"
+      ],
+      "relations": [
+        "stage-transition",
+        "handoff"
+      ]
+    },
+    {
+      "type": "v3_bento",
+      "genre": "v3-buck",
+      "title": "V3 四格亮点 Bento",
+      "file": "shots/v3_bento.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "全屏 Google 蓝底色上 4 张大圆角 Bento 网格卡片（含 1 张炭黑金字主卡）从四向弹性挤入，内置动态矢量图标与核心 KPI 大数。",
+      "slots": {
+        "bg": "底色（默认 #1a73e8）",
+        "eyebrow": "顶部胶囊",
+        "titleA": "主标题前缀",
+        "titleB": "高亮主标题",
+        "cards": "[{kpi, title, desc, color, hero}] 4 张",
+        "foot": "[前, 高亮, 后]",
+        "outWipe": "可选：收尾径向转场色"
+      },
+      "best_for": [
+        "产品四大亮点与论文四大贡献总览",
+        "发布会高密度信息卡片展示"
+      ],
+      "bad_for": [
+        "长段连续因果叙事"
+      ],
+      "examples": [
+        "scenes/v3_bento__features.json"
+      ],
+      "relations": [
+        "decomposition",
+        "launch-showcase"
+      ]
+    },
+    {
+      "type": "v3_code",
+      "genre": "v3-buck",
+      "title": "V3 代码聚光聚焦",
+      "file": "shots/v3_code.html",
+      "dur": 5.4,
+      "status": "ready",
+      "mechanism": "深炭极净代码窗逐行浮现核心算法/伪代码，随后 Google 黄聚光条锁定关键行、其余行退暗，右侧同步弹出彩色大白解释卡。",
+      "slots": {
+        "bg": "底色（默认 #202124）",
+        "eyebrow": "顶部胶囊",
+        "titleA": "主标题前缀",
+        "titleB": "高亮主标题",
+        "lang": "语言徽章",
+        "filename": "文件名",
+        "lines": "[代码行] 4–8 行",
+        "focusLines": "[高亮行号（从 1 开始）]",
+        "notes": "[{color, kicker, title, desc}] 1–2 张",
+        "foot": "[前, 高亮, 后]",
+        "outWipe": "可选：收尾径向转场色"
+      },
+      "best_for": [
+        "算法伪代码、关键 Loss 与核心代码讲解",
+        "Prompt 模板与命令行工作流高亮"
+      ],
+      "bad_for": [
+        "超过 10 行的长代码清单"
+      ],
+      "examples": [
+        "scenes/v3_code__mechanism.json"
+      ],
+      "relations": [
+        "decomposition",
+        "provenance"
+      ]
+    },
+    {
+      "type": "v3_quote",
+      "genre": "v3-buck",
+      "title": "V3 金句反转大字",
+      "file": "shots/v3_quote.html",
+      "dur": 4.6,
+      "status": "ready",
+      "mechanism": "全屏 Google 绿/红/黄高饱和撞色世界，巨型引号弹性砸落，双行核心观点遮罩错峰冲出并配荧光高光胶囊与出处徽章。",
+      "slots": {
+        "bg": "撞色底色（默认 #34a853）",
+        "line1": "第一行铺垫",
+        "line2Pre": "第二行前缀",
+        "line2Hi": "第二行高亮核心词",
+        "line2Post": "第二行后缀",
+        "author": "出处或章节标签",
+        "outWipe": "可选：收尾径向转场色"
+      },
+      "best_for": [
+        "章节转折与观点反转暴击",
+        "论文核心洞察与大牛原话引用"
+      ],
+      "bad_for": [
+        "需要多维度数据论证的镜头"
+      ],
+      "examples": [
+        "scenes/v3_quote__insight.json"
+      ],
+      "relations": [
+        "assertion",
+        "claim"
+      ]
+    },
+    {
+      "type": "v3_donut",
+      "genre": "v3-buck",
+      "title": "V3 构成占比环图",
+      "file": "shots/v3_donut.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "左侧厚实圆润的 Google 四色分段圆环依次扫出，中央巨型数值高速滚动定格，右侧 3–4 张大圆角图例卡同步滑入展示占比构成。",
+      "slots": {
+        "bg": "底色（默认 #f8f9fa）",
+        "eyebrow": "顶部胶囊",
+        "titleA": "主标题前缀",
+        "titleB": "高亮主标题",
+        "centerValue": "圆环中央主数字",
+        "centerUnit": "中央单位",
+        "centerLabel": "中央说明",
+        "slices": "[{name, sub, val, color}] 3–4 项",
+        "foot": "[前, 高亮, 后]",
+        "outWipe": "可选：收尾径向转场色"
+      },
+      "best_for": [
+        "训练数据配比、成本结构、市场份额与消融占比",
+        "强对比组成拆分（如 97.6% vs 2.4%）"
+      ],
+      "bad_for": [
+        "超过 5 个极细碎扇区"
+      ],
+      "examples": [
+        "scenes/v3_donut__mix.json"
+      ],
+      "relations": [
+        "magnitude",
+        "decomposition"
+      ]
+    },
+    {
       "type": "source",
       "genre": "explainer",
       "title": "原文满屏",

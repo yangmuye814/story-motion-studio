@@ -1,0 +1,18 @@
+{
+  "shot": "v3_donut",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "eyebrow": "DATA COMPOSITION MIX",
+  "titleA": "训练数据配比，",
+  "titleB": "一眼看清迁移核心",
+  "centerValue": 97.6,
+  "centerUnit": "%",
+  "centerLabel": "非目标实机数据",
+  "slices": [
+    { "name": "跨构型固定机械臂", "sub": "多机种灵巧抓取与折叠技能", "val": 48.2, "color": "#1a73e8" },
+    { "name": "互联网多模态语料", "sub": "开放世界物体认知与语义问答", "val": 31.4, "color": "#fbbc04" },
+    { "name": "高层子任务标注", "sub": "长程家务步骤拆解链式数据", "val": 18.0, "color": "#34a853" },
+    { "name": "目标移动底盘实机", "sub": "真实家庭采集仅占极小比例", "val": 2.4, "color": "#ea4335" }
+  ],
+  "foot": ["靠 ", "异构数据联合迁移", " 彻底打破机器人高昂采数瓶颈"]
+}

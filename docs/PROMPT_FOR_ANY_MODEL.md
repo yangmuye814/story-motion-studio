@@ -42,6 +42,12 @@
 - v3_steps:   { "shot":"v3_steps", "bg":"#1a73e8", "eyebrow":"ENGLISH TAG", "titleA":"前句，", "titleB":"高亮后句", "sub":"副标", "steps":[{"num":"STEP 01","title":"...","desc":"...","tag":"...","color":"#4285f4"}, ...], "foot":["前 ","高亮"," 后"], "dur":5.4 }
 - v3_chart:   { "shot":"v3_chart", "bg":"#34a853", "eyebrow":"ENGLISH TAG", "titleA":"前句，", "titleB":"高亮后句", "sub":"副标", "chartTitle":"图题", "badge":"右上徽章", "maxVal":100, "unit":"%", "refVal":87, "refLabel":"参考上限", "bars":[{"label":"...","val":28,"color":"#d2e3fc"}, ...], "foot":["前 ","高亮"," 后"], "dur":5.4 }
 - v3_compare: { "shot":"v3_compare", "title":["前","高亮",""], "left":{"tag":"旧方案","big":"45 分钟","sub":"短说明"}, "right":{"tag":"新方案","big":"12 秒","sub":"短说明"}, "mid":{"kicker":"提速","value":"225×"}, "foot":"一句话结论，可用<em>高亮词</em>", "dur":5.0 }
+- v3_timeline:{ "shot":"v3_timeline", "bg":"#f8f9fa", "eyebrow":"TIMELINE", "titleA":"前句，", "titleB":"高亮后句", "milestones":[{"badge":"2024","title":"节点名","desc":"短说明","color":"#4285f4"}, ...], "foot":["前 ","高亮"," 后"], "dur":5.4 }
+- v3_bento:   { "shot":"v3_bento", "bg":"#1a73e8", "eyebrow":"FEATURES", "titleA":"前句，", "titleB":"高亮后句", "cards":[{"kpi":"15 类","title":"特性名","desc":"短说明","color":"#fbbc04","hero":true}, ...], "foot":["前 ","高亮"," 后"], "dur":5.2 }
+- v3_code:    { "shot":"v3_code", "bg":"#202124", "eyebrow":"PSEUDOCODE", "titleA":"前句，", "titleB":"高亮后句", "lang":"PYTHON", "filename":"core.py", "lines":["..."], "focusLines":[3,4], "notes":[{"color":"#fbbc04","kicker":"LINE 03","title":"要点","desc":"说明"}], "foot":["前 ","高亮"," 后"], "dur":5.4 }
+- v3_quote:   { "shot":"v3_quote", "bg":"#34a853", "line1":"第一行短句，", "line2Pre":"而是", "line2Hi":"核心高亮观点", "line2Post":"", "author":"出处/章节标签", "dur":4.6 }
+- v3_donut:   { "shot":"v3_donut", "bg":"#f8f9fa", "eyebrow":"DATA MIX", "titleA":"前句，", "titleB":"高亮后句", "centerValue":97.6, "centerUnit":"%", "centerLabel":"核心说明", "slices":[{"name":"项1","sub":"短说明","val":48.2,"color":"#1a73e8"}, ...], "foot":["前 ","高亮"," 后"], "dur":5.2 }
+- v3_three:   { "shot":"v3_three", "preset":"robot|layers|orbit", "eyebrow":"3D", "titleA":"前句，", "titleB":"高亮后句", "sub":"副标", "callouts":[{"color":"#4285f4","title":"要点","sub":"说明"}], "footTag":"3D", "footTxt":"底部说明", "dur":5.0 }
 - v3_finale:  { "shot":"v3_finale", "kicker":"BRAND · TAG", "title":["第一行","第二行",""], "tags":[["要点1","#4285f4"],["要点2","#fbbc04"],["要点3","#34a853"]], "dur":5.0 }
 
 下面是我要制作视频的原始资料：

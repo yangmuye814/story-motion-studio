@@ -3,7 +3,7 @@
 写一份结构化 JSON 剧本，自动完成 **参数化装配 → 视觉硬质检 → 无缝几何转场 → 物理 Foley 配乐 → 1080p 30fps MP4 成片**。
 同一份输入重复运行，逐帧完全一致，零抖动、零裁切、不靠临场手调。
 
-- **在线交互动效画廊（25 个实时可调预览）**：[打开在线画廊](https://yangmuye814.github.io/story-motion-studio/)
+- **在线交互动效画廊（32 个实时可调预览）**：[打开在线画廊](https://yangmuye814.github.io/story-motion-studio/)
 - **示范成片下载/观看**：[《$\pi_{0.5}$ 开放世界泛化》40.4s 完整成片](showcase/compose_v3_pi05.mp4)
 - **任意大模型零门槛出片**：[通用提示词模板](docs/PROMPT_FOR_ANY_MODEL.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [SKILL.md](SKILL.md)
 - **完整数据流与跨机复刻指南**：[docs/DATAFLOW.md](docs/DATAFLOW.md)
@@ -73,16 +73,21 @@ python engine/build.py scenes/v3_chart__scaling.json --render
 
 ---
 
-## 完整模板矩阵（21 类 QA 全过模板）
+## 完整模板矩阵（26 类 QA 全过模板）
 
-### 一、谷歌明快几何物理风 V3（10 类 · 推荐主力）
+### 一、谷歌明快几何物理风 V3（15 类 · 推荐主力）
 
 | 模板 | 默认世界色 | 视觉机制与适用场景 |
 | :--- | :--- | :--- |
 | `v3_hook` | 暖云白 `#f8f9fa` | 4 枚 Google 几何角色落弹挤压 + 遮罩大字开场，末尾聚合成圆球铺满全屏转场 |
 | `v3_cull` | Google 红 `#ea4335` | 4 条卡片滑入，鲜红粗线逐条划掉淘汰项，唯一正解绿框弹升 |
+| `v3_quote` ★ | Google 绿 `#34a853` | 巨型包豪斯引号砸落 + 双行观点反转大字 + 荧光高光胶囊与出处徽章 |
+| `v3_timeline` ★ | 暖云白 `#f8f9fa` | 发光弹珠沿粗轨道依次点亮 3–4 个四色里程碑节点，上下错峰弹出版本卡片 |
+| `v3_donut` ★ | 暖云白 `#f8f9fa` | 左侧厚实四色分段圆环动态扫出 + 中央巨数滚动 + 右侧占比图例卡 |
 | `v3_metric` | Google 黄 `#fbbc04` | 巨型数字弹性计数爆点 + 礼花炸开 + 底部 3 枚解释胶囊 |
 | `v3_steps` | Google 蓝 `#1a73e8` | 三张圆角大白卡依次弹性弹出，粗箭头接力串联系统架构/三阶段流程 |
+| `v3_bento` ★ | Google 蓝 `#1a73e8` | 4 格大圆角 Bento 亮点网格（含炭黑金字主卡）四向弹性挤入 + 动态图标与 KPI |
+| `v3_code` ★ | 深炭黑 `#202124` | 极净代码窗逐行浮现核心算法/伪代码，Google 黄聚光条锁行 + 右侧大白解释卡 |
 | `v3_three` ★ | 棚拍白 `#eef2f6` | **零 Blender 依赖 Three.js 实时 3D**：内置 `robot`（机械臂流轨迹）/ `layers`（四层立体炸开）/ `orbit`（多节点三维轨道），纯 JSON 即可跨电脑实时出 3D |
 | `v3_blender` | 棚拍白 `#f8f9fa` | 帧级同步 Blender 5.3 明快棚拍 3D 序列帧 + 编辑风大字与右侧标注卡（规范见 [docs/BLENDER_STUDIO_GUIDE.md](docs/BLENDER_STUDIO_GUIDE.md)） |
 | `v3_chart` | Google 绿 `#34a853` | 圆润柱图弹性生长 + 平滑趋势线 + 红色参考上限虚线 |

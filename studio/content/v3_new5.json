@@ -1,0 +1,90 @@
+{
+  "slug": "v3_new5",
+  "title": "V3 新增五大场景模板无缝连贯演示",
+  "theme": "paper-violet",
+  "motion": "spring",
+  "beats": [
+    {
+      "shot": "v3_timeline",
+      "dur": 5.4,
+      "bg": "#f8f9fa",
+      "eyebrow": "EVOLUTION TIMELINE",
+      "titleA": "从单任务到通用，",
+      "titleB": "四代能力跃迁",
+      "milestones": [
+        { "badge": "2023", "title": "固定桌面策略", "desc": "单场景示教，换布局即失效", "color": "#4285f4" },
+        { "badge": "2024", "title": "π0 流匹配", "desc": "连续动作专家打通高频灵巧控制", "color": "#ea4335" },
+        { "badge": "2025 Q1", "title": "FAST 词元化", "desc": "频域压缩动作块，训练大幅提速", "color": "#fbbc04" },
+        { "badge": "2025 Q2", "title": "π0.5 开放世界", "desc": "异构联合训练，零样本进陌生家庭", "color": "#34a853" }
+      ],
+      "foot": ["每一次突破都在补齐一块拼图，最终跑通 ", "真实开放世界", ""]
+    },
+    {
+      "shot": "v3_bento",
+      "dur": 5.2,
+      "bg": "#1a73e8",
+      "eyebrow": "CORE CAPABILITIES",
+      "titleA": "四大硬核能力，",
+      "titleB": "装进同一套引擎",
+      "cards": [
+        { "kpi": "15 类", "title": "明快物理模板", "desc": "覆盖开场、对比、时间轴、代码、环图与 3D 全场景", "color": "#fbbc04", "hero": true },
+        { "kpi": "100%", "title": "像素级确定一致", "desc": "同一份剧本重复渲染逐帧零漂移、零抖动", "color": "#4285f4" },
+        { "kpi": "36 处", "title": "物理 Foley 音效", "desc": "纯数学合成木琴律动与弹跳、划掉、铺屏风声", "color": "#ea4335" },
+        { "kpi": "0 依赖", "title": "跨电脑即下即用", "desc": "内置 Three.js 实时 3D，不装 Blender 也能出大片", "color": "#34a853" }
+      ],
+      "foot": ["只写几十行 JSON 剧本，就能稳定复用 ", "工作室级视觉资产", ""]
+    },
+    {
+      "shot": "v3_code",
+      "dur": 5.4,
+      "bg": "#202124",
+      "eyebrow": "KEY MECHANISM IN 6 LINES",
+      "titleA": "核心机制，",
+      "titleB": "六行伪代码看懂",
+      "lang": "PYTHON · PSEUDOCODE",
+      "filename": "pi05_forward.py",
+      "lines": [
+        "tokens = vlm_backbone(images, prompt)",
+        "subtask = decode_language(tokens)",
+        "cond = stop_gradient(tokens)      # 梯度隔离",
+        "v_pred = flow_expert(noise, cond, t)",
+        "action_chunk = euler_integrate(v_pred)",
+        "robot.execute(action_chunk, hz=50)"
+      ],
+      "focusLines": [3, 4],
+      "notes": [
+        { "color": "#fbbc04", "kicker": "LINE 03 · 知识绝缘", "title": "Stop-Gradient 保住常识", "desc": "阻断低层动作噪声反向冲击 VLM 语言骨干" },
+        { "color": "#34a853", "kicker": "LINE 04 · 连续流匹配", "title": "平滑速度场直出轨迹", "desc": "50Hz 高频连续动作块，彻底告别离散卡顿" }
+      ],
+      "foot": ["一条 ", "stop_gradient", " 同时保住大模型语义常识与高频机械臂精度"]
+    },
+    {
+      "shot": "v3_quote",
+      "dur": 4.6,
+      "bg": "#34a853",
+      "line1": "决定上限的不是算力，",
+      "line2Pre": "而是把",
+      "line2Hi": "多模态常识迁移到物理世界",
+      "line2Post": "",
+      "author": "核心洞察 · 章节转折"
+    },
+    {
+      "shot": "v3_donut",
+      "dur": 5.2,
+      "bg": "#f8f9fa",
+      "eyebrow": "DATA COMPOSITION MIX",
+      "titleA": "训练数据配比，",
+      "titleB": "一眼看清迁移核心",
+      "centerValue": 97.6,
+      "centerUnit": "%",
+      "centerLabel": "非目标实机数据",
+      "slices": [
+        { "name": "跨构型固定机械臂", "sub": "多机种灵巧抓取与折叠技能", "val": 48.2, "color": "#1a73e8" },
+        { "name": "互联网多模态语料", "sub": "开放世界物体认知与语义问答", "val": 31.4, "color": "#fbbc04" },
+        { "name": "高层子任务标注", "sub": "长程家务步骤拆解链式数据", "val": 18.0, "color": "#34a853" },
+        { "name": "目标移动底盘实机", "sub": "真实家庭采集仅占极小比例", "val": 2.4, "color": "#ea4335" }
+      ],
+      "foot": ["靠 ", "异构数据联合迁移", " 彻底打破机器人高昂采数瓶颈"]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "shot": "v3_timeline",
+  "dur": 5.4,
+  "bg": "#f8f9fa",
+  "eyebrow": "EVOLUTION TIMELINE",
+  "titleA": "从单任务到通用，",
+  "titleB": "四代能力跃迁",
+  "milestones": [
+    { "badge": "2023", "title": "固定桌面策略", "desc": "单场景示教，换布局即失效", "color": "#4285f4" },
+    { "badge": "2024", "title": "π0 流匹配", "desc": "连续动作专家打通高频灵巧控制", "color": "#ea4335" },
+    { "badge": "2025 Q1", "title": "FAST 词元化", "desc": "频域压缩动作块，训练大幅提速", "color": "#fbbc04" },
+    { "badge": "2025 Q2", "title": "π0.5 开放世界", "desc": "异构联合训练，零样本进陌生家庭", "color": "#34a853" }
+  ],
+  "foot": ["每一次突破都在补齐一块拼图，最终跑通 ", "真实开放世界", ""]
+}

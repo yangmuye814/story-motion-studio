@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 里程碑演进时间轴</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--world-bg, #f8f9fa);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--world-bg, #f8f9fa); color: var(--world-fg, #202124); }
+
+  .hdr { position: absolute; left: 140px; right: 140px; top: 76px; text-align: center; z-index: 5; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px; border-radius: 999px;
+    background: var(--pill-bg, rgba(32,33,36,.07)); font-size: 18px; font-weight: 800; letter-spacing: .12em;
+    color: var(--eyebrow-fg, #1a73e8); margin-bottom: 16px; opacity: 0; }
+  .h1 { font-size: 64px; font-weight: 900; letter-spacing: -.025em; line-height: 1.14; }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: var(--world-hi, #1a73e8); }
+
+  #railSvg { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 3; pointer-events: none; }
+
+  .cards-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+  .m-card { position: absolute; width: 356px; padding: 24px 28px; border-radius: 26px; background: #ffffff;
+    color: #202124; box-shadow: 0 18px 46px rgba(0,0,0,.10); border: 2px solid rgba(32,33,36,.06); opacity: 0; }
+  .m-card.is-last { border: 3px solid #34a853; box-shadow: 0 24px 58px rgba(52,168,83,.22); }
+  .m-tag { display: inline-flex; padding: 5px 14px; border-radius: 999px; font-size: 17px; font-weight: 900;
+    color: #ffffff; letter-spacing: .04em; margin-bottom: 12px; }
+  .m-title { font-size: 30px; font-weight: 900; letter-spacing: -.015em; line-height: 1.2; color: #202124; }
+  .m-desc { margin-top: 8px; font-size: 20px; font-weight: 600; line-height: 1.44; color: #5f6368; }
+
+  .foot { position: absolute; left: 160px; right: 160px; bottom: 52px; text-align: center;
+    font-size: 26px; font-weight: 700; color: var(--world-sub, #5f6368); z-index: 5; }
+  .foot .hl { display: inline-block; padding: 4px 16px; border-radius: 10px;
+    background: var(--hl-bg, #fbbc04); color: var(--hl-fg, #202124); font-weight: 900; margin: 0 6px; }
+
+  #wipe { position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none; }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_timeline" data-width="1920" data-height="1080" data-duration="5.4">
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+  </div>
+
+  <svg id="railSvg" viewBox="0 0 1920 1080"></svg>
+  <div class="cards-layer" id="cards"></div>
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.4,"bg":"#f8f9fa","eyebrow":"EVOLUTION TIMELINE","titleA":"从单任务到通用，","titleB":"四代能力跃迁","milestones":[{"badge":"2023","title":"固定桌面策略","desc":"单场景示教，换布局即失效","color":"#4285f4"},{"badge":"2024","title":"π0 流匹配","desc":"连续动作专家打通高频灵巧控制","color":"#ea4335"},{"badge":"2025 Q1","title":"FAST 词元化","desc":"频域压缩动作块，训练大幅提速","color":"#fbbc04"},{"badge":"2025 Q2","title":"π0.5 开放世界","desc":"异构联合训练，零样本进陌生家庭","color":"#34a853"}],"foot":["每一次突破都在补齐一块拼图，最终跑通 ","真实开放世界",""]};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.4,
+  bg: '#f8f9fa',
+  eyebrow: 'EVOLUTION TIMELINE',
+  titleA: '从单任务到通用，',
+  titleB: '四代能力跃迁',
+  milestones: [
+    { badge: '2023', title: '固定桌面策略', desc: '单场景示教，换布局即失效', color: '#4285f4' },
+    { badge: '2024', title: 'π0 流匹配', desc: '连续动作专家打通高频灵巧控制', color: '#ea4335' },
+    { badge: '2025 Q1', title: 'FAST 词元化', desc: '频域压缩动作块，训练大幅提速', color: '#fbbc04' },
+    { badge: '2025 Q2', title: 'π0.5 开放世界', desc: '异构联合训练，零样本进陌生家庭', color: '#34a853' }
+  ],
+  foot: ['每一次突破都在补齐一块拼图，最终跑通 ', '真实开放世界', ''],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const DUR = Number(SHOT.dur) || 5.4;
+
+const BG = SHOT.bg || '#f8f9fa';
+const isLight = ['#f8f9fa', '#ffffff', '#fbbc04'].indexOf(BG.toLowerCase()) >= 0;
+const stage = $('stage');
+stage.style.setProperty('--world-bg', BG);
+stage.style.setProperty('--world-fg', isLight ? '#202124' : '#ffffff');
+stage.style.setProperty('--world-sub', isLight ? '#5f6368' : 'rgba(255,255,255,.88)');
+stage.style.setProperty('--world-hi', isLight ? '#1a73e8' : '#fef08a');
+stage.style.setProperty('--eyebrow-fg', isLight ? '#1a73e8' : '#ffffff');
+stage.style.setProperty('--pill-bg', isLight ? 'rgba(26,115,232,.10)' : 'rgba(255,255,255,.18)');
+stage.style.setProperty('--hl-bg', '#fbbc04');
+stage.style.setProperty('--hl-fg', '#202124');
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || 'EVOLUTION TIMELINE';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+const fParts = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `${fParts[0] || ''}${fParts[1] ? `<span class="hl">${fParts[1]}</span>` : ''}${fParts[2] || ''}`;
+
+const MS = (SHOT.milestones || []).slice(0, 4);
+const COLORS = ['#4285f4', '#ea4335', '#fbbc04', '#34a853'];
+const Y_RAIL = 576;
+const X_POS = MS.length === 3 ? [380, 960, 1540] : [270, 730, 1190, 1650];
+
+const svg = $('railSvg');
+const add = (tag, attrs, parent = svg) => {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  parent.appendChild(el);
+  return el;
+};
+
+// Track background & animated progress line
+const xStart = X_POS[0], xEnd = X_POS[X_POS.length - 1];
+add('line', { x1: xStart, y1: Y_RAIL, x2: xEnd, y2: Y_RAIL,
+  stroke: isLight ? '#dadce0' : 'rgba(255,255,255,.28)', 'stroke-width': 12, 'stroke-linecap': 'round' });
+const progLine = add('line', { x1: xStart, y1: Y_RAIL, x2: xEnd, y2: Y_RAIL,
+  stroke: isLight ? '#1a73e8' : '#fbbc04', 'stroke-width': 12, 'stroke-linecap': 'round' });
+const lineLen = xEnd - xStart;
+progLine.style.strokeDasharray = lineLen.toFixed(1);
+progLine.style.strokeDashoffset = lineLen.toFixed(1);
+
+// Staggered vertical stems, milestone nodes, and cards (alternating top/bottom for generous negative space!)
+const host = $('cards');
+const items = MS.map((m, i) => {
+  const cx = X_POS[i];
+  const col = m.color || COLORS[i % 4];
+  const isUp = i % 2 === 0;
+  const stemY2 = isUp ? Y_RAIL - 62 : Y_RAIL + 62;
+  const stem = add('line', { x1: cx, y1: Y_RAIL, x2: cx, y2: stemY2, stroke: col, 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0 });
+
+  const nodeG = add('g', { id: 'nd' + i, opacity: 0 });
+  add('circle', { cx: 0, cy: 0, r: 28, fill: '#ffffff', stroke: col, 'stroke-width': 8 }, nodeG);
+  add('circle', { cx: 0, cy: 0, r: 10, fill: col }, nodeG);
+
+  const card = document.createElement('div');
+  card.className = 'm-card' + (i === MS.length - 1 ? ' is-last' : '');
+  card.id = 'mc' + i;
+  const badgeFg = col.toLowerCase() === '#fbbc04' ? '#202124' : '#ffffff';
+  card.style.left = Math.round(cx - 178) + 'px';
+  card.style.top  = (isUp ? (Y_RAIL - 268) : (Y_RAIL + 72)) + 'px';
+  card.innerHTML = `<div class="m-tag" style="background:${col};color:${badgeFg}">${m.badge || ('0' + (i + 1))}</div>
+    <div class="m-title">${m.title}</div>
+    <div class="m-desc">${m.desc || ''}</div>`;
+  host.appendChild(card);
+
+  return { cx, col, isUp, stem, nodeG, card };
+});
+
+// Traveling energy marble + finale burst at last milestone
+const marble = add('circle', { cx: 0, cy: 0, r: 14, fill: '#fbbc04', stroke: '#ffffff', 'stroke-width': 4, opacity: 0 });
+const lastX = X_POS[X_POS.length - 1];
+const burstG = add('g', { transform: `translate(${lastX},${Y_RAIL})` });
+const bEls = [];
+for (let i = 0; i < 10; i++) {
+  const a = (i / 10) * Math.PI * 2;
+  const c = add('circle', { r: 7, fill: COLORS[i % 4], opacity: 0 }, burstG);
+  bEls.push({ el: c, a });
+}
+
+if (window.MO) MO.mountFx(stage);
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .36, ease: 'power3.out' }, 0.08)
+  .fromTo('#t0', { y: 34, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .50, ease: 'power4.out' }, 0.16)
+  .fromTo('#t1', { y: 34, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .54, ease: 'power4.out' }, 0.28);
+
+// Animate marble & rail sweep across milestones sequentially
+const T0 = 0.62, STEP = 0.68;
+gsap.set(marble, { x: xStart, y: Y_RAIL });
+tl.to(marble, { opacity: 1, duration: .16 }, T0 - .05);
+
+items.forEach((it, i) => {
+  const t = T0 + i * STEP;
+  const targetOffset = lineLen * (1 - i / Math.max(1, items.length - 1));
+  if (i > 0) {
+    tl.to(progLine, { strokeDashoffset: targetOffset, duration: STEP * 0.72, ease: 'power2.inOut' }, t - STEP * 0.72)
+      .to(marble, { x: it.cx, duration: STEP * 0.72, ease: 'power2.inOut' }, t - STEP * 0.72);
+  }
+  tl.fromTo(it.nodeG, { x: it.cx, y: Y_RAIL, scale: .2, opacity: 0 },
+    { x: it.cx, y: Y_RAIL, scale: 1, opacity: 1, duration: .46, ease: 'elastic.out(1, 0.52)', immediateRender: false }, t)
+    .to(it.stem, { opacity: 1, duration: .24 }, t + .08)
+    .fromTo(it.card, { y: it.isUp ? 36 : -36, scale: .92, opacity: 0 },
+      { y: 0, scale: 1, opacity: 1, duration: .54, ease: 'back.out(1.6)', immediateRender: false }, t + .12);
+});
+
+const tEnd = T0 + (items.length - 1) * STEP;
+tl.to(marble, { scale: 1.4, opacity: 0, duration: .30 }, tEnd + .15);
+bEls.forEach(p => {
+  tl.fromTo(p.el, { x: 0, y: 0, scale: .4, opacity: 0 },
+    { x: Math.cos(p.a) * 86, y: Math.sin(p.a) * 86, scale: 1.1, opacity: .95, duration: .36, ease: 'power3.out', immediateRender: false }, tEnd + .06)
+    .to(p.el, { scale: 0, opacity: 0, duration: .30, ease: 'power2.in' }, tEnd + .42);
+});
+
+tl.fromTo('#foot', { y: 22, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .52, ease: 'power3.out' }, tEnd + .45);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(tEnd + 1.15, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_timeline'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.40, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

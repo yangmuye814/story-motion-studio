@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 金句观点反转大排版</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--world-bg, #34a853);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--world-bg, #34a853); color: var(--world-fg, #ffffff); }
+
+  .deco { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 2; pointer-events: none; }
+
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 180px; text-align: center; z-index: 5; }
+  .q-mark { font-size: 164px; font-weight: 900; line-height: 0.72; color: var(--q-col, rgba(255,255,255,.32));
+    margin-bottom: 18px; opacity: 0; }
+  .line1 { font-size: 76px; font-weight: 900; letter-spacing: -.03em; line-height: 1.24; opacity: 0; }
+  .line2 { margin-top: 14px; font-size: 76px; font-weight: 900; letter-spacing: -.03em; line-height: 1.24; opacity: 0; }
+  .line2 .hl { display: inline-block; padding: 4px 26px; border-radius: 20px;
+    background: var(--hl-bg, #fbbc04); color: var(--hl-fg, #202124); margin: 0 6px; }
+
+  .author { margin-top: 52px; display: inline-flex; align-items: center; gap: 14px; padding: 14px 30px;
+    border-radius: 999px; background: var(--pill-bg, rgba(255,255,255,.18)); font-size: 24px; font-weight: 800;
+    letter-spacing: .04em; opacity: 0; }
+  .author .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--hl-bg, #fbbc04); }
+
+  #wipe { position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none; }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_quote" data-width="1920" data-height="1080" data-duration="4.6">
+  <svg class="deco" viewBox="0 0 1920 1080">
+    <g id="g0" opacity="0"><circle cx="0" cy="0" r="92" fill="#ffffff" fill-opacity=".14"/></g>
+    <g id="g1" opacity="0"><rect x="-66" y="-66" width="132" height="132" rx="34" fill="#fbbc04" fill-opacity=".22"/></g>
+    <g id="g2" opacity="0"><rect x="-90" y="-42" width="180" height="84" rx="42" fill="#ffffff" fill-opacity=".14"/></g>
+  </svg>
+
+  <div class="center">
+    <div class="q-mark" id="qMark">“</div>
+    <div class="line1" id="l1"></div>
+    <div class="line2" id="l2"></div>
+    <div class="author" id="author"><span class="dot"></span><span id="authorTxt"></span></div>
+  </div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":4.6,"bg":"#34a853","line1":"决定上限的不是算力，","line2Pre":"而是把","line2Hi":"多模态常识迁移到物理世界","line2Post":"","author":"核心洞察 · 章节转折"};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 4.6,
+  bg: '#34a853',
+  line1: '决定上限的不是算力，',
+  line2Pre: '而是把',
+  line2Hi: '多模态常识迁移到物理世界',
+  line2Post: '',
+  author: '核心洞察 · 章节转折',
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 4.6;
+const BG = SHOT.bg || '#34a853';
+const isLight = ['#f8f9fa', '#ffffff', '#fbbc04'].indexOf(BG.toLowerCase()) >= 0;
+const stage = $('stage');
+stage.style.setProperty('--world-bg', BG);
+stage.style.setProperty('--world-fg', isLight ? '#202124' : '#ffffff');
+stage.style.setProperty('--q-col', isLight ? 'rgba(26,115,232,.22)' : 'rgba(255,255,255,.30)');
+stage.style.setProperty('--pill-bg', isLight ? 'rgba(32,33,36,.08)' : 'rgba(255,255,255,.18)');
+stage.style.setProperty('--hl-bg', BG.toLowerCase() === '#fbbc04' ? '#202124' : '#fbbc04');
+stage.style.setProperty('--hl-fg', BG.toLowerCase() === '#fbbc04' ? '#ffffff' : '#202124');
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('l1').textContent = SHOT.line1 || '';
+$('l2').innerHTML = `${SHOT.line2Pre || ''}${SHOT.line2Hi ? `<span class="hl">${SHOT.line2Hi}</span>` : ''}${SHOT.line2Post || ''}`;
+$('authorTxt').textContent = SHOT.author || '';
+
+if (window.MO) MO.mountFx(stage);
+const tl = gsap.timeline({ paused: true });
+
+const decos = [['#g0', 210, 220, -14], ['#g1', 1690, 260, 18], ['#g2', 1640, 840, -10]];
+decos.forEach(([id, x, y, rot], i) => {
+  tl.fromTo(id, { x, y: y + 50, scale: .4, rotation: rot - 20, opacity: 0 },
+    { x, y, scale: 1, rotation: rot, opacity: 1, duration: .70, ease: 'back.out(1.6)', immediateRender: false }, 0.14 + i * 0.10);
+});
+
+tl.fromTo('#qMark', { y: -80, scale: .5, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .58, ease: 'elastic.out(1, 0.52)' }, 0.12)
+  .fromTo('#l1', { y: 42, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .58, ease: 'power4.out' }, 0.36)
+  .fromTo('#l2', { y: 48, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .62, ease: 'power4.out' }, 0.68)
+  .fromTo('#author', { y: 24, scale: .9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .48, ease: 'back.out(1.6)' }, 1.18);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.2, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_quote'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 4.60, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 代码与算法聚光聚焦</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--world-bg, #202124);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--world-bg, #202124); color: #ffffff; }
+
+  .hdr { position: absolute; left: 110px; right: 110px; top: 72px; display: flex; align-items: flex-end; justify-content: space-between; z-index: 5; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px; border-radius: 999px;
+    background: rgba(255,255,255,.10); font-size: 17px; font-weight: 800; letter-spacing: .12em;
+    color: #8ab4f8; margin-bottom: 14px; opacity: 0; }
+  .h1 { font-size: 58px; font-weight: 900; letter-spacing: -.025em; line-height: 1.12; }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: #fbbc04; }
+  .lang-pill { padding: 10px 22px; border-radius: 999px; background: #1a73e8; color: #ffffff;
+    font-size: 19px; font-weight: 800; letter-spacing: .06em; opacity: 0; }
+
+  .layout { position: absolute; left: 110px; top: 248px; width: 1700px; height: 676px;
+    display: grid; grid-template-columns: 1.48fr 0.78fr; gap: 40px; z-index: 5; }
+
+  .code-win { position: relative; border-radius: 30px; background: #16181c;
+    border: 2px solid rgba(255,255,255,.10); box-shadow: 0 32px 76px rgba(0,0,0,.42);
+    padding: 26px 34px 32px; display: flex; flex-direction: column; opacity: 0; }
+  .win-bar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px;
+    border-bottom: 1.5px solid rgba(255,255,255,.08); margin-bottom: 20px; }
+  .win-dots { display: flex; gap: 10px; }
+  .win-dots i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+  .win-file { font-family: "Consolas", "JetBrains Mono", monospace; font-size: 18px; font-weight: 700; color: #9aa0a6; }
+
+  .code-body { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .c-line { position: relative; display: flex; align-items: center; gap: 22px; padding: 12px 18px;
+    border-radius: 14px; font-family: "Consolas", "Cascadia Mono", "HX", monospace; font-size: 25px;
+    font-weight: 600; line-height: 1.35; color: #e8eaed; opacity: 0; }
+  .c-line.focus { background: rgba(251,188,4,.16); border-left: 6px solid #fbbc04; color: #ffffff; font-weight: 800; }
+  .c-ln { width: 32px; text-align: right; color: #5f6368; font-size: 20px; flex-shrink: 0; user-select: none; }
+  .c-line.focus .c-ln { color: #fbbc04; }
+  .c-txt { white-space: pre; }
+  .kw { color: #8ab4f8; }
+  .fn { color: #81c995; }
+  .str { color: #fdd663; }
+  .cm { color: #9aa0a6; }
+
+  .notes { display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+  .note-card { border-radius: 28px; background: #ffffff; color: #202124; padding: 30px 32px;
+    box-shadow: 0 22px 54px rgba(0,0,0,.32); opacity: 0; }
+  .n-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .n-dot { width: 16px; height: 16px; border-radius: 50%; }
+  .n-kicker { font-size: 18px; font-weight: 900; letter-spacing: .06em; color: #5f6368; }
+  .n-title { font-size: 30px; font-weight: 900; line-height: 1.2; color: #202124; }
+  .n-desc { margin-top: 10px; font-size: 21px; font-weight: 600; line-height: 1.48; color: #5f6368; }
+
+  .foot { position: absolute; left: 110px; right: 110px; bottom: 48px; text-align: center;
+    font-size: 25px; font-weight: 700; color: rgba(255,255,255,.84); z-index: 5; }
+  .foot .hl { display: inline-block; padding: 4px 16px; border-radius: 10px;
+    background: #fbbc04; color: #202124; font-weight: 900; margin: 0 6px; }
+
+  #wipe { position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none; }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_code" data-width="1920" data-height="1080" data-duration="5.4">
+  <div class="hdr">
+    <div>
+      <div class="eyebrow" id="eyebrow"></div>
+      <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+    </div>
+    <div class="lang-pill" id="langPill"></div>
+  </div>
+
+  <div class="layout">
+    <div class="code-win" id="codeWin">
+      <div class="win-bar">
+        <div class="win-dots"><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></div>
+        <div class="win-file" id="winFile"></div>
+      </div>
+      <div class="code-body" id="codeBody"></div>
+    </div>
+    <div class="notes" id="notes"></div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.4,"bg":"#202124","eyebrow":"KEY MECHANISM IN 6 LINES","titleA":"核心机制，","titleB":"六行伪代码看懂","lang":"PYTHON · PSEUDOCODE","filename":"pi05_forward.py","lines":["tokens = vlm_backbone(images, prompt)","subtask = decode_language(tokens)","cond = stop_gradient(tokens)      # 梯度隔离","v_pred = flow_expert(noise, cond, t)","action_chunk = euler_integrate(v_pred)","robot.execute(action_chunk, hz=50)"],"focusLines":[3,4],"notes":[{"color":"#fbbc04","kicker":"LINE 03 · 知识绝缘","title":"Stop-Gradient 保住常识","desc":"阻断低层动作噪声反向冲击 VLM 语言骨干"},{"color":"#34a853","kicker":"LINE 04 · 连续流匹配","title":"平滑速度场直出轨迹","desc":"50Hz 高频连续动作块，彻底告别离散卡顿"}],"foot":["一条 ","stop_gradient"," 同时保住大模型语义常识与高频机械臂精度"]};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.4,
+  bg: '#202124',
+  eyebrow: 'KEY MECHANISM IN 6 LINES',
+  titleA: '核心机制，',
+  titleB: '六行伪代码看懂',
+  lang: 'PYTHON · PSEUDOCODE',
+  filename: 'pi05_forward.py',
+  lines: [
+    'tokens = vlm_backbone(images, prompt)',
+    'subtask = decode_language(tokens)',
+    'cond = stop_gradient(tokens)      # 梯度隔离',
+    'v_pred = flow_expert(noise, cond, t)',
+    'action_chunk = euler_integrate(v_pred)',
+    'robot.execute(action_chunk, hz=50)'
+  ],
+  focusLines: [3, 4],
+  notes: [
+    { color: '#fbbc04', kicker: 'LINE 03 · 知识绝缘', title: 'Stop-Gradient 保住常识', desc: '阻断低层动作噪声反向冲击 VLM 语言骨干' },
+    { color: '#34a853', kicker: 'LINE 04 · 连续流匹配', title: '平滑速度场直出轨迹', desc: '50Hz 高频连续动作块，彻底告别离散卡顿' }
+  ],
+  foot: ['一条 ', 'stop_gradient', ' 同时保住大模型语义常识与高频机械臂精度'],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.4;
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || 'KEY MECHANISM';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('langPill').textContent = SHOT.lang || 'CODE';
+$('winFile').textContent = SHOT.filename || 'main.py';
+const fParts = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `${fParts[0] || ''}${fParts[1] ? `<span class="hl">${fParts[1]}</span>` : ''}${fParts[2] || ''}`;
+
+function colorize(raw) {
+  let s = String(raw).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const cmIdx = s.indexOf('#');
+  let code = cmIdx >= 0 ? s.slice(0, cmIdx) : s;
+  const cm = cmIdx >= 0 ? `<span class="cm">${s.slice(cmIdx)}</span>` : '';
+  code = code.replace(/\b(def|return|for|in|if|else|import|from|with|as|await|async|const|let)\b/g, '<span class="kw">$1</span>');
+  code = code.replace(/\b([a-zA-Z_][a-zA-Z0-9_]*)(?=\()/g, '<span class="fn">$1</span>');
+  return code + cm;
+}
+
+const focusSet = new Set((SHOT.focusLines || [3]).map(Number));
+const bodyEl = $('codeBody');
+const lineEls = (SHOT.lines || []).slice(0, 8).map((txt, i) => {
+  const row = document.createElement('div');
+  const isFoc = focusSet.has(i + 1);
+  row.className = 'c-line';
+  row.dataset.focus = isFoc ? '1' : '0';
+  row.innerHTML = `<span class="c-ln">${String(i + 1).padStart(2, '0')}</span><span class="c-txt">${colorize(txt)}</span>`;
+  bodyEl.appendChild(row);
+  return row;
+});
+
+const noteHost = $('notes');
+const noteEls = (SHOT.notes || []).slice(0, 2).map((n, i) => {
+  const card = document.createElement('div');
+  card.className = 'note-card';
+  card.id = 'nc' + i;
+  card.innerHTML = `<div class="n-top"><span class="n-dot" style="background:${n.color || '#fbbc04'}"></span><span class="n-kicker">${n.kicker || ''}</span></div>
+    <div class="n-title">${n.title || ''}</div>
+    <div class="n-desc">${n.desc || ''}</div>`;
+  noteHost.appendChild(card);
+  return card;
+});
+
+if (window.MO) MO.mountFx($('stage'));
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .34, ease: 'power3.out' }, 0.08)
+  .fromTo('#t0', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .48, ease: 'power4.out' }, 0.16)
+  .fromTo('#t1', { y: 30, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .52, ease: 'power4.out' }, 0.28)
+  .fromTo('#langPill', { scale: .8, opacity: 0 }, { scale: 1, opacity: 1, duration: .40, ease: 'back.out(1.6)' }, 0.32)
+  .fromTo('#codeWin', { y: 40, scale: .96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .54, ease: 'back.out(1.4)' }, 0.42);
+
+// Lines reveal sequentially
+lineEls.forEach((el, i) => {
+  tl.fromTo(el, { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: .34, ease: 'power2.out', immediateRender: false }, 0.72 + i * 0.12);
+});
+
+// Spotlight focus on target lines & dim non-focus lines
+const tFocus = 0.72 + lineEls.length * 0.12 + 0.25;
+lineEls.forEach(el => {
+  if (el.dataset.focus === '1') {
+    tl.to(el, { backgroundColor: 'rgba(251,188,4,0.18)', x: 8, duration: .36, ease: 'back.out(1.5)' }, tFocus);
+    el.style.borderLeft = '6px solid transparent';
+    tl.to(el, { borderLeftColor: '#fbbc04', duration: .30 }, tFocus);
+  } else {
+    tl.to(el, { opacity: 0.36, duration: .36, ease: 'power2.out' }, tFocus);
+  }
+});
+
+noteEls.forEach((el, i) => {
+  tl.fromTo(el, { x: 56, scale: .94, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: .54, ease: 'back.out(1.5)', immediateRender: false }, tFocus + 0.14 + i * 0.24);
+});
+
+tl.fromTo('#foot', { y: 20, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .50, ease: 'power3.out' }, tFocus + .55);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(tFocus + 1.45, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_code'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.40, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

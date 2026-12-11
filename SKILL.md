@@ -30,14 +30,19 @@ python -m http.server 8341 --bind 127.0.0.1
 
 首次在新机器运行需安装一次 `puppeteer-core`：`cd studio/runtime && npm install`。
 
-## 二、V3 镜头库（10 类 · BUCK × Google 明快几何物理风）
+## 二、V3 镜头库（15 类 · BUCK × Google 明快几何物理风）
 
 | 模板 | 默认世界色 | 作用 |
 | :--- | :--- | :--- |
 | `v3_hook` | `#f8f9fa` | 4 枚几何角色弹跳开场 + 遮罩大字 + 圆球铺屏转场 |
 | `v3_cull` | `#ea4335` | 痛点列表逐条划掉淘汰，保留唯一正解 |
+| `v3_quote` | `#34a853` | 巨型引号 + 双行金句观点反转与章节过渡 |
+| `v3_timeline` | `#f8f9fa` | 发光弹珠沿轨道点亮 3–4 个四色演进里程碑 |
+| `v3_donut` | `#f8f9fa` | 左侧动态分段圆环 + 中央滚数 + 右侧占比构成图例 |
 | `v3_metric` | `#fbbc04` | 巨型数字弹性计数爆点 + 礼花 + 解释胶囊 |
 | `v3_steps` | `#1a73e8` | 三张大白卡 + 粗箭头接力串联三阶段架构 |
+| `v3_bento` | `#1a73e8` | 四格大圆角亮点 Bento 矩阵 + 动态图标与 KPI |
+| `v3_code` | `#202124` | 极净代码窗逐行浮现 + 黄色聚光锁行 + 右侧双解释卡 |
 | `v3_three` | `#eef2f6` | **零 Blender 依赖 Three.js 棚拍 3D**（`robot` / `layers` / `orbit` 三套参数化预设，纯 JSON 定制） |
 | `v3_blender` | `#f8f9fa` | 逐帧同步 Blender 棚拍 3D 序列帧 + 编辑风标题与标注卡（规范见 `docs/BLENDER_STUDIO_GUIDE.md`） |
 | `v3_chart` | `#34a853` | 柱图弹性生长 + 趋势曲线 + 红色参考上限虚线 |

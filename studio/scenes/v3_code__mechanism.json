@@ -1,0 +1,24 @@
+{
+  "shot": "v3_code",
+  "dur": 5.4,
+  "bg": "#202124",
+  "eyebrow": "KEY MECHANISM IN 6 LINES",
+  "titleA": "核心机制，",
+  "titleB": "六行伪代码看懂",
+  "lang": "PYTHON · PSEUDOCODE",
+  "filename": "pi05_forward.py",
+  "lines": [
+    "tokens = vlm_backbone(images, prompt)",
+    "subtask = decode_language(tokens)",
+    "cond = stop_gradient(tokens)      # 梯度隔离",
+    "v_pred = flow_expert(noise, cond, t)",
+    "action_chunk = euler_integrate(v_pred)",
+    "robot.execute(action_chunk, hz=50)"
+  ],
+  "focusLines": [3, 4],
+  "notes": [
+    { "color": "#fbbc04", "kicker": "LINE 03 · 知识绝缘", "title": "Stop-Gradient 保住常识", "desc": "阻断低层动作噪声反向冲击 VLM 语言骨干" },
+    { "color": "#34a853", "kicker": "LINE 04 · 连续流匹配", "title": "平滑速度场直出轨迹", "desc": "50Hz 高频连续动作块，彻底告别离散卡顿" }
+  ],
+  "foot": ["一条 ", "stop_gradient", " 同时保住大模型语义常识与高频机械臂精度"]
+}

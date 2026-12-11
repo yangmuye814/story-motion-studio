@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · 构成占比动态环图</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--world-bg, #f8f9fa);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--world-bg, #f8f9fa); color: #202124; }
+
+  .hdr { position: absolute; left: 140px; right: 140px; top: 76px; text-align: center; z-index: 5; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px; border-radius: 999px;
+    background: rgba(26,115,232,.10); color: #1a73e8; font-size: 18px; font-weight: 800; letter-spacing: .12em;
+    margin-bottom: 14px; opacity: 0; }
+  .h1 { font-size: 62px; font-weight: 900; letter-spacing: -.025em; line-height: 1.14; color: #202124; }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: #1a73e8; }
+
+  .main { position: absolute; left: 170px; top: 266px; width: 1580px; height: 640px;
+    display: grid; grid-template-columns: 620px 1fr; gap: 76px; align-items: center; z-index: 5; }
+
+  .donut-box { position: relative; width: 620px; height: 620px; display: flex; align-items: center; justify-content: center; }
+  .donut-box svg { width: 620px; height: 620px; display: block; overflow: visible; }
+  .center-readout { position: absolute; text-align: center; pointer-events: none; }
+  .center-val { font-size: 98px; font-weight: 900; letter-spacing: -.04em; line-height: 1.08; color: #202124;
+    font-variant-numeric: tabular-nums; opacity: 0; }
+  .center-lbl { margin-top: 8px; font-size: 24px; font-weight: 800; color: #5f6368; opacity: 0; }
+
+  .legend { display: flex; flex-direction: column; gap: 22px; }
+  .leg-row { display: flex; align-items: center; justify-content: space-between; padding: 26px 34px;
+    border-radius: 26px; background: #ffffff; box-shadow: 0 16px 42px rgba(0,0,0,.07);
+    border: 2px solid rgba(32,33,36,.06); opacity: 0; }
+  .leg-l { display: flex; align-items: center; gap: 20px; }
+  .leg-sw { width: 24px; height: 52px; border-radius: 12px; flex-shrink: 0; }
+  .leg-name { font-size: 32px; font-weight: 900; color: #202124; }
+  .leg-sub { font-size: 20px; font-weight: 600; color: #5f6368; margin-top: 4px; }
+  .leg-pct { font-size: 42px; font-weight: 900; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+
+  .foot { position: absolute; left: 160px; right: 160px; bottom: 50px; text-align: center;
+    font-size: 26px; font-weight: 700; color: #5f6368; z-index: 5; }
+  .foot .hl { display: inline-block; padding: 4px 16px; border-radius: 10px;
+    background: #fbbc04; color: #202124; font-weight: 900; margin: 0 6px; }
+
+  #wipe { position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none; }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_donut" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+  </div>
+
+  <div class="main">
+    <div class="donut-box">
+      <svg id="donutSvg" viewBox="0 0 620 620"></svg>
+      <div class="center-readout">
+        <div class="center-val" id="centerVal">0%</div>
+        <div class="center-lbl" id="centerLbl"></div>
+      </div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#f8f9fa","eyebrow":"DATA COMPOSITION MIX","titleA":"训练数据配比，","titleB":"一眼看清迁移核心","centerValue":97.6,"centerUnit":"%","centerLabel":"非目标实机数据","slices":[{"name":"跨构型固定机械臂","sub":"多机种灵巧抓取与折叠技能","val":48.2,"color":"#1a73e8"},{"name":"互联网多模态语料","sub":"开放世界物体认知与语义问答","val":31.4,"color":"#fbbc04"},{"name":"高层子任务标注","sub":"长程家务步骤拆解链式数据","val":18.0,"color":"#34a853"},{"name":"目标移动底盘实机","sub":"真实家庭采集仅占极小比例","val":2.4,"color":"#ea4335"}],"foot":["靠 ","异构数据联合迁移"," 彻底打破机器人高昂采数瓶颈"]};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f8f9fa',
+  eyebrow: 'DATA COMPOSITION MIX',
+  titleA: '训练数据配比，',
+  titleB: '一眼看清迁移核心',
+  centerValue: 97.6,
+  centerUnit: '%',
+  centerLabel: '非目标实机数据',
+  slices: [
+    { name: '跨构型固定机械臂', sub: '多机种灵巧抓取与折叠技能', val: 48.2, color: '#1a73e8' },
+    { name: '互联网多模态语料', sub: '开放世界物体认知与语义问答', val: 31.4, color: '#fbbc04' },
+    { name: '高层子任务标注', sub: '长程家务步骤拆解链式数据', val: 18.0, color: '#34a853' },
+    { name: '目标移动底盘实机', sub: '真实家庭采集仅占极小比例', val: 2.4,  color: '#ea4335' }
+  ],
+  foot: ['靠 ', '异构数据联合迁移', ' 彻底打破机器人高昂采数瓶颈'],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const DUR = Number(SHOT.dur) || 5.2;
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || 'COMPOSITION';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('centerLbl').textContent = SHOT.centerLabel || '';
+const fParts = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `${fParts[0] || ''}${fParts[1] ? `<span class="hl">${fParts[1]}</span>` : ''}${fParts[2] || ''}`;
+
+const SLICES = (SHOT.slices || []).slice(0, 4);
+const total = SLICES.reduce((a, b) => a + Number(b.val || 0), 0) || 100;
+const svg = $('donutSvg');
+const add = (tag, attrs) => {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  svg.appendChild(el);
+  return el;
+};
+
+const CX = 310, CY = 310, R = 228, SW = 76;
+const CIRC = 2 * Math.PI * R;
+add('circle', { cx: CX, cy: CY, r: R, fill: 'none', stroke: '#e8eaed', 'stroke-width': SW });
+
+let acc = 0;
+const arcEls = SLICES.map((s, i) => {
+  const frac = Number(s.val || 0) / total;
+  const segLen = Math.max(8, frac * CIRC - 10);
+  const rot = -90 + (acc / total) * 360;
+  acc += Number(s.val || 0);
+  const c = add('circle', {
+    cx: CX, cy: CY, r: R, fill: 'none',
+    stroke: s.color || '#1a73e8', 'stroke-width': SW, 'stroke-linecap': 'butt',
+    transform: `rotate(${rot.toFixed(2)} ${CX} ${CY})`
+  });
+  c.style.strokeDasharray = `${segLen.toFixed(1)} ${(CIRC + 20).toFixed(1)}`;
+  c.style.strokeDashoffset = segLen.toFixed(1);
+  return { el: c, segLen };
+});
+
+const legHost = $('legend');
+const legEls = SLICES.map((s, i) => {
+  const row = document.createElement('div');
+  row.className = 'leg-row';
+  row.innerHTML = `
+    <div class="leg-l">
+      <div class="leg-sw" style="background:${s.color || '#1a73e8'}"></div>
+      <div><div class="leg-name">${s.name}</div><div class="leg-sub">${s.sub || ''}</div></div>
+    </div>
+    <div class="leg-pct" style="color:${s.color || '#1a73e8'}">${s.val}%</div>
+  `;
+  legHost.appendChild(row);
+  return row;
+});
+
+if (window.MO) MO.mountFx($('stage'));
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .34, ease: 'power3.out' }, 0.08)
+  .fromTo('#t0', { y: 32, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .48, ease: 'power4.out' }, 0.16)
+  .fromTo('#t1', { y: 32, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .52, ease: 'power4.out' }, 0.28);
+
+// Sweep arcs sequentially + pop legend rows
+arcEls.forEach((a, i) => {
+  const t = 0.54 + i * 0.26;
+  tl.to(a.el, { strokeDashoffset: 0, duration: .58, ease: 'power3.out' }, t)
+    .fromTo(legEls[i], { x: 46, opacity: 0 }, { x: 0, opacity: 1, duration: .48, ease: 'back.out(1.4)', immediateRender: false }, t + .06);
+});
+
+// Center hero counter roll-up
+const targetVal = Number(SHOT.centerValue != null ? SHOT.centerValue : SLICES[0].val);
+const dec = String(targetVal).includes('.') ? 1 : 0;
+const unit = SHOT.centerUnit != null ? SHOT.centerUnit : '%';
+const cObj = { v: 0 };
+const cValEl = $('centerVal');
+
+tl.fromTo('#centerVal', { scale: .5, opacity: 0 }, { scale: 1, opacity: 1, duration: .52, ease: 'elastic.out(1, 0.55)' }, 0.68)
+  .to(cObj, { v: targetVal, duration: 1.15, ease: 'power3.out', onUpdate: () => { cValEl.textContent = cObj.v.toFixed(dec) + unit; } }, 0.72)
+  .fromTo('#centerLbl', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .42, ease: 'power2.out' }, 1.05)
+  .fromTo('#foot', { y: 20, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .50, ease: 'power3.out' }, 1.92);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_donut'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

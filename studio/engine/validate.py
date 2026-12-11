@@ -17,11 +17,14 @@ ROOT = os.path.dirname(HERE)
 VALID_SHOTS = {
     "v3_hook", "v3_cull", "v3_metric", "v3_steps",
     "v3_blender", "v3_three", "v3_chart", "v3_squeeze", "v3_compare", "v3_finale",
+    "v3_timeline", "v3_bento", "v3_code", "v3_quote", "v3_donut",
 }
 DEFAULT_BG = {
     "v3_hook": "#f8f9fa", "v3_squeeze": "#1a73e8", "v3_compare": "#f8f9fa",
     "v3_finale": "#f8f9fa", "v3_chart": "#34a853", "v3_steps": "#1a73e8",
     "v3_metric": "#fbbc04", "v3_cull": "#ea4335", "v3_blender": "#f8f9fa", "v3_three": "#eef2f6",
+    "v3_timeline": "#f8f9fa", "v3_bento": "#1a73e8", "v3_code": "#202124",
+    "v3_quote": "#34a853", "v3_donut": "#f8f9fa",
 }
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
@@ -186,6 +189,36 @@ def validate_file(path: str):
             title_full = str(b.get("titleA", "")) + str(b.get("titleB", ""))
             if visual_len(title_full) > 14:
                 warnings.append(f"{tag} (v3_three): 左上标题超过 14 字，可能贴近 3D 主体")
+
+        elif stype == "v3_timeline":
+            ms = b.get("milestones")
+            if not isinstance(ms, list) or not (3 <= len(ms) <= 4):
+                errors.append(f"{tag} (v3_timeline): milestones 必须为 3~4 个节点")
+
+        elif stype == "v3_bento":
+            cards = b.get("cards")
+            if not isinstance(cards, list) or len(cards) != 4:
+                errors.append(f"{tag} (v3_bento): cards 必须恰好 4 张")
+            else:
+                for j, c in enumerate(cards):
+                    if isinstance(c, dict) and visual_len(c.get("kpi", "")) > 6:
+                        warnings.append(f"{tag} (v3_bento): cards[{j}].kpi 偏长（建议 ≤6 视觉字）")
+
+        elif stype == "v3_code":
+            lines = b.get("lines")
+            if not isinstance(lines, list) or not (3 <= len(lines) <= 8):
+                errors.append(f"{tag} (v3_code): lines 必须为 3~8 行")
+
+        elif stype == "v3_quote":
+            if not b.get("line1") or not b.get("line2Hi"):
+                errors.append(f"{tag} (v3_quote): 缺少 line1 或 line2Hi")
+            elif visual_len(b["line1"]) > 16 or visual_len(b.get("line2Pre", "") + b["line2Hi"] + b.get("line2Post", "")) > 18:
+                warnings.append(f"{tag} (v3_quote): 单行大字偏长，建议 ≤16 字以防折行")
+
+        elif stype == "v3_donut":
+            sl = b.get("slices")
+            if not isinstance(sl, list) or not (3 <= len(sl) <= 4):
+                errors.append(f"{tag} (v3_donut): slices 必须为 3~4 项")
 
         elif stype == "v3_finale":
             t = b.get("title")
