@@ -1269,7 +1269,7 @@
    "tag": "V2",
    "order": 21,
    "caps": {
-    "skin": false,
+    "skin": true,
     "motion": true,
     "fx": true
    },
@@ -1311,7 +1311,7 @@
    "tag": "V2",
    "order": 22,
    "caps": {
-    "skin": false,
+    "skin": true,
     "motion": true,
     "fx": true
    },
@@ -1352,7 +1352,7 @@
    "tag": "V2",
    "order": 23,
    "caps": {
-    "skin": false,
+    "skin": true,
     "motion": true,
     "fx": true
    },
@@ -2029,7 +2029,7 @@
    "tag": "V2",
    "order": 21,
    "caps": {
-    "skin": false,
+    "skin": true,
     "motion": true,
     "fx": true
    },
@@ -2071,7 +2071,7 @@
    "tag": "V2",
    "order": 22,
    "caps": {
-    "skin": false,
+    "skin": true,
     "motion": true,
     "fx": true
    },
@@ -2631,7 +2631,7 @@
    "tag": "V2",
    "order": 21,
    "caps": {
-    "skin": false,
+    "skin": true,
     "motion": true,
     "fx": true
    },
@@ -2675,7 +2675,7 @@
    "tag": "V2",
    "order": 22,
    "caps": {
-    "skin": false,
+    "skin": true,
     "motion": true,
     "fx": true
    },
@@ -2719,7 +2719,7 @@
    "tag": "V2",
    "order": 23,
    "caps": {
-    "skin": false,
+    "skin": true,
     "motion": true,
     "fx": true
    },
@@ -2763,7 +2763,7 @@
    "tag": "V2",
    "order": 24,
    "caps": {
-    "skin": false,
+    "skin": true,
     "motion": true,
     "fx": true
    },
@@ -2807,7 +2807,7 @@
    "tag": "V2",
    "order": 25,
    "caps": {
-    "skin": false,
+    "skin": true,
     "motion": true,
     "fx": true
    },
@@ -2847,7 +2847,7 @@
    "tag": "V2",
    "order": 26,
    "caps": {
-    "skin": false,
+    "skin": true,
     "motion": true,
     "fx": true
    },
@@ -2887,7 +2887,7 @@
    "tag": "V2",
    "order": 27,
    "caps": {
-    "skin": false,
+    "skin": true,
     "motion": true,
     "fx": true
    },
@@ -3483,7 +3483,7 @@
    "tag": "V2",
    "order": 21,
    "caps": {
-    "skin": false,
+    "skin": true,
     "motion": true,
     "fx": true
    },
@@ -3526,7 +3526,7 @@
    "tag": "V2",
    "order": 22,
    "caps": {
-    "skin": false,
+    "skin": true,
     "motion": true,
     "fx": true
    },
@@ -3567,7 +3567,7 @@
    "tag": "V2",
    "order": 23,
    "caps": {
-    "skin": false,
+    "skin": true,
     "motion": true,
     "fx": true
    },
