@@ -358,6 +358,11 @@
    "label": "几何弹跳开场",
    "tag": "V3",
    "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
    "typeName": "V3 几何开场",
    "title": "好动效，不靠运气",
    "titleParts": [
@@ -393,6 +398,11 @@
    "label": "金句观点反转",
    "tag": "V3",
    "order": 2,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 金句反转大字",
    "title": "决定上限的不是算力，多模态常识迁移到物理世界",
    "titleParts": [
@@ -427,6 +437,11 @@
    "label": "包豪斯收尾落版",
    "tag": "V3",
    "order": 3,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 包豪斯落版",
    "title": "每一条视频都稳定好看",
    "titleParts": [
@@ -462,6 +477,11 @@
    "label": "瑞士编辑报纸版面",
    "tag": "瑞士风",
    "order": 4,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "瑞士编辑报纸风",
    "title": "深度解析：结构决定上限",
    "titleParts": [
@@ -496,6 +516,11 @@
    "label": "暗夜钛金旗舰发布",
    "tag": "钛金风",
    "order": 5,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "苹果暗夜钛金风",
    "title": "重新定义精密性能",
    "titleParts": [
@@ -530,6 +555,11 @@
    "label": "瑞士黄铜天平 3D",
    "tag": "瑞士风",
    "order": 15,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 Blender 3D 棚拍",
    "title": "权衡与杠杆，动态寻回平衡",
    "titleParts": [
@@ -564,6 +594,11 @@
    "label": "极光流体环结 3D",
    "tag": "丝绸风",
    "order": 16,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 Blender 3D 棚拍",
    "title": "极光流体环结，折射柔美质感",
    "titleParts": [
@@ -598,6 +633,11 @@
    "label": "液态玻璃发布展板",
    "tag": "V2",
    "order": 21,
+   "caps": {
+    "skin": true,
+    "motion": true,
+    "fx": true
+   },
    "typeName": "发布展板",
    "title": "动效与视觉，自由拆解任意拼接",
    "titleParts": [
@@ -635,6 +675,11 @@
    "label": "极简断言开场",
    "tag": "V2",
    "order": 22,
+   "caps": {
+    "skin": true,
+    "motion": true,
+    "fx": true
+   },
    "typeName": "断言卡",
    "title": "一条提示词的旅程",
    "titleParts": [
@@ -671,6 +716,11 @@
    "label": "章节过渡断言",
    "tag": "V2",
    "order": 23,
+   "caps": {
+    "skin": true,
+    "motion": true,
+    "fx": true
+   },
    "typeName": "断言卡",
    "title": "同样的 5 秒，装不下同样的东西",
    "titleParts": [
@@ -707,6 +757,11 @@
    "label": "巨型大数字爆点",
    "tag": "V3",
    "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 大数字爆点",
    "title": "97.6% · 训练数据并非来自目标移动机器人",
    "titleParts": [
@@ -741,6 +796,11 @@
    "label": "弹性柱图与趋势线",
    "tag": "V3",
    "order": 2,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 数据生长图",
    "title": "训练家庭越多，陌生环境泛化越强",
    "titleParts": [
@@ -776,6 +836,11 @@
    "label": "构成占比圆环图",
    "tag": "V3",
    "order": 3,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 构成占比环图",
    "title": "训练数据配比，一眼看清迁移核心",
    "titleParts": [
@@ -810,6 +875,11 @@
    "label": "蓝底上限压缩",
    "tag": "V3",
    "order": 4,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 蓝底挤压",
    "title": "内容变了，版面自己算",
    "titleParts": [
@@ -845,6 +915,11 @@
    "label": "五阶实体柱塔 3D",
    "tag": "明快棚拍",
    "order": 15,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 Blender 3D 棚拍",
    "title": "五阶实体柱塔，见证指标跃升",
    "titleParts": [
@@ -879,6 +954,11 @@
    "label": "预算挤压 · 时长",
    "tag": "V2",
    "order": 21,
+   "caps": {
+    "skin": true,
+    "motion": true,
+    "fx": true
+   },
    "typeName": "预算挤压",
    "title": "脚本要 7.2 秒，模型只给 5.0 秒",
    "titleParts": [
@@ -916,6 +996,11 @@
    "label": "预算挤压 · 成本",
    "tag": "V2",
    "order": 22,
+   "caps": {
+    "skin": true,
+    "motion": true,
+    "fx": true
+   },
    "typeName": "预算挤压",
    "title": "这个月要做的事一共 12.6 万，账上只有 9.0 万",
    "titleParts": [
@@ -953,6 +1038,11 @@
    "label": "撞色双卡倍率对比",
    "tag": "V3",
    "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 撞色对比",
    "title": "换一段文案，差距一眼见底",
    "titleParts": [
@@ -988,6 +1078,11 @@
    "label": "痛点逐条划掉淘汰",
    "tag": "V3",
    "order": 2,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 逐条消去",
    "title": "传统机器人进陌生家，为什么频频宕机",
    "titleParts": [
@@ -1022,6 +1117,11 @@
    "label": "双值对比 · 比例",
    "tag": "V2",
    "order": 21,
+   "caps": {
+    "skin": true,
+    "motion": true,
+    "fx": true
+   },
    "typeName": "双值对比",
    "title": "要的是 16 : 9，模型给的是 7 : 4",
    "titleParts": [
@@ -1061,6 +1161,11 @@
    "label": "双值对比 · 支出",
    "tag": "V2",
    "order": 22,
+   "caps": {
+    "skin": true,
+    "motion": true,
+    "fx": true
+   },
    "typeName": "双值对比",
    "title": "预算是 120 万，十一个月花掉了 147 万",
    "titleParts": [
@@ -1100,6 +1205,11 @@
    "label": "横排筛选 · 动作",
    "tag": "V2",
    "order": 23,
+   "caps": {
+    "skin": true,
+    "motion": true,
+    "fx": true
+   },
    "typeName": "删减筛选",
    "title": "8 个动作里，只有 5 个 能进画面",
    "titleParts": [
@@ -1139,6 +1249,11 @@
    "label": "横排筛选 · 镜头",
    "tag": "V2",
    "order": 24,
+   "caps": {
+    "skin": true,
+    "motion": true,
+    "fx": true
+   },
    "typeName": "删减筛选",
    "title": "9 个候选镜头，只有 6 个 进这一章",
    "titleParts": [
@@ -1178,6 +1293,11 @@
    "label": "占位择优 · 剧本",
    "tag": "V2",
    "order": 25,
+   "caps": {
+    "skin": true,
+    "motion": true,
+    "fx": true
+   },
    "typeName": "占位替换",
    "title": "越具体的形容，越落不到 参数 上",
    "titleParts": [
@@ -1213,6 +1333,11 @@
    "label": "占位择优 · 指标",
    "tag": "V2",
    "order": 26,
+   "caps": {
+    "skin": true,
+    "motion": true,
+    "fx": true
+   },
    "typeName": "占位替换",
    "title": "「体验差」这三个字，落不到指标上",
    "titleParts": [
@@ -1248,6 +1373,11 @@
    "label": "脉冲决策树路由",
    "tag": "V2",
    "order": 27,
+   "caps": {
+    "skin": true,
+    "motion": true,
+    "fx": true
+   },
    "typeName": "脉冲决策树",
    "title": "一条内容进来，两道判定精确落到最对的镜头",
    "titleParts": [
@@ -1282,6 +1412,11 @@
    "label": "三步接力架构流",
    "tag": "V3",
    "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 三步接力流",
    "title": "一个统一模型，三步接力完成长程任务",
    "titleParts": [
@@ -1317,6 +1452,11 @@
    "label": "发光弹珠里程碑轴",
    "tag": "V3",
    "order": 2,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 里程碑时间轴",
    "title": "从单任务到通用，四代能力跃迁",
    "titleParts": [
@@ -1351,6 +1491,11 @@
    "label": "极光丝绸工作流",
    "tag": "丝绸风",
    "order": 3,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "Linear 极光丝绸风",
    "title": "自动化 Agent 流水线，毫秒级丝滑流转",
    "titleParts": [
@@ -1385,6 +1530,11 @@
    "label": "递减漏斗管道",
    "tag": "V2",
    "order": 21,
+   "caps": {
+    "skin": true,
+    "motion": true,
+    "fx": true
+   },
    "typeName": "递减管道",
    "title": "二十四分钟到十八分钟，靠四道删减",
    "titleParts": [
@@ -1423,6 +1573,11 @@
    "label": "2.5D 立体流水线",
    "tag": "V2",
    "order": 22,
+   "caps": {
+    "skin": true,
+    "motion": true,
+    "fx": true
+   },
    "typeName": "2.5D立体流",
    "title": "一份结构化脚本，穿过三座工位自动变成成片",
    "titleParts": [
@@ -1459,6 +1614,11 @@
    "label": "64 顶点几何演进",
    "tag": "V2",
    "order": 23,
+   "caps": {
+    "skin": true,
+    "motion": true,
+    "fx": true
+   },
    "typeName": "几何变形",
    "title": "不是换张幻灯片，是系统形态的四次连续蜕变",
    "titleParts": [
@@ -1495,6 +1655,11 @@
    "label": "四格亮点 Bento",
    "tag": "V3",
    "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 四格亮点 Bento",
    "title": "四大硬核能力，装进同一套引擎",
    "titleParts": [
@@ -1529,6 +1694,11 @@
    "label": "代码逐行聚光讲解",
    "tag": "V3",
    "order": 2,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 代码聚光聚焦",
    "title": "核心机制，六行伪代码看懂",
    "titleParts": [
@@ -1563,6 +1733,11 @@
    "label": "实时 3D 四层架构",
    "tag": "Three.js",
    "order": 4,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 实时 3D 棚拍",
    "title": "四层系统架构，立体浮空拆解",
    "titleParts": [
@@ -1597,6 +1772,11 @@
    "label": "实时 3D 机械臂",
    "tag": "Three.js",
    "order": 5,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 实时 3D 棚拍",
    "title": "不装 Blender，也能实时出 3D",
    "titleParts": [
@@ -1631,6 +1811,11 @@
    "label": "四层芯片炸开 3D",
    "tag": "明快棚拍",
    "order": 12,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 Blender 3D 棚拍",
    "title": "四层架构模块，立体分层拆解",
    "titleParts": [
@@ -1665,6 +1850,11 @@
    "label": "暗夜钛金芯片 3D",
    "tag": "钛金风",
    "order": 13,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 Blender 3D 棚拍",
    "title": "暗夜钛金芯片，精密光学呈现",
    "titleParts": [
@@ -1699,6 +1889,11 @@
    "label": "脉冲网络核心 3D",
    "tag": "明快棚拍",
    "order": 14,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 Blender 3D 棚拍",
    "title": "多节点脉冲协同，织成智慧网络",
    "titleParts": [
@@ -1733,6 +1928,11 @@
    "label": "机械臂流轨迹 3D",
    "tag": "明快棚拍",
    "order": 15,
+   "caps": {
+    "skin": false,
+    "motion": false,
+    "fx": false
+   },
    "typeName": "V3 Blender 3D 棚拍",
    "title": "从语义指令到连续三维动作",
    "titleParts": [
@@ -1767,6 +1967,11 @@
    "label": "CSS 3D 玻璃炸开",
    "tag": "V2",
    "order": 21,
+   "caps": {
+    "skin": true,
+    "motion": true,
+    "fx": true
+   },
    "typeName": "3D分层炸开",
    "title": "四层独立解耦，像硬件一样严丝合缝",
    "titleParts": [

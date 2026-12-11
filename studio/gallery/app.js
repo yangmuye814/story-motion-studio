@@ -122,9 +122,12 @@
     function itemRow(it) {
       var isB = it.engine === 'blender';
       var is3 = it.type === 'v3_three';
-      var pillCls = isB ? 'pill-b' : (is3 ? 'pill-3d' : (it.tag === 'V2' ? 'pill-v2' : 'pill-v3'));
-      var pillTxt = isB ? (S.engine === 'blender' ? (it.tag || 'Blender') : 'Blender') : (it.tag || 'V3');
-      return '<div class="item' + (it === S.cur ? ' on' : '') + (isB ? ' is-b' : '') + '" data-id="' + it.id + '">'
+      var caps = it.caps || { skin: false, motion: false, fx: false };
+      var customizable = caps.skin || caps.fx;
+      var pillCls = isB ? 'pill-b' : (is3 ? 'pill-3d' : (customizable ? 'pill-mix' : 'pill-v3'));
+      var pillTxt = isB ? (S.engine === 'blender' ? (it.tag || 'Blender') : 'Blender') : (customizable ? '可调' : (it.tag || '固定'));
+      var capTip = (caps.skin ? '支持浅/深换肤' : '固定配色') + ' · ' + (caps.motion ? '支持切动效' : '固化动效') + ' · ' + (caps.fx ? '支持视觉积木' : '无视觉积木');
+      return '<div class="item' + (it === S.cur ? ' on' : '') + (isB ? ' is-b' : '') + '" data-id="' + it.id + '" title="' + esc(capTip) + '">'
         + '<span class="k"></span>'
         + '<span class="v">' + esc(it.label || it.typeName) + '</span>'
         + '<span class="pill ' + pillCls + '">' + esc(pillTxt) + '</span>'
@@ -168,9 +171,42 @@
     return base + qs;
   }
 
+  function curCaps() {
+    return (S.cur && S.cur.caps) || { skin: false, motion: false, fx: false };
+  }
+
+  function applyCapsUI() {
+    var c = curCaps();
+    // 皮肤开关
+    var skinEl = $('skin'), skinLock = $('skinLock');
+    if (skinEl) {
+      skinEl.classList.toggle('is-disabled', !c.skin);
+      Array.prototype.forEach.call(skinEl.children, function (b) { b.disabled = !c.skin; });
+    }
+    if (skinLock) skinLock.style.display = c.skin ? 'none' : 'inline-flex';
+
+    // 动效气质
+    var mg = $('motionGroup'), mb = $('motionBar'), ml = $('motionLock');
+    if (mg) mg.classList.toggle('is-disabled', !c.motion);
+    if (mb) Array.prototype.forEach.call(mb.children, function (b) { b.disabled = !c.motion; });
+    if (ml) ml.style.display = c.motion ? 'none' : 'inline-flex';
+
+    // 视觉积木
+    var fg = $('fxGroup'), fb = $('fxBar'), fl = $('fxLock');
+    if (fg) fg.classList.toggle('is-disabled', !c.fx);
+    if (fb) Array.prototype.forEach.call(fb.children, function (b) { b.disabled = !c.fx; });
+    if (fl) fl.style.display = c.fx ? 'none' : 'inline-flex';
+  }
+
   function updateRecipe() {
     var el = $('recipe');
-    if (el) el.textContent = 'motion=' + S.motion + ' · fx=' + (S.fx.length ? S.fx.join(',') : 'none');
+    if (!el) return;
+    var c = curCaps();
+    var parts = [];
+    parts.push(c.skin ? ('skin=' + S.theme) : 'skin=固定配色');
+    parts.push(c.motion ? ('motion=' + S.motion) : 'motion=固化');
+    parts.push(c.fx ? ('fx=' + (S.fx.length ? S.fx.join(',') : 'none')) : 'fx=不适用');
+    el.textContent = parts.join(' · ');
   }
 
   function reloadPreview() {
@@ -206,6 +242,7 @@
     $('dur').textContent = item.dur + 's';
     paint();
     renderItems();
+    applyCapsUI();
     updateRecipe();
     ifr.src = previewUrl(item);
   }
@@ -298,9 +335,10 @@
     }).join('');
     Array.prototype.forEach.call($('skin').children, function (b) {
       b.onclick = function () {
-        if (b.dataset.id === S.theme) return;
+        if (b.disabled || !curCaps().skin || b.dataset.id === S.theme) return;
         S.theme = b.dataset.id;
         renderSkin();
+        applyCapsUI();
         reloadPreview();
       };
     });
@@ -319,9 +357,10 @@
     }).join('');
     Array.prototype.forEach.call($('motionBar').children, function (b) {
       b.onclick = function () {
-        if (b.dataset.id === S.motion) return;
+        if (b.disabled || !curCaps().motion || b.dataset.id === S.motion) return;
         S.motion = b.dataset.id;
         renderMotion();
+        applyCapsUI();
         reloadPreview();
       };
     });
@@ -343,10 +382,12 @@
     }).join('');
     Array.prototype.forEach.call($('fxBar').children, function (b) {
       b.onclick = function () {
+        if (b.disabled || !curCaps().fx) return;
         var id = b.dataset.id, i = S.fx.indexOf(id);
         if (i >= 0) S.fx.splice(i, 1);
         else S.fx.push(id);
         renderFx();
+        applyCapsUI();
         reloadPreview();
       };
     });
@@ -375,7 +416,7 @@
   });
 
   /* ---------- 启动 ---------- */
-  fetch('data.json?v=2', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+  fetch('data.json?v=3', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
     S.data = d; S.items = d.items;
     var nBld = d.items.filter(function (x) { return x.engine === 'blender'; }).length;
     var nNon = d.items.length - nBld;

@@ -14,6 +14,7 @@ build/ 里的产物引用 ../runtime/，而 gallery/preview/ 深了一层，
 """
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -163,6 +164,23 @@ def extract_title_parts(payload, fallback=""):
     return [fallback, "", ""]
 
 
+def detect_caps(stype):
+    """自动扫描 shots/<type>.html 源码，真实判定该模板是否支持换肤、动效气质、视觉积木。"""
+    spec = B.BY_TYPE.get(stype) or {}
+    rel = spec.get("file")
+    if not rel:
+        return {"skin": False, "motion": False, "fx": False}
+    tpl = os.path.join(ROOT, rel)
+    if not os.path.exists(tpl):
+        return {"skin": False, "motion": False, "fx": False}
+    with open(tpl, encoding="utf-8") as f:
+        c = f.read()
+    skin = bool(re.search(r"var\(--(paper|panel|acc)\)", c))
+    motion = bool(re.search(r"\bMO\.(id|titleIn|cardIn|pop|moveEase|moveDur|preset)", c))
+    fx = bool(re.search(r"\b(FX\.(paper|sweep|impact|glaze)|MO\.(impact|sweep|hasFx))|fx-aurora|fx-grid|fx-glass|fx-particles", c))
+    return {"skin": skin, "motion": motion, "fx": fx}
+
+
 def scene_files():
     return sorted(f for f in os.listdir(SCENES) if f.endswith(".json"))
 
@@ -211,6 +229,8 @@ def main():
         tag = meta.get("tag") or ("Blender" if engine == "blender" else ("Three.js" if stype == "v3_three" else ("V3" if stype.startswith("v3_") else "V2")))
         parts = extract_title_parts(payload, fallback=label)
 
+        caps = detect_caps(stype)
+        # 固定配色模板两套 theme 完全一样，但仍保留 variants 映射兼容旧链接
         items.append({
             "id": stem,
             "type": stype,
@@ -219,6 +239,7 @@ def main():
             "label": label,
             "tag": tag,
             "order": meta.get("order", 50),
+            "caps": caps,
             "typeName": spec.get("title") or stype,
             "title": "".join(parts).strip() or label,
             "titleParts": parts,

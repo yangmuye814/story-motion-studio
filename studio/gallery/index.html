@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>动效目录 · story-motion-studio</title>
-<link rel="stylesheet" href="gallery.css?v=2">
+<link rel="stylesheet" href="gallery.css?v=3">
 </head>
 <body>
 
@@ -64,18 +64,23 @@
       <span class="eng-pill" id="engPill">非 Blender</span>
       <span class="cat" id="cat">—</span>
       <h2 id="title">载入中</h2>
-      <div class="seg skin" id="skin"></div>
+      <div class="skin-wrap" id="skinWrap">
+        <div class="seg skin" id="skin"></div>
+        <span class="lock-pill" id="skinLock" title="该模板采用策展固定配色，不支持浅色/深色皮肤切换">固定配色</span>
+      </div>
       <span class="badge" id="typeCode">模板</span>
     </div>
 
     <div class="mixer" id="mixer">
-      <div class="mix-g">
+      <div class="mix-g" id="motionGroup">
         <span class="mix-l">动效气质</span>
         <div class="seg sm" id="motionBar"></div>
+        <span class="mix-lock" id="motionLock">固化节奏</span>
       </div>
-      <div class="mix-g mix-fx">
+      <div class="mix-g mix-fx" id="fxGroup">
         <span class="mix-l">视觉积木</span>
         <div class="fx-chips" id="fxBar"></div>
+        <span class="mix-lock" id="fxLock">不适用（仅可拼装模板支持）</span>
       </div>
     </div>
 
@@ -128,6 +133,6 @@
   </section>
 </main>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
