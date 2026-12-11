@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>苹果暗夜钛金风 · Keynote 旗舰发布</title>
+<style>
+  @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--world-bg, #090a0d);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--world-bg, #090a0d); color: #f5f5f7; }
+
+  /* Subtle top titanium ambient dome light (restrained, zero loud neon) */
+  .dome { position: absolute; left: 50%; top: -220px; width: 1400px; height: 680px; margin-left: -700px;
+    border-radius: 50%; background: radial-gradient(ellipse at center, rgba(140,175,255,.16) 0%, rgba(140,175,255,.04) 48%, transparent 74%);
+    pointer-events: none; z-index: 1; opacity: 0; }
+
+  .wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 80px 140px; text-align: center; z-index: 5; }
+
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 9px 24px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05);
+    font-size: 18px; font-weight: 800; letter-spacing: .16em; color: #a1a8b8; margin-bottom: 26px; opacity: 0; }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #64a2ff; }
+
+  .h1 { font-size: 92px; font-weight: 900; letter-spacing: -.035em; line-height: 1.12;
+    background: linear-gradient(180deg, #ffffff 18%, #9aa3b4 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 0; }
+  .sub { margin-top: 22px; font-size: 30px; font-weight: 500; color: #868b96; max-width: 1120px; line-height: 1.46; opacity: 0; }
+
+  .specs { margin-top: 72px; width: 1520px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .spec-card { position: relative; border-radius: 30px; padding: 40px 36px; text-align: left;
+    background: linear-gradient(180deg, rgba(255,255,255,.075) 0%, rgba(255,255,255,.025) 100%);
+    border: 1px solid rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 28px 64px rgba(0,0,0,.55); opacity: 0; }
+  .spec-kicker { font-size: 18px; font-weight: 800; letter-spacing: .10em; color: #868b96; }
+  .spec-val { margin-top: 14px; font-size: 68px; font-weight: 900; letter-spacing: -.035em; line-height: 1.08;
+    background: linear-gradient(180deg, #ffffff 20%, #b8c2d4 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+  .spec-card.accent .spec-val { background: linear-gradient(135deg, #9cc2ff 0%, #5e9eff 55%, #c5d9ff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .spec-desc { margin-top: 14px; font-size: 22px; font-weight: 500; color: #9ea4b0; line-height: 1.44; }
+
+  .foot { position: absolute; left: 140px; right: 140px; bottom: 54px; text-align: center;
+    font-size: 22px; font-weight: 600; color: #6e7480; letter-spacing: .04em; opacity: 0; z-index: 5; }
+
+  #wipe { position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_keynote" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="dome" id="dome"></div>
+  <div class="wrap">
+    <div class="eyebrow" id="eyebrow"><span class="dot"></span><span id="ebTxt"></span></div>
+    <div class="h1" id="h1"></div>
+    <div class="sub" id="sub"></div>
+    <div class="specs" id="specs"></div>
+  </div>
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#090a0d',
+  eyebrow: 'TITANIUM ARCHITECTURE · PRO EDITION',
+  title: '重新定义精密性能',
+  sub: '极简石墨暗场与金属渐变大字，专为旗舰模型发布、芯片架构与硬核工程基准打造',
+  specs: [
+    { kicker: '吞吐提速', val: '4.2×', desc: '全链路零拷贝流水线，端到端延迟大幅压低', accent: true },
+    { kicker: '显存占用', val: '-58%', desc: '结构化量化压缩，消费级显卡流畅运行' },
+    { kicker: '逐帧确定性', val: '100%', desc: '无随机噪声漂移，跨平台输出像素级一致' }
+  ],
+  foot: 'KEYNOTE DARK TITANIUM · PRECISION HARDWARE AESTHETIC',
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('ebTxt').textContent = SHOT.eyebrow || 'KEYNOTE';
+$('h1').textContent = SHOT.title || '';
+$('sub').textContent = SHOT.sub || '';
+$('foot').textContent = SHOT.foot || '';
+
+const host = $('specs');
+const cards = (SHOT.specs || []).slice(0, 3).map((s, i) => {
+  const c = document.createElement('div');
+  c.className = 'spec-card' + (s.accent ? ' accent' : '');
+  c.innerHTML = `<div class="spec-kicker">${s.kicker || ''}</div>
+    <div class="spec-val">${s.val || ''}</div>
+    <div class="spec-desc">${s.desc || ''}</div>`;
+  host.appendChild(c);
+  return c;
+});
+
+if (window.MO) MO.mountFx($('stage'));
+const tl = gsap.timeline({ paused: true });
+
+tl.to('#dome', { opacity: 1, duration: 1.2, ease: 'power2.out' }, 0.05)
+  .fromTo('#eyebrow', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .46, ease: 'power3.out' }, 0.14)
+  .fromTo('#h1', { y: 42, scale: .96, opacity: 0, clipPath: 'inset(0 0 100% 0)' },
+    { y: 0, scale: 1, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .72, ease: 'power4.out' }, 0.28)
+  .fromTo('#sub', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .56, ease: 'power3.out' }, 0.56);
+
+cards.forEach((c, i) => {
+  tl.fromTo(c, { y: 56, scale: .94, opacity: 0 },
+    { y: 0, scale: 1, opacity: 1, duration: .64, ease: 'power3.out', immediateRender: false }, 0.88 + i * 0.22);
+});
+
+tl.fromTo('#foot', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .46, ease: 'power2.out' }, 1.85);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_keynote'] = tl;
+tl.time(0, false);
+</script>
+</body>
+</html>

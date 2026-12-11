@@ -16,7 +16,12 @@
    - 开场 v3_hook（#f8f9fa）→ 痛点淘汰 v3_cull（#ea4335）→ 震撼单数 v3_metric（#fbbc04）→ 三步架构 v3_steps（#1a73e8）→ 数据趋势 v3_chart（#34a853）→ 对比落锤 v3_compare（#f8f9fa）→ 包豪斯落版 v3_finale（#f8f9fa）。
    - 如果主题涉及容量/预算/时长超限压缩，可穿插 v3_squeeze（#1a73e8）。
    - 如果主题适合加入零 Blender 依赖的实时 3D 演示，可穿插 `v3_three`（`preset` 可选 `"robot"` 机械臂 / `"layers"` 四层立体架构 / `"orbit"` 多节点轨道簇）。
-   - 如果主题适合加入高精度 Blender 5.3 明快棚拍 3D 特效，可穿插 `v3_blender`，`framesDir` 可任选 4 套内置预烘焙资产：`"b3d_chips"`（四层架构芯片炸开）/ `"b3d_towers"`（五阶实体柱塔生长）/ `"b3d_hub"`（多智能体/知识网络脉冲核心）/ `"pi05_3d"`（6 轴机械臂流轨迹）。
+   - 如果主题适合加入高精度 Blender 5.3 棚拍 3D 特效，可穿插 `v3_blender`，`framesDir` 可任选 7 套内置预烘焙资产（并配对应 `hudStyle`）：
+     * 明快棚拍 (`hudStyle`: `"bright"`): `"b3d_chips"`（四层架构芯片炸开）/ `"b3d_towers"`（五阶实体柱塔生长）/ `"b3d_hub"`（多智能体脉冲核心）/ `"pi05_3d"`（6 轴机械臂轨迹）
+     * 瑞士暖纸风 (`hudStyle`: `"warm"`): `"b3d_swiss_geo"`（包豪斯黄铜天平雕塑）
+     * 苹果暗夜风 (`hudStyle`: `"dark"`): `"b3d_titanium_chip"`（暗夜拉丝钛金旗舰芯片）
+     * Linear 丝绸风 (`hudStyle`: `"silk"`): `"b3d_silk_prism"`（悬浮光学棱镜丝绸阵列）
+   - 如整片希望走出非 Google 风格，可直接使用三大大师模板：`v3_swiss`（瑞士报刊编辑风）、`v3_keynote`（苹果暗夜钛金发布会风）、`v3_linear`（Linear / Stripe 极光丝绸 SaaS 风）。
 3. 严格控制字数预算，防止大字换行或溢出：
    - v3_hook.title 合并 ≤ 14 字；sub ≤ 30 字
    - v3_cull.items 恰好 4 条，每条 text ≤ 22 字、note ≤ 8 字，恰好 1 条 keep: true
@@ -48,6 +53,10 @@
 - v3_quote:   { "shot":"v3_quote", "bg":"#34a853", "line1":"第一行短句，", "line2Pre":"而是", "line2Hi":"核心高亮观点", "line2Post":"", "author":"出处/章节标签", "dur":4.6 }
 - v3_donut:   { "shot":"v3_donut", "bg":"#f8f9fa", "eyebrow":"DATA MIX", "titleA":"前句，", "titleB":"高亮后句", "centerValue":97.6, "centerUnit":"%", "centerLabel":"核心说明", "slices":[{"name":"项1","sub":"短说明","val":48.2,"color":"#1a73e8"}, ...], "foot":["前 ","高亮"," 后"], "dur":5.2 }
 - v3_three:   { "shot":"v3_three", "preset":"robot|layers|orbit", "eyebrow":"3D", "titleA":"前句，", "titleB":"高亮后句", "sub":"副标", "callouts":[{"color":"#4285f4","title":"要点","sub":"说明"}], "footTag":"3D", "footTxt":"底部说明", "dur":5.0 }
+- v3_blender: { "shot":"v3_blender", "hudStyle":"bright|warm|dark|silk", "bg":"#f8f9fa", "framesDir":"b3d_chips", "frameCount":150, "eyebrow":"3D STUDIO", "titleA":"前句，", "titleB":"高亮后句", "sub":"副标", "callouts":[{"color":"#4285f4","title":"要点","sub":"说明"}], "footTag":"BLENDER 3D", "footTxt":"底部说明", "dur":5.0 }
+- v3_swiss:   { "shot":"v3_swiss", "bg":"#f4efe6", "issue":"ISSUE 04 · EDITORIAL", "date":"EDITION 2026", "kicker":"SWISS GRID", "titleA":"理性秩序，", "titleB":"信息密度", "lead":"编辑导语（≤32字）", "metricVal":"12", "metricUnit":"COLS", "metricLabel":"说明", "rows":[{"num":"01","title":"标题","desc":"说明","tag":"TAG"}], "footLeft":"左脚注", "footRight":"右脚注", "dur":5.2 }
+- v3_keynote: { "shot":"v3_keynote", "bg":"#07080b", "eyebrow":"KEYNOTE", "titleA":"暗夜钛金，", "titleB":"重塑算力", "sub":"副标（≤32字）", "specs":[{"kicker":"CORE","val":"3.4×","title":"标题","desc":"说明","hi":true}], "footTag":"PRO SERIES", "footTxt":"底部说明", "dur":5.2 }
+- v3_linear:  { "shot":"v3_linear", "bg":"#f6f7fb", "eyebrow":"WORKFLOW", "titleA":"顺滑如丝，", "titleB":"端到端交付", "sub":"副标（≤32字）", "nodes":[{"badge":"01","title":"节点","desc":"说明","metric":"< 12ms","color":"#6366f1"}], "footTag":"PIPELINE", "footTxt":"底部说明", "dur":5.2 }
 - v3_finale:  { "shot":"v3_finale", "kicker":"BRAND · TAG", "title":["第一行","第二行",""], "tags":[["要点1","#4285f4"],["要点2","#fbbc04"],["要点3","#34a853"]], "dur":5.0 }
 
 下面是我要制作视频的原始资料：

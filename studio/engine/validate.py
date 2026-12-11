@@ -18,6 +18,7 @@ VALID_SHOTS = {
     "v3_hook", "v3_cull", "v3_metric", "v3_steps",
     "v3_blender", "v3_three", "v3_chart", "v3_squeeze", "v3_compare", "v3_finale",
     "v3_timeline", "v3_bento", "v3_code", "v3_quote", "v3_donut",
+    "v3_swiss", "v3_keynote", "v3_linear",
 }
 DEFAULT_BG = {
     "v3_hook": "#f8f9fa", "v3_squeeze": "#1a73e8", "v3_compare": "#f8f9fa",
@@ -25,6 +26,7 @@ DEFAULT_BG = {
     "v3_metric": "#fbbc04", "v3_cull": "#ea4335", "v3_blender": "#f8f9fa", "v3_three": "#eef2f6",
     "v3_timeline": "#f8f9fa", "v3_bento": "#1a73e8", "v3_code": "#202124",
     "v3_quote": "#34a853", "v3_donut": "#f8f9fa",
+    "v3_swiss": "#f5f1e8", "v3_keynote": "#090a0d", "v3_linear": "#f6f8fc",
 }
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
@@ -219,6 +221,21 @@ def validate_file(path: str):
             sl = b.get("slices")
             if not isinstance(sl, list) or not (3 <= len(sl) <= 4):
                 errors.append(f"{tag} (v3_donut): slices 必须为 3~4 项")
+
+        elif stype == "v3_swiss":
+            facts = b.get("facts")
+            if not isinstance(facts, list) or not (2 <= len(facts) <= 3):
+                errors.append(f"{tag} (v3_swiss): facts 必须为 2~3 条")
+
+        elif stype == "v3_keynote":
+            specs = b.get("specs")
+            if not isinstance(specs, list) or len(specs) != 3:
+                errors.append(f"{tag} (v3_keynote): specs 必须恰好 3 张")
+
+        elif stype == "v3_linear":
+            tasks = b.get("tasks")
+            if not isinstance(tasks, list) or len(tasks) != 3:
+                errors.append(f"{tag} (v3_linear): tasks 必须恰好 3 条")
 
         elif stype == "v3_finale":
             t = b.get("title")

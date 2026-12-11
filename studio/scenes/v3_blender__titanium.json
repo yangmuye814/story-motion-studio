@@ -1,0 +1,20 @@
+{
+  "shot": "v3_blender",
+  "dur": 5.0,
+  "fps": 30,
+  "frameCount": 150,
+  "framesDir": "b3d_titanium_chip",
+  "hudStyle": "dark",
+  "eyebrow": "KEYNOTE DARK · TITANIUM SILICON",
+  "titleA": "暗夜钛金芯片，",
+  "titleB": "精密光学呈现",
+  "sub": "石墨暗棚锋利轮廓光 + 拉丝钛金核心 + 冷白微扫描，真正旗舰发布会级暗黑 3D",
+  "callouts": [
+    { "color": "#64a2ff", "title": "锋利轮廓布光", "sub": "告别刺眼霓虹，全靠金属倒角高光塑形" },
+    { "color": "#d4af6a", "title": "微雕硅晶圆阵列", "sub": "四核硅片与精密镀金针脚质感拉满" },
+    { "color": "#9cc2ff", "title": "动态光栅扫描", "sub": "可视化算力推理、加密校验与硬件架构" }
+  ],
+  "footTag": "Titanium 3D",
+  "footTxt": "适用于旗舰芯片、大模型底层算力、安全硬件与黑科技发布",
+  "renderBadge": "BLENDER 5.3 · DARK TITANIUM"
+}

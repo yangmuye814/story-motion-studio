@@ -1,0 +1,18 @@
+{
+  "shot": "v3_linear",
+  "dur": 5.2,
+  "bg": "#f6f8fc",
+  "eyebrow": "LINEAR & STRIPE · SILK WORKFLOW",
+  "titleA": "自动化 Agent 流水线，",
+  "titleB": "毫秒级丝滑流转",
+  "boardTitle": "workflow / agent-pipeline.run",
+  "boardStatus": "3/3 PASSED",
+  "tasks": [
+    { "code": "01", "name": "结构化意图解析与路由", "sub": "自动匹配最佳视觉模板与字数预算", "badge": "VALIDATED", "badgeBg": "#eef2ff", "badgeFg": "#4338ca", "grad": "linear-gradient(135deg,#4f46e5,#6366f1)", "time": "18 ms" },
+    { "code": "02", "name": "无头浏览器 8 帧硬质检", "sub": "实测着墨像素边界，拦截重叠与裁切", "badge": "QA PASSED", "badgeBg": "#ecfeff", "badgeFg": "#0e7490", "grad": "linear-gradient(135deg,#06b6d4,#0891b2)", "time": "1.4 s", "active": true },
+    { "code": "03", "name": "确定性逐帧封装与配乐", "sub": "物理 Foley 卡点音轨 + 自动终审拼图", "badge": "EXPORTED", "badgeBg": "#f3e8ff", "badgeFg": "#7e22ce", "grad": "linear-gradient(135deg,#9333ea,#a855f7)", "time": "12.0 s" }
+  ],
+  "bfLeft": "全链路零人工干预 · 跨电脑 100% 确定复现",
+  "bfRight": "DETERMINISTIC PIPELINE",
+  "foot": "适合 SaaS 产品演示、开发者工具、AI Agent 工作流与交互系统展示"
+}

@@ -3,17 +3,21 @@
 当内置的纯浏览器 `v3_three`（`robot` / `layers` / `orbit`）满足不了你的专属 3D 题材（例如芯片封装、火箭箭体、生物分子、精密机械结构），需要由本机 Blender 5.3 定制新 3D 镜头时，**任何 Agent 都必须严格遵守本规范卡**，避免做出暗黑廉价发光风。
 
 参考标准实现：
-- 通用 3 合 1 Blender 棚拍生成器：[studio/engine/blender_studio.py](../studio/engine/blender_studio.py)（内置 `chips` 四层芯片炸开 / `towers` 五阶柱塔生长 / `hub` 多节点脉冲核心）
+- 通用 3 合 1 明快棚拍生成器：[studio/engine/blender_studio.py](../studio/engine/blender_studio.py)（`chips` / `towers` / `hub`）
+- 多风格大师 3 合 1 生成器：[studio/engine/blender_styles.py](../studio/engine/blender_styles.py)（`swiss_geo` 瑞士美术馆 / `titanium_chip` 苹果暗夜钛金 / `silk_prism` 极光流体环结）
 - 机械臂解析 IK 专项生成器：[studio/engine/blender_pi05.py](../studio/engine/blender_pi05.py)（`pi05_3d`）
 
-仓库已预烘焙以下 4 套开箱即用的 150 帧 1080p Blender 棚拍 3D 资产（改 JSON 文案套用无需装 Blender）：
+仓库已预烘焙以下 **7 套** 开箱即用的 150 帧 1080p Blender 3D 资产（改 JSON 文案套用无需装 Blender）：
 
-| `framesDir` | 视觉特效主题 | 典型适用场景 |
-| :--- | :--- | :--- |
-| `b3d_chips` | 四层精密芯片/系统架构浮空炸开 + 垂直光柱 + 螺旋数据粒子 | AI 模型架构、硬件芯片、云原生全栈拆解 |
-| `b3d_towers` | 五座 Google 配色 3D 柱塔弹性拔起 + 趋势弧线 + 金色冠顶光环 | 算力增长、评测跑分对比、营收规模定律 |
-| `b3d_hub` | 3D 脉冲核心 + 双倾斜轨道环 + 六路贝塞尔光纤与双向穿梭信号 | Multi-Agent 协同、知识图谱、多模态生态 |
-| `pi05_3d` | 6 轴工业机械臂解析 IK 抓放 + 3D Flow Matching 贝塞尔轨迹 | 具身智能论文、工业自动化、物理动作演示 |
+| `framesDir` | 视觉风格与特效主题 | 推荐 `hudStyle` | 典型适用场景 |
+| :--- | :--- | :--- | :--- |
+| `b3d_swiss_geo` | 瑞士美术馆暖纸雕塑：胡桃木杠杆 + 朱砂红球 + 黄铜平衡 | `warm` | 经济权衡、机制分析、杂志深度科普 |
+| `b3d_titanium_chip` | 苹果暗夜钛金：石墨暗棚锋利轮廓光 + 拉丝钛金硅晶圆核心 | `dark` | 旗舰芯片、算力架构、硬核技术发布 |
+| `b3d_silk_prism` | Linear/Stripe 极光丝绸：靛蓝三叶结 + 湖青玻璃环与珠链 | `silk` | AI 平台品牌、现代 SaaS 产品发布 |
+| `b3d_chips` | 谷歌明快棚拍：四层芯片浮空炸开 + 垂直光柱 + 螺旋粒子 | 默认 | AI 模型架构、硬件芯片、全栈拆解 |
+| `b3d_towers` | 谷歌明快棚拍：五座 3D 柱塔弹性拔起 + 趋势线 + 金色皇冠 | 默认 | 算力增长、评测跑分、规模定律 |
+| `b3d_hub` | 谷歌明快棚拍：3D 脉冲核心 + 双环 + 六路贝塞尔光纤穿梭 | 默认 | Multi-Agent 协同、知识图谱、生态 |
+| `pi05_3d` | 谷歌明快棚拍：6 轴工业机械臂解析 IK 抓放 + 流匹配轨迹 | 默认 | 具身智能论文、工业自动化演示 |
 
 ---
 

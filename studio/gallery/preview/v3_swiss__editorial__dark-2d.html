@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>瑞士编辑报纸风 · 双栏深度拆解</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--world-bg, #f5f1e8);
+    font-family: "HX", "Noto Sans SC", Georgia, serif; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--world-bg, #f5f1e8); color: #141413; }
+
+  /* Subtle warm editorial paper grid */
+  .paper-grid { position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image: linear-gradient(to right, rgba(20,20,19,.045) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(20,20,19,.045) 1px, transparent 1px);
+    background-size: 96px 96px; }
+
+  .frame { position: absolute; left: 96px; right: 96px; top: 72px; bottom: 72px; z-index: 4; display: flex; flex-direction: column; }
+  .masthead { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px;
+    border-bottom: 4px solid #141413; opacity: 0; }
+  .mh-left { display: flex; align-items: center; gap: 18px; }
+  .issue-tag { padding: 6px 16px; background: #d9381e; color: #f5f1e8; font-size: 18px; font-weight: 900; letter-spacing: .14em; }
+  .mh-kicker { font-size: 20px; font-weight: 800; letter-spacing: .16em; color: #4a4843; }
+  .mh-index { font-size: 26px; font-weight: 900; letter-spacing: .08em; color: #141413; font-variant-numeric: tabular-nums; }
+
+  .rule-thin { height: 2px; background: #141413; margin-top: 6px; transform-origin: left center; transform: scaleX(0); }
+
+  .body-grid { flex: 1; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 68px; padding-top: 44px; align-items: center; }
+
+  .col-left { display: flex; flex-direction: column; justify-content: center; border-right: 1.5px solid rgba(20,20,19,.22); padding-right: 58px; height: 100%; }
+  .big-idx { font-size: 120px; font-weight: 900; line-height: .95; letter-spacing: -.04em; color: #d9381e; opacity: 0; margin-bottom: 20px; }
+  .h1 { font-size: 72px; font-weight: 900; line-height: 1.12; letter-spacing: -.03em; color: #141413; }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: #d9381e; }
+  .lead { margin-top: 28px; font-size: 28px; font-weight: 600; line-height: 1.56; color: #3a3935; opacity: 0; }
+  .stamp { margin-top: 38px; display: inline-flex; align-self: flex-start; align-items: center; gap: 12px;
+    padding: 12px 24px; border: 2.5px solid #141413; font-size: 22px; font-weight: 900; color: #141413; opacity: 0; }
+  .stamp .sq { width: 12px; height: 12px; background: #d9381e; }
+
+  .col-right { display: flex; flex-direction: column; justify-content: center; gap: 34px; }
+  .fact-row { padding-bottom: 26px; border-bottom: 1.5px solid rgba(20,20,19,.18); opacity: 0; }
+  .fact-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+  .fact-lbl { font-size: 28px; font-weight: 900; color: #141413; }
+  .fact-val { font-size: 40px; font-weight: 900; color: #d9381e; font-variant-numeric: tabular-nums; }
+  .bar-bg { width: 100%; height: 14px; background: rgba(20,20,19,.10); overflow: hidden; }
+  .bar-fill { height: 100%; background: #141413; transform-origin: left center; transform: scaleX(0); }
+  .fact-row.is-hi .bar-fill { background: #d9381e; }
+  .fact-note { margin-top: 10px; font-size: 20px; font-weight: 600; color: #57544d; }
+
+  .footer-bar { display: flex; justify-content: space-between; align-items: center; padding-top: 18px;
+    border-top: 2px solid #141413; font-size: 21px; font-weight: 800; color: #4a4843; opacity: 0; }
+
+  #wipe { position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none; }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_swiss" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="paper-grid"></div>
+  <div class="frame">
+    <div class="masthead" id="masthead">
+      <div class="mh-left">
+        <div class="issue-tag" id="issueTag"></div>
+        <div class="mh-kicker" id="kicker"></div>
+      </div>
+      <div class="mh-index" id="mhIdx"></div>
+    </div>
+    <div class="rule-thin" id="ruleThin"></div>
+
+    <div class="body-grid">
+      <div class="col-left">
+        <div class="big-idx" id="bigIdx"></div>
+        <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+        <div class="lead" id="lead"></div>
+        <div class="stamp" id="stamp"><span class="sq"></span><span id="stampTxt"></span></div>
+      </div>
+      <div class="col-right" id="facts"></div>
+    </div>
+
+    <div class="footer-bar" id="footBar">
+      <span id="footLeft"></span>
+      <span id="footRight"></span>
+    </div>
+  </div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#f5f1e8","issue":"SWISS EDITORIAL","kicker":"DEEP DIVE · ANALYTICAL BRIEF","page":"SECTION 01 / 04","index":"01","titleA":"深度解析：","titleB":"结构决定上限","lead":"去掉装饰与喧嚣，用瑞士国际主义网格与高对比印刷级排版，把复杂逻辑拆成一眼看穿的证据链","stamp":"编辑部精选 · 极简理性叙事","facts":[{"label":"信息信噪比提升","val":"3.4×","pct":88,"note":"去除多余装饰卡片，视线直奔核心结论","highlight":true},{"label":"阅读停留时长","val":"+62%","pct":68,"note":"象牙暖纸底配墨黑朱砂红，长时间观看不刺眼"},{"label":"跨题材适配度","val":"95%","pct":95,"note":"论文精读、财经复盘、人物传记与深度评论通吃"}],"footLeft":"STORY MOTION STUDIO · SWISS EDITION","footRight":"ZERO CLUTTER · PURE TYPOGRAPHY"};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f5f1e8',
+  issue: 'SWISS EDITORIAL',
+  kicker: 'DEEP DIVE · ANALYTICAL BRIEF',
+  page: 'SECTION 01 / 04',
+  index: '01',
+  titleA: '深度解析：',
+  titleB: '结构决定上限',
+  lead: '去掉装饰与喧嚣，用瑞士国际主义网格与高对比印刷级排版，把复杂逻辑拆成一眼看穿的证据链',
+  stamp: '编辑部精选 · 极简理性叙事',
+  facts: [
+    { label: '信息信噪比提升', val: '3.4×', pct: 88, note: '去除装饰卡片与多余边框，视线直奔核心结论', highlight: true },
+    { label: '阅读停留时长', val: '+62%', pct: 68, note: '象牙暖纸底配墨黑朱砂红，长时间观看不刺眼' },
+    { label: '跨题材适配度', val: '95%', pct: 95, note: '论文精读、财经复盘、人物传记与深度评论通吃' }
+  ],
+  footLeft: 'STORY MOTION STUDIO · SWISS EDITION',
+  footRight: 'ZERO CLUTTER · PURE TYPOGRAPHY',
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('issueTag').textContent = SHOT.issue || 'SWISS EDITORIAL';
+$('kicker').textContent = SHOT.kicker || '';
+$('mhIdx').textContent = SHOT.page || '';
+$('bigIdx').textContent = SHOT.index || '01';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('lead').textContent = SHOT.lead || '';
+$('stampTxt').textContent = SHOT.stamp || '';
+$('footLeft').textContent = SHOT.footLeft || '';
+$('footRight').textContent = SHOT.footRight || '';
+
+const host = $('facts');
+const factRows = (SHOT.facts || []).slice(0, 3).map((f, i) => {
+  const r = document.createElement('div');
+  r.className = 'fact-row' + (f.highlight ? ' is-hi' : '');
+  r.innerHTML = `
+    <div class="fact-top"><div class="fact-lbl">${f.label}</div><div class="fact-val">${f.val}</div></div>
+    <div class="bar-bg"><div class="bar-fill" id="bf${i}"></div></div>
+    <div class="fact-note">${f.note || ''}</div>
+  `;
+  host.appendChild(r);
+  return { el: r, fill: r.querySelector('.bar-fill'), pct: Math.max(0.08, Math.min(1, Number(f.pct || 70) / 100)) };
+});
+
+if (window.MO) MO.mountFx($('stage'));
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#masthead', { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: .40, ease: 'power3.out' }, 0.08)
+  .to('#ruleThin', { scaleX: 1, duration: .56, ease: 'expo.out' }, 0.16)
+  .fromTo('#bigIdx', { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: .52, ease: 'power4.out' }, 0.24)
+  .fromTo('#t0', { y: 34, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .52, ease: 'power4.out' }, 0.34)
+  .fromTo('#t1', { y: 34, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .56, ease: 'power4.out' }, 0.46)
+  .fromTo('#lead', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .48, ease: 'power3.out' }, 0.64)
+  .fromTo('#stamp', { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: .46, ease: 'back.out(1.4)' }, 0.90);
+
+factRows.forEach((fr, i) => {
+  const t = 0.78 + i * 0.28;
+  tl.fromTo(fr.el, { x: 36, opacity: 0 }, { x: 0, opacity: 1, duration: .48, ease: 'power3.out', immediateRender: false }, t)
+    .to(fr.fill, { scaleX: fr.pct, duration: .72, ease: 'expo.out' }, t + .14);
+});
+
+tl.fromTo('#footBar', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .42, ease: 'power2.out' }, 1.68);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_swiss'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

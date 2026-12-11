@@ -1,0 +1,20 @@
+{
+  "shot": "v3_blender",
+  "dur": 5.0,
+  "fps": 30,
+  "frameCount": 150,
+  "framesDir": "b3d_swiss_geo",
+  "hudStyle": "warm",
+  "eyebrow": "SWISS MUSEUM · 3D SCULPTURE",
+  "titleA": "权衡与杠杆，",
+  "titleB": "动态寻回平衡",
+  "sub": "暖调美术馆石膏、胡桃木与拉丝黄铜雕塑，诠释系统权衡与帕累托最优",
+  "callouts": [
+    { "color": "#141413", "title": "成本与约束底座", "sub": "沉稳哑光炭黑方块代表硬性边界" },
+    { "color": "#d9381e", "title": "关键变量注入", "sub": "朱砂红球落入触发阻尼弹簧振荡" },
+    { "color": "#c89d4c", "title": "黄铜支点自平衡", "sub": "精确收敛至水平稳态，高级知性质感" }
+  ],
+  "footTag": "Swiss 3D",
+  "footTxt": "适用于经济学权衡、机制分析、哲思科普与杂志级深度视频",
+  "renderBadge": "BLENDER 5.3 · SWISS MUSEUM"
+}

@@ -1,0 +1,125 @@
+{
+  "slug": "v3_styles6",
+  "title": "三大全新风格 × 配套 Blender 3D 大师合集",
+  "theme": "paper-violet",
+  "motion": "spring",
+  "beats": [
+    {
+      "shot": "v3_swiss",
+      "dur": 5.2,
+      "bg": "#f5f1e8",
+      "issue": "STYLE 01 · SWISS",
+      "kicker": "EDITORIAL MAGAZINE · WARM PAPER",
+      "page": "01 / 06",
+      "index": "01",
+      "titleA": "瑞士编辑风：",
+      "titleB": "理性印刷美学",
+      "lead": "象牙暖纸、墨黑粗线与朱砂红索引，专为深度科普、财经拆解与权威论文精读而生",
+      "stamp": "零喧嚣 · 高信噪比叙事",
+      "facts": [
+        { "label": "深度内容信噪比", "val": "3.4×", "pct": 88, "note": "国际主义双栏网格让复杂论据自然分层", "highlight": true },
+        { "label": "长时间观看舒适度", "val": "+62%", "pct": 68, "note": "柔和象牙暖纸底色，耐看且有出版物高级感" },
+        { "label": "跨学科题材兼容", "val": "95%", "pct": 95, "note": "社科、金融、科技史与深度评测皆可直套" }
+      ],
+      "footLeft": "SWISS EDITORIAL PACK",
+      "footRight": "NEXT → SWISS MUSEUM 3D",
+      "outWipe": "#f3efe6"
+    },
+    {
+      "shot": "v3_blender",
+      "dur": 5.0,
+      "fps": 30,
+      "frameCount": 150,
+      "framesDir": "b3d_swiss_geo",
+      "hudStyle": "warm",
+      "eyebrow": "STYLE 01 · SWISS 3D",
+      "titleA": "权衡与杠杆，",
+      "titleB": "动态寻回平衡",
+      "sub": "石膏、胡桃木、朱砂红与拉丝黄铜的美术馆雕塑 3D",
+      "callouts": [
+        { "color": "#141413", "title": "硬性约束基石", "sub": "哑光炭黑方块奠定重量感" },
+        { "color": "#d9381e", "title": "核心变量落位", "sub": "朱砂红球触发真实阻尼振荡" },
+        { "color": "#c89d4c", "title": "黄铜支点自稳", "sub": "滚动收敛至精准水平平衡" }
+      ],
+      "footTag": "b3d_swiss_geo",
+      "footTxt": "配套瑞士编辑风，演绎权衡取舍与系统稳态",
+      "renderBadge": "BLENDER 5.3 · SWISS MUSEUM",
+      "outWipe": "#090a0d"
+    },
+    {
+      "shot": "v3_keynote",
+      "dur": 5.2,
+      "bg": "#090a0d",
+      "eyebrow": "STYLE 02 · APPLE KEYNOTE TITANIUM",
+      "title": "暗夜钛金，旗舰质感",
+      "sub": "极净石墨黑底与克制钛金属渐变大字，告别廉价荧光霓虹，专为旗舰发布打造",
+      "specs": [
+        { "kicker": "视觉克制度", "val": "MAX", "desc": "只用石墨黑、拉丝银与一抹冰蓝光晕", "accent": true },
+        { "kicker": "核心数据冲击", "val": "4.2×", "desc": "超大渐变金属数字自带发布会高光气场" },
+        { "kicker": "跨机复现一致", "val": "100%", "desc": "暗场光影参数全部固化在模板代码里" }
+      ],
+      "foot": "KEYNOTE DARK TITANIUM · NEXT → TITANIUM SILICON 3D",
+      "outWipe": "#090a0d"
+    },
+    {
+      "shot": "v3_blender",
+      "dur": 5.0,
+      "fps": 30,
+      "frameCount": 150,
+      "framesDir": "b3d_titanium_chip",
+      "hudStyle": "dark",
+      "eyebrow": "STYLE 02 · TITANIUM 3D",
+      "titleA": "暗夜钛金芯片，",
+      "titleB": "锋利轮廓光学",
+      "sub": "石墨暗棚三点切边光 + 拉丝钛金核心 + 冷白激光微扫描",
+      "callouts": [
+        { "color": "#64a2ff", "title": "锐利金属倒角", "sub": "AgX 高对比暗场勾出精密边缘" },
+        { "color": "#d4af6a", "title": "硅晶圆与镀金脚", "sub": "Apple 硅芯片级硬件工业质感" },
+        { "color": "#9cc2ff", "title": "动态光栅扫描", "sub": "直击算力架构、安全芯片与黑科技" }
+      ],
+      "footTag": "b3d_titanium_chip",
+      "footTxt": "配套苹果暗夜风，演绎硬件算力与底层性能",
+      "renderBadge": "BLENDER 5.3 · DARK TITANIUM",
+      "outWipe": "#f6f8fc"
+    },
+    {
+      "shot": "v3_linear",
+      "dur": 5.2,
+      "bg": "#f6f8fc",
+      "eyebrow": "STYLE 03 · LINEAR & STRIPE SILK",
+      "titleA": "极光丝绸工作流，",
+      "titleB": "丝滑现代产品感",
+      "boardTitle": "studio / multi-style-engine.run",
+      "boardStatus": "3/3 PASSED",
+      "tasks": [
+        { "code": "01", "name": "结构化剧本与字数校验", "sub": "跨模型统一契约，杜绝错位换行", "badge": "VALIDATED", "badgeBg": "#eef2ff", "badgeFg": "#4338ca", "grad": "linear-gradient(135deg,#4f46e5,#6366f1)", "time": "18 ms" },
+        { "code": "02", "name": "无头浏览器着墨硬质检", "sub": "8 时刻自动像素审查拦截缺陷", "badge": "QA PASSED", "badgeBg": "#ecfeff", "badgeFg": "#0e7490", "grad": "linear-gradient(135deg,#06b6d4,#0891b2)", "time": "1.4 s", "active": true },
+        { "code": "03", "name": "确定性成片与物理配乐", "sub": "1080p30 无损封装 + 自动终审拼图", "badge": "EXPORTED", "badgeBg": "#f3e8ff", "badgeFg": "#7e22ce", "grad": "linear-gradient(135deg,#9333ea,#a855f7)", "time": "12.0 s" }
+      ],
+      "bfLeft": "极净冷灰白配靛蓝湖青兰紫漫反射极光",
+      "bfRight": "NEXT → SILK PRISM 3D",
+      "foot": "专为现代 SaaS 产品、AI Agent 平台与开发者工具打造",
+      "outWipe": "#eef2fa"
+    },
+    {
+      "shot": "v3_blender",
+      "dur": 5.0,
+      "fps": 30,
+      "frameCount": 150,
+      "framesDir": "b3d_silk_prism",
+      "hudStyle": "silk",
+      "eyebrow": "STYLE 03 · SILK PRISM 3D",
+      "titleA": "极光流体环结，",
+      "titleB": "折射柔美质感",
+      "sub": "靛蓝三维扭结 + 湖青磨砂玻璃环 + 兰紫珠链的现代美学 3D",
+      "callouts": [
+        { "color": "#4f46e5", "title": "靛蓝三维三叶结", "sub": "柔滑清漆曲面象征无缝闭环" },
+        { "color": "#06b6d4", "title": "湖青磨砂玻璃环", "sub": "轻盈通透的现代软件品牌视觉" },
+        { "color": "#9333ea", "title": "兰紫珠链公转", "sub": "适配 AI 平台、创意品牌与产品开篇" }
+      ],
+      "footTag": "b3d_silk_prism",
+      "footTxt": "配套 Linear/Stripe 丝绸风，打造轻盈高端产品质感",
+      "renderBadge": "BLENDER 5.3 · SILK PRISM"
+    }
+  ]
+}

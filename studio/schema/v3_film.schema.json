@@ -36,6 +36,9 @@
               "v3_code",
               "v3_quote",
               "v3_donut",
+              "v3_swiss",
+              "v3_keynote",
+              "v3_linear",
               "v3_chart",
               "v3_squeeze",
               "v3_compare",
@@ -250,6 +253,33 @@
               "required": ["titleA", "titleB", "slices"],
               "properties": {
                 "slices": { "type": "array", "minItems": 3, "maxItems": 4 }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "shot": { "const": "v3_swiss" } } },
+            "then": {
+              "required": ["titleA", "titleB", "facts"],
+              "properties": {
+                "facts": { "type": "array", "minItems": 2, "maxItems": 3 }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "shot": { "const": "v3_keynote" } } },
+            "then": {
+              "required": ["title", "specs"],
+              "properties": {
+                "specs": { "type": "array", "minItems": 3, "maxItems": 3 }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "shot": { "const": "v3_linear" } } },
+            "then": {
+              "required": ["titleA", "titleB", "tasks"],
+              "properties": {
+                "tasks": { "type": "array", "minItems": 3, "maxItems": 3 }
               }
             }
           },

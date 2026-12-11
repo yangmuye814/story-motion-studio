@@ -3,7 +3,7 @@
 写一份结构化 JSON 剧本，自动完成 **参数化装配 → 视觉硬质检 → 无缝几何转场 → 物理 Foley 配乐 → 1080p 30fps MP4 成片**。
 同一份输入重复运行，逐帧完全一致，零抖动、零裁切、不靠临场手调。
 
-- **在线交互动效画廊（35 个实时可调预览）**：[打开在线画廊](https://yangmuye814.github.io/story-motion-studio/)
+- **在线交互动效画廊（41 个实时可调预览）**：[打开在线画廊](https://yangmuye814.github.io/story-motion-studio/)
 - **示范成片下载/观看**：[《$\pi_{0.5}$ 开放世界泛化》40.4s 完整成片](showcase/compose_v3_pi05.mp4)
 - **任意大模型零门槛出片**：[通用提示词模板](docs/PROMPT_FOR_ANY_MODEL.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [SKILL.md](SKILL.md)
 - **完整数据流与跨机复刻指南**：[docs/DATAFLOW.md](docs/DATAFLOW.md)
@@ -73,9 +73,17 @@ python engine/build.py scenes/v3_chart__scaling.json --render
 
 ---
 
-## 完整模板矩阵（26 类 QA 全过模板）
+## 完整模板矩阵（29 类 QA 全过模板 · 四大视觉流派）
 
-### 一、谷歌明快几何物理风 V3（15 类 · 推荐主力）
+### 一、多风格大师库（3 大全新流派 × 配套 Blender 3D）
+
+| 视觉流派 | HTML/GSAP 模板 | 配套 Blender 3D 资产（预烘焙 150 帧） | 适用场景 |
+| :--- | :--- | :--- | :--- |
+| **瑞士编辑报纸风** | `v3_swiss`（象牙暖纸 + 墨黑粗线 + 朱砂红双栏） | `b3d_swiss_geo`（石膏/胡桃木/朱砂红/黄铜动态平衡杠杆，`hudStyle: "warm"`） | 深度科普、财经复盘、论文精读、杂志评论 |
+| **苹果暗夜钛金风** | `v3_keynote`（石墨黑 + 金属渐变大字 + 暗玻璃卡） | `b3d_titanium_chip`（锋利轮廓光 + 拉丝钛金芯片 + 微扫描光，`hudStyle: "dark"`） | 旗舰模型发布、芯片硬件算力、基准突破 |
+| **Linear 极光丝绸风** | `v3_linear`（冷灰白漫反射极光 + 浮层工作流板） | `b3d_silk_prism`（靛蓝流体三叶结 + 湖青玻璃环 + 兰紫珠链，`hudStyle: "silk"`） | AI Agent 流水线、SaaS 产品、开发者工具 |
+
+### 二、谷歌明快几何物理风 V3（15 类 · 推荐主力）
 
 | 模板 | 默认世界色 | 视觉机制与适用场景 |
 | :--- | :--- | :--- |

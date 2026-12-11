@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Linear / Stripe 极光丝绸风 · 智能工作流</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--world-bg, #f6f8fc);
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--world-bg, #f6f8fc); color: #0f172a; }
+
+  /* Stripe/Linear soft silk mesh gradient orbs */
+  .silk-a { position: absolute; left: -120px; top: -160px; width: 880px; height: 640px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,102,241,.22) 0%, rgba(99,102,241,0) 70%); pointer-events: none; z-index: 1; }
+  .silk-b { position: absolute; right: -100px; bottom: -180px; width: 920px; height: 680px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(6,182,212,.20) 0%, rgba(168,85,247,.12) 45%, transparent 72%); pointer-events: none; z-index: 1; }
+  .silk-c { position: absolute; left: 560px; top: 240px; width: 780px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(168,85,247,.14) 0%, transparent 70%); pointer-events: none; z-index: 1; }
+
+  .hdr { position: absolute; left: 140px; right: 140px; top: 76px; text-align: center; z-index: 5; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 22px; border-radius: 999px;
+    background: rgba(255,255,255,.88); border: 1.5px solid rgba(99,102,241,.22);
+    box-shadow: 0 8px 24px rgba(79,70,229,.08); font-size: 17px; font-weight: 800; letter-spacing: .12em;
+    color: #4f46e5; margin-bottom: 16px; opacity: 0; }
+  .h1 { font-size: 64px; font-weight: 900; letter-spacing: -.03em; line-height: 1.14; color: #0f172a; }
+  .h1 span { display: inline-block; }
+  .h1 .hi { background: linear-gradient(90deg, #4f46e5 0%, #06b6d4 52%, #9333ea 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .board { position: absolute; left: 160px; top: 266px; width: 1600px; height: 648px; border-radius: 34px;
+    background: rgba(255,255,255,.82); border: 1.5px solid rgba(15,23,42,.08);
+    box-shadow: 0 32px 84px rgba(15,23,42,.09), inset 0 1px 0 #ffffff;
+    padding: 36px 46px; display: flex; flex-direction: column; justify-content: space-between; z-index: 5; opacity: 0; }
+
+  .b-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 22px;
+    border-bottom: 1.5px solid rgba(15,23,42,.08); }
+  .b-title { display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 800; color: #1e293b; }
+  .b-pill { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, #4f46e5, #06b6d4); }
+  .b-status { padding: 8px 20px; border-radius: 999px; background: #ecfeff; color: #0e7490;
+    border: 1px solid #a5f3fc; font-size: 18px; font-weight: 800; }
+
+  .tasks { display: flex; flex-direction: column; gap: 22px; margin: 22px 0; }
+  .t-row { display: grid; grid-template-columns: 64px 1fr 220px 180px; align-items: center; gap: 24px;
+    padding: 26px 30px; border-radius: 22px; background: #ffffff;
+    border: 1.5px solid rgba(15,23,42,.07); box-shadow: 0 10px 28px rgba(15,23,42,.04); opacity: 0; }
+  .t-row.active { border-color: rgba(79,70,229,.45); box-shadow: 0 18px 44px rgba(79,70,229,.14); }
+  .t-icon { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 900; color: #ffffff; }
+  .t-name { font-size: 28px; font-weight: 900; color: #0f172a; }
+  .t-sub { font-size: 19px; font-weight: 600; color: #64748b; margin-top: 4px; }
+  .t-badge { justify-self: end; padding: 8px 18px; border-radius: 999px; font-size: 18px; font-weight: 800; }
+  .t-time { justify-self: end; font-family: "Consolas", monospace; font-size: 24px; font-weight: 800; color: #334155; font-variant-numeric: tabular-nums; }
+
+  .b-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 18px;
+    border-top: 1.5px solid rgba(15,23,42,.08); font-size: 21px; font-weight: 700; color: #475569; }
+  .b-foot .em { color: #4f46e5; font-weight: 900; }
+
+  .foot { position: absolute; left: 160px; right: 160px; bottom: 48px; text-align: center;
+    font-size: 24px; font-weight: 700; color: #475569; z-index: 5; opacity: 0; }
+
+  #wipe { position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none; }
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_linear" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="silk-a"></div>
+  <div class="silk-b"></div>
+  <div class="silk-c"></div>
+
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+  </div>
+
+  <div class="board" id="board">
+    <div class="b-head">
+      <div class="b-title"><span class="b-pill"></span><span id="boardTitle"></span></div>
+      <div class="b-status" id="boardStatus"></div>
+    </div>
+    <div class="tasks" id="tasks"></div>
+    <div class="b-foot">
+      <span id="bfLeft"></span>
+      <span class="em" id="bfRight"></span>
+    </div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#f6f8fc","eyebrow":"LINEAR & STRIPE · SILK WORKFLOW","titleA":"自动化 Agent 流水线，","titleB":"毫秒级丝滑流转","boardTitle":"workflow / agent-pipeline.run","boardStatus":"3/3 PASSED","tasks":[{"code":"01","name":"结构化意图解析与路由","sub":"自动匹配最佳视觉模板与字数预算","badge":"VALIDATED","badgeBg":"#eef2ff","badgeFg":"#4338ca","grad":"linear-gradient(135deg,#4f46e5,#6366f1)","time":"18 ms"},{"code":"02","name":"无头浏览器 8 帧硬质检","sub":"实测着墨像素边界，拦截重叠与裁切","badge":"QA PASSED","badgeBg":"#ecfeff","badgeFg":"#0e7490","grad":"linear-gradient(135deg,#06b6d4,#0891b2)","time":"1.4 s","active":true},{"code":"03","name":"确定性逐帧封装与配乐","sub":"物理 Foley 卡点音轨 + 自动终审拼图","badge":"EXPORTED","badgeBg":"#f3e8ff","badgeFg":"#7e22ce","grad":"linear-gradient(135deg,#9333ea,#a855f7)","time":"12.0 s"}],"bfLeft":"全链路零人工干预 · 跨电脑 100% 确定复现","bfRight":"DETERMINISTIC PIPELINE","foot":"适合 SaaS 产品演示、开发者工具、AI Agent 工作流与交互系统展示"};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f6f8fc',
+  eyebrow: 'LINEAR & STRIPE · SILK WORKFLOW',
+  titleA: '自动化 Agent 流水线，',
+  titleB: '毫秒级丝滑流转',
+  boardTitle: 'workflow / agent-pipeline.run',
+  boardStatus: '3/3 PASSED',
+  tasks: [
+    { code: '01', name: '结构化意图解析与路由', sub: '自动匹配最佳视觉模板与字数预算', badge: 'VALIDATED', badgeBg: '#eef2ff', badgeFg: '#4338ca', grad: 'linear-gradient(135deg,#4f46e5,#6366f1)', time: '18 ms' },
+    { code: '02', name: '无头浏览器 8 帧硬质检', sub: '实测着墨像素边界，拦截重叠与裁切', badge: 'QA PASSED', badgeBg: '#ecfeff', badgeFg: '#0e7490', grad: 'linear-gradient(135deg,#06b6d4,#0891b2)', time: '1.4 s', active: true },
+    { code: '03', name: '确定性逐帧封装与配乐', sub: '物理 Foley 卡点音轨 + 自动终审拼图', badge: 'EXPORTED', badgeBg: '#f3e8ff', badgeFg: '#7e22ce', grad: 'linear-gradient(135deg,#9333ea,#a855f7)', time: '12.0 s' }
+  ],
+  bfLeft: '全链路零人工干预 · 跨电脑 100% 确定复现',
+  bfRight: 'DETERMINISTIC PIPELINE',
+  foot: '适合 SaaS 产品演示、开发者工具、AI Agent 工作流与交互系统展示',
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || 'WORKFLOW';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('boardTitle').textContent = SHOT.boardTitle || '';
+$('boardStatus').textContent = SHOT.boardStatus || '';
+$('bfLeft').textContent = SHOT.bfLeft || '';
+$('bfRight').textContent = SHOT.bfRight || '';
+$('foot').textContent = SHOT.foot || '';
+
+const host = $('tasks');
+const rows = (SHOT.tasks || []).slice(0, 3).map((t, i) => {
+  const el = document.createElement('div');
+  el.className = 't-row' + (t.active ? ' active' : '');
+  el.innerHTML = `
+    <div class="t-icon" style="background:${t.grad || '#4f46e5'}">${t.code || ('0' + (i + 1))}</div>
+    <div><div class="t-name">${t.name}</div><div class="t-sub">${t.sub || ''}</div></div>
+    <div class="t-badge" style="background:${t.badgeBg || '#eef2ff'};color:${t.badgeFg || '#4338ca'}">${t.badge || ''}</div>
+    <div class="t-time">${t.time || ''}</div>
+  `;
+  host.appendChild(el);
+  return { el, active: !!t.active };
+});
+
+if (window.MO) MO.mountFx($('stage'));
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#eyebrow', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .36, ease: 'power3.out' }, 0.08)
+  .fromTo('#t0', { y: 32, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .50, ease: 'power4.out' }, 0.16)
+  .fromTo('#t1', { y: 32, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .54, ease: 'power4.out' }, 0.28)
+  .fromTo('#board', { y: 46, scale: .96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .58, ease: 'back.out(1.3)' }, 0.44);
+
+rows.forEach((r, i) => {
+  const t = 0.80 + i * 0.34;
+  tl.fromTo(r.el, { x: -36, opacity: 0 }, { x: 0, opacity: 1, duration: .50, ease: 'back.out(1.4)', immediateRender: false }, t);
+});
+
+rows.filter(r => r.active).forEach(r => {
+  tl.to(r.el, { scale: 1.022, y: -4, duration: .30, ease: 'power2.out' }, 2.10)
+    .to(r.el, { scale: 1.0, y: 0, duration: .46, ease: 'elastic.out(1, 0.5)' }, 2.40);
+});
+
+tl.fromTo('#foot', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .46, ease: 'power2.out' }, 2.15);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_linear'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

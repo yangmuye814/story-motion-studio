@@ -40,6 +40,34 @@
   .foot-badge { padding: 12px 22px; border-radius: 999px; background: #202124; color: #ffffff;
     font-size: 18px; font-weight: 800; letter-spacing: .06em; opacity: 0; }
 
+  /* Multi-style HUD modes: dark (Apple Titanium), warm (Swiss Editorial), silk (Linear/Stripe) */
+  #stage.hud-dark { background: #090a0d; color: #f5f5f7; }
+  #stage.hud-dark .eyebrow { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); color: #9cc2ff; }
+  #stage.hud-dark .h1 { color: #f5f5f7; }
+  #stage.hud-dark .h1 .hi { color: #64a2ff; }
+  #stage.hud-dark .sub { color: #9ea4b0; }
+  #stage.hud-dark .callout { background: rgba(20,22,28,.82); border-color: rgba(255,255,255,.14); box-shadow: 0 18px 44px rgba(0,0,0,.45); }
+  #stage.hud-dark .c-title { color: #f5f5f7; }
+  #stage.hud-dark .c-sub { color: #9ea4b0; }
+  #stage.hud-dark .foot-pill { background: rgba(20,22,28,.88); border-color: rgba(255,255,255,.16); color: #f5f5f7; }
+  #stage.hud-dark .foot-pill .tag { background: #5e9eff; color: #090a0d; }
+  #stage.hud-dark .foot-badge { background: rgba(255,255,255,.14); color: #ffffff; border: 1px solid rgba(255,255,255,.22); }
+
+  #stage.hud-warm { background: #f3efe6; color: #141413; }
+  #stage.hud-warm .eyebrow { background: #141413; border-color: #141413; color: #f3efe6; border-radius: 4px; }
+  #stage.hud-warm .h1 { color: #141413; }
+  #stage.hud-warm .h1 .hi { color: #d9381e; }
+  #stage.hud-warm .sub { color: #4a4843; }
+  #stage.hud-warm .callout { background: rgba(250,247,240,.94); border: 1.5px solid rgba(20,20,19,.18); border-radius: 10px; }
+  #stage.hud-warm .foot-pill { background: rgba(250,247,240,.95); border: 1.5px solid #141413; border-radius: 8px; }
+  #stage.hud-warm .foot-pill .tag { background: #d9381e; border-radius: 4px; }
+  #stage.hud-warm .foot-badge { background: #141413; border-radius: 4px; }
+
+  #stage.hud-silk { background: #eef2fa; color: #0f172a; }
+  #stage.hud-silk .eyebrow { background: rgba(255,255,255,.90); border-color: rgba(99,102,241,.25); color: #4f46e5; }
+  #stage.hud-silk .h1 .hi { color: #4f46e5; }
+  #stage.hud-silk .foot-pill .tag { background: #4f46e5; }
+
   #wipe { position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
     margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none; }
 </style>
@@ -76,6 +104,7 @@ const DUR = Number(SHOT.dur) || 5.0;
 const FPS = Number(SHOT.fps) || 30;
 const TOTAL_FRAMES = Number(SHOT.frameCount) || Math.round(DUR * FPS);
 
+if (SHOT.hudStyle) $('stage').classList.add('hud-' + SHOT.hudStyle);
 if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
 $('eyebrowTxt').textContent = SHOT.eyebrow || '3D FLOW MATCHING TRAJECTORY';
 $('t0').textContent = SHOT.titleA || '从语义指令到';

@@ -33,6 +33,9 @@ DEFAULT_BG = {
     "v3_code": "#202124",
     "v3_quote": "#34a853",
     "v3_donut": "#f8f9fa",
+    "v3_swiss": "#f5f1e8",
+    "v3_keynote": "#090a0d",
+    "v3_linear": "#f6f8fc",
 }
 
 
@@ -65,6 +68,12 @@ def beat_foley_events(stype, t0, dur, has_wipe):
         ev += [("boing", t0 + 0.14), ("pop", t0 + 0.68), ("ding", t0 + 1.18)]
     elif stype == "v3_donut":
         ev += [("tick", t0 + 0.54), ("tick", t0 + 0.80), ("tick", t0 + 1.06), ("ding", t0 + 1.32)]
+    elif stype == "v3_swiss":
+        ev += [("tick", t0 + 0.24), ("pop", t0 + 0.78), ("pop", t0 + 1.06), ("ding", t0 + 1.34)]
+    elif stype == "v3_keynote":
+        ev += [("boing", t0 + 0.28), ("pop", t0 + 0.88), ("pop", t0 + 1.10), ("ding", t0 + 1.32)]
+    elif stype == "v3_linear":
+        ev += [("tick", t0 + 0.80), ("tick", t0 + 1.14), ("tick", t0 + 1.48), ("ding", t0 + 2.10)]
     elif stype == "v3_finale":
         ev += [("boing", t0 + 0.45), ("ding", t0 + 1.35)]
     if has_wipe:

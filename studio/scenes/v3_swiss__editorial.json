@@ -1,0 +1,20 @@
+{
+  "shot": "v3_swiss",
+  "dur": 5.2,
+  "bg": "#f5f1e8",
+  "issue": "SWISS EDITORIAL",
+  "kicker": "DEEP DIVE · ANALYTICAL BRIEF",
+  "page": "SECTION 01 / 04",
+  "index": "01",
+  "titleA": "深度解析：",
+  "titleB": "结构决定上限",
+  "lead": "去掉装饰与喧嚣，用瑞士国际主义网格与高对比印刷级排版，把复杂逻辑拆成一眼看穿的证据链",
+  "stamp": "编辑部精选 · 极简理性叙事",
+  "facts": [
+    { "label": "信息信噪比提升", "val": "3.4×", "pct": 88, "note": "去除多余装饰卡片，视线直奔核心结论", "highlight": true },
+    { "label": "阅读停留时长", "val": "+62%", "pct": 68, "note": "象牙暖纸底配墨黑朱砂红，长时间观看不刺眼" },
+    { "label": "跨题材适配度", "val": "95%", "pct": 95, "note": "论文精读、财经复盘、人物传记与深度评论通吃" }
+  ],
+  "footLeft": "STORY MOTION STUDIO · SWISS EDITION",
+  "footRight": "ZERO CLUTTER · PURE TYPOGRAPHY"
+}

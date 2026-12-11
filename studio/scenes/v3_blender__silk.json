@@ -1,0 +1,20 @@
+{
+  "shot": "v3_blender",
+  "dur": 5.0,
+  "fps": 30,
+  "frameCount": 150,
+  "framesDir": "b3d_silk_prism",
+  "hudStyle": "silk",
+  "eyebrow": "STRIPE & LINEAR · SILK PRISM 3D",
+  "titleA": "极光流体环结，",
+  "titleB": "折射柔美质感",
+  "sub": "雾蓝浅灰棚拍 + 靛蓝流体三叶结 + 湖青磨砂玻璃环，顶级 SaaS 与设计发布会质感",
+  "callouts": [
+    { "color": "#4f46e5", "title": "靛蓝流体环结", "sub": "参数化三维扭结展现连续闭环生态" },
+    { "color": "#06b6d4", "title": "湖青磨砂玻璃环", "sub": "通透清漆折射营造轻盈科技氛围" },
+    { "color": "#9333ea", "title": "兰紫珠链公转", "sub": "适配 AI 平台、现代产品品牌与创意视觉" }
+  ],
+  "footTag": "Silk Prism 3D",
+  "footTxt": "适用于 AI 平台品牌宣传、现代 SaaS 产品发布与创意开篇",
+  "renderBadge": "BLENDER 5.3 · SILK PRISM"
+}

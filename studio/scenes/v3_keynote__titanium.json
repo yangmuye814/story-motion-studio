@@ -1,0 +1,14 @@
+{
+  "shot": "v3_keynote",
+  "dur": 5.2,
+  "bg": "#090a0d",
+  "eyebrow": "TITANIUM ARCHITECTURE · PRO EDITION",
+  "title": "重新定义精密性能",
+  "sub": "极简石墨暗场与金属渐变大字，专为旗舰模型发布、芯片架构与硬核工程基准打造",
+  "specs": [
+    { "kicker": "吞吐提速", "val": "4.2×", "desc": "全链路零拷贝流水线，端到端延迟大幅压低", "accent": true },
+    { "kicker": "显存占用", "val": "-58%", "desc": "结构化量化压缩，消费级显卡流畅运行" },
+    { "kicker": "逐帧确定性", "val": "100%", "desc": "无随机噪声漂移，跨平台输出像素级一致" }
+  ],
+  "foot": "KEYNOTE DARK TITANIUM · PRECISION HARDWARE AESTHETIC"
+}

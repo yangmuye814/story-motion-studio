@@ -11,6 +11,10 @@
    "label": "谷歌明快 V3"
   },
   {
+   "id": "style-pack",
+   "label": "多风格大师库"
+  },
+  {
    "id": "explainer",
    "label": "知识讲解"
   },
@@ -265,6 +269,27 @@
    "type": "v3_donut",
    "genre": "v3-buck",
    "name": "V3 构成占比环图",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_swiss",
+   "genre": "style-pack",
+   "name": "瑞士编辑报纸风",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_keynote",
+   "genre": "style-pack",
+   "name": "苹果暗夜钛金风",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_linear",
+   "genre": "style-pack",
+   "name": "Linear 极光丝绸风",
    "status": "ready",
    "dur": 5.2
   },
@@ -931,6 +956,96 @@
    }
   },
   {
+   "id": "v3_blender__silk",
+   "type": "v3_blender",
+   "genre": "v3-buck",
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "",
+   "titleParts": [
+    "",
+    "",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__silk.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__silk__paper-violet.html",
+    "dark-2d": "preview/v3_blender__silk__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_blender__swiss",
+   "type": "v3_blender",
+   "genre": "v3-buck",
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "",
+   "titleParts": [
+    "",
+    "",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__swiss.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__swiss__paper-violet.html",
+    "dark-2d": "preview/v3_blender__swiss__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_blender__titanium",
+   "type": "v3_blender",
+   "genre": "v3-buck",
+   "typeName": "V3 Blender 3D 棚拍",
+   "title": "",
+   "titleParts": [
+    "",
+    "",
+    ""
+   ],
+   "mechanism": "无缝嵌入 Blender 5.3 明快棚拍 3D 帧序列（零抖动逐帧驱动），叠加 BUCK 编辑风大标题、右侧三枚 3D 标注卡与几何铺屏转场。",
+   "bestFor": [
+    "机械臂/硬件/空间轨迹等真 3D 演示",
+    "论文核心机制的电影感高光镜"
+   ],
+   "badFor": [
+    "纯文字观点陈述"
+   ],
+   "relations": [
+    "launch-showcase",
+    "decomposition"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_blender__titanium.json",
+   "variants": {
+    "paper-violet": "preview/v3_blender__titanium__paper-violet.html",
+    "dark-2d": "preview/v3_blender__titanium__dark-2d.html"
+   }
+  },
+  {
    "id": "v3_blender__towers",
    "type": "v3_blender",
    "genre": "v3-buck",
@@ -1175,6 +1290,66 @@
    }
   },
   {
+   "id": "v3_keynote__titanium",
+   "type": "v3_keynote",
+   "genre": "style-pack",
+   "typeName": "苹果暗夜钛金风",
+   "title": "重新定义精密性能",
+   "titleParts": [
+    "重新定义精密性能",
+    "",
+    ""
+   ],
+   "mechanism": "纯净石墨黑暗场配极克制冰蓝顶光，钛金属渐变超窄字距大字从遮罩滑出，底部 3 张微反光暗玻璃参数大卡依次亮起。",
+   "bestFor": [
+    "旗舰模型发布、芯片硬件算力与基准跑分突破",
+    "搭配 b3d_titanium_chip 钛金芯片 3D"
+   ],
+   "badFor": [
+    "轻松温暖的生活日常科普"
+   ],
+   "relations": [
+    "launch-showcase",
+    "magnitude"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_keynote__titanium.json",
+   "variants": {
+    "paper-violet": "preview/v3_keynote__titanium__paper-violet.html",
+    "dark-2d": "preview/v3_keynote__titanium__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_linear__workflow",
+   "type": "v3_linear",
+   "genre": "style-pack",
+   "typeName": "Linear 极光丝绸风",
+   "title": "",
+   "titleParts": [
+    "",
+    "",
+    ""
+   ],
+   "mechanism": "极净冷灰白配靛蓝/湖青/兰紫漫反射极光，居中半透明浮层工作流面板依次激活 3 条带状态徽章与毫秒耗时的任务流。",
+   "bestFor": [
+    "AI Agent 工作流、开发者工具与现代 SaaS 产品演示",
+    "搭配 b3d_silk_prism 流体环结 3D"
+   ],
+   "badFor": [
+    "复古传统纸媒风格"
+   ],
+   "relations": [
+    "stage-transition",
+    "handoff"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_linear__workflow.json",
+   "variants": {
+    "paper-violet": "preview/v3_linear__workflow__paper-violet.html",
+    "dark-2d": "preview/v3_linear__workflow__dark-2d.html"
+   }
+  },
+  {
    "id": "v3_metric__cotrain",
    "type": "v3_metric",
    "genre": "v3-buck",
@@ -1294,6 +1469,36 @@
    "variants": {
     "paper-violet": "preview/v3_steps__vla__paper-violet.html",
     "dark-2d": "preview/v3_steps__vla__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_swiss__editorial",
+   "type": "v3_swiss",
+   "genre": "style-pack",
+   "typeName": "瑞士编辑报纸风",
+   "title": "",
+   "titleParts": [
+    "",
+    "",
+    ""
+   ],
+   "mechanism": "象牙暖纸网格底 + 报刊粗黑头线 + 超大朱砂红索引与双栏深度拆解，右侧 3 条实心进度证据链依次拉满，极简理性出版物美学。",
+   "bestFor": [
+    "深度科普、论文精读、财经复盘与杂志评论",
+    "搭配 b3d_swiss_geo 雕塑 3D 形成完整瑞士风"
+   ],
+   "badFor": [
+    "强娱乐感、高饱和潮玩风"
+   ],
+   "relations": [
+    "decomposition",
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_swiss__editorial.json",
+   "variants": {
+    "paper-violet": "preview/v3_swiss__editorial__paper-violet.html",
+    "dark-2d": "preview/v3_swiss__editorial__dark-2d.html"
    }
   },
   {
