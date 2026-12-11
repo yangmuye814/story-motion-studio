@@ -16,12 +16,12 @@ ROOT = os.path.dirname(HERE)
 
 VALID_SHOTS = {
     "v3_hook", "v3_cull", "v3_metric", "v3_steps",
-    "v3_blender", "v3_chart", "v3_squeeze", "v3_compare", "v3_finale",
+    "v3_blender", "v3_three", "v3_chart", "v3_squeeze", "v3_compare", "v3_finale",
 }
 DEFAULT_BG = {
     "v3_hook": "#f8f9fa", "v3_squeeze": "#1a73e8", "v3_compare": "#f8f9fa",
     "v3_finale": "#f8f9fa", "v3_chart": "#34a853", "v3_steps": "#1a73e8",
-    "v3_metric": "#fbbc04", "v3_cull": "#ea4335", "v3_blender": "#f8f9fa",
+    "v3_metric": "#fbbc04", "v3_cull": "#ea4335", "v3_blender": "#f8f9fa", "v3_three": "#eef2f6",
 }
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
@@ -178,6 +178,14 @@ def validate_file(path: str):
             title_full = str(b.get("titleA", "")) + str(b.get("titleB", ""))
             if visual_len(title_full) > 14:
                 warnings.append(f"{tag} (v3_blender): 左上标题超过 14 字，可能贴近 3D 主体")
+
+        elif stype == "v3_three":
+            preset = (b.get("preset") or "robot").lower()
+            if preset not in ("robot", "layers", "orbit"):
+                errors.append(f"{tag} (v3_three): preset 必须是 robot / layers / orbit，收到 {preset!r}")
+            title_full = str(b.get("titleA", "")) + str(b.get("titleB", ""))
+            if visual_len(title_full) > 14:
+                warnings.append(f"{tag} (v3_three): 左上标题超过 14 字，可能贴近 3D 主体")
 
         elif stype == "v3_finale":
             t = b.get("title")

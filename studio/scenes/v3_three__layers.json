@@ -1,0 +1,20 @@
+{
+  "shot": "v3_three",
+  "dur": 5.0,
+  "preset": "layers",
+  "bg": "#eef2f6",
+  "accent": "#1a73e8",
+  "layerColors": ["#34a853", "#fbbc04", "#ea4335", "#1a73e8"],
+  "eyebrow": "3D ARCHITECTURE EXPLODED",
+  "titleA": "四层系统架构，",
+  "titleB": "立体浮空拆解",
+  "sub": "纯参数化 Three.js 棚拍多层芯片栈，适配任何模型与系统讲解",
+  "callouts": [
+    { "color": "#1a73e8", "title": "高层语义感知层", "sub": "多模态视觉语言理解与任务规划" },
+    { "color": "#ea4335", "title": "中间路由控制层", "sub": "梯度隔离保护通用世界常识" },
+    { "color": "#34a853", "title": "底层连续执行层", "sub": "高频流匹配平滑输出物理动作" }
+  ],
+  "footTag": "Layers 3D",
+  "footTxt": "无需安装任何三维软件，修改 JSON 即可换色、换文案与重渲染",
+  "renderBadge": "THREE.JS · LAYERS PRESET"
+}

@@ -73,9 +73,9 @@ python engine/build.py scenes/v3_chart__scaling.json --render
 
 ---
 
-## 完整模板矩阵（20 类 QA 全过模板）
+## 完整模板矩阵（21 类 QA 全过模板）
 
-### 一、谷歌明快几何物理风 V3（9 类 · 推荐主力）
+### 一、谷歌明快几何物理风 V3（10 类 · 推荐主力）
 
 | 模板 | 默认世界色 | 视觉机制与适用场景 |
 | :--- | :--- | :--- |
@@ -83,7 +83,8 @@ python engine/build.py scenes/v3_chart__scaling.json --render
 | `v3_cull` | Google 红 `#ea4335` | 4 条卡片滑入，鲜红粗线逐条划掉淘汰项，唯一正解绿框弹升 |
 | `v3_metric` | Google 黄 `#fbbc04` | 巨型数字弹性计数爆点 + 礼花炸开 + 底部 3 枚解释胶囊 |
 | `v3_steps` | Google 蓝 `#1a73e8` | 三张圆角大白卡依次弹性弹出，粗箭头接力串联系统架构/三阶段流程 |
-| `v3_blender` | 棚拍白 `#f8f9fa` | 帧级同步 Blender 5.3 明快棚拍 3D 序列帧 + 编辑风大字与右侧标注卡 |
+| `v3_three` ★ | 棚拍白 `#eef2f6` | **零 Blender 依赖 Three.js 实时 3D**：内置 `robot`（机械臂流轨迹）/ `layers`（四层立体炸开）/ `orbit`（多节点三维轨道），纯 JSON 即可跨电脑实时出 3D |
+| `v3_blender` | 棚拍白 `#f8f9fa` | 帧级同步 Blender 5.3 明快棚拍 3D 序列帧 + 编辑风大字与右侧标注卡（规范见 [docs/BLENDER_STUDIO_GUIDE.md](docs/BLENDER_STUDIO_GUIDE.md)） |
 | `v3_chart` | Google 绿 `#34a853` | 圆润柱图弹性生长 + 平滑趋势线 + 红色参考上限虚线 |
 | `v3_squeeze` | Google 蓝 `#1a73e8` | 超限胶囊块蓄力后弹簧压缩精确贴合 `100%` 虚线框 + 绿勾撒花 |
 | `v3_compare` | 暖云白 `#f8f9fa` | 双大块正反撞色对比 + 中央 Google 黄差值徽章 + 底部黄底高光落锤 |
@@ -108,7 +109,7 @@ python engine/build.py scenes/v3_chart__scaling.json --render
 1. **零抖动确定性渲染**：所有动画注册到暂停的 `window.__timelines`，由无头 Chrome 通过 `render_cdp.mjs` 按精确时刻 `tl.time(t)` 逐帧截屏，全链路 GPU `transform` 驱动，彻底消除微抖动。
 2. **出片前自动硬质检（`engine/qa.mjs`）**：自动在 8 个关键时刻采样检测文字着墨边界，拦截出画、裁切、文字重叠、字幕区冲突与空白页。
 3. **物理 Foley 音效引擎（`engine/score_v3.py`）**：纯 NumPy 确定性合成 112 BPM 暖木琴律动 + 6 种物理 Foley 音效（`boing` / `pop` / `strike` / `ding` / `whoosh` / `tick`），自动与每镜关键动作和几何转场精准卡点。
-4. **不装 Blender 也能跨电脑出片**：仓库已内置 150 帧预烘焙 3D 机械臂序列帧（`studio/assets/pi05_3d/`），另一台电脑改文案、换标注、改转场与重渲整片均无需安装 Blender；如需重塑新 3D 模型与运镜，可运行 `blender --background --python studio/engine/blender_pi05.py`。
+4. **不装 Blender 也能跨电脑自由出 3D**：除了内置 150 帧预烘焙机械臂序列帧（`v3_blender`）外，还内置纯浏览器 WebGL 模板 `v3_three`（`robot` / `layers` / `orbit` 三套棚拍 3D 预设，改 JSON 即可换物体、换配色、实时渲染）；如需用 Blender 定制全新 3D 模型，遵循 [docs/BLENDER_STUDIO_GUIDE.md](docs/BLENDER_STUDIO_GUIDE.md)。
 
 ---
 

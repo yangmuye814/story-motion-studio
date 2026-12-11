@@ -752,6 +752,43 @@
       ]
     },
     {
+      "type": "v3_three",
+      "genre": "v3-buck",
+      "title": "V3 实时 3D 棚拍",
+      "file": "shots/v3_three.html",
+      "dur": 5.0,
+      "status": "ready",
+      "mechanism": "零 Blender 依赖的纯浏览器 Three.js 明快棚拍 3D：内置 robot（机械臂流轨迹）/ layers（四层架构浮空炸开）/ orbit（多节点三维轨道簇）三套参数化场景，跨电脑改 JSON 即实时重渲染。",
+      "slots": {
+        "preset": "内置 3D 场景：robot | layers | orbit",
+        "bg": "棚拍底色（默认 #eef2f6）",
+        "accent": "主强调色",
+        "objColor": "robot 场景目标物色值",
+        "objShape": "robot 目标物形状：mug | cube | sphere",
+        "layerColors": "layers 四层边色数组",
+        "eyebrow": "顶部四色胶囊",
+        "titleA": "主标题前缀",
+        "titleB": "主标题高亮",
+        "callouts": "[{color, title, sub}]",
+        "outWipe": "可选：收尾径向转场色"
+      },
+      "best_for": [
+        "不装 Blender 的跨电脑 3D 机械臂/架构/节点演示",
+        "纯 JSON 快速换色换物体实时出 3D 镜头"
+      ],
+      "bad_for": [
+        "高度写实的影视级人物或复杂自然场景"
+      ],
+      "examples": [
+        "scenes/v3_three__robot.json",
+        "scenes/v3_three__layers.json"
+      ],
+      "relations": [
+        "launch-showcase",
+        "decomposition"
+      ]
+    },
+    {
       "type": "source",
       "genre": "explainer",
       "title": "原文满屏",

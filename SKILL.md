@@ -30,7 +30,7 @@ python -m http.server 8341 --bind 127.0.0.1
 
 首次在新机器运行需安装一次 `puppeteer-core`：`cd studio/runtime && npm install`。
 
-## 二、V3 镜头库（9 类 · BUCK × Google 明快几何物理风）
+## 二、V3 镜头库（10 类 · BUCK × Google 明快几何物理风）
 
 | 模板 | 默认世界色 | 作用 |
 | :--- | :--- | :--- |
@@ -38,7 +38,8 @@ python -m http.server 8341 --bind 127.0.0.1
 | `v3_cull` | `#ea4335` | 痛点列表逐条划掉淘汰，保留唯一正解 |
 | `v3_metric` | `#fbbc04` | 巨型数字弹性计数爆点 + 礼花 + 解释胶囊 |
 | `v3_steps` | `#1a73e8` | 三张大白卡 + 粗箭头接力串联三阶段架构 |
-| `v3_blender` | `#f8f9fa` | 逐帧同步 Blender 棚拍 3D 序列帧 + 编辑风标题与标注卡 |
+| `v3_three` | `#eef2f6` | **零 Blender 依赖 Three.js 棚拍 3D**（`robot` / `layers` / `orbit` 三套参数化预设，纯 JSON 定制） |
+| `v3_blender` | `#f8f9fa` | 逐帧同步 Blender 棚拍 3D 序列帧 + 编辑风标题与标注卡（规范见 `docs/BLENDER_STUDIO_GUIDE.md`） |
 | `v3_chart` | `#34a853` | 柱图弹性生长 + 趋势曲线 + 红色参考上限虚线 |
 | `v3_squeeze` | `#1a73e8` | 超限条目弹簧压缩精确贴合 `100%` 上限 + 绿勾撒花 |
 | `v3_compare` | `#f8f9fa` | 双大块正反对比 + 中央黄底差值徽章 |
@@ -58,6 +59,6 @@ python -m http.server 8341 --bind 127.0.0.1
 2. **100% 确定性时间线**：所有动画注册到暂停的 `window.__timelines`，严禁 `Math.random()` 或依赖真实时钟的循环；`fromTo` 转场/礼花必须带 `immediateRender: false`。
 3. **遮罩与防抖动规范**：文字遮罩显隐用 `clip-path: inset(...)` + `opacity`（避免 `overflow: hidden` 触发 `qa.mjs` 裁切误报）；禁止静态画面微缩放抖动与文字 `filter: blur()` 弹窗。
 4. **质检不过不出片**：`qa.mjs` 检出出画、裁切、文字压叠或异常空白时必须修正版式后再渲 MP4。
-5. **跨机兼容**：复用 `studio/assets/` 已烘焙 3D 序列帧时无需安装 Blender；如需新烘 3D 帧，参考 `studio/engine/blender_pi05.py`（采用 `AgX` 明快棚拍布光，禁止廉价暗黑发光玻璃风）。
+5. **跨机 3D 策略**：优先使用零外部依赖的 `v3_three`（`preset`: `robot` / `layers` / `orbit`）或复用 `studio/assets/pi05_3d/` 预烘焙帧；仅当需要专属定制 3D 模型时，严格按 `docs/BLENDER_STUDIO_GUIDE.md`（`AgX` 明快棚拍三点布光 + 先 3 帧预览）编写 Blender 脚本。
 
 详细架构与扩展规范见 [studio/SKILL.md](studio/SKILL.md) 与 `studio/references/`。

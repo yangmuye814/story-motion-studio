@@ -38,6 +38,7 @@
 ## 3. 架构文档入口
 
 - 完整 7 阶段数据流与跨机复刻指南：[docs/DATAFLOW.md](docs/DATAFLOW.md)
+- Blender 5.3 明快棚拍 3D 规范卡：[docs/BLENDER_STUDIO_GUIDE.md](docs/BLENDER_STUDIO_GUIDE.md)
 - 给任意网页大模型使用的单次提示词：[docs/PROMPT_FOR_ANY_MODEL.md](docs/PROMPT_FOR_ANY_MODEL.md)
 - 剧本 JSON Schema：[studio/schema/v3_film.schema.json](studio/schema/v3_film.schema.json)
 - 完整模板登记表：[studio/engine/registry.json](studio/engine/registry.json)

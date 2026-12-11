@@ -30,6 +30,7 @@
               "v3_metric",
               "v3_steps",
               "v3_blender",
+              "v3_three",
               "v3_chart",
               "v3_squeeze",
               "v3_compare",
@@ -188,6 +189,18 @@
               "properties": {
                 "framesDir": { "type": "string", "minLength": 1 },
                 "frameCount": { "type": "integer", "minimum": 30, "maximum": 600 },
+                "titleA": { "type": "string", "maxLength": 10 },
+                "titleB": { "type": "string", "maxLength": 10 }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "shot": { "const": "v3_three" } } },
+            "then": {
+              "required": ["titleA", "titleB"],
+              "properties": {
+                "preset": { "type": "string", "enum": ["robot", "layers", "orbit"] },
+                "objShape": { "type": "string", "enum": ["mug", "cube", "sphere"] },
                 "titleA": { "type": "string", "maxLength": 10 },
                 "titleB": { "type": "string", "maxLength": 10 }
               }

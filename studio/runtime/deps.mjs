@@ -112,7 +112,8 @@ export function launchOptions(W, H) {
     executablePath: CHROME,
     headless: true,
     args: [
-      '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--mute-audio',
+      '--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
+      '--enable-webgl', '--ignore-gpu-blocklist', '--hide-scrollbars', '--mute-audio',
       '--force-device-scale-factor=1', '--disable-lcd-text', '--font-render-hinting=none',
       '--disable-features=CalculateNativeWinOcclusion', '--run-all-compositor-stages-before-draw',
       `--window-size=${W},${H}`,

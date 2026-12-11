@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>V3 · Three.js 明快棚拍 3D（零 Blender 依赖）</title>
+<style>
+  @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #eef2f6;
+    font-family: "HX", "Noto Sans SC", "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #eef2f6; color: #202124; }
+  #gl { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; z-index: 1; }
+
+  .top-left { position: absolute; left: 84px; top: 54px; max-width: 740px; z-index: 6; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px; border-radius: 999px;
+    background: rgba(255,255,255,.94); border: 1.5px solid rgba(32,33,36,.10);
+    box-shadow: 0 8px 24px rgba(0,0,0,.06); font-size: 17px; font-weight: 800; letter-spacing: .10em;
+    color: #1a73e8; margin-bottom: 14px; opacity: 0; }
+  .eyebrow .dots { display: inline-flex; gap: 5px; }
+  .eyebrow .dots i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+  .h1 { font-size: 48px; font-weight: 900; letter-spacing: -.025em; line-height: 1.16; color: #202124; }
+  .h1 span { display: inline-block; }
+  .h1 .hi { color: #1a73e8; }
+  .sub { margin-top: 12px; font-size: 21px; font-weight: 600; color: #5f6368; line-height: 1.42; }
+
+  .callouts { position: absolute; right: 86px; top: 88px; display: flex; flex-direction: column; gap: 16px; z-index: 6; width: 390px; }
+  .callout { display: flex; align-items: center; gap: 16px; padding: 18px 24px; border-radius: 22px;
+    background: rgba(255,255,255,.95); border: 1.5px solid rgba(32,33,36,.08);
+    box-shadow: 0 14px 36px rgba(0,0,0,.08); opacity: 0; }
+  .c-badge { width: 14px; height: 42px; border-radius: 7px; flex-shrink: 0; }
+  .c-title { font-size: 22px; font-weight: 900; color: #202124; line-height: 1.2; }
+  .c-sub { font-size: 17px; font-weight: 600; color: #5f6368; margin-top: 3px; }
+
+  .foot-bar { position: absolute; left: 84px; right: 86px; bottom: 50px; display: flex;
+    align-items: center; justify-content: space-between; z-index: 6; }
+  .foot-pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 28px; border-radius: 999px;
+    background: rgba(255,255,255,.96); border: 1.5px solid rgba(32,33,36,.08);
+    box-shadow: 0 12px 32px rgba(0,0,0,.08); font-size: 22px; font-weight: 800; color: #202124; opacity: 0; }
+  .foot-pill .tag { padding: 4px 14px; border-radius: 999px; background: #1a73e8; color: #ffffff; font-size: 17px; font-weight: 900; }
+  .foot-badge { padding: 12px 22px; border-radius: 999px; background: #202124; color: #ffffff;
+    font-size: 17px; font-weight: 800; letter-spacing: .06em; opacity: 0; }
+
+  #wipe { position: absolute; left: 960px; top: 540px; width: 140px; height: 140px;
+    margin-left: -70px; margin-top: -70px; border-radius: 50%; opacity: 0; z-index: 50; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_three" data-width="1920" data-height="1080" data-duration="5.0">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+
+  <div class="top-left">
+    <div class="eyebrow" id="eyebrow">
+      <span class="dots"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></span>
+      <span id="eyebrowTxt"></span>
+    </div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+    <div class="sub" id="sub"></div>
+  </div>
+
+  <div class="callouts" id="callouts"></div>
+
+  <div class="foot-bar">
+    <div class="foot-pill" id="footPill"><span class="tag" id="footTag"></span><span id="footTxt"></span></div>
+    <div class="foot-badge" id="footBadge">THREE.JS · ZERO-BLENDER 3D</div>
+  </div>
+  <div id="wipe"></div>
+</div>
+
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script src="../runtime/three.min.js"></script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.0,
+  preset: 'robot',        // 'robot' | 'layers' | 'orbit'
+  bg: '#eef2f6',
+  accent: '#1a73e8',
+  objColor: '#ea4335',
+  objShape: 'mug',        // 'mug' | 'cube' | 'sphere'
+  eyebrow: 'ZERO-BLENDER PARAMETRIC 3D',
+  titleA: '不装 Blender，',
+  titleB: '也能实时出 3D',
+  sub: '纯浏览器 WebGL 棚拍布光，改 JSON 即可切换模型、配色与轨迹',
+  callouts: [
+    { color: '#4285f4', title: '实时三维流轨迹', sub: '参数化控制弧线曲率与配色' },
+    { color: '#fbbc04', title: '明快棚拍柔光阴影', sub: '统一 BUCK × Google 视觉质感' },
+    { color: '#34a853', title: '跨电脑零依赖复刻', sub: '无独显、无 Blender 逐帧一致' }
+  ],
+  footTag: 'WebGL 3D',
+  footTxt: '内置 robot / layers / orbit 三套参数化棚拍 3D 场景',
+  renderBadge: 'THREE.JS · ZERO-BLENDER 3D',
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.0;
+const BG_HEX = SHOT.bg || '#eef2f6';
+$('stage').style.background = BG_HEX;
+document.documentElement.style.background = BG_HEX;
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrowTxt').textContent = SHOT.eyebrow || 'ZERO-BLENDER PARAMETRIC 3D';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('sub').textContent = SHOT.sub || '';
+$('footTag').textContent = SHOT.footTag || 'WebGL 3D';
+$('footTxt').textContent = SHOT.footTxt || '';
+$('footBadge').textContent = SHOT.renderBadge || 'THREE.JS · ZERO-BLENDER 3D';
+
+const coHost = $('callouts');
+const coEls = (SHOT.callouts || []).slice(0, 3).map((c, i) => {
+  const el = document.createElement('div');
+  el.className = 'callout';
+  el.id = 'co' + i;
+  el.innerHTML = `<div class="c-badge" style="background:${c.color || '#1a73e8'}"></div>
+    <div><div class="c-title">${c.title}</div><div class="c-sub">${c.sub || ''}</div></div>`;
+  coHost.appendChild(el);
+  return el;
+});
+
+// ================= Three.js Bright Studio Renderer =================
+const canvas = $('gl');
+let renderer = null;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+  renderer.setSize(1920, 1080, false);
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.98;
+} catch (e) {
+  console.warn('WebGL fallback:', e);
+}
+
+const smoother = x => {
+  const t = Math.max(0, Math.min(1, x));
+  return t * t * t * (t * (t * 6 - 15) + 10);
+};
+
+function linColor(hex) {
+  return new THREE.Color(hex).convertSRGBToLinear();
+}
+
+function makeMat(hex, rough = 0.30, metal = 0.08, clearcoat = 0.35, emissiveHex = null, emissiveInt = 0) {
+  const opts = { color: linColor(hex), roughness: rough, metalness: metal, clearcoat, clearcoatRoughness: 0.16 };
+  if (emissiveHex && emissiveInt > 0) {
+    opts.emissive = linColor(emissiveHex);
+    opts.emissiveIntensity = emissiveInt;
+  }
+  return new THREE.MeshPhysicalMaterial(opts);
+}
+
+function makeRoundedBox(w, h, d, r, mat) {
+  const s = new THREE.Shape();
+  const hw = w / 2, hh = d / 2, rr = Math.min(r, hw, hh);
+  s.moveTo(-hw + rr, -hh);
+  s.lineTo(hw - rr, -hh);
+  s.quadraticCurveTo(hw, -hh, hw, -hh + rr);
+  s.lineTo(hw, hh - rr);
+  s.quadraticCurveTo(hw, hh, hw - rr, hh);
+  s.lineTo(-hw + rr, hh);
+  s.quadraticCurveTo(-hw, hh, -hw, hh - rr);
+  s.lineTo(-hw, -hh + rr);
+  s.quadraticCurveTo(-hw, -hh, -hw + rr, -hh);
+  const geo = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.025, bevelSegments: 4 });
+  geo.rotateX(-Math.PI / 2);
+  geo.translate(0, -h / 2, 0);
+  const m = new THREE.Mesh(geo, mat);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  return m;
+}
+
+function buildThreeScene() {
+  const scene = new THREE.Scene();
+  const bgCol = linColor(BG_HEX);
+  scene.background = bgCol;
+  scene.fog = new THREE.Fog(bgCol, 9.5, 22);
+
+  const camera = new THREE.PerspectiveCamera(34, 1920 / 1080, 0.1, 50);
+
+  // Soft BUCK × Google Bright Daylight Studio 3-point lighting
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xcad4e2, 0.68);
+  scene.add(hemi);
+
+  const key = new THREE.DirectionalLight(0xfffdf8, 1.05);
+  key.position.set(-3.8, 6.2, 4.6);
+  key.castShadow = true;
+  key.shadow.mapSize.width = 2048;
+  key.shadow.mapSize.height = 2048;
+  key.shadow.camera.near = 1;
+  key.shadow.camera.far = 18;
+  const sc = 3.4;
+  key.shadow.camera.left = -sc; key.shadow.camera.right = sc;
+  key.shadow.camera.top = sc;   key.shadow.camera.bottom = -sc;
+  key.shadow.bias = -0.0004;
+  key.shadow.radius = 3.5;
+  scene.add(key);
+
+  const fill = new THREE.DirectionalLight(0xeaf3ff, 0.36);
+  fill.position.set(4.5, 3.2, 2.8);
+  scene.add(fill);
+
+  const rim = new THREE.DirectionalLight(0xffffff, 0.48);
+  rim.position.set(0.5, 4.5, -5.2);
+  scene.add(rim);
+
+  // Seamless studio floor
+  const floorGeo = new THREE.PlaneGeometry(40, 40);
+  floorGeo.rotateX(-Math.PI / 2);
+  const floor = new THREE.Mesh(floorGeo, new THREE.MeshStandardMaterial({ color: linColor('#e7ecf2'), roughness: 0.90, metalness: 0.0 }));
+  floor.position.y = -0.02;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const mWhite  = makeMat('#dce2ea', 0.30, 0.14, 0.34);
+  const mSilver = makeMat('#9da8b7', 0.26, 0.44, 0.25);
+  const mTable  = makeMat('#e2e8f0', 0.44, 0.04, 0.14);
+  const mInk    = makeMat('#202124', 0.38, 0.18, 0.20);
+  const mBlue   = makeMat(SHOT.accent || '#1a73e8', 0.26, 0.06, 0.42);
+  const mBlueEm = makeMat('#4285f4', 0.20, 0.05, 0.50, '#1a73e8', 0.25);
+  const mRed    = makeMat(SHOT.objColor || '#ea4335', 0.28, 0.05, 0.38);
+  const mYellow = makeMat('#fbbc04', 0.28, 0.05, 0.38);
+  const mGreen  = makeMat('#34a853', 0.28, 0.05, 0.38);
+  const mGreenT = makeMat('#ceead6', 0.50, 0.02, 0.10);
+
+  const preset = (SHOT.preset || 'robot').toLowerCase();
+
+  if (preset === 'layers') {
+    // ================= PRESET 2: 3D Exploded Architectural Ceramic Slabs =================
+    const table = makeRoundedBox(3.4, 0.12, 2.1, 0.22, mTable);
+    table.position.set(0.05, 0.06, 0.1);
+    scene.add(table);
+
+    const layerCols = SHOT.layerColors || ['#34a853', '#fbbc04', '#ea4335', '#1a73e8'];
+    const slabs = [];
+    for (let i = 0; i < 4; i++) {
+      const g = new THREE.Group();
+      const base = makeRoundedBox(1.85, 0.11, 1.25, 0.16, mWhite);
+      g.add(base);
+      const trim = makeRoundedBox(1.92, 0.045, 1.32, 0.18, makeMat(layerCols[i % 4], 0.26, 0.08, 0.40));
+      trim.position.y = -0.01;
+      g.add(trim);
+      // Decorative micro-blocks on slab top
+      for (let k = -1; k <= 1; k++) {
+        const chip = makeRoundedBox(0.36, 0.05, 0.26, 0.06, k === 0 ? makeMat(layerCols[i % 4], 0.25, 0.05, 0.4) : mSilver);
+        chip.position.set(k * 0.52, 0.07, 0);
+        g.add(chip);
+      }
+      g.position.set(0.0, 0.22 + i * 0.14, 0.05);
+      scene.add(g);
+      slabs.push(g);
+    }
+
+    // Central translucent vertical beam + rising data packets
+    const beam = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.032, 0.032, 1.9, 24),
+      new THREE.MeshPhysicalMaterial({ color: 0x4285f4, transparent: true, opacity: 0.45, roughness: 0.15, emissive: 0x1a73e8, emissiveIntensity: 0.4 })
+    );
+    beam.position.set(0, 1.05, 0.05);
+    scene.add(beam);
+
+    const packets = [];
+    for (let i = 0; i < 4; i++) {
+      const sp = new THREE.Mesh(new THREE.SphereGeometry(0.065, 24, 24), makeMat(layerCols[i % 4], 0.2, 0.1, 0.5, layerCols[i % 4], 0.3));
+      sp.castShadow = true;
+      scene.add(sp);
+      packets.push(sp);
+    }
+
+    const camTarget = new THREE.Vector3(0.24, 0.85, 0.0);
+    return {
+      scene,
+      camera,
+      update: function update(tNorm) {
+        const ang = -0.45 + 0.52 * smoother(tNorm);
+        const rad = 5.4 - 0.35 * smoother(tNorm);
+        camera.position.set(Math.sin(ang) * rad + 0.22, 2.35 + 0.18 * Math.sin(tNorm * Math.PI), Math.cos(ang) * rad);
+        camera.lookAt(camTarget);
+
+        const exp = smoother((tNorm - 0.08) / 0.38);
+        slabs.forEach((g, i) => {
+          const yClosed = 0.22 + i * 0.135;
+          const yOpen   = 0.26 + i * 0.48;
+          g.position.y = yClosed + (yOpen - yClosed) * exp;
+          g.rotation.y = 0.28 * Math.sin(tNorm * Math.PI * 1.2 + i * 0.35) * exp;
+        });
+        beam.scale.y = Math.max(0.01, exp);
+        packets.forEach((p, i) => {
+          const phase = (tNorm * 1.6 + i * 0.25) % 1.0;
+          const a = phase * Math.PI * 2 + i;
+          p.position.set(Math.cos(a) * (0.28 + 0.12 * exp), 0.25 + phase * 1.65 * exp, 0.05 + Math.sin(a) * 0.28);
+          const s = exp * Math.sin(phase * Math.PI);
+          p.scale.setScalar(Math.max(0.001, s));
+        });
+      }
+    };
+  }
+
+  if (preset === 'orbit') {
+    // ================= PRESET 3: 3D Multi-Agent / Multimodal Orbit Cluster =================
+    const table = makeRoundedBox(3.2, 0.10, 2.0, 0.24, mTable);
+    table.position.set(0.05, 0.05, 0.05);
+    scene.add(table);
+
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.36, 48, 48), mBlue);
+    core.position.set(0, 1.05, 0);
+    core.castShadow = true;
+    scene.add(core);
+
+    const rings = [0, 1, 2].map((i) => {
+      const r = new THREE.Mesh(
+        new THREE.TorusGeometry(0.75 + i * 0.28, 0.018, 16, 80),
+        makeMat(['#4285f4', '#fbbc04', '#34a853'][i], 0.25, 0.1, 0.4)
+      );
+      r.position.set(0, 1.05, 0);
+      r.rotation.set(0.55 + i * 0.45, i * 0.7, 0.3);
+      r.castShadow = true;
+      scene.add(r);
+      return r;
+    });
+
+    const nodeMats = [mRed, mYellow, mGreen, mBlueEm, mWhite];
+    const nodes = nodeMats.map((m, i) => {
+      const mesh = new THREE.Mesh(
+        i % 2 === 0 ? new THREE.SphereGeometry(0.14, 32, 32) : new THREE.BoxGeometry(0.22, 0.22, 0.22),
+        m
+      );
+      mesh.castShadow = true;
+      scene.add(mesh);
+      return mesh;
+    });
+
+    const camTarget = new THREE.Vector3(0.22, 0.95, 0);
+    return {
+      scene,
+      camera,
+      update: function update(tNorm) {
+        const ang = -0.30 + 0.55 * smoother(tNorm);
+        camera.position.set(Math.sin(ang) * 4.9 + 0.22, 2.05, Math.cos(ang) * 4.9);
+        camera.lookAt(camTarget);
+
+        const grow = smoother(tNorm / 0.28);
+        core.scale.setScalar(0.3 + 0.7 * grow + 0.04 * Math.sin(tNorm * Math.PI * 4));
+        rings.forEach((r, i) => {
+          r.rotation.z = tNorm * Math.PI * (1.2 + i * 0.4) * (i % 2 === 0 ? 1 : -1);
+          r.scale.setScalar(Math.max(0.01, grow));
+        });
+        nodes.forEach((n, i) => {
+          const rad = (0.78 + (i % 3) * 0.28) * grow;
+          const a = tNorm * Math.PI * 2 + (i / nodes.length) * Math.PI * 2;
+          n.position.set(Math.cos(a) * rad, 1.05 + Math.sin(a * 2 + i) * 0.34 * grow, Math.sin(a) * rad);
+          n.rotation.set(a, a * 0.7, 0);
+          n.scale.setScalar(Math.max(0.01, grow));
+        });
+      }
+    };
+  }
+
+  // ================= PRESET 1 (DEFAULT): 6-DOF Articulated Robot Arm + 3D Flow Matching Arc =================
+  const Z_TOP = 0.12;
+  const table = makeRoundedBox(3.45, Z_TOP, 1.90, 0.20, mTable);
+  table.position.set(0, Z_TOP / 2, 0);
+  scene.add(table);
+
+  // Pick & Place coordinates in Three.js (Y-up! Z forward toward camera)
+  const PICK  = new THREE.Vector3(-0.92, Z_TOP, 0.26);
+  const PLACE = new THREE.Vector3(0.88, Z_TOP, 0.18);
+
+  // Pick coaster
+  const pickPad = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.015, 40), mSilver);
+  pickPad.position.set(PICK.x, Z_TOP + 0.008, PICK.z);
+  pickPad.receiveShadow = true;
+  scene.add(pickPad);
+
+  // Place green mat & confirmation ring
+  const placeMat = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 0.016, 48), mGreenT);
+  placeMat.position.set(PLACE.x, Z_TOP + 0.008, PLACE.z);
+  placeMat.receiveShadow = true;
+  scene.add(placeMat);
+
+  const placeRing = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.016, 16, 64), mGreen);
+  placeRing.rotation.x = Math.PI / 2;
+  placeRing.position.set(PLACE.x, Z_TOP + 0.018, PLACE.z);
+  scene.add(placeRing);
+
+  // Curated minimalist props
+  const linen1 = makeRoundedBox(0.44, 0.06, 0.34, 0.06, mYellow);
+  linen1.position.set(-1.12, Z_TOP + 0.03, -0.44);
+  linen1.rotation.y = 0.14;
+  scene.add(linen1);
+  const linen2 = makeRoundedBox(0.38, 0.05, 0.28, 0.05, mWhite);
+  linen2.position.set(-1.10, Z_TOP + 0.085, -0.43);
+  linen2.rotation.y = 0.06;
+  scene.add(linen2);
+
+  const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.17, 0.14, 40), mBlue);
+  bowl.position.set(1.16, Z_TOP + 0.07, -0.42);
+  bowl.castShadow = true; bowl.receiveShadow = true;
+  scene.add(bowl);
+
+  // Hero manipulable object (mug / cube / sphere)
+  const objRoot = new THREE.Group();
+  const shapeKind = (SHOT.objShape || 'mug').toLowerCase();
+  if (shapeKind === 'cube') {
+    const c = makeRoundedBox(0.22, 0.22, 0.22, 0.04, mRed);
+    c.position.y = 0.11;
+    objRoot.add(c);
+  } else if (shapeKind === 'sphere') {
+    const s = new THREE.Mesh(new THREE.SphereGeometry(0.13, 36, 36), mRed);
+    s.position.y = 0.13; s.castShadow = true;
+    objRoot.add(s);
+  } else {
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.12, 0.25, 40), mRed);
+    body.position.y = 0.125; body.castShadow = true; body.receiveShadow = true;
+    objRoot.add(body);
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.098, 0.098, 0.02, 32), mWhite);
+    rim.position.y = 0.245;
+    objRoot.add(rim);
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.019, 14, 32), mRed);
+    handle.position.set(0.115, 0.13, 0);
+    handle.castShadow = true;
+    objRoot.add(handle);
+  }
+  scene.add(objRoot);
+
+  // Articulated Robot Arm (Y-up coordinate system)
+  const BASE = new THREE.Vector3(-0.02, Z_TOP, -0.42);
+  const L1 = 0.88, L2 = 0.82, WRIST_DROP = 0.22;
+  const SHOULDER_Y = Z_TOP + 0.31;
+
+  const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.28, 0.11, 44), mSilver);
+  ped.position.set(BASE.x, Z_TOP + 0.055, BASE.z);
+  ped.castShadow = true; ped.receiveShadow = true;
+  scene.add(ped);
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.06, 44), mBlue);
+  collar.position.set(BASE.x, Z_TOP + 0.125, BASE.z);
+  collar.castShadow = true;
+  scene.add(collar);
+
+  const turret = new THREE.Group();
+  turret.position.set(BASE.x, SHOULDER_Y, BASE.z);
+  scene.add(turret);
+
+  const tHub = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.15, 0.16, 36), mWhite);
+  tHub.position.y = -0.10; tHub.castShadow = true;
+  turret.add(tHub);
+  const shDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.27, 36), mRed);
+  shDrum.rotation.x = Math.PI / 2; shDrum.castShadow = true;
+  turret.add(shDrum);
+  const shCap = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.30, 32), mInk);
+  shCap.rotation.x = Math.PI / 2;
+  turret.add(shCap);
+
+  // Upper arm extends along local +X, pivots around local Z by +shoulderPitch
+  const upper = new THREE.Group();
+  turret.add(upper);
+  const uBar = makeRoundedBox(L1, 0.15, 0.15, 0.04, mWhite);
+  uBar.position.set(L1 / 2, 0, 0);
+  upper.add(uBar);
+  const uStripe = makeRoundedBox(L1 * 0.56, 0.04, 0.16, 0.015, mBlue);
+  uStripe.position.set(L1 / 2, 0, 0);
+  upper.add(uStripe);
+
+  // Elbow at (L1, 0, 0)
+  const elbow = new THREE.Group();
+  elbow.position.set(L1, 0, 0);
+  upper.add(elbow);
+  const elDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.24, 36), mYellow);
+  elDrum.rotation.x = Math.PI / 2; elDrum.castShadow = true;
+  elbow.add(elDrum);
+  const elCap = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.056, 0.27, 32), mInk);
+  elCap.rotation.x = Math.PI / 2;
+  elbow.add(elCap);
+
+  const fBar = makeRoundedBox(L2, 0.125, 0.125, 0.035, mWhite);
+  fBar.position.set(L2 / 2, 0, 0);
+  elbow.add(fBar);
+  const fAcc = makeRoundedBox(L2 * 0.42, 0.032, 0.135, 0.012, mInk);
+  fAcc.position.set(L2 * 0.52, 0, 0);
+  elbow.add(fAcc);
+
+  // Wrist at (L2, 0, 0) — counter-rotated so palm stays strictly horizontal
+  const wrist = new THREE.Group();
+  wrist.position.set(L2, 0, 0);
+  elbow.add(wrist);
+  const wDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.088, 0.18, 32), mGreen);
+  wDrum.rotation.x = Math.PI / 2; wDrum.castShadow = true;
+  wrist.add(wDrum);
+  const wNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.11, 28), mSilver);
+  wNeck.position.y = -0.075;
+  wrist.add(wNeck);
+  const palm = makeRoundedBox(0.36, 0.055, 0.095, 0.018, mInk);
+  palm.position.y = -0.135;
+  wrist.add(palm);
+
+  const fingerL = makeRoundedBox(0.044, 0.19, 0.064, 0.012, mWhite);
+  fingerL.position.set(-0.12, -0.21, 0);
+  wrist.add(fingerL);
+  const fingerR = makeRoundedBox(0.044, 0.19, 0.064, 0.012, mWhite);
+  fingerR.position.set(0.12, -0.21, 0);
+  wrist.add(fingerR);
+
+  // 3D Flow Matching Bezier Trajectory Ribbon (progressive drawRange!)
+  const P0 = new THREE.Vector3(PICK.x, Z_TOP + 0.18, PICK.z);
+  const P1 = new THREE.Vector3(PICK.x + 0.15, Z_TOP + 1.05, PICK.z + 0.12);
+  const P2 = new THREE.Vector3(PLACE.x - 0.18, Z_TOP + 1.02, PLACE.z + 0.10);
+  const P3 = new THREE.Vector3(PLACE.x, Z_TOP + 0.18, PLACE.z);
+  const curve = new THREE.CubicBezierCurve3(P0, P1, P2, P3);
+  const tubeGeo = new THREE.TubeGeometry(curve, 64, 0.024, 14, false);
+  const totalIdx = tubeGeo.index ? tubeGeo.index.count : 0;
+  const flowTube = new THREE.Mesh(tubeGeo, mBlueEm);
+  flowTube.castShadow = true;
+  scene.add(flowTube);
+
+  const beadSpecs = [[0.18, mYellow], [0.42, mBlue], [0.68, mYellow], [0.90, mGreen]];
+  const beads = beadSpecs.map(([u, mat]) => {
+    const pt = curve.getPoint(u);
+    const sp = new THREE.Mesh(new THREE.SphereGeometry(0.046, 24, 24), mat);
+    sp.position.set(pt.x, pt.y + 0.07, pt.z);
+    sp.castShadow = true;
+    scene.add(sp);
+    return { sp, u };
+  });
+
+  const SHOULDER_POS = new THREE.Vector3(BASE.x, SHOULDER_Y, BASE.z);
+  const HOME_TIP  = new THREE.Vector3(-0.28, Z_TOP + 0.96, 0.05);
+  const PICK_TIP  = P0.clone();
+  const PLACE_TIP = P3.clone();
+  const END_TIP   = new THREE.Vector3(0.52, Z_TOP + 0.92, -0.05);
+  const camTarget = new THREE.Vector3(0.24, 0.66, 0.0);
+
+  function solveIK(target) {
+    const dx = target.x - SHOULDER_POS.x;
+    const dy = target.y - SHOULDER_POS.y;
+    const dz = target.z - SHOULDER_POS.z;
+    const yaw = Math.atan2(-dz, dx); // +X rotated around Y by yaw points to (cos(yaw), 0, -sin(yaw))
+    const r = Math.hypot(dx, dz);
+    let dist = Math.hypot(r, dy);
+    dist = Math.max(Math.abs(L1 - L2) + 0.08, Math.min((L1 + L2) * 0.985, dist));
+    const cosE = Math.max(-1, Math.min(1, (dist * dist - L1 * L1 - L2 * L2) / (2 * L1 * L2)));
+    const elPitch = -Math.acos(cosE); // elbow-up
+    const phi = Math.atan2(dy, r);
+    const psi = Math.atan2(L2 * Math.sin(-elPitch), L1 + L2 * Math.cos(-elPitch));
+    const shPitch = phi + psi;
+    return { yaw, shPitch, elPitch };
+  }
+
+  return {
+    scene,
+    camera,
+    update: function update(tNorm) {
+      const f = 1 + tNorm * 149;
+
+      // Smooth cinema camera glide
+      const ang = -0.18 + 0.28 * smoother(tNorm);
+      const rad = 5.45 - 0.34 * smoother(tNorm);
+      camera.position.set(Math.sin(ang) * rad + 0.26, 2.48 - 0.14 * smoother(tNorm), Math.cos(ang) * rad);
+      camera.lookAt(camTarget);
+
+      // Progressive Flow Matching 3D tube growth
+      const flowProg = smoother((f - 8) / 60);
+      if (totalIdx > 0) tubeGeo.setDrawRange(0, Math.floor(totalIdx * Math.max(0.01, flowProg)));
+
+      beads.forEach(({ sp, u }) => {
+        const pop = smoother((flowProg - u + 0.08) / 0.12);
+        const pulse = 1 + 0.08 * Math.sin(f * 0.18 + u * 10);
+        sp.scale.setScalar(Math.max(0.001, pop * pulse));
+      });
+
+      // Gripper tip + jaw + object motion
+      let tip, jaw, objPos;
+      if (f <= 38) {
+        const u = smoother((f - 1) / 37);
+        tip = HOME_TIP.clone().lerp(PICK_TIP, u);
+        tip.y += 0.18 * Math.sin(u * Math.PI);
+        jaw = 0.145;
+        objPos = new THREE.Vector3(PICK.x, Z_TOP + 0.014, PICK.z);
+      } else if (f <= 50) {
+        const u = smoother((f - 38) / 12);
+        tip = PICK_TIP.clone();
+        jaw = 0.145 - 0.022 * u;
+        objPos = new THREE.Vector3(PICK.x, Z_TOP + 0.014, PICK.z);
+      } else if (f <= 114) {
+        const u = smoother((f - 50) / 64);
+        tip = curve.getPoint(u);
+        jaw = 0.123;
+        objPos = new THREE.Vector3(tip.x, tip.y - 0.166, tip.z);
+      } else if (f <= 126) {
+        const u = smoother((f - 114) / 12);
+        tip = PLACE_TIP.clone(); tip.y += 0.05 * u;
+        jaw = 0.123 + 0.028 * u;
+        objPos = new THREE.Vector3(PLACE.x, Z_TOP + 0.016, PLACE.z);
+      } else {
+        const u = smoother((f - 126) / 24);
+        const pStart = PLACE_TIP.clone(); pStart.y += 0.05;
+        tip = pStart.lerp(END_TIP, u);
+        jaw = 0.151;
+        objPos = new THREE.Vector3(PLACE.x, Z_TOP + 0.016, PLACE.z);
+      }
+
+      const wristTarget = tip.clone(); wristTarget.y += WRIST_DROP;
+      const { yaw, shPitch, elPitch } = solveIK(wristTarget);
+      turret.rotation.y = yaw;
+      upper.rotation.z  = shPitch;
+      elbow.rotation.z  = elPitch;
+      wrist.rotation.z  = -(shPitch + elPitch);
+
+      fingerL.position.x = -jaw;
+      fingerR.position.x = jaw;
+      objRoot.position.copy(objPos);
+
+      const rs = f >= 114 ? 1 + 0.14 * Math.sin(smoother((f - 114) / 18) * Math.PI) : 1;
+      placeRing.scale.set(rs, rs, 1);
+    }
+  };
+}
+
+const ctx3D = renderer ? buildThreeScene() : null;
+const render3D = (p) => {
+  if (!ctx3D || !renderer) return;
+  ctx3D.update(Math.max(0, Math.min(1, p)));
+  renderer.render(ctx3D.scene, ctx3D.camera);
+};
+
+if (window.MO) MO.mountFx($('stage'));
+const tl = gsap.timeline({ paused: true });
+const playState = { p: 0 };
+
+tl.to(playState, { p: 1, duration: DUR, ease: 'none', onUpdate: () => render3D(playState.p) }, 0);
+
+tl.fromTo('#eyebrow', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .38, ease: 'power3.out' }, 0.12)
+  .fromTo('#t0', { y: 34, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .52, ease: 'power4.out' }, 0.22)
+  .fromTo('#t1', { y: 34, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .56, ease: 'power4.out' }, 0.34)
+  .fromTo('#sub', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .46, ease: 'power3.out' }, 0.50);
+
+coEls.forEach((el, i) => {
+  tl.fromTo(el, { x: 48, opacity: 0 }, { x: 0, opacity: 1, duration: .50, ease: 'back.out(1.4)', immediateRender: false }, 0.72 + i * 0.28);
+});
+
+tl.fromTo('#footPill', { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .48, ease: 'back.out(1.4)' }, 1.25)
+  .fromTo('#footBadge', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .42, ease: 'power3.out' }, 1.45);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.88);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_three'] = tl;
+tl.time(0, false);
+render3D(0);
+</script>
+</body>
+</html>

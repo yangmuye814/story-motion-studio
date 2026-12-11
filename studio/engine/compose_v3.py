@@ -27,6 +27,7 @@ DEFAULT_BG = {
     "v3_metric": "#fbbc04",
     "v3_cull": "#ea4335",
     "v3_blender": "#f8f9fa",
+    "v3_three": "#eef2f6",
 }
 
 
@@ -41,7 +42,7 @@ def beat_foley_events(stype, t0, dur, has_wipe):
         ev += [("boing", t0 + 0.28), ("ding", t0 + 1.32), ("pop", t0 + 1.85)]
     elif stype == "v3_steps":
         ev += [("pop", t0 + 0.62), ("pop", t0 + 1.38), ("pop", t0 + 2.15), ("ding", t0 + 2.95)]
-    elif stype == "v3_blender":
+    elif stype in ("v3_blender", "v3_three"):
         ev += [("pop", t0 + 0.25), ("tick", t0 + 0.72), ("tick", t0 + 1.00), ("tick", t0 + 1.28), ("ding", t0 + 2.60)]
     elif stype == "v3_chart":
         ev += [("tick", t0 + 0.92), ("tick", t0 + 1.08), ("tick", t0 + 1.24), ("tick", t0 + 1.40), ("ding", t0 + 1.56)]
