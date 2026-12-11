@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>积木物理 V3 · 悬念发问开场</title>
+<style>
+  @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#ea4335);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#ea4335);color:#fff}
+
+  .wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 140px;z-index:5}
+  .q-badge{width:184px;height:184px;border-radius:52px;background:#fbbc04;color:#202124;display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:900;box-shadow:0 28px 60px rgba(32,33,36,.24);opacity:0}
+  .eyebrow{margin-top:34px;padding:9px 24px;border-radius:999px;background:rgba(255,255,255,.20);font-size:19px;font-weight:800;letter-spacing:.14em;opacity:0}
+  .h1{margin-top:26px;font-size:78px;font-weight:900;line-height:1.18;letter-spacing:-.025em;text-align:center}
+  .h1 span{display:inline-block}
+  .h1 .hi{background:#fff;color:#ea4335;padding:2px 22px;border-radius:20px;margin:0 8px}
+  .sub{margin-top:24px;font-size:28px;font-weight:700;color:rgba(255,255,255,.90);text-align:center;opacity:0}
+
+  .clues{margin-top:52px;display:flex;gap:24px;justify-content:center}
+  .clue{padding:16px 30px;border-radius:999px;background:#fff;color:#202124;font-size:23px;font-weight:800;display:flex;align-items:center;gap:12px;box-shadow:0 16px 34px rgba(32,33,36,.16);opacity:0}
+  .clue i{width:14px;height:14px;border-radius:50%;display:block}
+
+  #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_question" data-width="1920" data-height="1080" data-duration="4.8">
+  <div class="wrap">
+    <div class="q-badge" id="qBadge">?</div>
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span><span id="t2"></span></div>
+    <div class="sub" id="sub"></div>
+    <div class="clues" id="clues"></div>
+  </div>
+  <div id="wipe"></div>
+</div>
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 4.8,
+  bg: '#ea4335',
+  eyebrow: 'BRIK V3 · HOOK QUESTION',
+  titleA: '为什么 90% 的 AI 视频，',
+  titleB: '看起来都像 PPT',
+  titleC: '？',
+  sub: '同样是写代码出片，真正拉开高级感差距的其实只有三个细节',
+  clues: [
+    { color: '#4285f4', text: '节奏物理弹性' },
+    { color: '#34a853', text: '撞色视觉层次' },
+    { color: '#fbbc04', text: '零抖动硬质检' }
+  ],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 4.8;
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.52)' : 'back.out(1.7)');
+
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || '';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('t2').textContent = SHOT.titleC || '';
+$('sub').textContent = SHOT.sub || '';
+const clueEls = (SHOT.clues || []).slice(0, 3).map(c => {
+  const el = document.createElement('div');
+  el.className = 'clue';
+  el.innerHTML = `<i style="background:${c.color || '#4285f4'}"></i><span>${c.text || ''}</span>`;
+  $('clues').appendChild(el);
+  return el;
+});
+
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#qBadge', { y: -120, scaleX: .75, scaleY: 1.25, rotation: -14, opacity: 0 }, { y: 0, scaleX: 1.14, scaleY: .86, rotation: 4, opacity: 1, duration: .34 * mul, ease: 'power3.in' }, 0.08)
+  .to('#qBadge', { scaleX: 1, scaleY: 1, rotation: 0, duration: .52 * mul, ease: 'elastic.out(1, 0.45)' }, 0.42 * mul)
+  .fromTo('#eyebrow', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .34 * mul, ease: 'power3.out' }, 0.48)
+  .fromTo('#t0', { y: 36, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .46 * mul, ease: 'power4.out' }, 0.62)
+  .fromTo('#t1', { y: 36, scale: .82, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .48 * mul, ease: popEase }, 0.80)
+  .fromTo('#t2', { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: .32 * mul, ease: 'power3.out' }, 0.94)
+  .fromTo('#sub', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .44 * mul, ease: 'power2.out' }, 1.18);
+
+clueEls.forEach((el, i) => {
+  tl.fromTo(el, { y: 40, scale: .88, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .46 * mul, ease: popEase, immediateRender: false }, 1.56 + i * 0.16);
+});
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.3, DUR - 0.84);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_question'] = tl;
+tl.time(0, false);
+</script>
+</body>
+</html>

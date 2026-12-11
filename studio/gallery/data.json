@@ -587,6 +587,86 @@
    "name": "V3 积木组合公式",
    "status": "ready",
    "dur": 5.2
+  },
+  {
+   "type": "v3_question",
+   "genre": "opening",
+   "engine": "non-blender",
+   "name": "V3 悬念发问开场",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_myth",
+   "genre": "opening",
+   "engine": "non-blender",
+   "name": "V3 误区反转打破",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_progress",
+   "genre": "data",
+   "engine": "non-blender",
+   "name": "V3 四维胶囊进度条",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_delta",
+   "genre": "data",
+   "engine": "non-blender",
+   "name": "V3 跃升倍率箭矢",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_vs",
+   "genre": "compare",
+   "engine": "non-blender",
+   "name": "V3 三回合硬核 PK",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_spectrum",
+   "genre": "compare",
+   "engine": "non-blender",
+   "name": "V3 光谱滑块定位",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_loop",
+   "genre": "process",
+   "engine": "non-blender",
+   "name": "V3 三步闭环循环",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_relay",
+   "genre": "process",
+   "engine": "non-blender",
+   "name": "V3 四阶弹跳接力",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_layers",
+   "genre": "arch",
+   "engine": "non-blender",
+   "name": "V3 四层积木叠塔",
+   "status": "ready",
+   "dur": 5.2
+  },
+  {
+   "type": "v3_hub",
+   "genre": "arch",
+   "engine": "non-blender",
+   "name": "V3 中心放射生态",
+   "status": "ready",
+   "dur": 5.2
   }
  ],
  "items": [
@@ -751,6 +831,86 @@
    "variants": {
     "paper-violet": "preview/v3_finale__stable__paper-violet.html",
     "dark-2d": "preview/v3_finale__stable__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_myth__reality",
+   "type": "v3_myth",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "opening",
+   "label": "误区反转打破",
+   "tag": "积木V3",
+   "order": 3,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 误区反转打破",
+   "title": "先打破一个直觉误区，再看真实机理",
+   "titleParts": [
+    "先打破一个直觉误区，",
+    "再看真实机理",
+    ""
+   ],
+   "mechanism": "上半区灰卡「常见误区」被鲜红印章盖章证伪后退暗，下半区 Google 蓝大卡弹升揭示核心真相",
+   "bestFor": [
+    "科普破除常见误区",
+    "观点反转与认知升级",
+    "新旧认知强烈对照"
+   ],
+   "badFor": [
+    "无反差平铺直叙"
+   ],
+   "relations": [
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_myth__reality.json",
+   "variants": {
+    "paper-violet": "preview/v3_myth__reality__paper-violet.html",
+    "dark-2d": "preview/v3_myth__reality__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_question__hook",
+   "type": "v3_question",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "opening",
+   "label": "悬念发问开场",
+   "tag": "积木V3",
+   "order": 3,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 悬念发问开场",
+   "title": "为什么 90% 的 AI 视频，看起来都像 PPT",
+   "titleParts": [
+    "为什么 90% 的 AI 视频，",
+    "看起来都像 PPT",
+    ""
+   ],
+   "mechanism": "全屏 Google 红底 + 巨型弹性黄问号砸落回弹 + 悬念大字与三枚线索胶囊",
+   "bestFor": [
+    "黄金3秒悬念开场",
+    "痛点提问引出正文",
+    "科普反转引子"
+   ],
+   "badFor": [
+    "长篇数据细节"
+   ],
+   "relations": [
+    "assertion"
+   ],
+   "dur": 4.8,
+   "source": "scenes/v3_question__hook.json",
+   "variants": {
+    "paper-violet": "preview/v3_question__hook__paper-violet.html",
+    "dark-2d": "preview/v3_question__hook__dark-2d.html"
    }
   },
   {
@@ -1609,6 +1769,46 @@
    }
   },
   {
+   "id": "v3_delta__leap",
+   "type": "v3_delta",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "data",
+   "label": "跃升倍率箭矢",
+   "tag": "积木V3",
+   "order": 3,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 跃升倍率箭矢",
+   "title": "关键指标跨越，实现量级跃升",
+   "titleParts": [
+    "关键指标跨越，",
+    "实现量级跃升",
+    ""
+   ],
+   "mechanism": "左侧炭灰基线大圆卡 → 中央超粗绿色物理箭矢冲刺 + 倍率徽章 → 右侧 Google 蓝超大目标卡",
+   "bestFor": [
+    "从X飙升到Y的单指标跨越",
+    "倍增成果高光展示",
+    "优化前后量级跃升"
+   ],
+   "badFor": [
+    "多于两个节点的时间序列"
+   ],
+   "relations": [
+    "assertion"
+   ],
+   "dur": 5.0,
+   "source": "scenes/v3_delta__leap.json",
+   "variants": {
+    "paper-violet": "preview/v3_delta__leap__paper-violet.html",
+    "dark-2d": "preview/v3_delta__leap__dark-2d.html"
+   }
+  },
+  {
    "id": "v3_donut__mix",
    "type": "v3_donut",
    "engine": "non-blender",
@@ -1646,6 +1846,46 @@
    "variants": {
     "paper-violet": "preview/v3_donut__mix__paper-violet.html",
     "dark-2d": "preview/v3_donut__mix__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_progress__bars",
+   "type": "v3_progress",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "data",
+   "label": "四维胶囊进度条",
+   "tag": "积木V3",
+   "order": 3,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 四维胶囊进度条",
+   "title": "四项核心能力实测，全面拉满上限",
+   "titleParts": [
+    "四项核心能力实测，",
+    "全面拉满上限",
+    ""
+   ],
+   "mechanism": "全屏 Google 蓝底超大纯白圆角卡，4 条四色厚胶囊进度条弹性拉满并同步滚出百分比",
+   "bestFor": [
+    "四维能力达标率",
+    "消融实验多指标得分",
+    "系统性能饱和度展示"
+   ],
+   "badFor": [
+    "超过6项密集数据"
+   ],
+   "relations": [
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_progress__bars.json",
+   "variants": {
+    "paper-violet": "preview/v3_progress__bars__paper-violet.html",
+    "dark-2d": "preview/v3_progress__bars__dark-2d.html"
    }
   },
   {
@@ -2426,6 +2666,86 @@
    "variants": {
     "paper-violet": "preview/v3_matrix__quadrant__paper-violet.html",
     "dark-2d": "preview/v3_matrix__quadrant__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_spectrum__scale",
+   "type": "v3_spectrum",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "compare",
+   "label": "光谱滑块定位",
+   "tag": "积木V3",
+   "order": 3,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 光谱滑块定位",
+   "title": "一条连续光谱，看清方案所处站位",
+   "titleParts": [
+    "一条连续光谱，",
+    "看清方案所处站位",
+    ""
+   ],
+   "mechanism": "四色连续渐变粗滑轨横向展开，3 枚方案气泡自上方弹性落位，甜点区主推方案蓝卡弹起高亮",
+   "bestFor": [
+    "多方案在连续坐标轴的站位",
+    "快慢/轻重/成本光谱定位",
+    "差异化甜点区锁定"
+   ],
+   "badFor": [
+    "无序分类罗列"
+   ],
+   "relations": [
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_spectrum__scale.json",
+   "variants": {
+    "paper-violet": "preview/v3_spectrum__scale__paper-violet.html",
+    "dark-2d": "preview/v3_spectrum__scale__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_vs__pk",
+   "type": "v3_vs",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "compare",
+   "label": "三回合硬核 PK",
+   "tag": "积木V3",
+   "order": 3,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 三回合硬核 PK",
+   "title": "三回合硬核 PK",
+   "titleParts": [
+    "三回合硬核 PK",
+    "",
+    ""
+   ],
+   "mechanism": "炭黑舞台顶部红/蓝阵营牌 + 中央黄闪电 VS，3 行左右对撞参数条逐回合亮出绿勾胜者",
+   "bestFor": [
+    "两套方案三回合正面PK",
+    "新旧工具硬核横评",
+    "竞品优劣逐项对决"
+   ],
+   "badFor": [
+    "三方以上多方比较"
+   ],
+   "relations": [
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_vs__pk.json",
+   "variants": {
+    "paper-violet": "preview/v3_vs__pk__paper-violet.html",
+    "dark-2d": "preview/v3_vs__pk__dark-2d.html"
    }
   },
   {
@@ -3302,6 +3622,86 @@
    }
   },
   {
+   "id": "v3_loop__flywheel",
+   "type": "v3_loop",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "process",
+   "label": "三步闭环循环",
+   "tag": "积木V3",
+   "order": 3,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 三步闭环循环",
+   "title": "三步闭环飞轮，越转越快",
+   "titleParts": [
+    "三步闭环飞轮，",
+    "越转越快",
+    ""
+   ],
+   "mechanism": "全屏 Google 绿底上三张白卡三角排布 + 三段粗白弧形箭头顺时针闭合 + 中央黑金飞轮核心",
+   "bestFor": [
+    "三步自驱增长飞轮",
+    "采集-蒸馏-部署闭环",
+    "正反馈循环机制讲解"
+   ],
+   "badFor": [
+    "单向直线流程"
+   ],
+   "relations": [
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_loop__flywheel.json",
+   "variants": {
+    "paper-violet": "preview/v3_loop__flywheel__paper-violet.html",
+    "dark-2d": "preview/v3_loop__flywheel__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_relay__stages",
+   "type": "v3_relay",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "process",
+   "label": "四阶弹跳接力",
+   "tag": "积木V3",
+   "order": 3,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 四阶弹跳接力",
+   "title": "四段接力流水线，棒棒无缝交接",
+   "titleParts": [
+    "四段接力流水线，",
+    "棒棒无缝交接",
+    ""
+   ],
+   "mechanism": "云白底 4 根四色竖立圆角阶段卡依次弹起，黑金物理弹珠沿顶部虚线拱弧逐格跳跃交接",
+   "bestFor": [
+    "四阶段端到端流水线",
+    "多步交接协作流程",
+    "四步制作与研发链路"
+   ],
+   "badFor": [
+    "并行无先后顺序项"
+   ],
+   "relations": [
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_relay__stages.json",
+   "variants": {
+    "paper-violet": "preview/v3_relay__stages__paper-violet.html",
+    "dark-2d": "preview/v3_relay__stages__dark-2d.html"
+   }
+  },
+  {
    "id": "v3_funnel__growth",
    "type": "v3_funnel",
    "engine": "non-blender",
@@ -3998,6 +4398,86 @@
    "variants": {
     "paper-violet": "preview/v3_equation__combo__paper-violet.html",
     "dark-2d": "preview/v3_equation__combo__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_hub__ecosystem",
+   "type": "v3_hub",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "arch",
+   "label": "中心放射生态",
+   "tag": "积木V3",
+   "order": 3,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 中心放射生态",
+   "title": "一个统一内核，驱动四大生态能力",
+   "titleParts": [
+    "一个统一内核，",
+    "驱动四大生态能力",
+    ""
+   ],
+   "mechanism": "全屏 Google 蓝底中央黄白核心圆徽章弹入，四根粗白连线向四角放射弹出 4 张纯白卫星能力卡",
+   "bestFor": [
+    "一核驱动四大生态能力",
+    "平台中台辐射多端应用",
+    "架构全景四向拆解"
+   ],
+   "badFor": [
+    "严格先后顺序步骤"
+   ],
+   "relations": [
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_hub__ecosystem.json",
+   "variants": {
+    "paper-violet": "preview/v3_hub__ecosystem__paper-violet.html",
+    "dark-2d": "preview/v3_hub__ecosystem__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_layers__stack",
+   "type": "v3_layers",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "arch",
+   "label": "四层积木叠塔",
+   "tag": "积木V3",
+   "order": 3,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "V3 四层积木叠塔",
+   "title": "四层积木自底向上，搭稳整套系统栈",
+   "titleParts": [
+    "四层积木自底向上，",
+    "搭稳整套系统栈",
+    ""
+   ],
+   "mechanism": "左侧 4 块饱和 Google 四色厚积木块自底向上带重力挤压逐层叠高，右侧 4 张解说卡同步滑出",
+   "bestFor": [
+    "四层技术栈自底向上拆解",
+    "系统分层架构地基到应用",
+    "能力金字塔层级说明"
+   ],
+   "badFor": [
+    "超过5层过密架构"
+   ],
+   "relations": [
+    "assertion"
+   ],
+   "dur": 5.2,
+   "source": "scenes/v3_layers__stack.json",
+   "variants": {
+    "paper-violet": "preview/v3_layers__stack__paper-violet.html",
+    "dark-2d": "preview/v3_layers__stack__dark-2d.html"
    }
   },
   {

@@ -1,0 +1,21 @@
+{
+  "shot": "v3_delta",
+  "dur": 5.0,
+  "bg": "#f8f9fa",
+  "eyebrow": "BRIK V3 · EXPONENTIAL LEAP",
+  "titleA": "关键指标跨越，",
+  "titleB": "实现量级跃升",
+  "fromTag": "优化前基线",
+  "fromNum": "22%",
+  "fromSub": "单源数据训练成功率",
+  "deltaBadge": "+3.4×",
+  "bridgeNote": "协同训练 14 天后",
+  "toTag": "新方案实测",
+  "toNum": "94%",
+  "toSub": "百户陌生家庭零样本成功率",
+  "foot": [
+    "不是小修小补，",
+    "而是跨越式的数量级突破",
+    ""
+  ]
+}

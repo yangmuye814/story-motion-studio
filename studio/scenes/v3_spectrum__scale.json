@@ -1,0 +1,37 @@
+{
+  "shot": "v3_spectrum",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "eyebrow": "BRIK V3 · SPECTRUM POSITIONING",
+  "titleA": "一条连续光谱，",
+  "titleB": "看清方案所处站位",
+  "leftPole": "← 强手工 · 难复用",
+  "midPole": "半自动化模板区",
+  "rightPole": "全确定 · 跨机一致 →",
+  "markers": [
+    {
+      "pos": 15,
+      "badge": "传统剪辑",
+      "title": "手工关键帧",
+      "sub": "灵活但不可复现"
+    },
+    {
+      "pos": 48,
+      "badge": "AI 生成视频",
+      "title": "像素扩散模型",
+      "sub": "画面炫但文字易乱"
+    },
+    {
+      "pos": 84,
+      "badge": "最佳甜点区",
+      "title": "积木物理 V3",
+      "sub": "代码精准且高审美",
+      "hero": true
+    }
+  ],
+  "foot": [
+    "把多个竞品放到同一把标尺上，",
+    "站位优势一眼看穿",
+    ""
+  ]
+}

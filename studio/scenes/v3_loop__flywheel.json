@@ -1,0 +1,35 @@
+{
+  "shot": "v3_loop",
+  "dur": 5.2,
+  "bg": "#34a853",
+  "eyebrow": "BRIK V3 · SELF-DRIVING LOOP",
+  "titleA": "三步闭环飞轮，",
+  "titleB": "越转越快",
+  "coreKicker": "CORE ENGINE",
+  "coreTitle": "数据自驱\n正循环",
+  "nodes": [
+    {
+      "num": "01",
+      "color": "#4285f4",
+      "title": "真实场景采集反馈",
+      "desc": "每次执行自动沉淀高质量成败轨迹"
+    },
+    {
+      "num": "02",
+      "color": "#fbbc04",
+      "title": "模型策略在线蒸馏",
+      "desc": "把长尾失误快速转化为泛化能力"
+    },
+    {
+      "num": "03",
+      "color": "#ea4335",
+      "title": "部署放大场景覆盖",
+      "desc": "更强能力解锁更多新环境与新任务"
+    }
+  ],
+  "foot": [
+    "三步首尾相接，",
+    "形成不可逆的增长护城河",
+    ""
+  ]
+}

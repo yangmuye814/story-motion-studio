@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>积木物理 V3 · 光谱滑块定位</title>
+<style>
+  @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#f8f9fa);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#f8f9fa);color:#202124}
+
+  .hdr{position:absolute;left:130px;right:130px;top:64px;text-align:center;z-index:5}
+  .eyebrow{display:inline-flex;padding:8px 22px;border-radius:999px;background:#fff;border:2px solid #e8eaed;font-size:17px;font-weight:800;letter-spacing:.12em;color:#5f6368;margin-bottom:14px;opacity:0}
+  .h1{font-size:64px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
+  .h1 span{display:inline-block}
+  .h1 .hi{color:#1a73e8}
+
+  .arena{position:absolute;left:130px;right:130px;top:270px;height:610px;border-radius:42px;background:#fff;border:2.5px solid #e8eaed;box-shadow:0 24px 60px rgba(15,23,42,.06);z-index:5;opacity:0}
+  .bar-wrap{position:absolute;left:90px;right:90px;top:350px}
+  .bar{height:44px;border-radius:999px;background:linear-gradient(90deg,#ea4335 0%,#fbbc04 38%,#34a853 72%,#1a73e8 100%);transform-origin:left center;transform:scaleX(0)}
+  .poles{margin-top:26px;display:flex;justify-content:space-between;font-size:24px;font-weight:900;color:#5f6368;opacity:0}
+
+  .pins{position:absolute;left:90px;right:90px;top:70px;height:320px}
+  .pin{position:absolute;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;opacity:0}
+  .p-card{width:300px;border-radius:26px;padding:22px 24px;background:#f8f9fa;border:3px solid #dadce0;text-align:center;box-shadow:0 16px 36px rgba(15,23,42,.08)}
+  .pin.hero .p-card{background:#1a73e8;border-color:#1a73e8;color:#fff;box-shadow:0 24px 52px rgba(26,115,232,.30)}
+  .p-badge{display:inline-block;padding:5px 14px;border-radius:999px;font-size:16px;font-weight:800;background:#e8eaed;color:#5f6368}
+  .pin.hero .p-badge{background:#fbbc04;color:#202124}
+  .p-title{margin-top:10px;font-size:28px;font-weight:900;line-height:1.2}
+  .p-sub{margin-top:6px;font-size:18px;font-weight:600;opacity:.82}
+  .p-stem{width:6px;height:46px;border-radius:3px;background:#dadce0;margin-top:0}
+  .pin.hero .p-stem{background:#1a73e8;height:66px}
+  .p-dot{width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid #5f6368;margin-top:-4px}
+  .pin.hero .p-dot{border-color:#1a73e8;width:36px;height:36px;border-width:8px}
+
+  .foot{position:absolute;left:130px;right:130px;bottom:48px;text-align:center;font-size:26px;font-weight:800;color:#202124;z-index:5;opacity:0}
+  .foot .hl{display:inline-block;padding:4px 16px;border-radius:12px;background:#fbbc04;color:#202124;margin:0 8px}
+  #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_spectrum" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+  </div>
+  <div class="arena" id="arena">
+    <div class="pins" id="pins"></div>
+    <div class="bar-wrap">
+      <div class="bar" id="bar"></div>
+      <div class="poles" id="poles"><span id="pLeft"></span><span id="pMid"></span><span id="pRight"></span></div>
+    </div>
+  </div>
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f8f9fa',
+  eyebrow: 'BRIK V3 · SPECTRUM POSITIONING',
+  titleA: '一条连续光谱，',
+  titleB: '看清方案所处象限',
+  leftPole: '← 强手工 · 难复用',
+  midPole: '半自动化模板区',
+  rightPole: '全确定 · 跨机一致 →',
+  markers: [
+    { pos: 14, badge: '传统剪辑', title: '手工关键帧', sub: '灵活但不可复现' },
+    { pos: 46, badge: 'AI 生成视频', title: '像素扩散模型', sub: '画面炫但文字易乱' },
+    { pos: 84, badge: '最佳甜点区', title: '积木物理 V3', sub: '代码级精准且高审美', hero: true }
+  ],
+  foot: ['把多个竞品放到同一把标尺上，', '站位优势一眼看穿', ''],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.55)' : 'back.out(1.6)');
+
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || '';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('pLeft').textContent = SHOT.leftPole || '';
+$('pMid').textContent = SHOT.midPole || '';
+$('pRight').textContent = SHOT.rightPole || '';
+const f = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `${f[0] || ''}${f[1] ? `<span class="hl">${f[1]}</span>` : ''}${f[2] || ''}`;
+
+const pinsHost = $('pins');
+const pinEls = (SHOT.markers || []).slice(0, 3).map((m, i) => {
+  const el = document.createElement('div');
+  el.className = 'pin' + (m.hero ? ' hero' : '');
+  const p = Math.max(12, Math.min(88, Number(m.pos) || (16 + i * 34)));
+  el.style.left = p + '%';
+  el.innerHTML = `<div class="p-card"><span class="p-badge">${m.badge || ''}</span><div class="p-title">${m.title || ''}</div><div class="p-sub">${m.sub || ''}</div></div><div class="p-stem"></div><div class="p-dot"></div>`;
+  pinsHost.appendChild(el);
+  return { el, hero: !!m.hero };
+});
+
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#eyebrow', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .30 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .46 * mul, ease: 'power4.out' }, 0.24)
+  .fromTo('#arena', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .48 * mul, ease: 'power3.out' }, 0.34)
+  .to('#bar', { scaleX: 1, duration: .72 * mul, ease: 'power3.out' }, 0.56)
+  .fromTo('#poles', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .36 * mul }, 0.86);
+
+pinEls.forEach((p, i) => {
+  const t = 1.02 + i * 0.36 * mul;
+  tl.fromTo(p.el, { y: -72, scale: .82, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .54 * mul, ease: popEase, immediateRender: false }, t);
+  if (p.hero) {
+    tl.to(p.el, { y: -12, duration: .24, ease: 'power2.out' }, t + 0.65)
+      .to(p.el, { y: 0, duration: .42, ease: 'elastic.out(1, 0.5)' }, t + 0.89);
+  }
+});
+
+tl.fromTo('#foot', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .42 * mul, ease: 'power2.out' }, 2.30);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.86);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_spectrum'] = tl;
+tl.time(0, false);
+</script>
+</body>
+</html>

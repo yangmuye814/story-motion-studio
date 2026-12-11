@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>积木物理 V3 · 三步闭环循环</title>
+<style>
+  @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#34a853);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#34a853);color:#fff}
+
+  .hdr{position:absolute;left:120px;right:120px;top:56px;text-align:center;z-index:5}
+  .eyebrow{display:inline-flex;padding:8px 22px;border-radius:999px;background:rgba(255,255,255,.20);font-size:17px;font-weight:800;letter-spacing:.12em;margin-bottom:12px;opacity:0}
+  .h1{font-size:62px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
+  .h1 span{display:inline-block}
+  .h1 .hi{background:#fbbc04;color:#202124;padding:0 18px;border-radius:16px;margin-left:8px}
+
+  .canvas{position:absolute;left:120px;right:120px;top:220px;height:730px;z-index:5}
+  .arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .core{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);width:240px;height:240px;border-radius:50%;background:#202124;border:8px solid #fbbc04;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 24px 56px rgba(15,23,42,.30);opacity:0}
+  .core-k{font-size:16px;font-weight:800;color:#fbbc04;letter-spacing:.12em}
+  .core-t{margin-top:8px;font-size:32px;font-weight:900;color:#fff;line-height:1.18}
+
+  .node{position:absolute;width:440px;border-radius:32px;background:#fff;color:#202124;padding:28px 32px;box-shadow:0 24px 54px rgba(15,23,42,.22);opacity:0}
+  .node.n0{left:50%;top:18px;transform:translateX(-50%)}
+  .node.n1{right:32px;bottom:34px}
+  .node.n2{left:32px;bottom:34px}
+  .n-top{display:flex;align-items:center;gap:14px}
+  .n-num{width:46px;height:46px;border-radius:14px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;flex:0 0 auto}
+  .n-title{font-size:30px;font-weight:900;color:#202124}
+  .n-desc{margin-top:12px;font-size:20px;font-weight:600;line-height:1.48;color:#5f6368}
+
+  .foot{position:absolute;left:120px;right:120px;bottom:40px;text-align:center;font-size:25px;font-weight:800;color:#fff;z-index:5;opacity:0}
+  .foot .hl{display:inline-block;padding:4px 16px;border-radius:12px;background:#202124;color:#fbbc04;margin:0 8px}
+  #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_loop" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+  </div>
+  <div class="canvas">
+    <svg class="arcs" viewBox="0 0 1680 730">
+      <defs>
+        <marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto">
+          <path d="M 1 1 L 8 5 L 1 9 z" fill="#fbbc04"/>
+        </marker>
+      </defs>
+      <path id="arc0" d="M 1068 122 Q 1340 185 1370 436" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" marker-end="url(#ah)" stroke-dasharray="480" stroke-dashoffset="480"/>
+      <path id="arc1" d="M 1190 584 Q 840 668 492 584" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" marker-end="url(#ah)" stroke-dasharray="740" stroke-dashoffset="740"/>
+      <path id="arc2" d="M 310 436 Q 340 185 612 122" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" marker-end="url(#ah)" stroke-dasharray="480" stroke-dashoffset="480"/>
+    </svg>
+    <div class="core" id="core"><div class="core-k" id="coreK"></div><div class="core-t" id="coreT"></div></div>
+    <div class="node n0" id="nd0"></div>
+    <div class="node n1" id="nd1"></div>
+    <div class="node n2" id="nd2"></div>
+  </div>
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+<script src="../runtime/gsap.min.js"></script>
+<script src="../runtime/board.js"></script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#34a853',
+  eyebrow: 'BRIK V3 · SELF-DRIVING LOOP',
+  titleA: '三步闭环飞轮，',
+  titleB: '越转越快',
+  coreKicker: 'CORE ENGINE',
+  coreTitle: '数据自驱\n正循环',
+  nodes: [
+    { num: '01', color: '#4285f4', title: '真实场景采集反馈', desc: '每次执行自动沉淀高质量成败轨迹' },
+    { num: '02', color: '#fbbc04', title: '模型策略在线蒸馏', desc: '把长尾失误快速转化为泛化能力' },
+    { num: '03', color: '#ea4335', title: '部署放大场景覆盖', desc: '更强能力解锁更多新环境与新任务' }
+  ],
+  foot: ['三步首尾相接，', '形成不可逆的增长护城河', ''],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.55)' : 'back.out(1.6)');
+
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || '';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('coreK').textContent = SHOT.coreKicker || 'CORE';
+$('coreT').innerHTML = String(SHOT.coreTitle || '').replace(/\n/g, '<br>');
+const f = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `${f[0] || ''}${f[1] ? `<span class="hl">${f[1]}</span>` : ''}${f[2] || ''}`;
+
+(SHOT.nodes || []).slice(0, 3).forEach((n, i) => {
+  const el = $('nd' + i);
+  if (!el) return;
+  el.innerHTML = `<div class="n-top"><span class="n-num" style="background:${n.color || '#4285f4'}">${n.num || ('0' + (i + 1))}</span><div class="n-title">${n.title || ''}</div></div><div class="n-desc">${n.desc || ''}</div>`;
+});
+
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#eyebrow', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .30 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 28, scale: .88, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .46 * mul, ease: popEase }, 0.24)
+  .fromTo('#core', { scale: .3, rotation: -30, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .54 * mul, ease: 'elastic.out(1, 0.5)' }, 0.42)
+  .fromTo('#nd0', { y: -40, scale: .9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .46 * mul, ease: popEase }, 0.72)
+  .to('#arc0', { attr: { 'stroke-dashoffset': 0 }, duration: .48 * mul, ease: 'power2.inOut' }, 1.06)
+  .fromTo('#nd1', { x: 46, scale: .9, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: .46 * mul, ease: popEase }, 1.36)
+  .to('#arc1', { attr: { 'stroke-dashoffset': 0 }, duration: .52 * mul, ease: 'power2.inOut' }, 1.70)
+  .fromTo('#nd2', { x: -46, scale: .9, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: .46 * mul, ease: popEase }, 2.02)
+  .to('#arc2', { attr: { 'stroke-dashoffset': 0 }, duration: .48 * mul, ease: 'power2.inOut' }, 2.36)
+  .to('#core', { scale: 1.08, duration: .24, ease: 'power2.out' }, 2.82)
+  .to('#core', { scale: 1, duration: .40, ease: 'elastic.out(1, 0.5)' }, 3.06)
+  .fromTo('#foot', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .42 * mul, ease: 'power2.out' }, 2.75);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.86);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_loop'] = tl;
+tl.time(0, false);
+</script>
+</body>
+</html>

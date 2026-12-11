@@ -204,6 +204,16 @@ SCENE_META = {
     "v3_switch__paradigm":    {"genre": "compare", "label": "物理开关翻转",        "tag": "积木V3", "order": 2},
     "v3_checklist__delivery": {"genre": "process", "label": "清单逐项打钩",        "tag": "积木V3", "order": 2},
     "v3_equation__combo":     {"genre": "arch",    "label": "积木组合公式",        "tag": "积木V3", "order": 2},
+    "v3_question__hook": {"genre": "opening", "label": "悬念发问开场", "tag": "积木V3", "order": 3},
+    "v3_myth__reality": {"genre": "opening", "label": "误区反转打破", "tag": "积木V3", "order": 3},
+    "v3_progress__bars": {"genre": "data", "label": "四维胶囊进度条", "tag": "积木V3", "order": 3},
+    "v3_delta__leap": {"genre": "data", "label": "跃升倍率箭矢", "tag": "积木V3", "order": 3},
+    "v3_vs__pk": {"genre": "compare", "label": "三回合硬核 PK", "tag": "积木V3", "order": 3},
+    "v3_spectrum__scale": {"genre": "compare", "label": "光谱滑块定位", "tag": "积木V3", "order": 3},
+    "v3_loop__flywheel": {"genre": "process", "label": "三步闭环循环", "tag": "积木V3", "order": 3},
+    "v3_relay__stages": {"genre": "process", "label": "四阶弹跳接力", "tag": "积木V3", "order": 3},
+    "v3_layers__stack": {"genre": "arch", "label": "四层积木叠塔", "tag": "积木V3", "order": 3},
+    "v3_hub__ecosystem": {"genre": "arch", "label": "中心放射生态", "tag": "积木V3", "order": 3},
 }
 
 # 独立模块定义：积木物理 V3（BUCK × Google 明快几何物理风）
@@ -213,6 +223,8 @@ BRIK_V3_TYPES = {
     "v3_compare", "v3_cull", "v3_switch",
     "v3_steps", "v3_timeline", "v3_checklist",
     "v3_bento", "v3_code", "v3_equation", "v3_three",
+    "v3_question", "v3_myth", "v3_progress", "v3_delta", "v3_vs",
+    "v3_spectrum", "v3_loop", "v3_relay", "v3_layers", "v3_hub",
 }
 
 

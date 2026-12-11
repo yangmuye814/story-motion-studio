@@ -41,6 +41,16 @@ DEFAULT_BG = {
     "v3_switch": "#f8f9fa",
     "v3_checklist": "#fbbc04",
     "v3_equation": "#f8f9fa",
+    "v3_question": "#ea4335",
+    "v3_myth": "#f8f9fa",
+    "v3_progress": "#1a73e8",
+    "v3_delta": "#f8f9fa",
+    "v3_vs": "#202124",
+    "v3_spectrum": "#f8f9fa",
+    "v3_loop": "#34a853",
+    "v3_relay": "#f8f9fa",
+    "v3_layers": "#f8f9fa",
+    "v3_hub": "#1a73e8",
 }
 
 

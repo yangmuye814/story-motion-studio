@@ -1,0 +1,24 @@
+{
+  "shot": "v3_question",
+  "dur": 4.8,
+  "bg": "#ea4335",
+  "eyebrow": "BRIK V3 · HOOK QUESTION",
+  "titleA": "为什么 90% 的 AI 视频，",
+  "titleB": "看起来都像 PPT",
+  "titleC": "？",
+  "sub": "同样是代码驱动出片，真正拉开高级感差距的其实只有三个细节",
+  "clues": [
+    {
+      "color": "#4285f4",
+      "text": "物理弹性节奏"
+    },
+    {
+      "color": "#34a853",
+      "text": "撞色视觉层次"
+    },
+    {
+      "color": "#fbbc04",
+      "text": "零抖动硬质检"
+    }
+  ]
+}

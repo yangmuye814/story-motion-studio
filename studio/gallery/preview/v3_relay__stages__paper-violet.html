@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>积木物理 V3 · 四阶弹跳接力</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#f8f9fa);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#f8f9fa);color:#202124}
+
+  .hdr{position:absolute;left:120px;right:120px;top:60px;text-align:center;z-index:5}
+  .eyebrow{display:inline-flex;padding:8px 22px;border-radius:999px;background:#fff;border:2px solid #e8eaed;font-size:17px;font-weight:800;letter-spacing:.12em;color:#5f6368;margin-bottom:14px;opacity:0}
+  .h1{font-size:64px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
+  .h1 span{display:inline-block}
+  .h1 .hi{color:#1a73e8}
+
+  .arena{position:absolute;left:120px;right:120px;top:256px;height:660px;z-index:5}
+  .hops{position:absolute;left:0;top:0;width:1680px;height:180px;pointer-events:none}
+  .ball{position:absolute;left:210px;top:156px;width:44px;height:44px;margin-left:-22px;margin-top:-22px;border-radius:50%;background:#202124;border:6px solid #fbbc04;box-shadow:0 12px 24px rgba(32,33,36,.28);opacity:0;z-index:9}
+
+  .cols{position:absolute;left:0;right:0;top:164px;bottom:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+  .col{border-radius:36px;background:#fff;border:3px solid #e8eaed;padding:34px 28px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 44px rgba(15,23,42,.06);opacity:0}
+  .c-cap{height:92px;border-radius:24px;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+  .c-step{font-family:"Consolas",monospace;font-size:24px;font-weight:900;letter-spacing:.08em}
+  .c-ico{font-size:34px;font-weight:900}
+  .c-title{margin-top:26px;font-size:32px;font-weight:900;color:#202124;line-height:1.22}
+  .c-desc{margin-top:12px;font-size:21px;font-weight:600;color:#5f6368;line-height:1.52;flex:1}
+  .c-tag{align-self:flex-start;margin-top:18px;padding:7px 16px;border-radius:999px;font-size:17px;font-weight:800;background:#f1f3f4;color:#202124}
+
+  .foot{position:absolute;left:120px;right:120px;bottom:44px;text-align:center;font-size:26px;font-weight:800;color:#202124;z-index:5;opacity:0}
+  .foot .hl{display:inline-block;padding:4px 16px;border-radius:12px;background:#1a73e8;color:#fff;margin:0 8px}
+  #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_relay" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+  </div>
+  <div class="arena">
+    <svg class="hops" viewBox="0 0 1680 180">
+      <path id="hop0" d="M 198 156 Q 410 18 622 156" fill="none" stroke="#4285f4" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 12" opacity="0"/>
+      <path id="hop1" d="M 622 156 Q 834 18 1046 156" fill="none" stroke="#34a853" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 12" opacity="0"/>
+      <path id="hop2" d="M 1046 156 Q 1258 18 1470 156" fill="none" stroke="#fbbc04" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 12" opacity="0"/>
+    </svg>
+    <div class="ball" id="ball"></div>
+    <div class="cols" id="cols"></div>
+  </div>
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#f8f9fa","eyebrow":"BRIK V3 · FOUR-STAGE RELAY","titleA":"四段接力流水线，","titleB":"棒棒无缝交接","stages":[{"step":"STAGE 01","ico":"①","color":"#4285f4","title":"原始输入解析","desc":"将论文与提纲自动拆成结构化分镜","tag":"JSON 契约"},{"step":"STAGE 02","ico":"②","color":"#34a853","title":"模板自动装配","desc":"按语义匹配最佳积木 V3 版面与配色","tag":"一键编译"},{"step":"STAGE 03","ico":"③","color":"#fbbc04","title":"无头浏览器质检","desc":"自动抽帧核验零压叠零裁切零抖动","tag":"8 帧门禁"},{"step":"STAGE 04","ico":"④","color":"#ea4335","title":"成片配乐导出","desc":"封装 1080p30 MP4 与毫秒级物理音效","tag":"即刻发布"}],"foot":["每一棒只做好一件事，","整条流水线丝滑跑通",""]};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#f8f9fa',
+  eyebrow: 'BRIK V3 · FOUR-STAGE RELAY',
+  titleA: '四段接力流水线，',
+  titleB: '棒棒无缝交接',
+  stages: [
+    { step: 'STAGE 01', ico: '①', color: '#4285f4', title: '原始输入解析', desc: '将论文、提纲或文案自动拆成结构化分镜', tag: 'JSON 契约' },
+    { step: 'STAGE 02', ico: '②', color: '#34a853', title: '模板自动装配', desc: '按语义匹配最佳积木 V3 版面与配色', tag: '一键编译' },
+    { step: 'STAGE 03', ico: '③', color: '#fbbc04', title: '无头浏览器质检', desc: '自动抽帧核验零压叠零裁切零抖动', tag: '8 帧门禁' },
+    { step: 'STAGE 04', ico: '④', color: '#ea4335', title: '成片配乐导出', desc: '封装 1080p30 MP4 与毫秒级物理音效', tag: '即刻发布' }
+  ],
+  foot: ['每一棒只做好一件事，', '整条流水线丝滑跑通', ''],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.55)' : 'back.out(1.6)');
+
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || '';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+const f = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `${f[0] || ''}${f[1] ? `<span class="hl">${f[1]}</span>` : ''}${f[2] || ''}`;
+
+const colsHost = $('cols');
+const colEls = (SHOT.stages || []).slice(0, 4).map((s, i) => {
+  const el = document.createElement('div');
+  el.className = 'col';
+  el.innerHTML = `
+    <div class="c-cap" style="background:${s.color || '#4285f4'}"><span class="c-step">${s.step || ('0' + (i + 1))}</span><span class="c-ico">${s.ico || ''}</span></div>
+    <div class="c-title">${s.title || ''}</div>
+    <div class="c-desc">${s.desc || ''}</div>
+    <span class="c-tag">${s.tag || ''}</span>
+  `;
+  colsHost.appendChild(el);
+  return { el, color: s.color || '#4285f4' };
+});
+
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#eyebrow', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .30 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .46 * mul, ease: 'power4.out' }, 0.24);
+
+const xs = [198, 622, 1046, 1470];
+tl.fromTo('#ball', { left: xs[0], top: 60, scale: .4, opacity: 0 }, { left: xs[0], top: 156, scale: 1, opacity: 1, duration: .34 * mul, ease: 'power3.in' }, 0.36);
+
+colEls.forEach((c, i) => {
+  const t = 0.62 + i * 0.56 * mul;
+  tl.fromTo(c.el, { y: 64, scale: .90, opacity: 0 }, { y: 0, scale: 1, opacity: 1, borderColor: c.color, duration: .48 * mul, ease: popEase, immediateRender: false }, t);
+  if (i < 3) {
+    tl.to('#hop' + i, { opacity: 0.9, duration: .24 }, t + 0.16)
+      .to('#ball', { left: (xs[i] + xs[i + 1]) / 2, top: 44, duration: .24 * mul, ease: 'power2.out' }, t + 0.20)
+      .to('#ball', { left: xs[i + 1], top: 156, duration: .24 * mul, ease: 'power2.in' }, t + 0.44 * mul);
+  }
+});
+
+tl.fromTo('#foot', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .42 * mul, ease: 'power2.out' }, 2.75);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.86);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_relay'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

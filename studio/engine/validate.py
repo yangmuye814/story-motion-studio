@@ -25,6 +25,8 @@ VALID_SHOTS = {
     "v3_funnel", "v3_cycle", "v3_chat", "v3_terminal", "v3_calendar",
     "v3_diff", "v3_formula", "v3_browser", "v3_mobile", "v3_map",
     "v3_cards", "v3_counter", "v3_switch", "v3_checklist", "v3_equation",
+    "v3_question", "v3_myth", "v3_progress", "v3_delta", "v3_vs",
+    "v3_spectrum", "v3_loop", "v3_relay", "v3_layers", "v3_hub",
 }
 DEFAULT_BG = {
     "v3_hook": "#f8f9fa", "v3_squeeze": "#1a73e8", "v3_compare": "#f8f9fa",
@@ -35,6 +37,7 @@ DEFAULT_BG = {
     "v3_swiss": "#f5f1e8", "v3_keynote": "#090a0d", "v3_linear": "#f6f8fc",
     "v3_cards": "#1a73e8", "v3_counter": "#34a853", "v3_switch": "#f8f9fa",
     "v3_checklist": "#fbbc04", "v3_equation": "#f8f9fa",
+    "v3_question": "#ea4335", "v3_myth": "#f8f9fa", "v3_progress": "#1a73e8", "v3_delta": "#f8f9fa", "v3_vs": "#202124", "v3_spectrum": "#f8f9fa", "v3_loop": "#34a853", "v3_relay": "#f8f9fa", "v3_layers": "#f8f9fa", "v3_hub": "#1a73e8",
 }
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 

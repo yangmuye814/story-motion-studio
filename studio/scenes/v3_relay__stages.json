@@ -1,0 +1,47 @@
+{
+  "shot": "v3_relay",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "eyebrow": "BRIK V3 · FOUR-STAGE RELAY",
+  "titleA": "四段接力流水线，",
+  "titleB": "棒棒无缝交接",
+  "stages": [
+    {
+      "step": "STAGE 01",
+      "ico": "①",
+      "color": "#4285f4",
+      "title": "原始输入解析",
+      "desc": "将论文与提纲自动拆成结构化分镜",
+      "tag": "JSON 契约"
+    },
+    {
+      "step": "STAGE 02",
+      "ico": "②",
+      "color": "#34a853",
+      "title": "模板自动装配",
+      "desc": "按语义匹配最佳积木 V3 版面与配色",
+      "tag": "一键编译"
+    },
+    {
+      "step": "STAGE 03",
+      "ico": "③",
+      "color": "#fbbc04",
+      "title": "无头浏览器质检",
+      "desc": "自动抽帧核验零压叠零裁切零抖动",
+      "tag": "8 帧门禁"
+    },
+    {
+      "step": "STAGE 04",
+      "ico": "④",
+      "color": "#ea4335",
+      "title": "成片配乐导出",
+      "desc": "封装 1080p30 MP4 与毫秒级物理音效",
+      "tag": "即刻发布"
+    }
+  ],
+  "foot": [
+    "每一棒只做好一件事，",
+    "整条流水线丝滑跑通",
+    ""
+  ]
+}

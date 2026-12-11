@@ -1,0 +1,20 @@
+{
+  "shot": "v3_myth",
+  "dur": 5.2,
+  "bg": "#f8f9fa",
+  "eyebrow": "BRIK V3 · MYTH VS REALITY",
+  "titleA": "先打破一个直觉误区，",
+  "titleB": "再看真实机理",
+  "mythTag": "常见误区 · MYTH",
+  "mythTitle": "参数量越大，机器人泛化能力就自动越强",
+  "mythSub": "只堆权重却缺少多源物理数据，换到新家庭依然频频失败",
+  "stampText": "证伪",
+  "factTag": "核心真相 · REALITY",
+  "factTitle": "异构数据协同训练，才是跨场景泛化的关键",
+  "factSub": "将网页语义与真实动作协同对齐，未见家庭任务成功率跃升至 94%",
+  "foot": [
+    "打破错误前提，",
+    "真正的关键变量浮出水面",
+    ""
+  ]
+}

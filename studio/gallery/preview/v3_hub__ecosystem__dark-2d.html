@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>积木物理 V3 · 中心放射星型生态</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#1a73e8);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#1a73e8);color:#fff}
+
+  .hdr{position:absolute;left:120px;right:120px;top:56px;text-align:center;z-index:5}
+  .eyebrow{display:inline-flex;padding:8px 22px;border-radius:999px;background:rgba(255,255,255,.18);font-size:17px;font-weight:800;letter-spacing:.12em;margin-bottom:12px;opacity:0}
+  .h1{font-size:62px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
+  .h1 span{display:inline-block}
+  .h1 .hi{color:#fbbc04}
+
+  .canvas{position:absolute;left:110px;right:110px;top:224px;height:716px;z-index:5}
+  .spokes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:280px;height:280px;border-radius:50%;background:#fbbc04;color:#202124;border:10px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 28px 64px rgba(15,23,42,.30);opacity:0;z-index:8}
+  .hub-k{font-size:17px;font-weight:900;letter-spacing:.12em;opacity:.75}
+  .hub-t{margin-top:8px;font-size:38px;font-weight:900;line-height:1.16}
+
+  .sat{position:absolute;width:540px;height:230px;border-radius:34px;background:#fff;color:#202124;padding:30px 34px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 24px 56px rgba(15,23,42,.22);opacity:0;z-index:7}
+  .sat.s0{left:20px;top:40px}
+  .sat.s1{right:20px;top:40px}
+  .sat.s2{left:20px;bottom:40px}
+  .sat.s3{right:20px;bottom:40px}
+  .s-head{display:flex;align-items:center;gap:14px}
+  .s-dot{width:46px;height:46px;border-radius:15px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;flex:0 0 auto}
+  .s-title{font-size:32px;font-weight:900;color:#202124}
+  .s-desc{margin-top:12px;font-size:21px;font-weight:600;color:#5f6368;line-height:1.48}
+
+  .foot{position:absolute;left:120px;right:120px;bottom:40px;text-align:center;font-size:25px;font-weight:800;color:#fff;z-index:5;opacity:0}
+  .foot .hl{display:inline-block;padding:4px 16px;border-radius:12px;background:#fbbc04;color:#202124;margin:0 8px}
+  #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_hub" data-width="1920" data-height="1080" data-duration="5.2">
+  <div class="hdr">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="h1"><span id="t0"></span><span id="t1" class="hi"></span></div>
+  </div>
+  <div class="canvas">
+    <svg class="spokes" viewBox="0 0 1700 716">
+      <line id="sp0" x1="850" y1="358" x2="540" y2="155" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-dasharray="380" stroke-dashoffset="380"/>
+      <line id="sp1" x1="850" y1="358" x2="1160" y2="155" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-dasharray="380" stroke-dashoffset="380"/>
+      <line id="sp2" x1="850" y1="358" x2="540" y2="561" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-dasharray="380" stroke-dashoffset="380"/>
+      <line id="sp3" x1="850" y1="358" x2="1160" y2="561" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-dasharray="380" stroke-dashoffset="380"/>
+    </svg>
+    <div class="hub" id="hub"><div class="hub-k" id="hubK"></div><div class="hub-t" id="hubT"></div></div>
+    <div class="sat s0" id="sat0"></div>
+    <div class="sat s1" id="sat1"></div>
+    <div class="sat s2" id="sat2"></div>
+    <div class="sat s3" id="sat3"></div>
+  </div>
+  <div class="foot" id="foot"></div>
+  <div id="wipe"></div>
+</div>
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":5.2,"bg":"#1a73e8","eyebrow":"BRIK V3 · HUB ECOSYSTEM","titleA":"一个统一内核，","titleB":"驱动四大生态能力","hubKicker":"UNIFIED CORE","hubTitle":"积木物理\nV3 内核","sats":[{"num":"01","color":"#4285f4","title":"跨大模型通用","desc":"同一份 JSON 契约，任意模型均可精准驱动"},{"num":"02","color":"#34a853","title":"全自动硬质检","desc":"8 帧无头浏览器自动拦截任何排版缺陷"},{"num":"03","color":"#fbbc04","title":"物理 Foley 配乐","desc":"按每个动画事件毫秒级自动生成卡点音效"},{"num":"04","color":"#ea4335","title":"无缝 3D 融合","desc":"支持 Three.js 实时与 Blender 棚拍 3D 混剪"}],"foot":["中心辐射四角展开，","全景生态一屏收束",""]};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 5.2,
+  bg: '#1a73e8',
+  eyebrow: 'BRIK V3 · HUB ECOSYSTEM',
+  titleA: '一个统一内核，',
+  titleB: '驱动四大生态能力',
+  hubKicker: 'UNIFIED CORE',
+  hubTitle: '积木物理\nV3 内核',
+  sats: [
+    { num: '01', color: '#4285f4', title: '跨大模型通用', desc: '同一份 JSON 契约，Claude/GPT/Gemini 均可驱动' },
+    { num: '02', color: '#34a853', title: '全自动硬质检', desc: '8 帧无头浏览器自动拦截任何排版缺陷' },
+    { num: '03', color: '#fbbc04', title: '物理 Foley 配乐', desc: '按每个动画事件毫秒级自动生成卡点音效' },
+    { num: '04', color: '#ea4335', title: '无缝 3D 融合', desc: '支持 Three.js 实时与 Blender 棚拍 3D 混剪' }
+  ],
+  foot: ['中心辐射四角展开，', '全景生态一屏收束', ''],
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 5.2;
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.18 : 1.0);
+const popEase = mId === 'editorial' ? 'power3.out' : (mId === 'playful' ? 'elastic.out(1,0.55)' : 'back.out(1.6)');
+
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('eyebrow').textContent = SHOT.eyebrow || '';
+$('t0').textContent = SHOT.titleA || '';
+$('t1').textContent = SHOT.titleB || '';
+$('hubK').textContent = SHOT.hubKicker || 'CORE';
+$('hubT').innerHTML = String(SHOT.hubTitle || '').replace(/\n/g, '<br>');
+const f = SHOT.foot || ['', '', ''];
+$('foot').innerHTML = `${f[0] || ''}${f[1] ? `<span class="hl">${f[1]}</span>` : ''}${f[2] || ''}`;
+
+(SHOT.sats || []).slice(0, 4).forEach((s, i) => {
+  const el = $('sat' + i);
+  if (!el) return;
+  el.innerHTML = `<div class="s-head"><span class="s-dot" style="background:${s.color || '#4285f4'}">${s.num || ('0' + (i + 1))}</span><div class="s-title">${s.title || ''}</div></div><div class="s-desc">${s.desc || ''}</div>`;
+});
+
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#eyebrow', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .30 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#t0', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .44 * mul, ease: 'power4.out' }, 0.14)
+  .fromTo('#t1', { y: 28, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .46 * mul, ease: 'power4.out' }, 0.24)
+  .fromTo('#hub', { scale: .25, opacity: 0 }, { scale: 1, opacity: 1, duration: .54 * mul, ease: 'elastic.out(1, 0.48)' }, 0.40);
+
+const dirs = [[-40, -24], [40, -24], [-40, 24], [40, 24]];
+for (let i = 0; i < 4; i++) {
+  const t = 0.82 + i * 0.28 * mul;
+  tl.to('#sp' + i, { attr: { 'stroke-dashoffset': 0 }, duration: .34 * mul, ease: 'power2.out' }, t)
+    .fromTo('#sat' + i, { x: dirs[i][0], y: dirs[i][1], scale: .88, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: .48 * mul, ease: popEase, immediateRender: false }, t + 0.14);
+}
+
+tl.fromTo('#foot', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .42 * mul, ease: 'power2.out' }, 2.35);
+
+if (SHOT.outWipe) {
+  const tw = Math.max(3.6, DUR - 0.86);
+  tl.fromTo('#wipe', { opacity: 1, scale: .2 }, { scale: 26, duration: .68, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: .2 }, DUR - .2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_hub'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 5.20, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

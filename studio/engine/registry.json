@@ -1972,6 +1972,256 @@
         "decomposition",
         "correspondence"
       ]
+    },
+    {
+      "type": "v3_question",
+      "genre": "opening",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 悬念发问开场",
+      "file": "shots/v3_question.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "全屏 Google 红底 + 巨型弹性黄问号砸落回弹 + 悬念大字与三枚线索胶囊",
+      "best_for": [
+        "黄金3秒悬念开场",
+        "痛点提问引出正文",
+        "科普反转引子"
+      ],
+      "bad_for": [
+        "长篇数据细节"
+      ],
+      "examples": [
+        "scenes/v3_question__hook.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_myth",
+      "genre": "opening",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 误区反转打破",
+      "file": "shots/v3_myth.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "上半区灰卡「常见误区」被鲜红印章盖章证伪后退暗，下半区 Google 蓝大卡弹升揭示核心真相",
+      "best_for": [
+        "科普破除常见误区",
+        "观点反转与认知升级",
+        "新旧认知强烈对照"
+      ],
+      "bad_for": [
+        "无反差平铺直叙"
+      ],
+      "examples": [
+        "scenes/v3_myth__reality.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_progress",
+      "genre": "data",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 四维胶囊进度条",
+      "file": "shots/v3_progress.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "全屏 Google 蓝底超大纯白圆角卡，4 条四色厚胶囊进度条弹性拉满并同步滚出百分比",
+      "best_for": [
+        "四维能力达标率",
+        "消融实验多指标得分",
+        "系统性能饱和度展示"
+      ],
+      "bad_for": [
+        "超过6项密集数据"
+      ],
+      "examples": [
+        "scenes/v3_progress__bars.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_delta",
+      "genre": "data",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 跃升倍率箭矢",
+      "file": "shots/v3_delta.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "左侧炭灰基线大圆卡 → 中央超粗绿色物理箭矢冲刺 + 倍率徽章 → 右侧 Google 蓝超大目标卡",
+      "best_for": [
+        "从X飙升到Y的单指标跨越",
+        "倍增成果高光展示",
+        "优化前后量级跃升"
+      ],
+      "bad_for": [
+        "多于两个节点的时间序列"
+      ],
+      "examples": [
+        "scenes/v3_delta__leap.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_vs",
+      "genre": "compare",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 三回合硬核 PK",
+      "file": "shots/v3_vs.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "炭黑舞台顶部红/蓝阵营牌 + 中央黄闪电 VS，3 行左右对撞参数条逐回合亮出绿勾胜者",
+      "best_for": [
+        "两套方案三回合正面PK",
+        "新旧工具硬核横评",
+        "竞品优劣逐项对决"
+      ],
+      "bad_for": [
+        "三方以上多方比较"
+      ],
+      "examples": [
+        "scenes/v3_vs__pk.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_spectrum",
+      "genre": "compare",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 光谱滑块定位",
+      "file": "shots/v3_spectrum.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "四色连续渐变粗滑轨横向展开，3 枚方案气泡自上方弹性落位，甜点区主推方案蓝卡弹起高亮",
+      "best_for": [
+        "多方案在连续坐标轴的站位",
+        "快慢/轻重/成本光谱定位",
+        "差异化甜点区锁定"
+      ],
+      "bad_for": [
+        "无序分类罗列"
+      ],
+      "examples": [
+        "scenes/v3_spectrum__scale.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_loop",
+      "genre": "process",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 三步闭环循环",
+      "file": "shots/v3_loop.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "全屏 Google 绿底上三张白卡三角排布 + 三段粗白弧形箭头顺时针闭合 + 中央黑金飞轮核心",
+      "best_for": [
+        "三步自驱增长飞轮",
+        "采集-蒸馏-部署闭环",
+        "正反馈循环机制讲解"
+      ],
+      "bad_for": [
+        "单向直线流程"
+      ],
+      "examples": [
+        "scenes/v3_loop__flywheel.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_relay",
+      "genre": "process",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 四阶弹跳接力",
+      "file": "shots/v3_relay.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "云白底 4 根四色竖立圆角阶段卡依次弹起，黑金物理弹珠沿顶部虚线拱弧逐格跳跃交接",
+      "best_for": [
+        "四阶段端到端流水线",
+        "多步交接协作流程",
+        "四步制作与研发链路"
+      ],
+      "bad_for": [
+        "并行无先后顺序项"
+      ],
+      "examples": [
+        "scenes/v3_relay__stages.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_layers",
+      "genre": "arch",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 四层积木叠塔",
+      "file": "shots/v3_layers.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "左侧 4 块饱和 Google 四色厚积木块自底向上带重力挤压逐层叠高，右侧 4 张解说卡同步滑出",
+      "best_for": [
+        "四层技术栈自底向上拆解",
+        "系统分层架构地基到应用",
+        "能力金字塔层级说明"
+      ],
+      "bad_for": [
+        "超过5层过密架构"
+      ],
+      "examples": [
+        "scenes/v3_layers__stack.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
+    },
+    {
+      "type": "v3_hub",
+      "genre": "arch",
+      "engine": "non-blender",
+      "module": "brik-v3",
+      "title": "V3 中心放射生态",
+      "file": "shots/v3_hub.html",
+      "dur": 5.2,
+      "status": "ready",
+      "mechanism": "全屏 Google 蓝底中央黄白核心圆徽章弹入，四根粗白连线向四角放射弹出 4 张纯白卫星能力卡",
+      "best_for": [
+        "一核驱动四大生态能力",
+        "平台中台辐射多端应用",
+        "架构全景四向拆解"
+      ],
+      "bad_for": [
+        "严格先后顺序步骤"
+      ],
+      "examples": [
+        "scenes/v3_hub__ecosystem.json"
+      ],
+      "relations": [
+        "assertion"
+      ]
     }
   ],
   "genres": [

@@ -1,0 +1,41 @@
+{
+  "shot": "v3_hub",
+  "dur": 5.2,
+  "bg": "#1a73e8",
+  "eyebrow": "BRIK V3 · HUB ECOSYSTEM",
+  "titleA": "一个统一内核，",
+  "titleB": "驱动四大生态能力",
+  "hubKicker": "UNIFIED CORE",
+  "hubTitle": "积木物理\nV3 内核",
+  "sats": [
+    {
+      "num": "01",
+      "color": "#4285f4",
+      "title": "跨大模型通用",
+      "desc": "同一份 JSON 契约，任意模型均可精准驱动"
+    },
+    {
+      "num": "02",
+      "color": "#34a853",
+      "title": "全自动硬质检",
+      "desc": "8 帧无头浏览器自动拦截任何排版缺陷"
+    },
+    {
+      "num": "03",
+      "color": "#fbbc04",
+      "title": "物理 Foley 配乐",
+      "desc": "按每个动画事件毫秒级自动生成卡点音效"
+    },
+    {
+      "num": "04",
+      "color": "#ea4335",
+      "title": "无缝 3D 融合",
+      "desc": "支持 Three.js 实时与 Blender 棚拍 3D 混剪"
+    }
+  ],
+  "foot": [
+    "中心辐射四角展开，",
+    "全景生态一屏收束",
+    ""
+  ]
+}
