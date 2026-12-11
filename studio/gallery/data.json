@@ -4359,7 +4359,7 @@
    "tag": "V2",
    "order": 21,
    "caps": {
-    "skin": false,
+    "skin": true,
     "motion": true,
     "fx": true
    },

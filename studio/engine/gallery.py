@@ -237,7 +237,7 @@ def detect_caps(stype):
     with open(tpl, encoding="utf-8") as f:
         c = f.read()
     # 真正支持浅/深换肤的模板通过 var(--paper) 读取 build.py 注入的主题底色令牌
-    skin = bool(re.search(r"var\(--paper\)", c))
+    skin = bool(re.search(r"var\(--paper\b", c))
     motion = bool(re.search(r"\bMO\.(id|titleIn|cardIn|pop|moveEase|moveDur|preset)", c))
     fx = bool(re.search(r"\b(FX\.(paper|sweep|impact|glaze)|MO\.(impact|sweep|hasFx))|fx-aurora|fx-grid|fx-glass|fx-particles", c))
     return {"skin": skin, "motion": motion, "fx": fx}
