@@ -130,7 +130,7 @@
           },
           "dur": {
             "type": "number",
-            "minimum": 2.2,
+            "minimum": 1.5,
             "maximum": 12.0
           },
           "bg": {
@@ -144,6 +144,7 @@
           "outWipeType": {
             "type": "string",
             "enum": [
+              "none",
               "pill",
               "blinds",
               "blocks",

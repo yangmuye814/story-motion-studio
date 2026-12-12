@@ -3,48 +3,46 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
-<title>积木物理 V3 · 蓝天云层视差拼贴</title>
+<title>快闪 V3 · 写实云层蓝天拼贴</title>
 <style>
   @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#2fa4ef);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(155deg,#1892e6 0%,#3baef4 48%,#8cd4fc 100%);color:#0f2b46}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:#1e96e8;font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#1e96e8}
 
-  /* Layered vector clouds */
-  .cloud-layer{position:absolute;inset:0;pointer-events:none;z-index:1}
-  .cloud{position:absolute;opacity:.76}
-  .c1{left:-80px;top:40px;width:620px}
-  .c2{right:-60px;top:70px;width:580px}
-  .c3{left:120px;bottom:-40px;width:760px;opacity:.62}
-  .c4{right:80px;bottom:-20px;width:720px;opacity:.68}
+  /* Photorealistic sunlit azure sky & volumetric cumulus clouds */
+  .sky-photo{position:absolute;left:-80px;top:-50px;width:2080px;height:1180px;object-fit:cover;z-index:1;transform-origin:50% 50%}
+  .sky-veil{position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,rgba(24,144,232,.10) 0%,rgba(12,92,168,.18) 100%);z-index:2;pointer-events:none}
 
-  .wm-ring{position:absolute;left:50%;top:50%;width:640px;height:640px;margin-left:-320px;margin-top:-320px;pointer-events:none;z-index:2;opacity:.22}
+  /* Subtle background oversized canvas watermark in the clouds */
+  .ghost-cv{position:absolute;inset:0;width:1920px;height:1080px;z-index:3;pointer-events:none;opacity:0}
 
-  /* Center stacked kinetic headline */
-  .center-wrap{position:absolute;left:540px;right:540px;top:240px;height:600px;display:flex;align-items:center;justify-content:center;z-index:8}
-  .phrase{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-  .p-line{font-size:112px;font-weight:900;line-height:1.08;letter-spacing:-.035em;color:#0f2b46;opacity:0}
-  .p-line.hi{color:#ffffff;text-shadow:0 12px 32px rgba(15,43,70,.16)}
+  /* Minimal floating white technical expressions (exact Venmo +5800-78.43 / 5*345/45 vibe) */
+  .expr{position:absolute;font-size:24px;font-weight:600;letter-spacing:.03em;color:rgba(255,255,255,.92);text-shadow:0 2px 10px rgba(8,59,102,.32);z-index:7;opacity:0;white-space:nowrap}
+  .expr.e1{left:290px;top:292px}
+  .expr.e2{left:1012px;top:220px}
+  .expr.e3{right:260px;bottom:296px}
+
+  /* Two photorealistic rounded editorial photo cards (zero clunky text overlay!) */
+  .photo-card{position:absolute;width:368px;height:368px;border-radius:26px;overflow:hidden;box-shadow:0 28px 64px rgba(8,59,102,.28);z-index:6;opacity:0}
+  .photo-card img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo-card.left{left:340px;bottom:148px}
+  .photo-card.right{right:318px;top:228px}
+
+  /* Translucent sunlit mint/cyan floating notification pills (exact Venmo $87.00 pill vibe) */
+  .npill{position:absolute;display:inline-flex;align-items:center;gap:14px;padding:12px 26px 12px 14px;border-radius:999px;backdrop-filter:blur(8px);box-shadow:0 14px 30px rgba(8,59,102,.18);z-index:9;opacity:0}
+  .npill.n1{left:450px;top:128px;background:rgba(134,239,172,.88);color:#064e3b}
+  .npill.n2{right:430px;top:116px;background:rgba(103,232,249,.86);color:#083b66}
+  .n-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#ffffff;flex-shrink:0}
+  .n1 .n-av{background:#059669}
+  .n2 .n-av{background:#0284c7}
+  .n-txt{font-size:28px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+
+  /* Center-left aligned understated deep-navy 3-line stacked kinetic words (exact Venmo "skip / the / hassle") */
+  .center-stack{position:absolute;left:764px;top:316px;width:440px;height:440px;display:flex;align-items:center;justify-content:flex-start;z-index:10}
+  .phrase{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left}
+  .pline{font-size:94px;font-weight:700;line-height:1.08;letter-spacing:-.03em;color:#083b66;opacity:0}
   #phraseB{opacity:0}
-
-  /* Flanking visual feature cards */
-  .fcard{position:absolute;width:406px;border-radius:30px;background:#ffffff;padding:28px 30px;box-shadow:0 26px 56px rgba(15,43,70,.20);z-index:10;opacity:0}
-  .fcard.left{left:84px;top:270px;transform:rotate(-3deg)}
-  .fcard.right{right:84px;top:300px;transform:rotate(3deg)}
-  .fc-tag{display:inline-flex;padding:7px 16px;border-radius:999px;font-size:17px;font-weight:900;letter-spacing:.06em;margin-bottom:16px}
-  .left .fc-tag{background:#e0f2fe;color:#0369a1}
-  .right .fc-tag{background:#fef3c7;color:#b45309}
-  .fc-metric{font-size:52px;font-weight:900;letter-spacing:-.03em;color:#008cff;line-height:1.06;margin-bottom:10px}
-  .right .fc-metric{color:#0f2b46}
-  .fc-title{font-size:28px;font-weight:900;color:#0f2b46;line-height:1.25}
-  .fc-desc{margin-top:8px;font-size:20px;font-weight:600;color:#475569;line-height:1.4}
-
-  /* Mint & sky floating pills in guaranteed clear corner zones */
-  .mpill{position:absolute;display:inline-flex;align-items:center;gap:10px;padding:12px 26px;border-radius:999px;font-size:22px;font-weight:900;box-shadow:0 14px 32px rgba(15,43,70,.14);z-index:11;opacity:0}
-  .mpill.p1{left:92px;top:86px;background:#a7f3d0;color:#065f46}
-  .mpill.p2{right:92px;top:86px;background:#0f2b46;color:#f6ff1f}
-  .mpill.p3{left:110px;bottom:84px;background:#ffffff;color:#008cff}
-  .mpill.p4{right:110px;bottom:84px;background:#a7f3d0;color:#065f46}
 
   #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
 </style>
@@ -56,56 +54,32 @@
 <style id="theme-tokens">:root{--paper:#ffffff;--paper-2:#f8f9fa;--panel:#ffffff;--panel-2:#f1f3f4;--ink:#202124;--ink-2:#3c4043;--ink-3:#5f6368;--muted:#70757a;--muted-2:#80868b;--faint:#bdc1c6;--acc:#1a73e8;--acc-l:#4285f4;--acc-d:#1967d2;--sec:#1e8e3e;--warn:#f9ab00;--err:#d93025;--edge:#b8c4d4;--hair:#e8eaed;--sheen:#ffffff;--shade:#3c4043;--on-acc:#ffffff;--glow:#a8c7fa;--grid:#c2d7fa;--post:#5f6368;--sweep:#4285f4;}</style>
 </head>
 <body>
-<div id="stage" data-composition-id="v3_sky_collage" data-width="1920" data-height="1080" data-duration="3.8">
-  <div class="cloud-layer">
-    <svg class="cloud c1" id="c1" viewBox="0 0 600 220" fill="none">
-      <path d="M88 180h424c40 0 72-30 72-68 0-35-27-64-62-68-14-26-42-44-74-44-34 0-64 20-77 49-12-9-27-14-43-14-35 0-65 24-73 57-6-2-13-3-20-3-42 0-76 32-76 72 0 11 11 19 29 19z" fill="#ffffff"/>
-    </svg>
-    <svg class="cloud c2" id="c2" viewBox="0 0 600 220" fill="none">
-      <path d="M76 184h448c38 0 68-28 68-64 0-34-26-61-60-65-16-28-46-47-80-47-38 0-70 24-82 57-14-8-30-13-48-13-40 0-74 28-81 66-29 4-51 28-51 57 0 6 3 9 14 9z" fill="#ffffff"/>
-    </svg>
-    <svg class="cloud c3" id="c3" viewBox="0 0 760 220" fill="none">
-      <path d="M64 205h632c35 0 64-26 64-58 0-30-24-55-56-58-18-38-58-65-105-65-45 0-84 24-103 60-18-13-41-21-66-21-48 0-89 31-101 73-12-6-26-10-41-10-44 0-80 31-84 71-14 3-34 8-40 8z" fill="#ffffff"/>
-    </svg>
-    <svg class="cloud c4" id="c4" viewBox="0 0 720 220" fill="none">
-      <path d="M58 206h604c34 0 58-25 58-56 0-31-24-56-56-58-15-36-52-62-96-62-44 0-81 25-97 62-21-15-48-24-77-24-55 0-101 38-111 88-28 5-49 26-49 50z" fill="#ffffff"/>
-    </svg>
-  </div>
+<div id="stage" data-composition-id="v3_sky_collage" data-width="1920" data-height="1080" data-duration="2.8">
+  <img class="sky-photo" id="skyPhoto" src="../../assets/fast_launch/sky_clouds_bg.jpg" alt="">
+  <div class="sky-veil"></div>
 
-  <svg class="wm-ring" viewBox="0 0 400 400" fill="none">
-    <circle cx="200" cy="200" r="176" stroke="#ffffff" stroke-width="28"/>
-    <circle cx="200" cy="200" r="118" stroke="#ffffff" stroke-width="6" stroke-dasharray="18 14"/>
-  </svg>
+  <canvas class="ghost-cv" id="ghostCv" width="1920" height="1080"></canvas>
 
-  <div class="mpill p1" id="p1"></div>
-  <div class="mpill p2" id="p2"></div>
-  <div class="mpill p3" id="p3"></div>
-  <div class="mpill p4" id="p4"></div>
+  <div class="expr e1" id="e1"></div>
+  <div class="expr e2" id="e2"></div>
+  <div class="expr e3" id="e3"></div>
 
-  <div class="fcard left" id="cardL">
-    <div class="fc-tag" id="clTag"></div>
-    <div class="fc-metric" id="clMet"></div>
-    <div class="fc-title" id="clTit"></div>
-    <div class="fc-desc" id="clDesc"></div>
-  </div>
+  <div class="npill n1" id="np1"><span class="n-av" id="na1"></span><span class="n-txt" id="nt1"></span></div>
+  <div class="npill n2" id="np2"><span class="n-av" id="na2"></span><span class="n-txt" id="nt2"></span></div>
 
-  <div class="fcard right" id="cardR">
-    <div class="fc-tag" id="crTag"></div>
-    <div class="fc-metric" id="crMet"></div>
-    <div class="fc-title" id="crTit"></div>
-    <div class="fc-desc" id="crDesc"></div>
-  </div>
+  <div class="photo-card left" id="cardL"><img id="imgL" src="../../assets/fast_launch/card_embodied_lab.jpg" alt=""></div>
+  <div class="photo-card right" id="cardR"><img id="imgR" src="../../assets/fast_launch/card_edge_ai.jpg" alt=""></div>
 
-  <div class="center-wrap">
+  <div class="center-stack">
     <div class="phrase" id="phraseA">
-      <div class="p-line" id="pa0"></div>
-      <div class="p-line" id="pa1"></div>
-      <div class="p-line hi" id="pa2"></div>
+      <div class="pline" id="pa0"></div>
+      <div class="pline" id="pa1"></div>
+      <div class="pline" id="pa2"></div>
     </div>
     <div class="phrase" id="phraseB">
-      <div class="p-line" id="pb0"></div>
-      <div class="p-line" id="pb1"></div>
-      <div class="p-line hi" id="pb2"></div>
+      <div class="pline" id="pb0"></div>
+      <div class="pline" id="pb1"></div>
+      <div class="pline" id="pb2"></div>
     </div>
   </div>
 
@@ -113,42 +87,46 @@
 </div>
 <script src="../../runtime/gsap.min.js"></script>
 <script src="../../runtime/board.js"></script>
-<script>window.SHOT = {"dur":3.8,"bg":"#2fa4ef","watermark":"V3","phraseA":["告别","冗长","排版"],"phraseB":["专注","极致","表达"],"leftCard":{"tag":"云层视差","metric":"60fps","title":"多层矢量云朵缓移","desc":"明快天蓝渐变营造轻盈发布感"},"rightCard":{"tag":"双卡拼贴","metric":"100%","title":"核心亮点左右夹击","desc":"中心大字自动换词零遮挡"},"pills":["轻量矢量 · 零外部图依赖","BRIK V3 · SKY COLLAGE","双语短句一键替换","100% 确定性逐帧复现"]};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>window.SHOT = {"dur":2.8,"bg":"#2498ea","skyImg":"../../assets/fast_launch/sky_clouds_bg.jpg","leftImg":"../../assets/fast_launch/card_embodied_lab.jpg","rightImg":"../../assets/fast_launch/card_edge_ai.jpg","watermark":"V3","phraseA":["告别","繁琐","排版"],"phraseB":["专注","极致","表达"],"exprs":["1080p · 30fps","QA 100% PASS","ZERO DRIFT"],"notif1":{"av":"V3","text":"60s 出片"},"notif2":{"av":"AI","text":"逐帧复现"}};window.THEME = {"id":"paper-violet","c":{"paper":"#ffffff","paper2":"#f8f9fa","ink":"#202124","ink2":"#3c4043","ink3":"#5f6368","muted":"#70757a","muted2":"#80868b","faint":"#bdc1c6","acc":"#1a73e8","accL":"#4285f4","accD":"#1967d2","sec":"#1e8e3e","warn":"#f9ab00","err":"#d93025","edge":"#b8c4d4","panel":"#ffffff","panel2":"#f1f3f4","sheen":"#ffffff","shade":"#3c4043","onAcc":"#ffffff","glow":"#a8c7fa","grid":"#c2d7fa","post":"#5f6368","sweep":"#4285f4","hair":"#e8eaed"},"fx":{"paperA":"#ffffff","paperB":"#f4f8fe","tint1":"#bdd6fb","tint2":"#b7e5c6","tint3":"#fde49b","intensity":1.15,"dot":0.04,"fiber":0.06,"sweepMul":1.1,"grain":0.012}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
 <script>
 /* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
 const SHOT = Object.assign({
-  dur: 3.8,
-  bg: '#2fa4ef',
-  watermark: 'ISCL',
+  dur: 2.8,
+  bg: '#2498ea',
+  skyImg: '../../assets/fast_launch/sky_clouds_bg.jpg',
+  leftImg: '../../assets/fast_launch/card_embodied_lab.jpg',
+  rightImg: '../../assets/fast_launch/card_edge_ai.jpg',
+  watermark: '16+',
   phraseA: ['突破', '算力', '瓶颈'],
   phraseB: ['极致', '端侧', '智算'],
-  leftCard: {
-    tag: 'ICML 2026 Spotlight',
-    metric: 'Top 2%',
-    title: 'LiftQuant 低比特量化',
-    desc: '连续位宽大模型端侧部署优化'
-  },
-  rightCard: {
-    tag: 'AAAI 2026 Oral',
-    metric: 'Top 5%',
-    title: 'MoASE 混合专家',
-    desc: '自动驾驶与具身 VLA 高效推理'
-  },
-  pills: [
-    'Q-Diffusion 收录 MIT 课程',
-    'ICML · AAAI · CVPR · ICCV',
-    'FBQuant / PAT 剪训一体',
-    'MoLe-VLA 动态跳层专家'
-  ],
+  exprs: ['W4A4 · INT4', 'ICML 2026 / Top 2%', 'MoASE · 4.2x'],
+  notif1: { av: 'Q', text: 'LiftQuant · Top 2%' },
+  notif2: { av: 'M', text: 'MoASE · Oral' },
   outWipe: ''
 }, window.SHOT || {});
 
 const $ = id => document.getElementById(id);
-const DUR = Number(SHOT.dur) || 3.8;
-const mId = (window.MO && MO.id) || 'spring';
-const mul = mId === 'kinetic' ? 0.82 : (mId === 'editorial' ? 1.15 : 1.0);
+const DUR = Number(SHOT.dur) || 2.8;
+const mId = (window.MO && MO.id) || 'kinetic';
+const mul = mId === 'editorial' ? 1.12 : 1.0;
 
 if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+if (SHOT.skyImg) $('skyPhoto').src = SHOT.skyImg;
+if (SHOT.leftImg) $('imgL').src = SHOT.leftImg;
+if (SHOT.rightImg) $('imgR').src = SHOT.rightImg;
+const gcv = $('ghostCv'), gctx = gcv.getContext('2d');
+function drawGhost() {
+  gctx.clearRect(0, 0, 1920, 1080);
+  if (!SHOT.watermark) return;
+  gctx.save();
+  gctx.font = '800 300px "HX","Noto Sans SC",sans-serif';
+  gctx.fillStyle = 'rgba(0, 116, 220, 0.20)';
+  gctx.textBaseline = 'middle';
+  gctx.fillText(String(SHOT.watermark), 450, 440);
+  gctx.restore();
+}
+drawGhost();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawGhost);
 
 const pA = SHOT.phraseA || ['', '', ''];
 const pB = SHOT.phraseB || ['', '', ''];
@@ -157,49 +135,48 @@ const pB = SHOT.phraseB || ['', '', ''];
   $('pb' + i).textContent = pB[i] || '';
 });
 
-const lc = SHOT.leftCard || {};
-$('clTag').textContent = lc.tag || '';
-$('clMet').textContent = lc.metric || '';
-$('clTit').textContent = lc.title || '';
-$('clDesc').textContent = lc.desc || '';
-
-const rc = SHOT.rightCard || {};
-$('crTag').textContent = rc.tag || '';
-$('crMet').textContent = rc.metric || '';
-$('crTit').textContent = rc.title || '';
-$('crDesc').textContent = rc.desc || '';
-
-const pills = SHOT.pills || [];
-['p1', 'p2', 'p3', 'p4'].forEach((id, i) => {
-  if (pills[i]) $(id).textContent = pills[i];
+const ex = SHOT.exprs || [];
+['e1', 'e2', 'e3'].forEach((id, i) => {
+  if (ex[i]) $(id).textContent = ex[i];
   else $(id).style.display = 'none';
 });
 
-const tl = gsap.timeline({ paused: true });
-const swapT = Math.min(1.68, DUR * 0.44);
+const n1 = SHOT.notif1 || {};
+$('na1').textContent = n1.av || 'AI';
+$('nt1').textContent = n1.text || '';
+if (!n1.text) $('np1').style.display = 'none';
 
-// Parallax clouds drifting smoothly
-tl.fromTo('#c1', { x: -45 }, { x: 55, duration: DUR, ease: 'none' }, 0)
-  .fromTo('#c2', { x: 45 }, { x: -55, duration: DUR, ease: 'none' }, 0)
-  .fromTo('#c3', { x: -35 }, { x: 45, duration: DUR, ease: 'none' }, 0)
-  .fromTo('#c4', { x: 35 }, { x: -45, duration: DUR, ease: 'none' }, 0)
+const n2 = SHOT.notif2 || {};
+$('na2').textContent = n2.av || 'V3';
+$('nt2').textContent = n2.text || '';
+if (!n2.text) $('np2').style.display = 'none';
+
+const tl = gsap.timeline({ paused: true });
+const swapT = Math.min(1.26, DUR * 0.45);
+
+// Slow atmospheric sky parallax drift
+tl.fromTo('#skyPhoto', { scale: 1.04, x: -30 }, { scale: 1.12, x: 30, duration: DUR, ease: 'none' }, 0)
+  .fromTo('#ghostCv', { y: 40, opacity: 0 }, { y: -20, opacity: 1, duration: DUR * 0.85, ease: 'power1.out' }, 0.05)
   // Phrase A entrance
-  .fromTo(['#pa0', '#pa1', '#pa2'], { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, stagger: 0.08 * mul, ease: 'back.out(1.4)' }, 0.08)
-  // Left & right highlight cards spring in
-  .fromTo('#cardL', { x: -70, y: 30, rotation: -8, scale: 0.9, opacity: 0 }, { x: 0, y: 0, rotation: -3, scale: 1, opacity: 1, duration: 0.48 * mul, ease: 'back.out(1.45)' }, 0.24)
-  .fromTo('#cardR', { x: 70, y: 30, rotation: 8, scale: 0.9, opacity: 0 }, { x: 0, y: 0, rotation: 3, scale: 1, opacity: 1, duration: 0.48 * mul, ease: 'back.out(1.45)' }, 0.34)
-  // Corner pills pop in
-  .fromTo(['#p1', '#p2', '#p3', '#p4'], { scale: 0.82, y: 16, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.32 * mul, stagger: 0.09 * mul, ease: 'back.out(1.6)' }, 0.46)
-  // Clean Phrase A -> Phrase B swap (hide A completely BEFORE revealing B so QA never detects overlap)
-  .to('#phraseA', { opacity: 0, y: -24, duration: 0.16 * mul, ease: 'power2.in' }, swapT)
-  .set('#phraseB', { opacity: 1 }, swapT + 0.20)
-  .fromTo(['#pb0', '#pb1', '#pb2'], { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36 * mul, stagger: 0.08 * mul, ease: 'back.out(1.5)' }, swapT + 0.22);
+  .fromTo(['#pa0', '#pa1', '#pa2'], { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28 * mul, stagger: 0.06 * mul, ease: 'power3.out' }, 0.06)
+  // Editorial photo cards rise smoothly with parallax
+  .fromTo('#cardL', { y: 76, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.44 * mul, ease: 'power3.out' }, 0.14)
+  .fromTo('#cardR', { y: 66, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.44 * mul, ease: 'power3.out' }, 0.22)
+  .to('#cardL', { y: -18, duration: DUR - 0.6, ease: 'none' }, 0.58)
+  .to('#cardR', { y: -26, duration: DUR - 0.6, ease: 'none' }, 0.62)
+  // Translucent mint/cyan pills & floating micro-formulas
+  .fromTo(['#np1', '#np2'], { y: 24, scale: 0.88, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.34 * mul, stagger: 0.09, ease: 'back.out(1.4)' }, 0.26)
+  .fromTo(['#e1', '#e2', '#e3'], { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.30 * mul, stagger: 0.07, ease: 'power2.out' }, 0.36)
+  // Clean Phrase A -> Phrase B swap (hide A completely BEFORE showing B)
+  .to('#phraseA', { opacity: 0, y: -18, duration: 0.12 * mul, ease: 'power2.in' }, swapT)
+  .set('#phraseB', { opacity: 1 }, swapT + 0.15)
+  .fromTo(['#pb0', '#pb1', '#pb2'], { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.30 * mul, stagger: 0.06 * mul, ease: 'power3.out' }, swapT + 0.16);
 
 if (SHOT.outWipe) {
-  const tw = Math.max(2.3, DUR - 0.72);
-  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.62, ease: 'expo.inOut', immediateRender: false }, tw);
+  const tw = Math.max(swapT + 0.75, DUR - 0.58);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.52, ease: 'expo.inOut', immediateRender: false }, tw);
 }
-tl.to({}, { duration: 0.16 }, DUR - 0.16);
+tl.to({}, { duration: 0.1 }, DUR - 0.1);
 
 window.__timelines = window.__timelines || {};
 window.__timelines['v3_sky_collage'] = tl;
@@ -209,7 +186,7 @@ tl.time(0, false);
 <script>
 (function () {
   var host = window.parent, solo = host === window;
-  var DUR = 3.80, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+  var DUR = 2.80, t = 0, playing = true, speed = 1, last = 0, TLS = null;
 
   function send(m) {
     if (solo) return;

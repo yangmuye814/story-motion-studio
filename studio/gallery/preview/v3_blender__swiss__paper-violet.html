@@ -137,7 +137,7 @@ const coEls = (SHOT.callouts || [
 });
 
 // Preload Blender JPEG frame sequence for instant, 100% deterministic scrubbing & CDP capture
-const assetPrefix = location.pathname.indexOf('/gallery/preview/') >= 0 ? '../../assets/' : '../assets/';
+const assetPrefix = location.pathname.indexOf('/gallery/preview/') >= 0 ? '../../assets/' : '../../assets/';
 const dir = SHOT.framesDir || 'pi05_3d';
 const imgs = new Array(TOTAL_FRAMES);
 const cv = $('cv');

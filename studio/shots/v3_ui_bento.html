@@ -3,108 +3,86 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
-<title>积木物理 V3 · 四角微交互 UI 卡片</title>
+<title>快闪 V3 · 四角极简微交互 UI</title>
 <style>
   @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#008cff);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#008cff);color:#ffffff}
 
-  /* Center headline in guaranteed clear safe zone */
-  .center-box{position:absolute;left:560px;right:560px;top:360px;height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:8}
-  .c-badge{display:inline-flex;padding:8px 22px;border-radius:999px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.32);font-size:19px;font-weight:900;letter-spacing:.14em;color:#f6ff1f;margin-bottom:20px;opacity:0}
-  .c-h1{font-size:76px;font-weight:900;line-height:1.12;letter-spacing:-.03em;color:#ffffff}
-  .c-h1 span{display:block}
-  .c-sub{margin-top:18px;font-size:25px;font-weight:700;color:rgba(255,255,255,.88);opacity:0}
+  /* Single iconic centered white headline (exact Venmo "Payments made social") */
+  .center-line{position:absolute;left:160px;right:160px;top:468px;text-align:center;font-size:84px;font-weight:600;letter-spacing:-.025em;line-height:1.1;color:#ffffff;z-index:8;opacity:0}
 
-  /* 4 corner micro-UI cards */
-  .ucard{position:absolute;background:#ffffff;color:#0f2b46;border-radius:30px;padding:26px 30px;box-shadow:0 26px 58px rgba(15,43,70,.24);z-index:10;opacity:0}
-  .u-lbl{font-size:19px;font-weight:800;color:#64748b;letter-spacing:.04em;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
-  .u-chip{padding:4px 12px;border-radius:999px;background:#e0f2fe;color:#008cff;font-size:15px;font-weight:900}
+  /* 4 oversized, ultra-clean white UI cards matching Venmo 00:07 proportions */
+  .ucard{position:absolute;background:#ffffff;color:#0f2b46;border-radius:36px;padding:34px 40px;box-shadow:0 24px 54px rgba(8,59,102,.18);z-index:10;opacity:0}
+  .utitle{font-size:48px;font-weight:600;letter-spacing:-.02em;color:#0f2b46;line-height:1.1}
 
-  /* Card 1: Top-Left Stepper */
-  .c-tl{left:84px;top:72px;width:440px;height:258px}
-  .stepper{display:flex;align-items:center;justify-content:space-between;background:#f1f5f9;border-radius:999px;padding:10px 14px;margin-top:18px}
-  .st-btn{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900}
-  .st-btn.minus{background:#ffffff;color:#0f2b46;box-shadow:0 6px 14px rgba(15,43,70,.08)}
-  .st-btn.plus{background:#008cff;color:#ffffff;box-shadow:0 8px 18px rgba(0,140,255,.32)}
-  .st-val{font-size:52px;font-weight:900;color:#0f2b46;font-variant-numeric:tabular-nums}
-  .st-cap{margin-top:14px;font-size:18px;font-weight:700;color:#475569;text-align:center}
+  /* Card 1: Top-Left Stepper (Budget: gray minus, giant navy number, RED plus) */
+  .c-tl{left:118px;top:64px;width:540px;height:316px;display:flex;flex-direction:column;justify-content:space-between}
+  .stepper{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 10px}
+  .st-btn{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:500;line-height:1}
+  .st-btn.minus{background:#d8dde6;color:#ffffff}
+  .st-btn.plus{background:#ff2d20;color:#ffffff}
+  .st-val{font-size:108px;font-weight:600;letter-spacing:-.04em;color:#0f2b46;font-variant-numeric:tabular-nums;line-height:1}
 
-  /* Card 2: Top-Right Slider */
-  .c-tr{right:84px;top:72px;width:460px;height:258px}
-  .sl-head{display:flex;align-items:baseline;justify-content:space-between;margin-top:6px}
-  .sl-title{font-size:28px;font-weight:900;color:#0f2b46}
-  .sl-pct{font-size:38px;font-weight:900;color:#ff6b00;font-variant-numeric:tabular-nums}
-  .sl-track{position:relative;height:22px;border-radius:999px;background:#e2e8f0;margin-top:26px}
-  .sl-fill{position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:999px;background:linear-gradient(90deg,#ff6b00,#fbbc04)}
-  .sl-thumb{position:absolute;top:50%;left:0%;width:38px;height:38px;margin-top:-19px;margin-left:-19px;border-radius:50%;background:#ffffff;border:5px solid #ff6b00;box-shadow:0 8px 18px rgba(255,107,0,.34)}
-  .sl-cap{margin-top:22px;font-size:18px;font-weight:700;color:#475569}
+  /* Card 2: Top-Right Slider (4 more installments / $200 + clean orange slider) */
+  .c-tr{right:118px;top:82px;width:480px;height:290px;display:flex;flex-direction:column;justify-content:space-between}
+  .sl-sub{font-size:26px;font-weight:500;color:#1e293b}
+  .sl-val{font-size:68px;font-weight:600;letter-spacing:-.03em;color:#0f2b46;line-height:1.05;margin-top:6px}
+  .sl-track{position:relative;height:14px;border-radius:999px;background:#e2e8f0;margin-bottom:14px}
+  .sl-fill{position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:999px;background:#ff6b00}
+  .sl-thumb{position:absolute;top:50%;left:0%;width:46px;height:46px;margin-top:-23px;margin-left:-23px;border-radius:50%;background:#ff6b00;box-shadow:0 8px 20px rgba(255,107,0,.36)}
 
-  /* Card 3: Bottom-Left Avatars */
-  .c-bl{left:84px;bottom:76px;width:460px;height:264px}
-  .av-row{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
-  .av-item{display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0}
-  .av-circ{position:relative;width:82px;height:82px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#ffffff;box-shadow:0 10px 22px rgba(15,43,70,.14)}
-  .av-dot{position:absolute;right:2px;bottom:2px;width:18px;height:18px;border-radius:50%;background:#22c55e;border:3px solid #ffffff}
-  .av-name{font-size:17px;font-weight:800;color:#0f2b46}
-  .av-cap{margin-top:14px;font-size:18px;font-weight:700;color:#475569}
+  /* Card 3: Bottom-Left Avatars (Split the bill + 3 large pastel circles with red notification dots) */
+  .c-bl{left:212px;bottom:52px;width:510px;height:316px;display:flex;flex-direction:column;justify-content:space-between}
+  .av-row{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 6px}
+  .av-circ{position:relative;width:124px;height:124px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:600;color:#0f2b46;opacity:0}
+  .av-dot{position:absolute;right:4px;bottom:6px;width:24px;height:24px;border-radius:50%;background:#ff2d20;border:3px solid #ffffff}
 
-  /* Card 4: Bottom-Right Stacked Bars */
-  .c-br{right:84px;bottom:76px;width:460px;height:264px}
-  .bars{display:flex;flex-direction:column;gap:16px;margin-top:12px}
-  .b-row{display:flex;align-items:center;gap:14px}
-  .b-track{flex:1;height:34px;border-radius:999px;background:#f1f5f9;position:relative}
-  .b-fill{height:100%;border-radius:999px;width:0%;display:flex;align-items:center;padding-left:16px;font-size:16px;font-weight:900;color:#ffffff;white-space:nowrap}
-  .b-tag{width:86px;text-align:right;font-size:18px;font-weight:900;color:#0f2b46}
+  /* Card 4: Bottom-Right Stacked Thick Colored Bars (Eating: yellow / lilac / violet stacked blocks) */
+  .c-br{right:138px;bottom:52px;width:524px;height:326px;display:flex;flex-direction:column;justify-content:space-between}
+  .stack-bars{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+  .sbar{height:58px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:28px;font-weight:700;width:0%;white-space:nowrap}
 
   #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
 </style>
 </head>
 <body>
-<div id="stage" data-composition-id="v3_ui_bento" data-width="1920" data-height="1080" data-duration="3.8">
-  <div class="center-box">
-    <div class="c-badge" id="cBadge"></div>
-    <div class="c-h1"><span id="cT0"></span><span id="cT1"></span></div>
-    <div class="c-sub" id="cSub"></div>
-  </div>
+<div id="stage" data-composition-id="v3_ui_bento" data-width="1920" data-height="1080" data-duration="2.3">
+  <div class="center-line" id="centerLine"></div>
 
   <!-- Top-Left Stepper -->
   <div class="ucard c-tl" id="cardTL">
-    <div class="u-lbl"><span id="tlLbl"></span><span class="u-chip" id="tlChip"></span></div>
+    <div class="utitle" id="tlTitle"></div>
     <div class="stepper">
       <div class="st-btn minus">−</div>
       <div class="st-val" id="stVal">0</div>
       <div class="st-btn plus" id="stPlus">+</div>
     </div>
-    <div class="st-cap" id="tlCap"></div>
   </div>
 
   <!-- Top-Right Slider -->
   <div class="ucard c-tr" id="cardTR">
-    <div class="u-lbl"><span id="trLbl"></span><span class="u-chip" id="trChip"></span></div>
-    <div class="sl-head">
-      <div class="sl-title" id="trTitle"></div>
-      <div class="sl-pct" id="trPct">0%</div>
+    <div>
+      <div class="sl-sub" id="trSub"></div>
+      <div class="sl-val" id="trVal"></div>
     </div>
     <div class="sl-track">
       <div class="sl-fill" id="slFill"></div>
       <div class="sl-thumb" id="slThumb"></div>
     </div>
-    <div class="sl-cap" id="trCap"></div>
   </div>
 
   <!-- Bottom-Left Avatars -->
   <div class="ucard c-bl" id="cardBL">
-    <div class="u-lbl"><span id="blLbl"></span><span class="u-chip" id="blChip"></span></div>
+    <div class="utitle" id="blTitle"></div>
     <div class="av-row" id="avRow"></div>
-    <div class="av-cap" id="blCap"></div>
   </div>
 
   <!-- Bottom-Right Stacked Bars -->
   <div class="ucard c-br" id="cardBR">
-    <div class="u-lbl"><span id="brLbl"></span><span class="u-chip" id="brChip"></span></div>
-    <div class="bars" id="bars"></div>
+    <div class="utitle" id="brTitle"></div>
+    <div class="stack-bars" id="stackBars"></div>
   </div>
 
   <div id="wipe"></div>
@@ -114,125 +92,104 @@
 <script>
 /* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
 const SHOT = Object.assign({
-  dur: 3.8,
+  dur: 2.3,
   bg: '#008cff',
-  badge: 'ECOSYSTEM · 协同网络',
-  titleTop: '产学研深度联动',
-  titleBottom: '链接全球顶尖科研',
-  sub: '国际顶尖高校联合指导 · 头部企业真场景实战',
-  stepper: { label: '近年高水平论文', chip: 'CCF-A', from: 6, to: 16, suffix: '+', cap: 'ICML / AAAI / CVPR / ICCV / IJCAI' },
-  slider: { label: '最新代表突破', chip: '2026', title: 'ICML Spotlight', targetPct: 92, valueText: 'Top 2%', cap: 'LiftQuant + MoASE 双项重磅入选' },
+  centerLine: '产学研联动 · 链接全球科研',
+  stepper: { label: '顶会顶刊', from: 6, to: 16, suffix: '+' },
+  slider: { label: 'ICML 2026 Spotlight', valueText: 'Top 2%', targetPct: 72 },
   avatars: {
-    label: '海内外合作高校', chip: '9+ 机构',
+    label: '合作高校',
     items: [
-      { abbr: 'PKU', name: '北大', color: '#008cff' },
-      { abbr: 'THU', name: '清华', color: '#7c3aed' },
-      { abbr: 'UCB', name: '伯克利', color: '#0f2b46' },
-      { abbr: 'UST', name: '港科大', color: '#059669' }
-    ],
-    cap: '覆盖港理工 / UCLA / UCSD / 上海 AI Lab'
+      { abbr: 'PKU', bg: '#86efac' },
+      { abbr: 'THU', bg: '#f4a8e4' },
+      { abbr: 'UCB', bg: '#93c5fd' }
+    ]
   },
   bars: {
-    label: '产业深度合作', chip: '头部企业',
+    label: '产业协同',
     items: [
-      { label: '大疆 · 端侧智算', tag: 'DJI', pct: 94, color: '#ff2d20' },
-      { label: '阿里 · 大模型优化', tag: 'Alibaba', pct: 86, color: '#008cff' },
-      { label: '美团 · BMW 车端', tag: 'Industry', pct: 78, color: '#00b85c' }
+      { label: '大疆 DJI', tag: '端侧', pct: 100, bg: '#facc15', ink: '#0f2b46' },
+      { label: '阿里巴巴', tag: '模型', pct: 86, bg: '#c084fc', ink: '#0f2b46' },
+      { label: '美团 · BMW', tag: '车端', pct: 74, bg: '#7c3aed', ink: '#ffffff' }
     ]
   },
   outWipe: ''
 }, window.SHOT || {});
 
 const $ = id => document.getElementById(id);
-const DUR = Number(SHOT.dur) || 3.8;
-const mId = (window.MO && MO.id) || 'spring';
-const mul = mId === 'kinetic' ? 0.82 : (mId === 'editorial' ? 1.15 : 1.0);
+const DUR = Number(SHOT.dur) || 2.3;
+const mId = (window.MO && MO.id) || 'kinetic';
+const mul = mId === 'editorial' ? 1.12 : 1.0;
 
 if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
 if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
 
-$('cBadge').textContent = SHOT.badge || '';
-$('cT0').textContent = SHOT.titleTop || '';
-$('cT1').textContent = SHOT.titleBottom || '';
-$('cSub').textContent = SHOT.sub || '';
+$('centerLine').textContent = SHOT.centerLine || SHOT.titleTop || '';
 
-// Card 1
 const st = SHOT.stepper || {};
-$('tlLbl').textContent = st.label || '';
-$('tlChip').textContent = st.chip || '';
-$('tlCap').textContent = st.cap || '';
-const stFrom = Number(st.from ?? 0), stTo = Number(st.to ?? 10), stSuf = st.suffix || '';
+$('tlTitle').textContent = st.label || '';
+const stFrom = Number(st.from ?? 0), stTo = Number(st.to ?? 16), stSuf = st.suffix || '';
 $('stVal').textContent = stFrom + stSuf;
 
-// Card 2
 const sl = SHOT.slider || {};
-$('trLbl').textContent = sl.label || '';
-$('trChip').textContent = sl.chip || '';
-$('trTitle').textContent = sl.title || '';
-$('trCap').textContent = sl.cap || '';
-$('trPct').textContent = sl.valueText || '0%';
-const targetPct = Math.max(15, Math.min(98, Number(sl.targetPct ?? 88)));
+$('trSub').textContent = sl.label || '';
+$('trVal').textContent = sl.valueText || '';
+const targetPct = Math.max(20, Math.min(92, Number(sl.targetPct ?? 68)));
 
-// Card 3
 const av = SHOT.avatars || {};
-$('blLbl').textContent = av.label || '';
-$('blChip').textContent = av.chip || '';
-$('blCap').textContent = av.cap || '';
+$('blTitle').textContent = av.label || '';
 const avRow = $('avRow');
-(av.items || []).slice(0, 4).forEach(it => {
-  const d = document.createElement('div');
-  d.className = 'av-item';
-  d.innerHTML = `<div class="av-circ" style="background:${it.color || '#008cff'}">${it.abbr || ''}<span class="av-dot"></span></div><div class="av-name">${it.name || ''}</div>`;
-  avRow.appendChild(d);
+(av.items || []).slice(0, 3).forEach(it => {
+  const c = document.createElement('div');
+  c.className = 'av-circ';
+  c.style.background = it.bg || it.color || '#86efac';
+  c.innerHTML = `${it.abbr || ''}<span class="av-dot"></span>`;
+  avRow.appendChild(c);
 });
 
-// Card 4
 const br = SHOT.bars || {};
-$('brLbl').textContent = br.label || '';
-$('brChip').textContent = br.chip || '';
-const barsEl = $('bars');
+$('brTitle').textContent = br.label || '';
+const sb = $('stackBars');
 const barItems = (br.items || []).slice(0, 3);
 barItems.forEach((it, idx) => {
-  const row = document.createElement('div');
-  row.className = 'b-row';
-  row.innerHTML = `<div class="b-track"><div class="b-fill" id="bf${idx}" style="background:${it.color || '#008cff'}">${it.label || ''}</div></div><div class="b-tag">${it.tag || ''}</div>`;
-  barsEl.appendChild(row);
+  const b = document.createElement('div');
+  b.className = 'sbar';
+  b.id = 'sbar' + idx;
+  b.style.background = it.bg || it.color || '#facc15';
+  b.style.color = it.ink || '#0f2b46';
+  b.innerHTML = `<span>${it.label || ''}</span><span>${it.tag || ''}</span>`;
+  sb.appendChild(b);
 });
 
 const tl = gsap.timeline({ paused: true });
 const stProxy = { v: stFrom };
 
-tl.fromTo('#cBadge', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28 * mul, ease: 'power3.out' }, 0.06)
-  .fromTo('#cT0', { y: 34, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.36 * mul, ease: 'power4.out' }, 0.12)
-  .fromTo('#cT1', { y: 34, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.36 * mul, ease: 'power4.out' }, 0.20)
-  .fromTo('#cSub', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.30 * mul, ease: 'power2.out' }, 0.32)
-  // 4 micro-UI cards fly in from 4 corners
-  .fromTo('#cardTL', { x: -60, y: -40, scale: 0.9, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.44 * mul, ease: 'back.out(1.45)' }, 0.24)
-  .fromTo('#cardTR', { x: 60, y: -40, scale: 0.9, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.44 * mul, ease: 'back.out(1.45)' }, 0.32)
-  .fromTo('#cardBL', { x: -60, y: 40, scale: 0.9, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.44 * mul, ease: 'back.out(1.45)' }, 0.40)
-  .fromTo('#cardBR', { x: 60, y: 40, scale: 0.9, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.44 * mul, ease: 'back.out(1.45)' }, 0.48)
-  // Micro-interactions inside cards
+tl.fromTo('#centerLine', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.30 * mul, ease: 'power3.out' }, 0.04)
+  .fromTo('#cardTL', { x: -48, y: -32, scale: 0.92, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.36 * mul, ease: 'back.out(1.35)' }, 0.10)
+  .fromTo('#cardTR', { x: 48, y: -32, scale: 0.92, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.36 * mul, ease: 'back.out(1.35)' }, 0.16)
+  .fromTo('#cardBL', { x: -48, y: 36, scale: 0.92, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.36 * mul, ease: 'back.out(1.35)' }, 0.22)
+  .fromTo('#cardBR', { x: 48, y: 36, scale: 0.92, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.36 * mul, ease: 'back.out(1.35)' }, 0.28)
   .to(stProxy, {
     v: stTo,
-    duration: 0.85 * mul,
+    duration: 0.72 * mul,
     ease: 'power2.out',
     onUpdate: () => { $('stVal').textContent = Math.round(stProxy.v) + stSuf; }
-  }, 0.54)
-  .fromTo('#stPlus', { scale: 1 }, { scale: 1.16, duration: 0.14, yoyo: true, repeat: 3, ease: 'power1.inOut', immediateRender: false }, 0.56)
-  .to('#slFill', { width: targetPct + '%', duration: 0.82 * mul, ease: 'expo.out' }, 0.60)
-  .to('#slThumb', { left: targetPct + '%', duration: 0.82 * mul, ease: 'expo.out' }, 0.60)
-  .fromTo('.av-item', { y: 20, scale: 0.78, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.34 * mul, stagger: 0.09 * mul, ease: 'back.out(1.6)' }, 0.66);
+  }, 0.32)
+  .fromTo('#stPlus', { scale: 1 }, { scale: 1.16, duration: 0.13, yoyo: true, repeat: 3, ease: 'power1.inOut', immediateRender: false }, 0.34)
+  .to('#slFill', { width: targetPct + '%', duration: 0.72 * mul, ease: 'expo.out' }, 0.36)
+  .to('#slThumb', { left: targetPct + '%', duration: 0.72 * mul, ease: 'expo.out' }, 0.36)
+  .fromTo('.av-circ', { y: 18, scale: 0.8, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.30 * mul, stagger: 0.08, ease: 'back.out(1.5)' }, 0.40);
 
 barItems.forEach((it, idx) => {
-  const pct = Math.max(32, Math.min(100, Number(it.pct ?? 80)));
-  tl.to('#bf' + idx, { width: pct + '%', duration: 0.64 * mul, ease: 'expo.out' }, 0.72 + idx * 0.12);
+  const pct = Math.max(58, Math.min(100, Number(it.pct ?? 85)));
+  tl.to('#sbar' + idx, { width: pct + '%', duration: 0.56 * mul, ease: 'expo.out' }, 0.46 + idx * 0.09);
 });
 
 if (SHOT.outWipe) {
-  const tw = Math.max(2.3, DUR - 0.72);
-  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.62, ease: 'expo.inOut', immediateRender: false }, tw);
+  const tw = Math.max(1.4, DUR - 0.56);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.50, ease: 'expo.inOut', immediateRender: false }, tw);
 }
-tl.to({}, { duration: 0.16 }, DUR - 0.16);
+tl.to({}, { duration: 0.1 }, DUR - 0.1);
 
 window.__timelines = window.__timelines || {};
 window.__timelines['v3_ui_bento'] = tl;

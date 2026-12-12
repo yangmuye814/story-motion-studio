@@ -325,9 +325,11 @@ def main():
             src = os.path.join(ROOT, rel)
             with open(src, encoding="utf-8") as f:
                 html = f.read()
-            # preview 深一层，所有 ../runtime/ 补一层
+            # preview 深一层，所有 ../runtime/ 与 ../assets/ 补一层
             html = html.replace('"../runtime/', '"../../runtime/').replace(
-                "'../runtime/", "'../../runtime/")
+                "'../runtime/", "'../../runtime/").replace(
+                '"../assets/', '"../../assets/').replace(
+                "'../assets/", "'../../assets/")
             if "</body>" in html:
                 html = html.replace("</body>", (BRIDGE.replace("__DUR__", "%.2f" % dur)) + "</body>")
             else:

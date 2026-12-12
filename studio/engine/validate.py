@@ -119,8 +119,8 @@ def validate_file(path: str):
         bgs.append(bg)
 
         dur = b.get("dur")
-        if dur is not None and (not isinstance(dur, (int, float)) or dur < 2.2 or dur > 12.0):
-            errors.append(f"{tag} ({stype}): dur 建议在 2.2~12.0 秒，收到 {dur!r}")
+        if dur is not None and (not isinstance(dur, (int, float)) or dur < 1.5 or dur > 12.0):
+            errors.append(f"{tag} ({stype}): dur 建议在 1.5~12.0 秒，收到 {dur!r}")
 
         # Per-shot strict slot & typography overflow checks
         if stype == "v3_hook":

@@ -1,60 +1,8 @@
 {
-  "dur": 3.4,
+  "shot": "v3_pill_wall",
+  "dur": 2.1,
   "bg": "#ffffff",
-  "eyebrow": "BRIK V3 · KINETIC PILL WALL",
-  "title": "斜角动感胶囊墙 · 高密度关键词扫屏",
-  "rows": [
-    [
-      {
-        "t": "大模型量化"
-      },
-      {
-        "arrow": "↗"
-      },
-      {
-        "t": "实时推理",
-        "tone": "navy"
-      },
-      {
-        "t": "端侧部署"
-      }
-    ],
-    [
-      {
-        "t": "开源可复刻",
-        "tone": "yellow"
-      },
-      {
-        "t": "弹性物理"
-      },
-      {
-        "arrow": "↖"
-      },
-      {
-        "t": "多镜编排",
-        "tone": "sky"
-      }
-    ],
-    [
-      {
-        "t": "高清成片"
-      },
-      {
-        "arrow": "↑"
-      },
-      {
-        "t": "零抖动排版",
-        "tone": "navy"
-      },
-      {
-        "t": "跨模型一致"
-      }
-    ]
-  ],
-  "foot": [
-    "三行交错平移动效叠加箭头徽章，",
-    "3 秒铺满全景技术与卖点矩阵",
-    ""
-  ],
-  "shot": "v3_pill_wall"
+  "pillBg": "#008cff",
+  "symbols": "FAST  SIMPLE  CLEAN  V3",
+  "words": ["极速出片", "极简排版", "零抖动"]
 }

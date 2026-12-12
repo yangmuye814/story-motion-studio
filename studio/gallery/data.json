@@ -1133,7 +1133,7 @@
     "lockup",
     "cta"
    ],
-   "dur": 3.8,
+   "dur": 2.6,
    "source": "scenes/v3_avatar_sweep__lockup.json",
    "variants": {
     "paper-violet": "preview/v3_avatar_sweep__lockup__paper-violet.html",
@@ -1215,7 +1215,7 @@
     "shift",
     "highlight"
    ],
-   "dur": 3.8,
+   "dur": 2.8,
    "source": "scenes/v3_sky_collage__clouds.json",
    "variants": {
     "paper-violet": "preview/v3_sky_collage__clouds__paper-violet.html",
@@ -1256,7 +1256,7 @@
     "reveal",
     "contrast"
    ],
-   "dur": 3.6,
+   "dur": 2.4,
    "source": "scenes/v3_slash_title__launch.json",
    "variants": {
     "paper-violet": "preview/v3_slash_title__launch__paper-violet.html",
@@ -2352,7 +2352,7 @@
     "magnitude",
     "emphasis"
    ],
-   "dur": 3.4,
+   "dur": 1.9,
    "source": "scenes/v3_odometer__digits.json",
    "variants": {
     "paper-violet": "preview/v3_odometer__digits__paper-violet.html",
@@ -5493,9 +5493,9 @@
     "fx": false
    },
    "typeName": "斜角胶囊矩阵",
-   "title": "斜角动感胶囊墙 · 高密度关键词扫屏",
+   "title": "斜角胶囊矩阵",
    "titleParts": [
-    "斜角动感胶囊墙 · 高密度关键词扫屏",
+    "斜角胶囊矩阵",
     "",
     ""
    ],
@@ -5512,7 +5512,7 @@
     "taxonomy",
     "coverage"
    ],
-   "dur": 3.4,
+   "dur": 2.1,
    "source": "scenes/v3_pill_wall__matrix.json",
    "variants": {
     "paper-violet": "preview/v3_pill_wall__matrix__paper-violet.html",
@@ -5553,7 +5553,7 @@
     "ecosystem",
     "overview"
    ],
-   "dur": 3.8,
+   "dur": 2.3,
    "source": "scenes/v3_ui_bento__micro.json",
    "variants": {
     "paper-violet": "preview/v3_ui_bento__micro__paper-violet.html",

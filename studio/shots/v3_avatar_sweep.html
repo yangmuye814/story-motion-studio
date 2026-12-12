@@ -3,45 +3,31 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
-<title>积木物理 V3 · 斜向徽标瀑布落版</title>
+<title>快闪 V3 · 对角徽章链扫屏与极简落版</title>
 <style>
   @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#ffffff);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#ffffff);color:#0f2b46}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#ffffff)}
 
-  /* Phase 1: Diagonal cascade of circular monogram badges */
-  .cascade{position:absolute;inset:0;z-index:6;pointer-events:none}
-  .badge-orb{position:absolute;width:154px;height:154px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#ffffff;box-shadow:0 22px 44px rgba(15,43,70,.18);opacity:0}
+  /* Deterministic 1920x1080 canvas for Phase 1 emblem pulse + Phase 2 tight overlapping diagonal medallion chain */
+  #fxCv{position:absolute;inset:0;width:1920px;height:1080px;z-index:12;pointer-events:none}
 
-  /* Phase 2: Clean centered brand lockup & CTA */
-  .lockup{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 140px;text-align:center;z-index:10;opacity:0}
-  .ring{width:96px;height:96px;border-radius:50%;background:#008cff;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:40px;font-weight:900;font-style:italic;box-shadow:0 18px 40px rgba(0,140,255,.32);margin-bottom:28px;opacity:0}
-  .wordmark{font-size:138px;font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:1.02;color:#008cff;opacity:0}
-  .tagline{margin-top:26px;font-size:38px;font-weight:900;color:#0f2b46;opacity:0}
-  .subline{margin-top:14px;font-size:26px;font-weight:700;color:#475569;opacity:0}
-  .cta-pill{margin-top:42px;display:inline-flex;align-items:center;gap:16px;padding:18px 42px;border-radius:999px;background:#0f2b46;color:#ffffff;font-size:26px;font-weight:800;box-shadow:0 20px 44px rgba(15,43,70,.22);opacity:0}
-  .cta-tag{padding:6px 16px;border-radius:999px;background:#f6ff1f;color:#0f2b46;font-size:19px;font-weight:900}
-  .tags-row{margin-top:30px;display:flex;align-items:center;justify-content:center;gap:18px;opacity:0}
-  .mini-tag{padding:10px 24px;border-radius:999px;background:#e0f2fe;color:#008cff;font-size:21px;font-weight:900}
+  /* Phase 3: Ultra-clean centered italic blue brand wordmark + 1 subtle contact line (exact Venmo 00:08-00:10) */
+  .lockup{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:8;opacity:0}
+  .wordmark{font-size:148px;font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:1.05;color:#008cff;opacity:0}
+  .subline{margin-top:26px;font-size:28px;font-weight:600;color:#475569;letter-spacing:.01em;opacity:0}
 
   #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
 </style>
 </head>
 <body>
-<div id="stage" data-composition-id="v3_avatar_sweep" data-width="1920" data-height="1080" data-duration="3.8">
-  <div class="cascade" id="cascade"></div>
+<div id="stage" data-composition-id="v3_avatar_sweep" data-width="1920" data-height="1080" data-duration="2.6">
   <div class="lockup" id="lockup">
-    <div class="ring" id="ring"></div>
     <div class="wordmark" id="wordmark"></div>
-    <div class="tagline" id="tagline"></div>
     <div class="subline" id="subline"></div>
-    <div class="cta-pill" id="ctaPill">
-      <span class="cta-tag" id="ctaTag"></span>
-      <span id="ctaText"></span>
-    </div>
-    <div class="tags-row" id="tagsRow"></div>
   </div>
+  <canvas id="fxCv" width="1920" height="1080"></canvas>
   <div id="wipe"></div>
 </div>
 <script src="../runtime/gsap.min.js"></script>
@@ -49,15 +35,11 @@
 <script>
 /* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
 const SHOT = Object.assign({
-  dur: 3.8,
+  dur: 2.6,
   bg: '#ffffff',
   monogram: 'NJU',
-  brand: 'ISCL · AI',
-  tagline: '南京大学软硬协同高性能 AI 算法团队',
-  subline: '常年招收大二 / 大三本科生及硕博同学（含暑期科研训练）',
-  ctaTag: 'JOIN US',
-  ctaText: 'liuyijiang@smail.nju.edu.cn',
-  tags: ['ICML / AAAI 顶会实训', '海内外顶尖导师联合指导', '软硬协同全栈成长'],
+  brand: 'ISCL · NJU',
+  subline: '南京大学软硬协同高性能 AI 算法团队 · liuyijiang@smail.nju.edu.cn',
   orbs: [
     { text: 'ICML', color: '#008cff' },
     { text: 'AAAI', color: '#0f2b46' },
@@ -66,97 +48,143 @@ const SHOT = Object.assign({
     { text: 'DJI',  color: '#ff2d20' },
     { text: 'VLA',  color: '#00b85c' },
     { text: 'UCB',  color: '#0284c7' },
-    { text: 'PKU',  color: '#e11d48' },
-    { text: 'THU',  color: '#6366f1' }
+    { text: 'PKU',  color: '#e11d48' }
   ],
   outWipe: ''
 }, window.SHOT || {});
 
 const $ = id => document.getElementById(id);
-const DUR = Number(SHOT.dur) || 3.8;
-const mId = (window.MO && MO.id) || 'spring';
-const mul = mId === 'kinetic' ? 0.82 : (mId === 'editorial' ? 1.15 : 1.0);
+const DUR = Number(SHOT.dur) || 2.6;
+const mId = (window.MO && MO.id) || 'kinetic';
+const mul = mId === 'editorial' ? 1.12 : 1.0;
 
 if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
 if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
 
-$('ring').textContent = SHOT.monogram || 'V3';
 $('wordmark').textContent = SHOT.brand || '';
-$('tagline').textContent = SHOT.tagline || '';
 $('subline').textContent = SHOT.subline || '';
-$('ctaTag').textContent = SHOT.ctaTag || 'NEXT';
-$('ctaText').textContent = SHOT.ctaText || '';
-if (!SHOT.ctaText) $('ctaPill').style.display = 'none';
+if (!SHOT.subline) $('subline').style.display = 'none';
 
-const tagsRow = $('tagsRow');
-(SHOT.tags || []).slice(0, 3).forEach(t => {
-  const s = document.createElement('span');
-  s.className = 'mini-tag';
-  s.textContent = t;
-  tagsRow.appendChild(s);
-});
+const cv = $('fxCv');
+const ctx = cv.getContext('2d');
+const orbs = (SHOT.orbs || []).slice(0, 8);
+const state = { t: 0 };
 
-// Fixed non-overlapping 3x3 diagonal constellation strictly inside 1920x1080 bounds
-const SLOTS = [
-  { x: 240,  y: 160 }, { x: 640,  y: 140 }, { x: 1080, y: 170 },
-  { x: 420,  y: 440 }, { x: 880,  y: 430 }, { x: 1340, y: 450 },
-  { x: 620,  y: 720 }, { x: 1080, y: 730 }, { x: 1500, y: 710 }
-];
-const cascade = $('cascade');
-const orbs = (SHOT.orbs || []).slice(0, 9);
-orbs.forEach((o, i) => {
-  const pos = SLOTS[i];
-  const el = document.createElement('div');
-  el.className = 'badge-orb';
-  el.id = 'orb' + i;
-  el.style.left = pos.x + 'px';
-  el.style.top = pos.y + 'px';
-  el.style.background = o.color || '#008cff';
-  el.textContent = o.text || '';
-  cascade.appendChild(el);
-});
+function easeOutBack(x) {
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+
+function drawCanvas() {
+  const t = state.t;
+  ctx.clearRect(0, 0, 1920, 1080);
+
+  // Phase 1: Centered iconic Venmo-blue circle emblem (0.0 -> 0.62s)
+  if (t < 0.66) {
+    let sc = 1, op = 1;
+    if (t < 0.24) {
+      const p = clamp01(t / 0.24);
+      sc = 0.4 + 0.6 * easeOutBack(p);
+      op = p;
+    } else if (t > 0.48) {
+      const p = clamp01((t - 0.48) / 0.16);
+      sc = 1 - 0.45 * p;
+      op = 1 - p;
+    }
+    if (op > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = op;
+      ctx.translate(960, 540);
+      ctx.scale(sc, sc);
+      ctx.beginPath();
+      ctx.arc(0, 0, 84, 0, Math.PI * 2);
+      ctx.fillStyle = '#008cff';
+      ctx.fill();
+      ctx.font = 'italic 900 46px "HX","Noto Sans SC",sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(SHOT.monogram || 'V3'), 0, 3);
+      ctx.restore();
+    }
+  }
+
+  // Phase 2: Tight single-file overlapping diagonal medallion chain sweeping RIGHT OVER the wordmark (0.48 -> 1.56s)
+  const startX = 520, startY = 250, stepX = 104, stepY = 76;
+  orbs.forEach((o, i) => {
+    const tIn = 0.48 + i * 0.055;
+    const tOut = tIn + 0.48;
+    const localIn = clamp01((t - tIn) / 0.26);
+    const localOut = clamp01((t - tOut) / 0.26);
+    if (localIn <= 0 || localOut >= 1) return;
+
+    const eIn = easeOutBack(localIn);
+    const eOut = localOut * localOut;
+    const cx = startX + i * stepX - (1 - eIn) * 180 + eOut * 240;
+    const cy = startY + i * stepY - (1 - eIn) * 130 + eOut * 170;
+    const sc = (0.55 + 0.45 * eIn) * (1 - 0.4 * eOut);
+    const op = Math.min(localIn * 2.5, 1) * (1 - eOut);
+
+    ctx.save();
+    ctx.globalAlpha = clamp01(op);
+    ctx.translate(cx, cy);
+    ctx.scale(sc, sc);
+
+    // Subtle soft shadow
+    ctx.shadowColor = 'rgba(15,43,70,0.22)';
+    ctx.shadowBlur = 22;
+    ctx.shadowOffsetY = 10;
+
+    // White ring border
+    ctx.beginPath();
+    ctx.arc(0, 0, 74, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+
+    // Saturated medallion circle
+    ctx.beginPath();
+    ctx.arc(0, 0, 68, 0, Math.PI * 2);
+    ctx.fillStyle = o.color || '#008cff';
+    ctx.fill();
+
+    // Specular highlight
+    ctx.beginPath();
+    ctx.arc(-18, -20, 26, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.16)';
+    ctx.fill();
+
+    // Monogram text
+    ctx.font = '800 30px "HX","Noto Sans SC",sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(o.text || ''), 0, 2);
+    ctx.restore();
+  });
+}
 
 const tl = gsap.timeline({ paused: true });
-const lockT = Math.min(1.22, DUR * 0.34);
+tl.to(state, { t: DUR, duration: DUR, ease: 'none', onUpdate: drawCanvas }, 0)
+  // Wordmark reveals right underneath the diagonal medallion sweep (exact Venmo 00:08)
+  .set('#lockup', { opacity: 1 }, 0.62)
+  .fromTo('#wordmark', { scale: 0.90, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34 * mul, ease: 'power3.out' }, 0.66);
 
-// Phase 1: Diagonal wave in and sweep out cleanly BEFORE Phase 2 reveals
-orbs.forEach((_, i) => {
-  const row = Math.floor(i / 3), col = i % 3;
-  const diag = row + col; // 0..4 diagonal wave index
-  const tIn = 0.02 + diag * 0.07;
-  const el = '#orb' + i;
-  tl.fromTo(el,
-    { x: -110, y: -70, scale: 0.45, opacity: 0 },
-    { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.32 * mul, ease: 'back.out(1.45)' },
-    tIn
-  ).to(el,
-    { x: 140, y: 90, scale: 0.45, opacity: 0, duration: 0.28 * mul, ease: 'power2.in' },
-    tIn + 0.48 * mul
-  );
-});
-
-// Guarantee cascade is 100% invisible right before lockup appears (zero white gap)
-tl.to('#cascade', { opacity: 0, duration: 0.05 }, lockT - 0.06)
-  .set('#lockup', { opacity: 1 }, lockT)
-  .fromTo('#ring', { scale: 0.45, rotation: -18, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.30 * mul, ease: 'back.out(1.8)' }, lockT)
-  .fromTo('#wordmark', { y: 40, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.38 * mul, ease: 'back.out(1.4)' }, lockT + 0.06)
-  .fromTo('#tagline', { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.30 * mul, ease: 'power3.out' }, lockT + 0.16)
-  .fromTo('#subline', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28 * mul, ease: 'power2.out' }, lockT + 0.24);
-
-if (SHOT.ctaText) {
-  tl.fromTo('#ctaPill', { y: 24, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.34 * mul, ease: 'back.out(1.5)' }, lockT + 0.32);
+if (SHOT.subline) {
+  tl.fromTo('#subline', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32 * mul, ease: 'power2.out' }, 1.44);
 }
-tl.fromTo('#tagsRow', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.30 * mul, ease: 'power2.out' }, lockT + 0.42);
 
 if (SHOT.outWipe) {
-  const tw = Math.max(2.3, DUR - 0.72);
-  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.62, ease: 'expo.inOut', immediateRender: false }, tw);
+  const tw = Math.max(1.8, DUR - 0.56);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.50, ease: 'expo.inOut', immediateRender: false }, tw);
 }
-tl.to({}, { duration: 0.16 }, DUR - 0.16);
+tl.to({}, { duration: 0.1 }, DUR - 0.1);
 
 window.__timelines = window.__timelines || {};
 window.__timelines['v3_avatar_sweep'] = tl;
 tl.time(0, false);
+drawCanvas();
 </script>
 </body>
 </html>

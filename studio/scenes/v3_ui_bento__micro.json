@@ -1,76 +1,24 @@
 {
-  "dur": 3.8,
+  "shot": "v3_ui_bento",
+  "dur": 2.3,
   "bg": "#008cff",
-  "badge": "BRIK V3 · MICRO UI BENTO",
-  "titleTop": "四角微交互卡片",
-  "titleBottom": "一眼看懂核心能力",
-  "sub": "步进器 · 进度滑杆 · 成员头像 · 彩色柱条同屏共振",
-  "stepper": {
-    "label": "可复用积木库",
-    "chip": "MODULES",
-    "from": 24,
-    "to": 52,
-    "suffix": "+",
-    "cap": "覆盖开场 / 数据 / 对比 / 流程 / 架构"
-  },
-  "slider": {
-    "label": "渲染确定性",
-    "chip": "QA PASS",
-    "title": "硬指标通过率",
-    "targetPct": 96,
-    "valueText": "100%",
-    "cap": "零重叠 · 零裁切 · 逐帧可复现"
-  },
+  "centerLine": "极简微交互 · 瞬间看懂核心",
+  "stepper": { "label": "核心积木", "from": 24, "to": 52, "suffix": "+" },
+  "slider": { "label": "硬指标质检通过率", "valueText": "100%", "targetPct": 78 },
   "avatars": {
-    "label": "跨平台协同",
-    "chip": "READY",
+    "label": "跨端协同",
     "items": [
-      {
-        "abbr": "PY",
-        "name": "脚本引擎",
-        "color": "#008cff"
-      },
-      {
-        "abbr": "JS",
-        "name": "物理动效",
-        "color": "#7c3aed"
-      },
-      {
-        "abbr": "3D",
-        "name": "棚拍资产",
-        "color": "#0f2b46"
-      },
-      {
-        "abbr": "AI",
-        "name": "任意模型",
-        "color": "#059669"
-      }
-    ],
-    "cap": "无需 AE / PR，纯 JSON 驱动出片"
-  },
-  "bars": {
-    "label": "多维度提效",
-    "chip": "BENCH",
-    "items": [
-      {
-        "label": "快闪宣发节奏",
-        "tag": "18s",
-        "pct": 95,
-        "color": "#ff2d20"
-      },
-      {
-        "label": "论文科普拆解",
-        "tag": "40s",
-        "pct": 86,
-        "color": "#008cff"
-      },
-      {
-        "label": "一键换皮复刻",
-        "tag": "30s",
-        "pct": 78,
-        "color": "#00b85c"
-      }
+      { "abbr": "PY", "bg": "#86efac" },
+      { "abbr": "JS", "bg": "#f4a8e4" },
+      { "abbr": "3D", "bg": "#93c5fd" }
     ]
   },
-  "shot": "v3_ui_bento"
+  "bars": {
+    "label": "题材矩阵",
+    "items": [
+      { "label": "快闪发布", "tag": "14s", "pct": 100, "bg": "#facc15", "ink": "#0f2b46" },
+      { "label": "论文科普", "tag": "40s", "pct": 86, "bg": "#c084fc", "ink": "#0f2b46" },
+      { "label": "一键复刻", "tag": "30s", "pct": 74, "bg": "#7c3aed", "ink": "#ffffff" }
+    ]
+  }
 }

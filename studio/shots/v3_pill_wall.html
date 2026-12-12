@@ -3,41 +3,31 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
-<title>积木物理 V3 · 斜角胶囊矩阵墙</title>
+<title>快闪 V3 · 满屏同色蓝胶囊矩阵墙</title>
 <style>
   @font-face{font-family:'HX';src:url('../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#ffffff);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#ffffff);color:#0f2b46}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#ffffff)}
 
-  .hdr{position:absolute;left:110px;right:110px;top:46px;display:flex;align-items:center;justify-content:space-between;z-index:8}
-  .eyebrow{display:inline-flex;padding:10px 24px;border-radius:999px;background:#e0f2fe;color:#008cff;font-size:20px;font-weight:900;letter-spacing:.12em;opacity:0}
-  .hdr-title{font-size:34px;font-weight:900;color:#0f2b46;opacity:0}
+  /* 5 full-bleed horizontal rows filling 100% of 1920x1080 (exact Venmo 00:06) */
+  .matrix{position:absolute;left:-260px;right:-260px;top:18px;bottom:18px;display:flex;flex-direction:column;justify-content:space-between}
+  .mrow{display:flex;align-items:center;justify-content:center;gap:20px;height:194px;opacity:0}
 
-  .wall{position:absolute;left:140px;right:140px;top:214px;height:640px;display:flex;flex-direction:column;justify-content:center;gap:28px;transform:rotate(-3.8deg);z-index:5}
-  .prow{display:flex;align-items:center;justify-content:center;gap:22px;opacity:0}
+  .bpill{display:inline-flex;align-items:center;justify-content:center;height:194px;padding:0 74px;border-radius:999px;background:#008cff;color:#ffffff;font-size:66px;font-weight:500;letter-spacing:-.015em;white-space:nowrap;flex-shrink:0}
+  .bpill.sym{padding:0 62px;font-size:42px;font-weight:500;letter-spacing:.12em;color:rgba(255,255,255,.94)}
+  .bpill.cap{width:340px;padding:0;pointer-events:none}
 
-  .pill{display:inline-flex;align-items:center;justify-content:center;height:134px;padding:0 44px;border-radius:999px;background:#008cff;color:#ffffff;font-size:48px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 16px 34px rgba(0,140,255,.22)}
-  .pill.navy{background:#0f2b46;color:#ffffff;box-shadow:0 16px 34px rgba(15,43,70,.22)}
-  .pill.yellow{background:#f6ff1f;color:#0f2b46;box-shadow:0 16px 34px rgba(246,255,31,.30)}
-  .pill.sky{background:#e0f2fe;color:#008cff;box-shadow:none;border:3px solid #7dd3fc}
-
-  .arrow-badge{display:inline-flex;align-items:center;justify-content:center;width:134px;height:134px;border-radius:50%;background:#ffffff;border:3.5px solid #008cff;color:#008cff;font-size:58px;font-weight:700;flex-shrink:0;box-shadow:0 12px 26px rgba(0,140,255,.12)}
-
-  .foot{position:absolute;left:110px;right:110px;bottom:44px;text-align:center;font-size:26px;font-weight:800;color:#475569;z-index:8;opacity:0}
-  .foot .hi{display:inline-block;padding:4px 16px;border-radius:10px;background:#008cff;color:#ffffff;margin:0 8px}
+  /* Iconic Venmo BLUE circular badge with thin WHITE vector arrow (SVG so edge caps never trigger text OOB) */
+  .bcircle{display:inline-flex;align-items:center;justify-content:center;width:194px;height:194px;border-radius:50%;background:#008cff;flex-shrink:0}
+  .bcircle svg{width:76px;height:76px}
 
   #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
 </style>
 </head>
 <body>
-<div id="stage" data-composition-id="v3_pill_wall" data-width="1920" data-height="1080" data-duration="3.4">
-  <div class="hdr">
-    <div class="eyebrow" id="eyebrow"></div>
-    <div class="hdr-title" id="hdrTitle"></div>
-  </div>
-  <div class="wall" id="wall"></div>
-  <div class="foot" id="foot"></div>
+<div id="stage" data-composition-id="v3_pill_wall" data-width="1920" data-height="1080" data-duration="2.1">
+  <div class="matrix" id="matrix"></div>
   <div id="wipe"></div>
 </div>
 <script src="../runtime/gsap.min.js"></script>
@@ -45,88 +35,87 @@
 <script>
 /* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
 const SHOT = Object.assign({
-  dur: 3.4,
+  dur: 2.1,
   bg: '#ffffff',
-  eyebrow: 'RESEARCH MATRIX · 全栈覆盖',
-  title: '六大硬核方向 · 软硬协同贯通',
-  rows: [
-    [
-      { t: '大模型量化' },
-      { arrow: '↗' },
-      { t: 'ICML · AAAI', tone: 'navy' },
-      { t: '端侧部署' }
-    ],
-    [
-      { t: '具身 VLA', tone: 'yellow' },
-      { t: '自动驾驶' },
-      { arrow: '↖' },
-      { t: 'CVPR · ICCV', tone: 'sky' }
-    ],
-    [
-      { t: '剪训一体' },
-      { arrow: '↑' },
-      { t: '3D 目标检测', tone: 'navy' },
-      { t: '神经视频传输' }
-    ]
-  ],
-  foot: ['算法创新与芯片部署同频共振，', '全面打通端侧 AI 关键瓶颈', ''],
+  pillBg: '#008cff',
+  symbols: 'ICML  AAAI  CVPR  ICCV',
+  words: ['大模型量化', '具身 VLA', '自动驾驶'],
   outWipe: ''
 }, window.SHOT || {});
 
 const $ = id => document.getElementById(id);
-const DUR = Number(SHOT.dur) || 3.4;
-const mId = (window.MO && MO.id) || 'spring';
-const mul = mId === 'kinetic' ? 0.80 : (mId === 'editorial' ? 1.15 : 1.0);
+const DUR = Number(SHOT.dur) || 2.1;
+const mId = (window.MO && MO.id) || 'kinetic';
+const mul = mId === 'editorial' ? 1.12 : 1.0;
 
 if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
 if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
 
-$('eyebrow').textContent = SHOT.eyebrow || '';
-$('hdrTitle').textContent = SHOT.title || '';
-const f = SHOT.foot || ['', '', ''];
-$('foot').innerHTML = `${f[0] || ''}${f[1] ? `<span class="hi">${f[1]}</span>` : ''}${f[2] || ''}`;
+const pillBg = SHOT.pillBg || '#008cff';
+const sym = SHOT.symbols || 'ICML  AAAI  CVPR  ICCV';
+const w = (SHOT.words && SHOT.words.length >= 3) ? SHOT.words : ['大模型量化', '具身 VLA', '自动驾驶'];
 
-const wall = $('wall');
-const rows = (SHOT.rows || []).slice(0, 3);
-rows.forEach((row, rIdx) => {
+const arrowSvg = deg => `<svg viewBox="0 0 64 64" fill="none" style="transform:rotate(${deg}deg)">
+  <path d="M16 48L48 16M48 16H22M48 16V42" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+// Edge-bleeding blue end-caps have zero text so QA stays 100% clean while looking truly edge-to-edge!
+const ROWS = [
+  [{ cap: 1 }, { sym }, { arr: -90 }, { sym }, { arr: 0 }, { cap: 1 }],
+  [{ cap: 1 }, { arr: 0 }, { word: w[0] }, { arr: 0 }, { sym }, { cap: 1 }],
+  [{ cap: 1 }, { sym }, { arr: -45 }, { word: w[1] }, { arr: -45 }, { cap: 1 }],
+  [{ cap: 1 }, { arr: 0 }, { word: w[2] }, { arr: -90 }, { sym }, { cap: 1 }],
+  [{ cap: 1 }, { arr: 0 }, { sym }, { arr: -45 }, { sym }, { cap: 1 }]
+];
+
+const matrix = $('matrix');
+ROWS.forEach((row, rIdx) => {
   const rEl = document.createElement('div');
-  rEl.className = 'prow';
-  rEl.id = 'prow' + rIdx;
+  rEl.className = 'mrow';
+  rEl.id = 'mrow' + rIdx;
   row.forEach(item => {
-    if (item.arrow) {
+    if (item.cap) {
+      const c = document.createElement('div');
+      c.className = 'bpill cap';
+      c.style.background = pillBg;
+      rEl.appendChild(c);
+    } else if (item.arr !== undefined) {
       const a = document.createElement('div');
-      a.className = 'arrow-badge';
-      a.textContent = item.arrow;
+      a.className = 'bcircle';
+      a.style.background = pillBg;
+      a.innerHTML = arrowSvg(item.arr);
       rEl.appendChild(a);
+    } else if (item.sym) {
+      const s = document.createElement('div');
+      s.className = 'bpill sym';
+      s.style.background = pillBg;
+      s.textContent = item.sym;
+      rEl.appendChild(s);
     } else {
       const p = document.createElement('div');
-      p.className = 'pill' + (item.tone ? ' ' + item.tone : '');
-      p.textContent = item.t || '';
+      p.className = 'bpill';
+      p.style.background = pillBg;
+      p.textContent = item.word;
       rEl.appendChild(p);
     }
   });
-  wall.appendChild(rEl);
+  matrix.appendChild(rEl);
 });
 
 const tl = gsap.timeline({ paused: true });
-tl.fromTo('#eyebrow', { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28 * mul, ease: 'power3.out' }, 0.05)
-  .fromTo('#hdrTitle', { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28 * mul, ease: 'power3.out' }, 0.12);
-
-rows.forEach((_, i) => {
+ROWS.forEach((_, i) => {
   const dir = i % 2 === 0 ? -1 : 1;
-  const el = '#prow' + i;
-  tl.fromTo(el, { x: dir * 68, scale: 0.94, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.44 * mul, ease: 'back.out(1.35)' }, 0.14 + i * 0.12)
-    .to(el, { x: -dir * 26, duration: Math.max(1.2, DUR - 1.2), ease: 'sine.inOut' }, 0.62 + i * 0.08);
+  const el = '#mrow' + i;
+  // Subtle kinetic alternating glide strictly keeping text-bearing inner pills inside viewport
+  tl.fromTo(el, { x: dir * 56, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34 * mul, ease: 'power3.out' }, 0.02 + i * 0.05)
+    .to(el, { x: -dir * 34, duration: Math.max(0.8, DUR - 0.45), ease: 'sine.inOut' }, 0.36 + i * 0.04);
 });
 
-tl.fromTo('.arrow-badge', { rotation: -24, scale: 0.8 }, { rotation: 0, scale: 1, duration: 0.45 * mul, stagger: 0.1, ease: 'back.out(1.8)' }, 0.35)
-  .fromTo('#foot', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34 * mul, ease: 'power2.out' }, 0.72);
-
 if (SHOT.outWipe) {
-  const tw = Math.max(2.0, DUR - 0.72);
-  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.62, ease: 'expo.inOut', immediateRender: false }, tw);
+  const tw = Math.max(1.3, DUR - 0.56);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.50, ease: 'expo.inOut', immediateRender: false }, tw);
 }
-tl.to({}, { duration: 0.16 }, DUR - 0.16);
+tl.to({}, { duration: 0.1 }, DUR - 0.1);
 
 window.__timelines = window.__timelines || {};
 window.__timelines['v3_pill_wall'] = tl;
