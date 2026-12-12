@@ -1,0 +1,168 @@
+{
+  "slug": "v3_iscl_launch",
+  "title": "南京大学 ISCL 软硬协同高性能 AI 算法团队发布短片",
+  "theme": "paper-violet",
+  "motion": "kinetic",
+  "beats": [
+    {
+      "shot": "v3_slash_title",
+      "dur": 3.5,
+      "bg": "#ffffff",
+      "curtainBg": "#008cff",
+      "kicker": "NANJING UNIVERSITY · ISCL LAB",
+      "act1A": "软硬协同",
+      "act1B": " · 高性能 AI",
+      "act1Sub": "南京大学智能感知与通信实验室算法团队",
+      "badge": "NJU · ISCL",
+      "act2A": "AI 端侧部署 ",
+      "act2B": "极致优化",
+      "act2Sub": "从极端低比特量化到具身 VLA，打通算法到芯片最后一公里",
+      "peekNum": "16+",
+      "peekLbl": "CCF-A 顶会顶刊",
+      "outWipeType": "pill"
+    },
+    {
+      "shot": "v3_odometer",
+      "dur": 3.2,
+      "bg": "#f6ff1f",
+      "bgTo": "#fdfbc1",
+      "ink": "#008cff",
+      "kicker": "2023–2026 · CCF-A 持续爆发",
+      "tagRight": "高密度国际顶会与顶刊突破",
+      "cols": [
+        { "final": "1", "reel": ["0", "5", "8", "1"], "sub": "ICML / AAAI" },
+        { "final": "6", "reel": ["2", "4", "9", "6"], "sub": "CVPR / ICCV" },
+        { "final": "+", "reel": ["×", "↑", "★", "+"], "sub": "IJCAI / ICRA" },
+        { "final": "篇", "reel": ["项", "刊", "会", "篇"], "sub": "CCF-A 顶会顶刊" }
+      ],
+      "footPill": "ICML 2026 Spotlight · AAAI 2026 Oral",
+      "footNote": "硬核科研产出持续领跑端侧 AI 赛道",
+      "outWipeType": "blinds"
+    },
+    {
+      "shot": "v3_sky_collage",
+      "dur": 3.8,
+      "bg": "#2fa4ef",
+      "watermark": "ISCL",
+      "phraseA": ["突破", "算力", "瓶颈"],
+      "phraseB": ["极致", "端侧", "智算"],
+      "leftCard": {
+        "tag": "ICML 2026 Spotlight",
+        "metric": "Top 2%",
+        "title": "LiftQuant 极端低比特量化",
+        "desc": "连续位宽大模型端侧高效部署优化"
+      },
+      "rightCard": {
+        "tag": "AAAI 2026 Oral",
+        "metric": "Top 5%",
+        "title": "MoASE 自动驾驶专家",
+        "desc": "连续测试时自适应与动态混合专家"
+      },
+      "pills": [
+        "Q-Diffusion 入选 MIT 课程",
+        "MoLe-VLA 具身机器人动态跳层",
+        "FBQuant / PAT 剪训一体",
+        "RepCaM++ / BEVUDA++"
+      ],
+      "outWipeType": "blocks"
+    },
+    {
+      "shot": "v3_pill_wall",
+      "dur": 3.3,
+      "bg": "#ffffff",
+      "eyebrow": "CORE RESEARCH · 全栈方向矩阵",
+      "title": "覆盖端侧智能六大前沿战场",
+      "rows": [
+        [
+          { "t": "大模型量化" },
+          { "arrow": "↗" },
+          { "t": "ICML · AAAI", "tone": "navy" },
+          { "t": "端侧部署" }
+        ],
+        [
+          { "t": "具身 VLA", "tone": "yellow" },
+          { "t": "自动驾驶" },
+          { "arrow": "↖" },
+          { "t": "CVPR · ICCV", "tone": "sky" }
+        ],
+        [
+          { "t": "剪训一体" },
+          { "arrow": "↑" },
+          { "t": "3D 目标检测", "tone": "navy" },
+          { "t": "神经视频传输" }
+        ]
+      ],
+      "foot": ["端云协同与算法压缩双轮驱动，", "让前沿大模型真正跑在每一颗端侧芯片上", ""],
+      "outWipeType": "split"
+    },
+    {
+      "shot": "v3_ui_bento",
+      "dur": 3.8,
+      "bg": "#008cff",
+      "badge": "GLOBAL NETWORK · 产学研生态",
+      "titleTop": "海内外强强联动",
+      "titleBottom": "顶会科研直通产业",
+      "sub": "国际顶尖高校联合科研 · 一线科技企业深度协同",
+      "stepper": {
+        "label": "高水平论文累计",
+        "chip": "CCF-A",
+        "from": 6,
+        "to": 16,
+        "suffix": "+",
+        "cap": "2023–2026 持续刷新顶会记录"
+      },
+      "slider": {
+        "label": "2026 旗舰亮点",
+        "chip": "ICML",
+        "title": "Spotlight 录用",
+        "targetPct": 96,
+        "valueText": "Top 2%",
+        "cap": "LiftQuant 领衔极端低比特端侧量化"
+      },
+      "avatars": {
+        "label": "深度合作高校",
+        "chip": "9+ 顶尖机构",
+        "items": [
+          { "abbr": "PKU", "name": "北大", "color": "#008cff" },
+          { "abbr": "THU", "name": "清华", "color": "#7c3aed" },
+          { "abbr": "UCB", "name": "伯克利", "color": "#0f2b46" },
+          { "abbr": "UST", "name": "港科大", "color": "#059669" }
+        ],
+        "cap": "含 UCLA / UCSD / UCI / 港理工 / 上海 AI Lab"
+      },
+      "bars": {
+        "label": "合作一线企业",
+        "chip": "INDUSTRY",
+        "items": [
+          { "label": "大疆 · 端侧智算", "tag": "DJI", "pct": 94, "color": "#ff2d20" },
+          { "label": "阿里巴巴 · 模型优化", "tag": "Alibaba", "pct": 86, "color": "#008cff" },
+          { "label": "美团 · Panasonic · BMW", "tag": "Global", "pct": 80, "color": "#00b85c" }
+        ]
+      },
+      "outWipeType": "star"
+    },
+    {
+      "shot": "v3_avatar_sweep",
+      "dur": 3.8,
+      "bg": "#ffffff",
+      "monogram": "NJU",
+      "brand": "ISCL · NJU",
+      "tagline": "南京大学软硬协同高性能 AI 算法团队",
+      "subline": "欢迎大二 / 大三本科生及硕博同学加入（含暑期科研训练 · 抄送 {ldu, yuandu}@nju.edu.cn）",
+      "ctaTag": "联系加入",
+      "ctaText": "liuyijiang@smail.nju.edu.cn",
+      "tags": ["海内外顶尖合作网络", "软硬协同硬核实战", "高密度顶会发表支持"],
+      "orbs": [
+        { "text": "ICML", "color": "#008cff" },
+        { "text": "AAAI", "color": "#0f2b46" },
+        { "text": "CVPR", "color": "#ff6b00" },
+        { "text": "NJU",  "color": "#7c3aed" },
+        { "text": "DJI",  "color": "#ff2d20" },
+        { "text": "VLA",  "color": "#00b85c" },
+        { "text": "UCB",  "color": "#0284c7" },
+        { "text": "PKU",  "color": "#e11d48" },
+        { "text": "THU",  "color": "#6366f1" }
+      ]
+    }
+  ]
+}

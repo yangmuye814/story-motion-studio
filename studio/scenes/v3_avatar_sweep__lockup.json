@@ -1,0 +1,54 @@
+{
+  "dur": 3.8,
+  "bg": "#ffffff",
+  "monogram": "V3",
+  "brand": "BRIK · V3",
+  "tagline": "斜向徽标瀑布扫屏 · 品牌大字稳健落版",
+  "subline": "九枚圆形伙伴徽章对角线掠过，干脆利落切入主品牌与行动引导",
+  "ctaTag": "READY",
+  "ctaText": "github.com/yangmuye814/story-motion-studio",
+  "tags": [
+    "18 秒快闪发布",
+    "52 套积木模板",
+    "开源免费复刻"
+  ],
+  "orbs": [
+    {
+      "text": "UI",
+      "color": "#008cff"
+    },
+    {
+      "text": "3D",
+      "color": "#0f2b46"
+    },
+    {
+      "text": "FX",
+      "color": "#ff6b00"
+    },
+    {
+      "text": "V3",
+      "color": "#7c3aed"
+    },
+    {
+      "text": "QA",
+      "color": "#ff2d20"
+    },
+    {
+      "text": "AI",
+      "color": "#00b85c"
+    },
+    {
+      "text": "JS",
+      "color": "#0284c7"
+    },
+    {
+      "text": "PY",
+      "color": "#e11d48"
+    },
+    {
+      "text": "HD",
+      "color": "#6366f1"
+    }
+  ],
+  "shot": "v3_avatar_sweep"
+}

@@ -28,6 +28,7 @@ VALID_SHOTS = {
     "v3_question", "v3_myth", "v3_progress", "v3_delta", "v3_vs",
     "v3_spectrum", "v3_loop", "v3_relay", "v3_layers", "v3_hub", "v3_transition",
     "v3_before_after", "v3_pyramid", "v3_dialogue", "v3_spotlight", "v3_heatmap", "v3_sparkcards", "v3_pros_cons", "v3_roadmap", "v3_fork", "v3_blueprint",
+    "v3_slash_title", "v3_odometer", "v3_sky_collage", "v3_pill_wall", "v3_ui_bento", "v3_avatar_sweep",
 }
 DEFAULT_BG = {
     "v3_hook": "#f8f9fa", "v3_squeeze": "#1a73e8", "v3_compare": "#f8f9fa",
@@ -40,6 +41,7 @@ DEFAULT_BG = {
     "v3_checklist": "#fbbc04", "v3_equation": "#f8f9fa",
     "v3_question": "#ea4335", "v3_myth": "#f8f9fa", "v3_progress": "#1a73e8", "v3_delta": "#f8f9fa", "v3_vs": "#202124", "v3_spectrum": "#f8f9fa", "v3_loop": "#34a853", "v3_relay": "#f8f9fa", "v3_layers": "#f8f9fa", "v3_hub": "#1a73e8",
     "v3_before_after": "#f8f9fa", "v3_pyramid": "#f8f9fa", "v3_dialogue": "#f8f9fa", "v3_spotlight": "#fbbc04", "v3_heatmap": "#f8f9fa", "v3_sparkcards": "#1a73e8", "v3_pros_cons": "#f8f9fa", "v3_roadmap": "#f8f9fa", "v3_fork": "#f8f9fa", "v3_blueprint": "#202124",
+    "v3_slash_title": "#ffffff", "v3_odometer": "#f6ff1f", "v3_sky_collage": "#2fa4ef", "v3_pill_wall": "#ffffff", "v3_ui_bento": "#008cff", "v3_avatar_sweep": "#ffffff",
 }
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
@@ -117,8 +119,8 @@ def validate_file(path: str):
         bgs.append(bg)
 
         dur = b.get("dur")
-        if dur is not None and (not isinstance(dur, (int, float)) or dur < 3.5 or dur > 12.0):
-            errors.append(f"{tag} ({stype}): dur 建议在 3.5~12.0 秒，收到 {dur!r}")
+        if dur is not None and (not isinstance(dur, (int, float)) or dur < 2.2 or dur > 12.0):
+            errors.append(f"{tag} ({stype}): dur 建议在 2.2~12.0 秒，收到 {dur!r}")
 
         # Per-shot strict slot & typography overflow checks
         if stype == "v3_hook":

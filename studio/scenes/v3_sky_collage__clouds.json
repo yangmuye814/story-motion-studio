@@ -1,0 +1,34 @@
+{
+  "dur": 3.8,
+  "bg": "#2fa4ef",
+  "watermark": "V3",
+  "phraseA": [
+    "告别",
+    "冗长",
+    "排版"
+  ],
+  "phraseB": [
+    "专注",
+    "极致",
+    "表达"
+  ],
+  "leftCard": {
+    "tag": "云层视差",
+    "metric": "60fps",
+    "title": "多层矢量云朵缓移",
+    "desc": "明快天蓝渐变营造轻盈发布感"
+  },
+  "rightCard": {
+    "tag": "双卡拼贴",
+    "metric": "100%",
+    "title": "核心亮点左右夹击",
+    "desc": "中心大字自动换词零遮挡"
+  },
+  "pills": [
+    "轻量矢量 · 零外部图依赖",
+    "BRIK V3 · SKY COLLAGE",
+    "双语短句一键替换",
+    "100% 确定性逐帧复现"
+  ],
+  "shot": "v3_sky_collage"
+}

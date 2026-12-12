@@ -119,12 +119,18 @@
               "v3_pros_cons",
               "v3_roadmap",
               "v3_fork",
-              "v3_blueprint"
+              "v3_blueprint",
+              "v3_slash_title",
+              "v3_odometer",
+              "v3_sky_collage",
+              "v3_pill_wall",
+              "v3_ui_bento",
+              "v3_avatar_sweep"
             ]
           },
           "dur": {
             "type": "number",
-            "minimum": 3.5,
+            "minimum": 2.2,
             "maximum": 12.0
           },
           "bg": {

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "canvas": {
   "width": 1920,
   "height": 1080,
@@ -100,6 +100,37 @@
   }
  ],
  "recipes": [
+  {
+   "id": "fast_launch",
+   "name": "爆款快闪发布 / 团队招新宣发",
+   "desc": "6 镜 · 约 21s · 复刻 Venmo 级高节奏蓝白电光黄快闪宣发模板组",
+   "beats": [
+    {
+     "id": "v3_slash_title__launch",
+     "wipe": "pill"
+    },
+    {
+     "id": "v3_odometer__digits",
+     "wipe": "blinds"
+    },
+    {
+     "id": "v3_sky_collage__clouds",
+     "wipe": "blocks"
+    },
+    {
+     "id": "v3_pill_wall__matrix",
+     "wipe": "split"
+    },
+    {
+     "id": "v3_ui_bento__micro",
+     "wipe": "star"
+    },
+    {
+     "id": "v3_avatar_sweep__lockup",
+     "wipe": ""
+    }
+   ]
+  },
   {
    "id": "paper",
    "name": "论文精读 / 技术拆解",
@@ -1017,9 +1048,98 @@
    "name": "V3 输入引擎输出蓝图",
    "status": "ready",
    "dur": 5.2
+  },
+  {
+   "type": "v3_slash_title",
+   "genre": "opening",
+   "engine": "non-blender",
+   "name": "光束切字竖幕",
+   "status": "ready",
+   "dur": 3.6
+  },
+  {
+   "type": "v3_odometer",
+   "genre": "data",
+   "engine": "non-blender",
+   "name": "四列大数滚轮",
+   "status": "ready",
+   "dur": 3.4
+  },
+  {
+   "type": "v3_sky_collage",
+   "genre": "opening",
+   "engine": "non-blender",
+   "name": "蓝天云层拼贴",
+   "status": "ready",
+   "dur": 3.8
+  },
+  {
+   "type": "v3_pill_wall",
+   "genre": "arch",
+   "engine": "non-blender",
+   "name": "斜角胶囊矩阵",
+   "status": "ready",
+   "dur": 3.4
+  },
+  {
+   "type": "v3_ui_bento",
+   "genre": "arch",
+   "engine": "non-blender",
+   "name": "四角微交互UI",
+   "status": "ready",
+   "dur": 3.8
+  },
+  {
+   "type": "v3_avatar_sweep",
+   "genre": "opening",
+   "engine": "non-blender",
+   "name": "徽标瀑布落版",
+   "status": "ready",
+   "dur": 3.8
   }
  ],
  "items": [
+  {
+   "id": "v3_avatar_sweep__lockup",
+   "type": "v3_avatar_sweep",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "opening",
+   "label": "徽标瀑布落版",
+   "tag": "快闪V3",
+   "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "徽标瀑布落版",
+   "title": "徽标瀑布落版",
+   "titleParts": [
+    "徽标瀑布落版",
+    "",
+    ""
+   ],
+   "mechanism": "纯白画布上九枚彩色圆形伙伴/领域徽章沿对角线从左上向右下瀑布般掠过并清空舞台，随即绽放居中粗斜体品牌大字、招新/行动胶囊与三联标签。",
+   "bestFor": [
+    "品牌片尾定格落版",
+    "实验室招新/联系方式收尾",
+    "生态伙伴致谢与强记忆收束"
+   ],
+   "badFor": [
+    "复杂图表数据对比"
+   ],
+   "relations": [
+    "lockup",
+    "cta"
+   ],
+   "dur": 3.8,
+   "source": "scenes/v3_avatar_sweep__lockup.json",
+   "variants": {
+    "paper-violet": "preview/v3_avatar_sweep__lockup__paper-violet.html",
+    "dark-2d": "preview/v3_avatar_sweep__lockup__dark-2d.html"
+   }
+  },
   {
    "id": "v3_hook__brand",
    "type": "v3_hook",
@@ -1059,6 +1179,88 @@
    "variants": {
     "paper-violet": "preview/v3_hook__brand__paper-violet.html",
     "dark-2d": "preview/v3_hook__brand__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_sky_collage__clouds",
+   "type": "v3_sky_collage",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "opening",
+   "label": "蓝天云层拼贴",
+   "tag": "快闪V3",
+   "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "蓝天云层拼贴",
+   "title": "蓝天云层拼贴",
+   "titleParts": [
+    "蓝天云层拼贴",
+    "",
+    ""
+   ],
+   "mechanism": "明快天蓝渐变天空与多层矢量白云视差缓移，居中深蓝叠字完成痛点到方案的干脆换词，左右双斜角白卡与四角薄荷绿胶囊同步弹入。",
+   "bestFor": [
+    "轻盈明快的品牌主张切换",
+    "双项代表成果同屏展示",
+    "快闪宣传片中段情绪拉升"
+   ],
+   "badFor": [
+    "密集表格对比（用 v3_table）"
+   ],
+   "relations": [
+    "shift",
+    "highlight"
+   ],
+   "dur": 3.8,
+   "source": "scenes/v3_sky_collage__clouds.json",
+   "variants": {
+    "paper-violet": "preview/v3_sky_collage__clouds__paper-violet.html",
+    "dark-2d": "preview/v3_sky_collage__clouds__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_slash_title__launch",
+   "type": "v3_slash_title",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "opening",
+   "label": "光束切字竖幕",
+   "tag": "快闪V3",
+   "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "光束切字竖幕",
+   "title": "光束切字竖幕",
+   "titleParts": [
+    "光束切字竖幕",
+    "",
+    ""
+   ],
+   "mechanism": "纯白画布深蓝大字被三道斜向青蓝光带高速切过，随即品牌蓝竖幕从屏幕中心高速展开，无缝切换至白字核心主张与右下角数据角标。",
+   "bestFor": [
+    "爆款产品快闪发布开场",
+    "科研团队/实验室招新宣发",
+    "双幕节奏反转引入"
+   ],
+   "badFor": [
+    "长段落细节说明"
+   ],
+   "relations": [
+    "reveal",
+    "contrast"
+   ],
+   "dur": 3.6,
+   "source": "scenes/v3_slash_title__launch.json",
+   "variants": {
+    "paper-violet": "preview/v3_slash_title__launch__paper-violet.html",
+    "dark-2d": "preview/v3_slash_title__launch__dark-2d.html"
    }
   },
   {
@@ -2114,6 +2316,47 @@
    "variants": {
     "paper-violet": "preview/v3_metric__cotrain__paper-violet.html",
     "dark-2d": "preview/v3_metric__cotrain__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_odometer__digits",
+   "type": "v3_odometer",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "data",
+   "label": "四列大数滚轮",
+   "tag": "快闪V3",
+   "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "四列大数滚轮",
+   "title": "四列大数滚轮",
+   "titleParts": [
+    "四列大数滚轮",
+    "",
+    ""
+   ],
+   "mechanism": "四列等宽细线网格背景由电光黄渐变过渡至柔和奶油黄，四枚巨型高饱和品牌蓝数字/符号依次纵向滚轮翻牌并弹性定格。",
+   "bestFor": [
+    "核心战报数字一秒钉入",
+    "顶会论文总量/营收增速展示",
+    "高能快闪数据爆点"
+   ],
+   "badFor": [
+    "多系列连续趋势曲线（用 v3_chart / v3_line）"
+   ],
+   "relations": [
+    "magnitude",
+    "emphasis"
+   ],
+   "dur": 3.4,
+   "source": "scenes/v3_odometer__digits.json",
+   "variants": {
+    "paper-violet": "preview/v3_odometer__digits__paper-violet.html",
+    "dark-2d": "preview/v3_odometer__digits__dark-2d.html"
    }
   },
   {
@@ -5233,6 +5476,88 @@
    "variants": {
     "paper-violet": "preview/v3_bento__features__paper-violet.html",
     "dark-2d": "preview/v3_bento__features__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_pill_wall__matrix",
+   "type": "v3_pill_wall",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "arch",
+   "label": "斜角胶囊矩阵",
+   "tag": "快闪V3",
+   "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "斜角胶囊矩阵",
+   "title": "斜角动感胶囊墙 · 高密度关键词扫屏",
+   "titleParts": [
+    "斜角动感胶囊墙 · 高密度关键词扫屏",
+    "",
+    ""
+   ],
+   "mechanism": "纯白舞台中央呈现微倾 -3.8° 的三行高饱和蓝色圆角胶囊墙，穿插细线白底圆形方向箭头徽章，三行左右交错平移扫过屏幕。",
+   "bestFor": [
+    "研究方向/产品能力全景矩阵",
+    "顶会关键词/技术栈高密度扫屏",
+    "品牌特质快闪墙"
+   ],
+   "badFor": [
+    "严格先后因果步骤（用 v3_steps）"
+   ],
+   "relations": [
+    "taxonomy",
+    "coverage"
+   ],
+   "dur": 3.4,
+   "source": "scenes/v3_pill_wall__matrix.json",
+   "variants": {
+    "paper-violet": "preview/v3_pill_wall__matrix__paper-violet.html",
+    "dark-2d": "preview/v3_pill_wall__matrix__dark-2d.html"
+   }
+  },
+  {
+   "id": "v3_ui_bento__micro",
+   "type": "v3_ui_bento",
+   "engine": "non-blender",
+   "module": "brik-v3",
+   "genre": "arch",
+   "label": "四角微交互 UI",
+   "tag": "快闪V3",
+   "order": 1,
+   "caps": {
+    "skin": false,
+    "motion": true,
+    "fx": false
+   },
+   "typeName": "四角微交互UI",
+   "title": "四角微交互 UI",
+   "titleParts": [
+    "四角微交互 UI",
+    "",
+    ""
+   ],
+   "mechanism": "全屏高饱和品牌蓝底色居中呈现醒目白字主张，四角弹入四张纯白圆角微交互 UI 卡片：动态步进器、橙色进度滑杆、圆形伙伴头像与三色水平条。",
+   "bestFor": [
+    "产学研生态/平台多维能力总览",
+    "SaaS 或 App 功能微交互演示",
+    "四维证据同屏收束"
+   ],
+   "badFor": [
+    "单一深度公式或代码讲解（用 v3_code）"
+   ],
+   "relations": [
+    "ecosystem",
+    "overview"
+   ],
+   "dur": 3.8,
+   "source": "scenes/v3_ui_bento__micro.json",
+   "variants": {
+    "paper-violet": "preview/v3_ui_bento__micro__paper-violet.html",
+    "dark-2d": "preview/v3_ui_bento__micro__dark-2d.html"
    }
   },
   {

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>积木物理 V3 · 四角微交互 UI 卡片</title>
+<style>
+  @font-face{font-family:'HX';src:url('../../runtime/fonts/NotoSansSC-VF.ttf') format('truetype');font-weight:100 900;font-display:block;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#008cff);font-family:"HX","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--world-bg,#008cff);color:#ffffff}
+
+  /* Center headline in guaranteed clear safe zone */
+  .center-box{position:absolute;left:560px;right:560px;top:360px;height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:8}
+  .c-badge{display:inline-flex;padding:8px 22px;border-radius:999px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.32);font-size:19px;font-weight:900;letter-spacing:.14em;color:#f6ff1f;margin-bottom:20px;opacity:0}
+  .c-h1{font-size:76px;font-weight:900;line-height:1.12;letter-spacing:-.03em;color:#ffffff}
+  .c-h1 span{display:block}
+  .c-sub{margin-top:18px;font-size:25px;font-weight:700;color:rgba(255,255,255,.88);opacity:0}
+
+  /* 4 corner micro-UI cards */
+  .ucard{position:absolute;background:#ffffff;color:#0f2b46;border-radius:30px;padding:26px 30px;box-shadow:0 26px 58px rgba(15,43,70,.24);z-index:10;opacity:0}
+  .u-lbl{font-size:19px;font-weight:800;color:#64748b;letter-spacing:.04em;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+  .u-chip{padding:4px 12px;border-radius:999px;background:#e0f2fe;color:#008cff;font-size:15px;font-weight:900}
+
+  /* Card 1: Top-Left Stepper */
+  .c-tl{left:84px;top:72px;width:440px;height:258px}
+  .stepper{display:flex;align-items:center;justify-content:space-between;background:#f1f5f9;border-radius:999px;padding:10px 14px;margin-top:18px}
+  .st-btn{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900}
+  .st-btn.minus{background:#ffffff;color:#0f2b46;box-shadow:0 6px 14px rgba(15,43,70,.08)}
+  .st-btn.plus{background:#008cff;color:#ffffff;box-shadow:0 8px 18px rgba(0,140,255,.32)}
+  .st-val{font-size:52px;font-weight:900;color:#0f2b46;font-variant-numeric:tabular-nums}
+  .st-cap{margin-top:14px;font-size:18px;font-weight:700;color:#475569;text-align:center}
+
+  /* Card 2: Top-Right Slider */
+  .c-tr{right:84px;top:72px;width:460px;height:258px}
+  .sl-head{display:flex;align-items:baseline;justify-content:space-between;margin-top:6px}
+  .sl-title{font-size:28px;font-weight:900;color:#0f2b46}
+  .sl-pct{font-size:38px;font-weight:900;color:#ff6b00;font-variant-numeric:tabular-nums}
+  .sl-track{position:relative;height:22px;border-radius:999px;background:#e2e8f0;margin-top:26px}
+  .sl-fill{position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:999px;background:linear-gradient(90deg,#ff6b00,#fbbc04)}
+  .sl-thumb{position:absolute;top:50%;left:0%;width:38px;height:38px;margin-top:-19px;margin-left:-19px;border-radius:50%;background:#ffffff;border:5px solid #ff6b00;box-shadow:0 8px 18px rgba(255,107,0,.34)}
+  .sl-cap{margin-top:22px;font-size:18px;font-weight:700;color:#475569}
+
+  /* Card 3: Bottom-Left Avatars */
+  .c-bl{left:84px;bottom:76px;width:460px;height:264px}
+  .av-row{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+  .av-item{display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0}
+  .av-circ{position:relative;width:82px;height:82px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#ffffff;box-shadow:0 10px 22px rgba(15,43,70,.14)}
+  .av-dot{position:absolute;right:2px;bottom:2px;width:18px;height:18px;border-radius:50%;background:#22c55e;border:3px solid #ffffff}
+  .av-name{font-size:17px;font-weight:800;color:#0f2b46}
+  .av-cap{margin-top:14px;font-size:18px;font-weight:700;color:#475569}
+
+  /* Card 4: Bottom-Right Stacked Bars */
+  .c-br{right:84px;bottom:76px;width:460px;height:264px}
+  .bars{display:flex;flex-direction:column;gap:16px;margin-top:12px}
+  .b-row{display:flex;align-items:center;gap:14px}
+  .b-track{flex:1;height:34px;border-radius:999px;background:#f1f5f9;position:relative}
+  .b-fill{height:100%;border-radius:999px;width:0%;display:flex;align-items:center;padding-left:16px;font-size:16px;font-weight:900;color:#ffffff;white-space:nowrap}
+  .b-tag{width:86px;text-align:right;font-size:18px;font-weight:900;color:#0f2b46}
+
+  #wipe{position:absolute;left:960px;top:540px;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;opacity:0;z-index:50;pointer-events:none}
+</style>
+<link rel="stylesheet" href="../../runtime/fx-pack.css">
+<link rel="stylesheet" href="../../runtime/fx.css">
+<script src="../../runtime/fx.js"></script>
+<script src="../../runtime/motion.js"></script>
+<script src="../../runtime/v3_transitions.js"></script>
+<style id="theme-tokens">:root{--paper:#131314;--paper-2:#17181a;--panel:#1e1f22;--panel-2:#282a2e;--ink:#e8eaed;--ink-2:#d2d6dc;--ink-3:#bdc1c6;--muted:#9aa0a6;--muted-2:#80868b;--faint:#5f6368;--acc:#8ab4f8;--acc-l:#aecbfa;--acc-d:#4285f4;--sec:#81c995;--warn:#fdd663;--err:#f28b82;--edge:#5f6368;--hair:#35383e;--sheen:#ffffff;--shade:#000000;--on-acc:#0e1117;--glow:#28559a;--grid:#343b48;--post:#000000;--sweep:#8ab4f8;}</style>
+</head>
+<body>
+<div id="stage" data-composition-id="v3_ui_bento" data-width="1920" data-height="1080" data-duration="3.8">
+  <div class="center-box">
+    <div class="c-badge" id="cBadge"></div>
+    <div class="c-h1"><span id="cT0"></span><span id="cT1"></span></div>
+    <div class="c-sub" id="cSub"></div>
+  </div>
+
+  <!-- Top-Left Stepper -->
+  <div class="ucard c-tl" id="cardTL">
+    <div class="u-lbl"><span id="tlLbl"></span><span class="u-chip" id="tlChip"></span></div>
+    <div class="stepper">
+      <div class="st-btn minus">−</div>
+      <div class="st-val" id="stVal">0</div>
+      <div class="st-btn plus" id="stPlus">+</div>
+    </div>
+    <div class="st-cap" id="tlCap"></div>
+  </div>
+
+  <!-- Top-Right Slider -->
+  <div class="ucard c-tr" id="cardTR">
+    <div class="u-lbl"><span id="trLbl"></span><span class="u-chip" id="trChip"></span></div>
+    <div class="sl-head">
+      <div class="sl-title" id="trTitle"></div>
+      <div class="sl-pct" id="trPct">0%</div>
+    </div>
+    <div class="sl-track">
+      <div class="sl-fill" id="slFill"></div>
+      <div class="sl-thumb" id="slThumb"></div>
+    </div>
+    <div class="sl-cap" id="trCap"></div>
+  </div>
+
+  <!-- Bottom-Left Avatars -->
+  <div class="ucard c-bl" id="cardBL">
+    <div class="u-lbl"><span id="blLbl"></span><span class="u-chip" id="blChip"></span></div>
+    <div class="av-row" id="avRow"></div>
+    <div class="av-cap" id="blCap"></div>
+  </div>
+
+  <!-- Bottom-Right Stacked Bars -->
+  <div class="ucard c-br" id="cardBR">
+    <div class="u-lbl"><span id="brLbl"></span><span class="u-chip" id="brChip"></span></div>
+    <div class="bars" id="bars"></div>
+  </div>
+
+  <div id="wipe"></div>
+</div>
+<script src="../../runtime/gsap.min.js"></script>
+<script src="../../runtime/board.js"></script>
+<script>window.SHOT = {"dur":3.8,"bg":"#008cff","badge":"BRIK V3 · MICRO UI BENTO","titleTop":"四角微交互卡片","titleBottom":"一眼看懂核心能力","sub":"步进器 · 进度滑杆 · 成员头像 · 彩色柱条同屏共振","stepper":{"label":"可复用积木库","chip":"MODULES","from":24,"to":52,"suffix":"+","cap":"覆盖开场 / 数据 / 对比 / 流程 / 架构"},"slider":{"label":"渲染确定性","chip":"QA PASS","title":"硬指标通过率","targetPct":96,"valueText":"100%","cap":"零重叠 · 零裁切 · 逐帧可复现"},"avatars":{"label":"跨平台协同","chip":"READY","items":[{"abbr":"PY","name":"脚本引擎","color":"#008cff"},{"abbr":"JS","name":"物理动效","color":"#7c3aed"},{"abbr":"3D","name":"棚拍资产","color":"#0f2b46"},{"abbr":"AI","name":"任意模型","color":"#059669"}],"cap":"无需 AE / PR，纯 JSON 驱动出片"},"bars":{"label":"多维度提效","chip":"BENCH","items":[{"label":"快闪宣发节奏","tag":"18s","pct":95,"color":"#ff2d20"},{"label":"论文科普拆解","tag":"40s","pct":86,"color":"#008cff"},{"label":"一键换皮复刻","tag":"30s","pct":78,"color":"#00b85c"}]}};window.THEME = {"id":"dark-2d","c":{"paper":"#131314","paper2":"#17181a","ink":"#e8eaed","ink2":"#d2d6dc","ink3":"#bdc1c6","muted":"#9aa0a6","muted2":"#80868b","faint":"#5f6368","acc":"#8ab4f8","accL":"#aecbfa","accD":"#4285f4","sec":"#81c995","warn":"#fdd663","err":"#f28b82","edge":"#5f6368","panel":"#1e1f22","panel2":"#282a2e","sheen":"#ffffff","shade":"#000000","onAcc":"#0e1117","glow":"#28559a","grid":"#343b48","post":"#000000","sweep":"#8ab4f8","hair":"#35383e"},"fx":{"paperA":"#141821","paperB":"#0d0f14","tint1":"#2558b0","tint2":"#186240","tint3":"#5b4114","intensity":1.25,"dot":0.045,"fiber":0.035,"sweepMul":0.85,"grain":0.02}};window.MOTION_CFG = {"motion":"spring"};window.T = k => (window.THEME.c[k] || '');</script>
+<script>
+/* ================= 槽位（build.py 会在这一行前注入 window.SHOT） ================= */
+const SHOT = Object.assign({
+  dur: 3.8,
+  bg: '#008cff',
+  badge: 'ECOSYSTEM · 协同网络',
+  titleTop: '产学研深度联动',
+  titleBottom: '链接全球顶尖科研',
+  sub: '国际顶尖高校联合指导 · 头部企业真场景实战',
+  stepper: { label: '近年高水平论文', chip: 'CCF-A', from: 6, to: 16, suffix: '+', cap: 'ICML / AAAI / CVPR / ICCV / IJCAI' },
+  slider: { label: '最新代表突破', chip: '2026', title: 'ICML Spotlight', targetPct: 92, valueText: 'Top 2%', cap: 'LiftQuant + MoASE 双项重磅入选' },
+  avatars: {
+    label: '海内外合作高校', chip: '9+ 机构',
+    items: [
+      { abbr: 'PKU', name: '北大', color: '#008cff' },
+      { abbr: 'THU', name: '清华', color: '#7c3aed' },
+      { abbr: 'UCB', name: '伯克利', color: '#0f2b46' },
+      { abbr: 'UST', name: '港科大', color: '#059669' }
+    ],
+    cap: '覆盖港理工 / UCLA / UCSD / 上海 AI Lab'
+  },
+  bars: {
+    label: '产业深度合作', chip: '头部企业',
+    items: [
+      { label: '大疆 · 端侧智算', tag: 'DJI', pct: 94, color: '#ff2d20' },
+      { label: '阿里 · 大模型优化', tag: 'Alibaba', pct: 86, color: '#008cff' },
+      { label: '美团 · BMW 车端', tag: 'Industry', pct: 78, color: '#00b85c' }
+    ]
+  },
+  outWipe: ''
+}, window.SHOT || {});
+
+const $ = id => document.getElementById(id);
+const DUR = Number(SHOT.dur) || 3.8;
+const mId = (window.MO && MO.id) || 'spring';
+const mul = mId === 'kinetic' ? 0.82 : (mId === 'editorial' ? 1.15 : 1.0);
+
+if (SHOT.bg) $('stage').style.setProperty('--world-bg', SHOT.bg);
+if (SHOT.outWipe) $('wipe').style.background = SHOT.outWipe;
+
+$('cBadge').textContent = SHOT.badge || '';
+$('cT0').textContent = SHOT.titleTop || '';
+$('cT1').textContent = SHOT.titleBottom || '';
+$('cSub').textContent = SHOT.sub || '';
+
+// Card 1
+const st = SHOT.stepper || {};
+$('tlLbl').textContent = st.label || '';
+$('tlChip').textContent = st.chip || '';
+$('tlCap').textContent = st.cap || '';
+const stFrom = Number(st.from ?? 0), stTo = Number(st.to ?? 10), stSuf = st.suffix || '';
+$('stVal').textContent = stFrom + stSuf;
+
+// Card 2
+const sl = SHOT.slider || {};
+$('trLbl').textContent = sl.label || '';
+$('trChip').textContent = sl.chip || '';
+$('trTitle').textContent = sl.title || '';
+$('trCap').textContent = sl.cap || '';
+$('trPct').textContent = sl.valueText || '0%';
+const targetPct = Math.max(15, Math.min(98, Number(sl.targetPct ?? 88)));
+
+// Card 3
+const av = SHOT.avatars || {};
+$('blLbl').textContent = av.label || '';
+$('blChip').textContent = av.chip || '';
+$('blCap').textContent = av.cap || '';
+const avRow = $('avRow');
+(av.items || []).slice(0, 4).forEach(it => {
+  const d = document.createElement('div');
+  d.className = 'av-item';
+  d.innerHTML = `<div class="av-circ" style="background:${it.color || '#008cff'}">${it.abbr || ''}<span class="av-dot"></span></div><div class="av-name">${it.name || ''}</div>`;
+  avRow.appendChild(d);
+});
+
+// Card 4
+const br = SHOT.bars || {};
+$('brLbl').textContent = br.label || '';
+$('brChip').textContent = br.chip || '';
+const barsEl = $('bars');
+const barItems = (br.items || []).slice(0, 3);
+barItems.forEach((it, idx) => {
+  const row = document.createElement('div');
+  row.className = 'b-row';
+  row.innerHTML = `<div class="b-track"><div class="b-fill" id="bf${idx}" style="background:${it.color || '#008cff'}">${it.label || ''}</div></div><div class="b-tag">${it.tag || ''}</div>`;
+  barsEl.appendChild(row);
+});
+
+const tl = gsap.timeline({ paused: true });
+const stProxy = { v: stFrom };
+
+tl.fromTo('#cBadge', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28 * mul, ease: 'power3.out' }, 0.06)
+  .fromTo('#cT0', { y: 34, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.36 * mul, ease: 'power4.out' }, 0.12)
+  .fromTo('#cT1', { y: 34, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.36 * mul, ease: 'power4.out' }, 0.20)
+  .fromTo('#cSub', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.30 * mul, ease: 'power2.out' }, 0.32)
+  // 4 micro-UI cards fly in from 4 corners
+  .fromTo('#cardTL', { x: -60, y: -40, scale: 0.9, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.44 * mul, ease: 'back.out(1.45)' }, 0.24)
+  .fromTo('#cardTR', { x: 60, y: -40, scale: 0.9, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.44 * mul, ease: 'back.out(1.45)' }, 0.32)
+  .fromTo('#cardBL', { x: -60, y: 40, scale: 0.9, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.44 * mul, ease: 'back.out(1.45)' }, 0.40)
+  .fromTo('#cardBR', { x: 60, y: 40, scale: 0.9, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.44 * mul, ease: 'back.out(1.45)' }, 0.48)
+  // Micro-interactions inside cards
+  .to(stProxy, {
+    v: stTo,
+    duration: 0.85 * mul,
+    ease: 'power2.out',
+    onUpdate: () => { $('stVal').textContent = Math.round(stProxy.v) + stSuf; }
+  }, 0.54)
+  .fromTo('#stPlus', { scale: 1 }, { scale: 1.16, duration: 0.14, yoyo: true, repeat: 3, ease: 'power1.inOut', immediateRender: false }, 0.56)
+  .to('#slFill', { width: targetPct + '%', duration: 0.82 * mul, ease: 'expo.out' }, 0.60)
+  .to('#slThumb', { left: targetPct + '%', duration: 0.82 * mul, ease: 'expo.out' }, 0.60)
+  .fromTo('.av-item', { y: 20, scale: 0.78, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.34 * mul, stagger: 0.09 * mul, ease: 'back.out(1.6)' }, 0.66);
+
+barItems.forEach((it, idx) => {
+  const pct = Math.max(32, Math.min(100, Number(it.pct ?? 80)));
+  tl.to('#bf' + idx, { width: pct + '%', duration: 0.64 * mul, ease: 'expo.out' }, 0.72 + idx * 0.12);
+});
+
+if (SHOT.outWipe) {
+  const tw = Math.max(2.3, DUR - 0.72);
+  tl.fromTo('#wipe', { opacity: 1, scale: 0.2 }, { scale: 26, duration: 0.62, ease: 'expo.inOut', immediateRender: false }, tw);
+}
+tl.to({}, { duration: 0.16 }, DUR - 0.16);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['v3_ui_bento'] = tl;
+tl.time(0, false);
+</script>
+
+<script>
+(function () {
+  var host = window.parent, solo = host === window;
+  var DUR = 3.80, t = 0, playing = true, speed = 1, last = 0, TLS = null;
+
+  function send(m) {
+    if (solo) return;
+    m.__sm = 'gallery';
+    try { host.postMessage(m, '*'); } catch (e) {}
+  }
+  function seek(x) { for (var k in TLS) { var tl = TLS[k]; tl.pause(); tl.time(x, false); } }
+
+  function loop(now) {
+    if (playing) {
+      if (!last) last = now;
+      t += Math.min(0.25, (now - last) / 1000) * speed;
+      if (t >= DUR) { t = DUR; playing = false; send({ cmd: 'end' }); }
+      seek(t);
+    }
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  function boot(n) {
+    TLS = window.__timelines;
+    if (!TLS || !Object.keys(TLS).length) {
+      if ((n || 0) < 60) return setTimeout(function () { boot((n || 0) + 1); }, 50);
+      return;
+    }
+    seek(0);
+    send({ cmd: 'ready', dur: DUR });
+    requestAnimationFrame(loop);
+    setInterval(function () {
+      send({ cmd: 'tick', t: t, paused: !playing, dur: DUR });
+    }, 100);
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.__sm !== 'gallery' || !d.cmd) return;
+    if (d.cmd === 'pause') playing = false;
+    else if (d.cmd === 'play') { if (t >= DUR - 0.05) t = 0; playing = true; last = 0; }
+    else if (d.cmd === 'seek') { playing = false; t = Math.max(0, Math.min(DUR, d.t || 0)); seek(t); }
+    else if (d.cmd === 'speed') speed = d.v || 1;
+    else if (d.cmd === 'reset') { t = 0; seek(0); }
+  });
+
+  if (document.readyState === 'complete') boot(0);
+  else window.addEventListener('load', function () { boot(0); });
+})();
+</script>
+</body>
+</html>

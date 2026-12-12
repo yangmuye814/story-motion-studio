@@ -230,6 +230,12 @@ SCENE_META = {
     "v3_roadmap__scurve": {"genre": "process", "label": "S形弯道路线图", "tag": "积木V3", "order": 4},
     "v3_fork__routing": {"genre": "process", "label": "一分三路由分流", "tag": "积木V3", "order": 4},
     "v3_blueprint__io": {"genre": "arch", "label": "输入引擎输出蓝图", "tag": "积木V3", "order": 4},
+    "v3_slash_title__launch": {"genre": "opening", "label": "光束切字竖幕", "tag": "快闪V3", "order": 1},
+    "v3_odometer__digits": {"genre": "data", "label": "四列大数滚轮", "tag": "快闪V3", "order": 1},
+    "v3_sky_collage__clouds": {"genre": "opening", "label": "蓝天云层拼贴", "tag": "快闪V3", "order": 1},
+    "v3_pill_wall__matrix": {"genre": "arch", "label": "斜角胶囊矩阵", "tag": "快闪V3", "order": 1},
+    "v3_ui_bento__micro": {"genre": "arch", "label": "四角微交互 UI", "tag": "快闪V3", "order": 1},
+    "v3_avatar_sweep__lockup": {"genre": "opening", "label": "徽标瀑布落版", "tag": "快闪V3", "order": 1},
 }
 
 # 独立模块定义：积木物理 V3（BUCK × Google 明快几何物理风）
@@ -242,6 +248,7 @@ BRIK_V3_TYPES = {
     "v3_question", "v3_myth", "v3_progress", "v3_delta", "v3_vs",
     "v3_spectrum", "v3_loop", "v3_relay", "v3_layers", "v3_hub", "v3_transition",
     "v3_before_after", "v3_pyramid", "v3_dialogue", "v3_spotlight", "v3_heatmap", "v3_sparkcards", "v3_pros_cons", "v3_roadmap", "v3_fork", "v3_blueprint",
+    "v3_slash_title", "v3_odometer", "v3_sky_collage", "v3_pill_wall", "v3_ui_bento", "v3_avatar_sweep",
 }
 
 

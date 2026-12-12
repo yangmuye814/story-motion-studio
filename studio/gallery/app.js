@@ -536,7 +536,7 @@
   }
 
   /* ---------- 启动 ---------- */
-  fetch('data.json?v=8', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+  fetch('data.json?v=9', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
     S.data = d; S.items = d.items;
     var nBld = d.items.filter(function (x) { return x.engine === 'blender'; }).length;
     var nBrik = d.items.filter(function (x) { return x.module === 'brik-v3'; }).length;

@@ -1,5 +1,36 @@
 [
   {
+    "id": "fast_launch",
+    "name": "爆款快闪发布 / 团队招新宣发",
+    "desc": "6 镜 · 约 21s · 复刻 Venmo 级高节奏蓝白电光黄快闪宣发模板组",
+    "beats": [
+      {
+        "id": "v3_slash_title__launch",
+        "wipe": "pill"
+      },
+      {
+        "id": "v3_odometer__digits",
+        "wipe": "blinds"
+      },
+      {
+        "id": "v3_sky_collage__clouds",
+        "wipe": "blocks"
+      },
+      {
+        "id": "v3_pill_wall__matrix",
+        "wipe": "split"
+      },
+      {
+        "id": "v3_ui_bento__micro",
+        "wipe": "star"
+      },
+      {
+        "id": "v3_avatar_sweep__lockup",
+        "wipe": ""
+      }
+    ]
+  },
+  {
     "id": "paper",
     "name": "论文精读 / 技术拆解",
     "desc": "8 镜 · 约 40s · 从悬念痛点到架构实验对比闭环",

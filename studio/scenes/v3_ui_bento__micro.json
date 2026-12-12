@@ -1,0 +1,76 @@
+{
+  "dur": 3.8,
+  "bg": "#008cff",
+  "badge": "BRIK V3 · MICRO UI BENTO",
+  "titleTop": "四角微交互卡片",
+  "titleBottom": "一眼看懂核心能力",
+  "sub": "步进器 · 进度滑杆 · 成员头像 · 彩色柱条同屏共振",
+  "stepper": {
+    "label": "可复用积木库",
+    "chip": "MODULES",
+    "from": 24,
+    "to": 52,
+    "suffix": "+",
+    "cap": "覆盖开场 / 数据 / 对比 / 流程 / 架构"
+  },
+  "slider": {
+    "label": "渲染确定性",
+    "chip": "QA PASS",
+    "title": "硬指标通过率",
+    "targetPct": 96,
+    "valueText": "100%",
+    "cap": "零重叠 · 零裁切 · 逐帧可复现"
+  },
+  "avatars": {
+    "label": "跨平台协同",
+    "chip": "READY",
+    "items": [
+      {
+        "abbr": "PY",
+        "name": "脚本引擎",
+        "color": "#008cff"
+      },
+      {
+        "abbr": "JS",
+        "name": "物理动效",
+        "color": "#7c3aed"
+      },
+      {
+        "abbr": "3D",
+        "name": "棚拍资产",
+        "color": "#0f2b46"
+      },
+      {
+        "abbr": "AI",
+        "name": "任意模型",
+        "color": "#059669"
+      }
+    ],
+    "cap": "无需 AE / PR，纯 JSON 驱动出片"
+  },
+  "bars": {
+    "label": "多维度提效",
+    "chip": "BENCH",
+    "items": [
+      {
+        "label": "快闪宣发节奏",
+        "tag": "18s",
+        "pct": 95,
+        "color": "#ff2d20"
+      },
+      {
+        "label": "论文科普拆解",
+        "tag": "40s",
+        "pct": 86,
+        "color": "#008cff"
+      },
+      {
+        "label": "一键换皮复刻",
+        "tag": "30s",
+        "pct": 78,
+        "color": "#00b85c"
+      }
+    ]
+  },
+  "shot": "v3_ui_bento"
+}

@@ -2503,6 +2503,225 @@
       "relations": [
         "assertion"
       ]
+    },
+    {
+      "type": "v3_slash_title",
+      "genre": "opening",
+      "title": "光束切字竖幕",
+      "file": "shots/v3_slash_title.html",
+      "dur": 3.6,
+      "status": "ready",
+      "mechanism": "纯白画布深蓝大字被三道斜向青蓝光带高速切过，随即品牌蓝竖幕从屏幕中心高速展开，无缝切换至白字核心主张与右下角数据角标。",
+      "slots": {
+        "kicker": "第一幕顶部小标",
+        "act1A": "第一幕主标题前缀",
+        "act1B": "第一幕主标题后缀",
+        "act1Sub": "第一幕副标题",
+        "curtainBg": "竖幕颜色 HEX",
+        "badge": "第二幕顶部徽章",
+        "act2A": "第二幕主标题白字",
+        "act2B": "第二幕主标题亮黄高亮",
+        "act2Sub": "第二幕副标题",
+        "peekNum": "右下角弹出大数字",
+        "peekLbl": "右下角弹出说明",
+        "dur": "时长秒"
+      },
+      "best_for": [
+        "爆款产品快闪发布开场",
+        "科研团队/实验室招新宣发",
+        "双幕节奏反转引入"
+      ],
+      "bad_for": [
+        "长段落细节说明"
+      ],
+      "examples": [
+        "scenes/v3_slash_title__launch.json"
+      ],
+      "relations": [
+        "reveal",
+        "contrast"
+      ],
+      "engine": "non-blender",
+      "module": "brik-v3"
+    },
+    {
+      "type": "v3_odometer",
+      "genre": "data",
+      "title": "四列大数滚轮",
+      "file": "shots/v3_odometer.html",
+      "dur": 3.4,
+      "status": "ready",
+      "mechanism": "四列等宽细线网格背景由电光黄渐变过渡至柔和奶油黄，四枚巨型高饱和品牌蓝数字/符号依次纵向滚轮翻牌并弹性定格。",
+      "slots": {
+        "bg": "起始底色（默认电光黄 #f6ff1f）",
+        "bgTo": "过渡底色（默认奶油黄 #fdfbc1）",
+        "ink": "大数字颜色（默认 #008cff）",
+        "kicker": "左上角黑底黄字标签",
+        "tagRight": "右上角说明短语",
+        "cols": "[{final, reel, sub}] 4 列滚轮配置",
+        "footPill": "底部蓝底胶囊亮点",
+        "footNote": "底部补充说明",
+        "dur": "时长秒"
+      },
+      "best_for": [
+        "核心战报数字一秒钉入",
+        "顶会论文总量/营收增速展示",
+        "高能快闪数据爆点"
+      ],
+      "bad_for": [
+        "多系列连续趋势曲线（用 v3_chart / v3_line）"
+      ],
+      "examples": [
+        "scenes/v3_odometer__digits.json"
+      ],
+      "relations": [
+        "magnitude",
+        "emphasis"
+      ],
+      "engine": "non-blender",
+      "module": "brik-v3"
+    },
+    {
+      "type": "v3_sky_collage",
+      "genre": "opening",
+      "title": "蓝天云层拼贴",
+      "file": "shots/v3_sky_collage.html",
+      "dur": 3.8,
+      "status": "ready",
+      "mechanism": "明快天蓝渐变天空与多层矢量白云视差缓移，居中深蓝叠字完成痛点到方案的干脆换词，左右双斜角白卡与四角薄荷绿胶囊同步弹入。",
+      "slots": {
+        "watermark": "背景大字水印",
+        "phraseA": "[行1, 行2, 行3] 第一组居中大字",
+        "phraseB": "[行1, 行2, 行3] 第二组换词大字",
+        "leftCard": "{tag, metric, title, desc} 左侧亮点卡",
+        "rightCard": "{tag, metric, title, desc} 右侧亮点卡",
+        "pills": "[文案1..4] 四角悬浮标签胶囊",
+        "dur": "时长秒"
+      },
+      "best_for": [
+        "轻盈明快的品牌主张切换",
+        "双项代表成果同屏展示",
+        "快闪宣传片中段情绪拉升"
+      ],
+      "bad_for": [
+        "密集表格对比（用 v3_table）"
+      ],
+      "examples": [
+        "scenes/v3_sky_collage__clouds.json"
+      ],
+      "relations": [
+        "shift",
+        "highlight"
+      ],
+      "engine": "non-blender",
+      "module": "brik-v3"
+    },
+    {
+      "type": "v3_pill_wall",
+      "genre": "arch",
+      "title": "斜角胶囊矩阵",
+      "file": "shots/v3_pill_wall.html",
+      "dur": 3.4,
+      "status": "ready",
+      "mechanism": "纯白舞台中央呈现微倾 -3.8° 的三行高饱和蓝色圆角胶囊墙，穿插细线白底圆形方向箭头徽章，三行左右交错平移扫过屏幕。",
+      "slots": {
+        "eyebrow": "左上角蓝底浅色眉标",
+        "title": "右上角标题短语",
+        "rows": "3 行数组，元素为 {t, tone?} 或 {arrow}",
+        "foot": "[前缀, 高亮, 后缀] 底部结论",
+        "dur": "时长秒"
+      },
+      "best_for": [
+        "研究方向/产品能力全景矩阵",
+        "顶会关键词/技术栈高密度扫屏",
+        "品牌特质快闪墙"
+      ],
+      "bad_for": [
+        "严格先后因果步骤（用 v3_steps）"
+      ],
+      "examples": [
+        "scenes/v3_pill_wall__matrix.json"
+      ],
+      "relations": [
+        "taxonomy",
+        "coverage"
+      ],
+      "engine": "non-blender",
+      "module": "brik-v3"
+    },
+    {
+      "type": "v3_ui_bento",
+      "genre": "arch",
+      "title": "四角微交互UI",
+      "file": "shots/v3_ui_bento.html",
+      "dur": 3.8,
+      "status": "ready",
+      "mechanism": "全屏高饱和品牌蓝底色居中呈现醒目白字主张，四角弹入四张纯白圆角微交互 UI 卡片：动态步进器、橙色进度滑杆、圆形伙伴头像与三色水平条。",
+      "slots": {
+        "badge": "居中顶部黄字小标",
+        "titleTop": "居中第一行大字",
+        "titleBottom": "居中第二行大字",
+        "sub": "居中副标题",
+        "stepper": "{label, chip, from, to, suffix, cap} 左上步进器卡",
+        "slider": "{label, chip, title, targetPct, valueText, cap} 右上滑杆卡",
+        "avatars": "{label, chip, items:[{abbr,name,color}], cap} 左下头像卡",
+        "bars": "{label, chip, items:[{label,tag,pct,color}]} 右下彩色条卡",
+        "dur": "时长秒"
+      },
+      "best_for": [
+        "产学研生态/平台多维能力总览",
+        "SaaS 或 App 功能微交互演示",
+        "四维证据同屏收束"
+      ],
+      "bad_for": [
+        "单一深度公式或代码讲解（用 v3_code）"
+      ],
+      "examples": [
+        "scenes/v3_ui_bento__micro.json"
+      ],
+      "relations": [
+        "ecosystem",
+        "overview"
+      ],
+      "engine": "non-blender",
+      "module": "brik-v3"
+    },
+    {
+      "type": "v3_avatar_sweep",
+      "genre": "opening",
+      "title": "徽标瀑布落版",
+      "file": "shots/v3_avatar_sweep.html",
+      "dur": 3.8,
+      "status": "ready",
+      "mechanism": "纯白画布上九枚彩色圆形伙伴/领域徽章沿对角线从左上向右下瀑布般掠过并清空舞台，随即绽放居中粗斜体品牌大字、招新/行动胶囊与三联标签。",
+      "slots": {
+        "monogram": "圆形主徽章短字",
+        "brand": "超大斜体主品牌词",
+        "tagline": "主副标题",
+        "subline": "补充说明/招新对象",
+        "ctaTag": "黑色胶囊内的亮黄标签",
+        "ctaText": "联系邮箱或网址",
+        "tags": "[标签1, 标签2, 标签3] 底部三联胶囊",
+        "orbs": "[{text, color}] 9 枚斜向掠过的圆形徽章",
+        "dur": "时长秒"
+      },
+      "best_for": [
+        "品牌片尾定格落版",
+        "实验室招新/联系方式收尾",
+        "生态伙伴致谢与强记忆收束"
+      ],
+      "bad_for": [
+        "复杂图表数据对比"
+      ],
+      "examples": [
+        "scenes/v3_avatar_sweep__lockup.json"
+      ],
+      "relations": [
+        "lockup",
+        "cta"
+      ],
+      "engine": "non-blender",
+      "module": "brik-v3"
     }
   ],
   "genres": [

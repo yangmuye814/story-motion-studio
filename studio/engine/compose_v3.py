@@ -61,6 +61,12 @@ DEFAULT_BG = {
     "v3_roadmap": "#f8f9fa",
     "v3_fork": "#f8f9fa",
     "v3_blueprint": "#202124",
+    "v3_slash_title": "#ffffff",
+    "v3_odometer": "#f6ff1f",
+    "v3_sky_collage": "#2fa4ef",
+    "v3_pill_wall": "#ffffff",
+    "v3_ui_bento": "#008cff",
+    "v3_avatar_sweep": "#ffffff",
 }
 
 
@@ -99,6 +105,18 @@ def beat_foley_events(stype, t0, dur, has_wipe):
         ev += [("boing", t0 + 0.28), ("pop", t0 + 0.88), ("pop", t0 + 1.10), ("ding", t0 + 1.32)]
     elif stype == "v3_linear":
         ev += [("tick", t0 + 0.80), ("tick", t0 + 1.14), ("tick", t0 + 1.48), ("ding", t0 + 2.10)]
+    elif stype == "v3_slash_title":
+        ev += [("pop", t0 + 0.14), ("whoosh", t0 + 0.56), ("boing", t0 + 1.46), ("ding", t0 + 2.02)]
+    elif stype == "v3_odometer":
+        ev += [("tick", t0 + 0.18), ("tick", t0 + 0.36), ("tick", t0 + 0.54), ("tick", t0 + 0.72), ("ding", t0 + 1.28)]
+    elif stype == "v3_sky_collage":
+        ev += [("pop", t0 + 0.28), ("pop", t0 + 0.44), ("boing", t0 + 1.88), ("ding", t0 + 2.20)]
+    elif stype == "v3_pill_wall":
+        ev += [("pop", t0 + 0.18), ("pop", t0 + 0.34), ("pop", t0 + 0.50), ("ding", t0 + 0.88)]
+    elif stype == "v3_ui_bento":
+        ev += [("pop", t0 + 0.26), ("pop", t0 + 0.42), ("tick", t0 + 0.66), ("tick", t0 + 0.90), ("ding", t0 + 1.38)]
+    elif stype == "v3_avatar_sweep":
+        ev += [("tick", t0 + 0.16), ("tick", t0 + 0.36), ("whoosh", t0 + 0.72), ("boing", t0 + 1.56), ("ding", t0 + 2.04)]
     elif stype == "v3_finale":
         ev += [("boing", t0 + 0.45), ("ding", t0 + 1.35)]
     else:
