@@ -1,6 +1,6 @@
 ---
 name: story-motion-studio
-description: 主推「积木物理 V3」（Brik V3）的确定性中文代码动效视频引擎：40 类 BUCK × Google 明快几何物理模板 + 6 套高热度几何转场 + 8 套全题材自由组合配方 + 12 套 Blender 5.3 棚拍 3D + 69 套多风格/通用模板（共 127 实例），写 JSON 剧本即出 1080p30 MP4，内置硬质检门禁，同输入逐帧一致。
+description: 主推「积木物理 V3」（Brik V3）的确定性中文代码动效视频引擎：46 类明快几何物理与快闪发布模板 + 6 套高热度几何转场 + 9 套全题材自由组合配方 + 12 套 Blender 5.3 棚拍 3D + 69 套多风格/通用模板（共 133 实例），写 JSON 剧本即出 1080p30 MP4，内置硬质检门禁，同输入逐帧一致。
 ---
 
 # story-motion-studio · 代码动效视频工坊（V3）
@@ -23,22 +23,22 @@ python engine/build.py --list
 python engine/build.py scenes/v3_chart__scaling.json --qa
 python engine/build.py scenes/v3_chart__scaling.json --render
 
-# 4. 重建交互动效画廊（127 实例，默认首屏主推「积木物理 V3」+ 自由组合编排台）
+# 4. 重建交互动效画廊（133 实例，默认首屏主推「积木物理 V3」+ 自由组合编排台）
 python engine/gallery.py
 python -m http.server 8341 --bind 127.0.0.1
 ```
 
 首次在新机器运行需安装一次 `puppeteer-core`：`cd studio/runtime && npm install`。
 
-## 二、主推模块：积木物理 V3（Brik V3 · 40 内容积木 + 6 套几何转场 + 8 套自由组合配方）
+## 二、主推模块：积木物理 V3（Brik V3 · 46 内容积木 + 6 套几何转场 + 9 套自由组合配方）
 
 **新建视频默认优先使用「积木物理 V3」模块**，按题材自由挑选 6–8 镜组合（完整清单见 `studio/engine/brik_v3_module.json` 与 `studio/engine/brik_v3_recipes.json`）：
 
-- **开场与观点（8）**：`v3_hook`、`v3_question`、`v3_myth`、`v3_spotlight`、`v3_dialogue`、`v3_cards`、`v3_quote`、`v3_finale`
-- **数据与指标（9）**：`v3_metric`、`v3_counter`、`v3_chart`、`v3_donut`、`v3_squeeze`、`v3_progress`、`v3_delta`、`v3_heatmap`、`v3_sparkcards`
+- **开场与观点（11）**：`v3_slash_title`、`v3_sky_collage`、`v3_avatar_sweep`、`v3_hook`、`v3_question`、`v3_myth`、`v3_spotlight`、`v3_dialogue`、`v3_cards`、`v3_quote`、`v3_finale`
+- **数据与指标（10）**：`v3_odometer`、`v3_metric`、`v3_counter`、`v3_chart`、`v3_donut`、`v3_squeeze`、`v3_progress`、`v3_delta`、`v3_heatmap`、`v3_sparkcards`
 - **对比与筛选（7）**：`v3_compare`、`v3_cull`、`v3_switch`、`v3_vs`、`v3_spectrum`、`v3_before_after`、`v3_pros_cons`
 - **流程与演进（7）**：`v3_steps`、`v3_timeline`、`v3_checklist`、`v3_loop`、`v3_relay`、`v3_roadmap`、`v3_fork`
-- **架构与机理（9）**：`v3_bento`、`v3_code`、`v3_equation`、`v3_layers`、`v3_hub`、`v3_pyramid`、`v3_blueprint`、`v3_three`（零 Blender 实时 3D：`robot` / `layers`）
+- **架构与机理（11）**：`v3_pill_wall`、`v3_ui_bento`、`v3_bento`、`v3_code`、`v3_equation`、`v3_layers`、`v3_hub`、`v3_pyramid`、`v3_blueprint`、`v3_three`（零 Blender 实时 3D：`robot` / `layers`）
 - **6 套几何物理转场（`outWipeType`）**：`pill`（超级胶囊）、`blinds`（四色百叶斜切）、`blocks`（积木矩阵翻面）、`split`（双开舞台推门）、`star`（星芒花瓣）、`iris`（三环弹性圆球）— `compose_v3.py` 自动按镜轮换并同步生成 112 BPM 物理 Foley 配乐。
 
 ### 补充模块（按需选用）
