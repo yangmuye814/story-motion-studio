@@ -26,6 +26,8 @@ const EXE = IS_WIN ? '.exe' : '';
 function imageioFFmpeg() {
   const home = process.env.USERPROFILE || process.env.HOME || '';
   const roots = [
+    path.join(HERE, '..', '..', '.venv', 'Lib'),
+    path.join(HERE, '..', '..', '.venv', 'lib'),
     process.env.VIRTUAL_ENV ? path.join(process.env.VIRTUAL_ENV, 'Lib') : '',
     process.env.VIRTUAL_ENV ? path.join(process.env.VIRTUAL_ENV, 'lib') : '',
     process.env.CONDA_PREFIX ? path.join(process.env.CONDA_PREFIX, 'Lib') : '',

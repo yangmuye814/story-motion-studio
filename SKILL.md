@@ -20,7 +20,7 @@ description: 一键安装即用的确定性 AI 视频制作技能：输入任意
    ```bash
    python "<SKILL_DIR>/studio/engine/doctor.py" --install
    ```
-   > 仓库已内置全部出片所需静态资源（NotoSansSC 可变中文字体、GSAP、Three.js、12 套共 1,500 帧预烘焙 Blender 5.3 棚拍 3D 序列帧、3 张快闪商业摄影素材与 88 套质检通过的 HTML 模板），**不需要安装 Blender，也不需要手动配置 ffmpeg**。
+   > 所有依赖均自动装入 `<SKILL_DIR>/.venv/`（Python `numpy` + 内置 `ffmpeg`）与 `<SKILL_DIR>/studio/runtime/node_modules/`，所有缓存定向收拢在 `<SKILL_DIR>/.cache/`，**不污染全局环境**；仓库已自带中文字体、GSAP、Three.js 与 1,503 个离线 3D/摄影素材，无需装 Blender 或手配 ffmpeg。卸载时运行 `uninstall.ps1` / `uninstall.sh` 即可 0 残留全清。
 
 ---
 

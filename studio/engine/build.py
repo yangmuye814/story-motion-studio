@@ -75,12 +75,36 @@ def theme_css(html: str, theme: dict) -> str:
 INJECT_AT = "<script>\n/* ================="
 
 
+def skill_python() -> str:
+    """优先返回仓库自带隔离虚拟环境 <REPO>/.venv 中的 Python，不存在时回退 sys.executable。"""
+    repo = os.path.dirname(ROOT)
+    for rel in (os.path.join(".venv", "Scripts", "python.exe"), os.path.join(".venv", "bin", "python")):
+        p = os.path.join(repo, rel)
+        if os.path.exists(p):
+            return p
+    return sys.executable
+
+
 def ffmpeg_exe() -> str:
-    """ffmpeg 解析顺序：环境变量 → 技能自带 runtime/bin → 旧工作区 hf/bin → imageio 附带 → PATH。"""
-    cands = [os.environ.get("MG_FFMPEG"),
-             os.path.join(RUNTIME, "bin", "ffmpeg.exe"),
-             os.path.join(RUNTIME, "bin", "ffmpeg"),
-             os.path.join(ROOT, "..", "hf", "bin", "ffmpeg.exe")]
+    """ffmpeg 解析顺序：环境变量 → 隔离 .venv → 技能自带 runtime/bin → imageio 附带 → PATH。"""
+    repo = os.path.dirname(ROOT)
+    cands = [os.environ.get("MG_FFMPEG")]
+    # 优先查找仓库专属 .venv 内 imageio-ffmpeg 自带的二进制
+    for pat in (
+        os.path.join(repo, ".venv", "Lib", "site-packages", "imageio_ffmpeg", "binaries"),
+        os.path.join(repo, ".venv", "lib"),
+    ):
+        if os.path.isdir(pat):
+            for dirpath, _, files in os.walk(pat):
+                if dirpath.endswith(os.path.join("imageio_ffmpeg", "binaries")):
+                    for fn in sorted(files):
+                        if fn.startswith("ffmpeg"):
+                            cands.append(os.path.join(dirpath, fn))
+    cands += [
+        os.path.join(RUNTIME, "bin", "ffmpeg.exe"),
+        os.path.join(RUNTIME, "bin", "ffmpeg"),
+        os.path.join(ROOT, "..", "hf", "bin", "ffmpeg.exe"),
+    ]
     try:
         import imageio_ffmpeg
         cands.append(imageio_ffmpeg.get_ffmpeg_exe())

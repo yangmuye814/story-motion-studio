@@ -16,6 +16,29 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STUDIO = os.path.dirname(HERE)
 REPO = os.path.dirname(STUDIO)
 RUNTIME = os.path.join(STUDIO, "runtime")
+VENV_DIR = os.path.join(REPO, ".venv")
+CACHE_DIR = os.path.join(REPO, ".cache")
+
+
+def venv_python():
+    for rel in (os.path.join("Scripts", "python.exe"), os.path.join("bin", "python")):
+        p = os.path.join(VENV_DIR, rel)
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def isolated_env():
+    env = os.environ.copy()
+    pip_cache = os.path.join(CACHE_DIR, "pip")
+    npm_cache = os.path.join(CACHE_DIR, "npm")
+    pup_cache = os.path.join(CACHE_DIR, "puppeteer")
+    for d in (pip_cache, npm_cache, pup_cache):
+        os.makedirs(d, exist_ok=True)
+    env["PIP_CACHE_DIR"] = pip_cache
+    env["npm_config_cache"] = npm_cache
+    env["PUPPETEER_CACHE_DIR"] = pup_cache
+    return env
 
 
 def run_cmd(cmd, cwd=None):
@@ -27,14 +50,22 @@ def run_cmd(cmd, cwd=None):
 
 
 def install_deps():
+    env = isolated_env()
     req = os.path.join(REPO, "requirements.txt")
+    # 在技能目录下创建独立 .venv，不污染本机全局 Python，便于一键彻底卸载
+    vpy = venv_python()
+    if not vpy:
+        print(f"-> 创建独立 Python 隔离环境 ({VENV_DIR})...")
+        subprocess.run([sys.executable, "-m", "venv", VENV_DIR], check=False)
+        vpy = venv_python()
+    target_py = vpy or sys.executable
     if os.path.exists(req):
-        print("-> 安装 Python 依赖 (requirements.txt)...")
-        subprocess.run([sys.executable, "-m", "pip", "install", "-r", req], check=False)
+        print(f"-> 安装 Python 依赖到隔离环境 ({target_py})...")
+        subprocess.run([target_py, "-m", "pip", "install", "--disable-pip-version-check", "-r", req], env=env, check=False)
     npm = shutil.which("npm")
     if npm and os.path.exists(os.path.join(RUNTIME, "package.json")):
-        print("-> 安装 Node 依赖 (studio/runtime/package.json)...")
-        subprocess.run([npm, "install"], cwd=RUNTIME, check=False)
+        print(f"-> 安装 Node 依赖到技能目录 ({RUNTIME})...")
+        subprocess.run([npm, "install", "--no-audit", "--no-fund"], cwd=RUNTIME, env=env, check=False)
 
 
 def check_all():
@@ -56,10 +87,16 @@ def check_all():
     report("Python >= 3.10", py_ok, f"{sys.version.split()[0]} ({sys.executable})",
            "请安装 Python 3.10+")
 
-    # 2. numpy
-    np_ok = importlib.util.find_spec("numpy") is not None
-    report("Python numpy", np_ok, "已安装（用于物理 Foley 配乐合成）" if np_ok else "未安装",
-           "pip install -r requirements.txt")
+    # 2. numpy (优先检查隔离 .venv，若无则回退当前 Python)
+    vpy = venv_python()
+    if vpy:
+        np_ok, _ = run_cmd([vpy, "-c", "import numpy"])
+        np_detail = f"已装入隔离环境 ({vpy})" if np_ok else f"隔离环境缺 numpy ({vpy})"
+    else:
+        np_ok = importlib.util.find_spec("numpy") is not None
+        np_detail = "已安装（全局 Python，可用 --install 切至隔离 .venv）" if np_ok else "未安装"
+    report("Python numpy", np_ok, np_detail,
+           "python studio/engine/doctor.py --install")
 
     # 3. Node.js
     node = shutil.which("node")

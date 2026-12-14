@@ -10,11 +10,11 @@
 
 ---
 
-## 一键安装为 AI Agent 技能（30 秒装完即用）
+## 一键安装 & 一键彻底卸载（全隔离归类 · 零残留）
 
-前置条件：**Git**、**Python 3.10+**、**Node.js 18+** 与本机 **Chrome / Edge**（`ffmpeg` 随 `imageio-ffmpeg` 自动装好，**无需手动配环境变量，无需安装 Blender 或 AE/PR**）。
+前置条件：**Git**、**Python 3.10+**、**Node.js 18+** 与本机 **Chrome / Edge**（`ffmpeg` 随隔离环境内的 `imageio-ffmpeg` 自动装好，**无需手动配环境变量，无需安装 Blender 或 AE/PR，也不污染本机全局 Python / npm**）。
 
-### 方式 1：全自动一键安装（推荐 · 注册技能 + 装齐依赖 + 环境体检）
+### 1. 一键隔离安装（代码 + 隔离运行时 + 缓存统一归类 + 注册技能）
 
 **Windows（PowerShell）：**
 
@@ -28,15 +28,38 @@ irm https://raw.githubusercontent.com/yangmuye814/story-motion-studio/main/insta
 curl -fsSL https://raw.githubusercontent.com/yangmuye814/story-motion-studio/main/install.sh | bash
 ```
 
-> 安装脚本会自动把完整仓库（含全部离线字体、3D 帧与模板）克隆到 `~/.agents/skills/story-motion-studio`，自动关联到 `~/.claude/skills/`、`~/.codex/skills/`、`~/.cursor/skills/`（Windows 使用目录联接无需管理员权限），并运行 `doctor.py --install` 自动装齐 `numpy`、`imageio-ffmpeg`、`puppeteer-core`。再次运行同一条命令即可一键升级到最新版。
-
-### 方式 2：通过通用 Skills CLI 安装
+**也支持通用 Skills CLI：**
 
 ```bash
 npx skills add yangmuye814/story-motion-studio
 ```
 
-> 使用 `npx skills add` 安装后，首次在 Agent 中调用本技能时会自动检测并运行 `doctor.py --install` 补齐渲染依赖，同样零手工配置。
+### 2. 一键彻底卸载（4 大类全部清零，0 字节残留）
+
+不想用了随时一行命令把**技能代码、专属隔离软件（`.venv`/`ffmpeg`/`node_modules`）、全部缓存与临时渲染文件、Agent 注册链接**一次彻底删干净（绝不影响你电脑上原本的 Python / Node / Chrome 或其他项目）：
+
+**Windows（PowerShell）：**
+
+```powershell
+irm https://raw.githubusercontent.com/yangmuye814/story-motion-studio/main/uninstall.ps1 | iex
+```
+
+**macOS / Linux（Terminal）：**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/yangmuye814/story-motion-studio/main/uninstall.sh | bash
+```
+
+> 若只想释放磁盘空间（仅清缓存、临时渲染和隔离依赖，保留代码），可运行本地脚本加 `-CacheOnly`（Windows）或 `--cache-only`（macOS / Linux）。
+
+### 3. 全隔离 4 大类文件归类总表（均记账于 `.install-manifest.json`）
+
+| 归类 | 具体路径（全部收拢在安装目录下） | 卸载时处理 |
+| :--- | :--- | :--- |
+| **① 技能代码与离线素材** | `~/.agents/skills/story-motion-studio/`（88 套引擎、133 场景、字体、1,503 离线素材） | 连根删除 |
+| **② 专属隔离软件运行时** | `.venv/`（独立 Python `numpy` + `imageio-ffmpeg` 内置 `ffmpeg`）、`studio/runtime/node_modules/`（`puppeteer-core`） | 彻底删除（不碰全局 Python/npm） |
+| **③ 专属缓存与临时产物** | `.cache/`（`pip`/`npm`/`puppeteer` 缓存）、`studio/build/`、`studio/out/`、`__pycache__/`、系统临时目录 `puppeteer_dev_chrome_profile-*` | 彻底清空 |
+| **④ Agent 技能注册链接** | `~/.claude/skills/story-motion-studio`、`~/.codex/skills/story-motion-studio`、`~/.cursor/skills/story-motion-studio` | 精准断开移除 |
 
 ### 装完后在任意 Agent 里怎么用？
 
@@ -54,7 +77,7 @@ Agent 会自动走完：**解析内容 → 给出 2–3 套模板方案供你选
 
 | 必备环节 | 仓库内对应资产/工具 | 说明 |
 | :--- | :--- | :--- |
-| **交互式技能指令** | `SKILL.md` / `AGENTS.md` / `CLAUDE.md` / `install.ps1` / `install.sh` | 一键安装并教任意 Agent 按“选模板→写剧本→质检→出片”执行 |
+| **交互式技能与一键装卸** | `SKILL.md` / `AGENTS.md` / `CLAUDE.md` / `install.{ps1,sh}` / `uninstall.{ps1,sh}` | 一键隔离安装、4 大类清单记账与一键 0 残留卸载 |
 | **88 类参数化动效引擎** | `studio/shots/*.html` + `studio/engine/registry.json` | 46 类积木物理 V3（含 6 套快闪模板）+ 6 转场 + 25 专业图表/多风格 + 11 V2 |
 | **133 个现成场景与 9 套配方** | `studio/scenes/*.json` + `studio/engine/brik_v3_recipes.json` | 覆盖快闪发布、论文精读、硬核科普、产品发布、财经复盘、PK 评测等 |
 | **离线字体与动画运行时** | `studio/runtime/fonts/NotoSansSC-VF.ttf`、`gsap.min.js`、`three.min.js`、`v3_transitions.js` | 100% 离线打包，换机不缺字、不断网、不漂移 |
@@ -136,7 +159,8 @@ python engine/build.py scenes/v3_chart__scaling.json --render
 ```text
 story-motion-studio/
 ├── README.md                  # 项目总览与一键安装指南
-├── install.ps1 / install.sh   # Windows / macOS / Linux 一键安装技能与依赖脚本
+├── install.ps1 / install.sh   # Windows / macOS / Linux 一键隔离安装（.venv + .cache + 清单）
+├── uninstall.ps1 / uninstall.sh # Windows / macOS / Linux 一键 0 残留彻底卸载（4 大类全清）
 ├── SKILL.md                   # AI Agent 核心技能指令（内容解析→选模板→质检→出片）
 ├── AGENTS.md / CLAUDE.md      # 跨模型统一制片铁律（Codex / Cursor / Claude Code / Antigravity）
 ├── requirements.txt           # Python 依赖（numpy + imageio-ffmpeg）

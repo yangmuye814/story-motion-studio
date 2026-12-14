@@ -212,7 +212,7 @@ def main():
     wav = os.path.join(out_dir, f"_{slug}_score.wav")
     ev_str = ",".join(f"{k}@{t:.2f}" for k, t in sorted(foley, key=lambda x: x[1]))
     subprocess.run(
-        [sys.executable, os.path.join(HERE, "score_v3.py"), "--dur", f"{cur_t:.2f}", "--out", wav, "--events", ev_str],
+        [B.skill_python(), os.path.join(HERE, "score_v3.py"), "--dur", f"{cur_t:.2f}", "--out", wav, "--events", ev_str],
         check=True,
     )
 
