@@ -5,7 +5,7 @@
 本仓库是**100% 自包含离线出片引擎**：已随仓打包全部 **88 类参数化动效引擎**、**133 个可播模板预设**、**9 套题材自由组合配方**、**内置中文字体（NotoSansSC）+ GSAP + Three.js**、**12 套共 1,500 帧免装 Blender 预烘焙 3D 序列帧**、**3 张快闪商业摄影素材**、**8 帧无头浏览器硬质检**与 **NumPy 物理 Foley 配乐合成器**。同一份 JSON 剧本换任意电脑、换任意大模型，逐帧 100% 复刻。
 
 - **在线交互画廊 & V3 自由组合编排台（133 实例，主推「积木物理 V3」52 项）**：[打开在线画廊](https://yangmuye814.github.io/story-motion-studio/)
-- **示范成片下载/观看**：[《南京大学 ISCL 团队 14.1s 快闪发布短片》](showcase/compose_v3_iscl_launch.mp4) · [《$\pi_{0.5}$ 开放世界泛化》40.4s 论文精读](showcase/compose_v3_pi05.mp4)
+- **示范成片下载/观看**：[《$\pi_{0.5}$ 开放世界泛化》40.4s 完整成片](showcase/compose_v3_pi05.mp4)
 - **AI Agent 技能入口**：[SKILL.md](SKILL.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [网页大模型提示词](docs/PROMPT_FOR_ANY_MODEL.md)
 
 ---
@@ -61,13 +61,22 @@ curl -fsSL https://raw.githubusercontent.com/yangmuye814/story-motion-studio/mai
 | **③ 专属缓存与临时产物** | `.cache/`（`pip`/`npm`/`puppeteer` 缓存）、`studio/build/`、`studio/out/`、`__pycache__/`、系统临时目录 `puppeteer_dev_chrome_profile-*` | 彻底清空 |
 | **④ Agent 技能注册链接** | `~/.claude/skills/story-motion-studio`、`~/.codex/skills/story-motion-studio`、`~/.cursor/skills/story-motion-studio` | 精准断开移除 |
 
-### 装完后在任意 Agent 里怎么用？
+### 装完后怎么调用？（技能名：`story-motion-studio`）
 
-在 **Claude Code / Codex / Cursor / Antigravity / Windsurf** 中直接对话即可（无需打开本仓库目录）：
+本技能注册名称为 **`story-motion-studio`**，在不同 AI Agent 中的调用方式如下：
 
-- *"用 `story-motion-studio` 技能，把这篇论文/网页做成 35 秒科普视频，先给我推荐几个合适的模板组合"*
-- *"调用 `story-motion-studio` 技能，按 14 秒快闪发布风格给我们的新产品做一条宣发短片"*
-- *"启动 `story-motion-studio` 本地画廊，我想自己挑几个 V3 模板自由拼一条 40 秒视频"*
+| Agent 平台 | 推荐调用方式（斜杠命令 / 显式唤起） |
+| :--- | :--- |
+| **Claude Code** | 直接输入 **`/story-motion-studio`** + 你的视频内容 |
+| **Antigravity** | 输入 **`/story-motion-studio`** 或直接说「用 `story-motion-studio` 技能帮我做个视频……」 |
+| **OpenAI Codex** | 输入 **`$story-motion-studio`**（或 `/story-motion-studio`）+ 你的视频内容 |
+| **Cursor / Windsurf / 其他** | 对话里直接说「调用 `story-motion-studio` 技能，把这段内容做成视频……」即可自动匹配 `SKILL.md` |
+
+调用示例（无需打开本仓库目录）：
+
+- `/story-motion-studio 把这篇论文/网页做成 35 秒科普视频，先给我推荐几个合适的模板组合`
+- `/story-motion-studio 按 14 秒快闪发布风格给我们的新产品做一条宣发短片`
+- `/story-motion-studio 启动本地画廊，我想自己挑几个 V3 模板自由拼一条 40 秒视频`
 
 Agent 会自动走完：**解析内容 → 给出 2–3 套模板方案供你选择 → 写 JSON 剧本 → 8 帧硬质检 → 1080p30 渲染与 Foley 配乐 → 视觉自检拼图 → 交付 MP4**。
 
@@ -105,19 +114,13 @@ Agent 会自动走完：**解析内容 → 给出 2–3 套模板方案供你选
 
 ## 视觉效果一览
 
-### 1. 爆款快闪发布风（1:1 复刻 Venmo 级蓝白电光黄 · 6 镜配方 `fast_launch`）
-
-> 实战样例：南京大学智能感知与通信实验室（ISCL）软硬协同高性能 AI 算法团队 14.1s 快闪发布短片（`studio/content/v3_iscl_launch.json` → `showcase/compose_v3_iscl_launch.mp4`）。
-
-![ISCL 算法团队 14.1s 6 镜快闪发布短片总览](showcase/v3_iscl_launch_sheet.png)
-
-### 2. 学术科普与论文精读风（BUCK × Google 明快几何物理风 · V3）
+### 1. 学术科普与论文精读风（BUCK × Google 明快几何物理风 · V3）
 
 > 实战样例：Physical Intelligence 论文《$\pi_{0.5}$: Open-World Generalization》八镜无缝连贯可视化（暖云白 / Google 红 / 黄 / 蓝 / 绿五色世界 + 几何铺屏转场 + 36 处物理 Foley 音效）。
 
 ![π0.5 八镜无缝连贯成片总览](showcase/pi05_8beat_sheet.png)
 
-### 3. Blender 5.3 明快棚拍 3D 机械臂与芯片特效（内置 12 套预烘焙帧，不装 Blender 直接出片）
+### 2. Blender 5.3 明快棚拍 3D 机械臂与芯片特效（内置 12 套预烘焙帧，不装 Blender 直接出片）
 
 ![Blender 5.3 明快棚拍 3D 机械臂特写](showcase/pi05_blender_3d.png)
 
@@ -138,9 +141,9 @@ python -m http.server 8341 --bind 127.0.0.1
 # 浏览器打开 http://127.0.0.1:8341/gallery/index.html
 
 # 3. 校验并一键生成正式 MP4 + Foley 配乐 + 终审拼图
-python engine/validate.py content/v3_iscl_launch.json
-python engine/compose_v3.py content/v3_iscl_launch.json
-# 产出：studio/out/compose_v3_iscl_launch.mp4 与 studio/out/compose_v3_iscl_launch_sheet.png
+python engine/validate.py content/v3_pi05.json
+python engine/compose_v3.py content/v3_pi05.json
+# 产出：studio/out/compose_v3_pi05.mp4 与 studio/out/compose_v3_pi05_sheet.png
 
 # 4. 单镜调试与硬质检
 python engine/build.py --list
@@ -170,7 +173,7 @@ story-motion-studio/
 │   ├── DATAFLOW.md            # 7 阶段完整确定性数据流、跨机复刻与维护 SOP
 │   ├── BLENDER_STUDIO_GUIDE.md # Blender 5.3 明快棚拍 3D 资产制作规范
 │   └── PROMPT_FOR_ANY_MODEL.md # 给任意网页大模型即贴即用的单次制片提示词
-├── showcase/                  # 示范成片 MP4（ISCL 快闪短片 / π0.5 论文精读）与预览拼图
+├── showcase/                  # 示范成片 MP4（π0.5 论文精读）与预览拼图
 └── studio/                    # 100% 自包含确定性代码动效核心引擎
     ├── schema/                # v3_film.schema.json 严格剧本契约
     ├── engine/                # doctor / validate / build / compose_v3 / contact_sheet / gallery / qa / score_v3 / registry
@@ -178,6 +181,6 @@ story-motion-studio/
     ├── assets/                # 12 套共 1,500 帧预烘焙 Blender 3D 序列帧 + 3 张快闪实拍摄影素材
     ├── shots/                 # 88 类 QA 通过的参数化 HTML 动效模板
     ├── scenes/                # 133 个开箱即用单镜 JSON 示例（同时作为槽位字典）
-    ├── content/               # 完整多镜正式剧本（v3_iscl_launch.json / v3_pi05.json 等）
+    ├── content/               # 完整多镜正式剧本（v3_pi05.json / v3_showcase.json 等）
     └── gallery/               # 133 实例交互画廊与 V3 自由组合编排台
 ```
