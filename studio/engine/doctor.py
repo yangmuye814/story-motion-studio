@@ -97,13 +97,24 @@ def check_all():
     else:
         report("Chrome / Edge", False, "跳过（缺 Node.js）")
 
-    # 7. Pre-baked 3D frames (no Blender required)
-    frames_dir = os.path.join(STUDIO, "assets", "pi05_3d")
-    fcount = len([f for f in os.listdir(frames_dir) if f.endswith(".jpg")]) if os.path.isdir(frames_dir) else 0
-    report("预烘焙 3D 序列帧", fcount >= 150, f"{fcount} 帧（无需装 Blender 即可直接出片）",
-           "确认已完整拉取 studio/assets/pi05_3d/")
+    # 7. Bundled offline runtime assets (font + GSAP + Three.js)
+    font_ok = os.path.exists(os.path.join(RUNTIME, "fonts", "NotoSansSC-VF.ttf"))
+    gsap_ok = os.path.exists(os.path.join(RUNTIME, "gsap.min.js"))
+    three_ok = os.path.exists(os.path.join(RUNTIME, "three.min.js"))
+    report("内置离线运行时", font_ok and gsap_ok and three_ok,
+           "NotoSansSC 字体 + GSAP + Three.js 完整就绪" if (font_ok and gsap_ok and three_ok) else "缺少内置字体或 JS 库",
+           "确认完整拉取了 studio/runtime/ 目录")
 
-    # 8. Optional Blender
+    # 8. Pre-baked 3D frames & photorealistic fast_launch assets (no Blender required)
+    assets_root = os.path.join(STUDIO, "assets")
+    total_assets = 0
+    if os.path.isdir(assets_root):
+        for _, _, files in os.walk(assets_root):
+            total_assets += sum(1 for f in files if f.lower().endswith((".jpg", ".jpeg", ".png")))
+    report("预烘焙 3D 与实拍素材", total_assets >= 1500, f"{total_assets} 个离线素材（12 套 Blender 3D + 快闪摄影卡，免装 Blender）",
+           "确认完整拉取了 studio/assets/ 目录")
+
+    # 9. Optional Blender
     bl = shutil.which("blender") or next(
         (p for p in [
             r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe",
