@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""V3 无缝几何接力编排器（校验 → 装配 → 质检 → 渲染 → Foley 配乐 → 封装 → 自动拼图）
+"""V3 无缝几何接力编排器（校验 → 装配 → 增量缓存/质检 → 渲染 → Foley 配乐 → 封装 → 拼图/三时刻审片/自动审片单）
 
 用法：
     python engine/compose_v3.py content/v3_pi05.json
     python engine/compose_v3.py content/v3_pi05.json --dry
+    python engine/compose_v3.py content/v3_pi05.json --ver v2
+    python engine/compose_v3.py content/v3_pi05.json --no-cache
 """
+import argparse
+import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 
@@ -15,6 +20,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import build as B  # noqa: E402
 import contact_sheet as CS  # noqa: E402
+import review_v3 as RV  # noqa: E402
 import validate as V  # noqa: E402
 
 DEFAULT_BG = {
@@ -126,13 +132,30 @@ def beat_foley_events(stype, t0, dur, has_wipe):
     return ev
 
 
+def _beat_hash(html_rel: str, dur: float, fps: int = 30, crf: int = 17) -> str:
+    html_abs = os.path.join(ROOT, html_rel)
+    h = hashlib.sha256()
+    with open(html_abs, "rb") as f:
+        h.update(f.read())
+    h.update(f"|fps={fps}|crf={crf}|dur={dur:.3f}".encode("utf-8"))
+    return h.hexdigest()
+
+
 def main():
-    args = sys.argv[1:]
-    if not args:
-        raise SystemExit("用法: python engine/compose_v3.py content/v3_pi05.json [--dry] [--skip-validate]")
-    dry = "--dry" in args
-    skip_val = "--skip-validate" in args
-    src = [a for a in args if not a.startswith("-")][0]
+    ap = argparse.ArgumentParser(description="V3 无缝几何接力编排器")
+    ap.add_argument("script", help="剧本 JSON 路径，如 content/v3_pi05.json")
+    ap.add_argument("--dry", action="store_true", help="仅预演时间线、转场与音效计划")
+    ap.add_argument("--skip-validate", action="store_true", help="跳过 validate.py 前置校验")
+    ap.add_argument("--no-cache", action="store_true", help="禁用单镜 SHA-256 增量缓存，强制全量重渲")
+    ap.add_argument("--ver", default=None, help="版本快照后缀，如 v1 / v2（同步导出 *_<ver>.mp4 与 *_<ver>_sheet.png）")
+    ap.add_argument("--no-review", action="store_true", help="跳过自动生成三时刻审片图与审片报告")
+    a = ap.parse_args()
+
+    dry = a.dry
+    skip_val = a.skip_validate
+    use_cache = not a.no_cache
+    ver = a.ver.strip() if a.ver else None
+    src = a.script
     if not os.path.exists(src):
         src = os.path.join(ROOT, src)
 
@@ -193,17 +216,27 @@ def main():
         print(f"总时长 {cur_t:.1f}s / {len(foley)} 处物理音效（--dry 结束）")
         return
 
+    out_dir = os.path.join(ROOT, "out")
+    os.makedirs(out_dir, exist_ok=True)
     mp4s = []
     for stype, payload, name, dur in plan:
         rel, nm, d = B.build_from_payload(stype, payload, name, theme_name=theme, motion_name=motion)
+        sha_path = os.path.join(out_dir, f"_gen_{nm}.sha256")
+        mp4_path = os.path.join(out_dir, f"_gen_{nm}.mp4")
+        cur_sha = _beat_hash(rel, d, fps=30, crf=17)
+        cached_sha = open(sha_path, encoding="utf-8").read().strip() if os.path.exists(sha_path) else ""
+        if use_cache and cached_sha == cur_sha and os.path.exists(mp4_path):
+            print(f"CACHE out/_gen_{nm}.mp4  (未变化，跳过重渲)")
+            mp4s.append(mp4_path)
+            continue
         if not B.qa(rel, d, nm, quiet=False):
             raise SystemExit(f"质检未过: {nm}，已拦下出片")
         mp4 = B.render(rel, nm, d, quiet=True)
+        with open(sha_path, "w", encoding="utf-8") as sf:
+            sf.write(cur_sha)
         mp4s.append(mp4)
 
     ff = B.ffmpeg_exe()
-    out_dir = os.path.join(ROOT, "out")
-    os.makedirs(out_dir, exist_ok=True)
     concat_txt = os.path.join(out_dir, f"_{slug}_concat.txt")
     with open(concat_txt, "w", encoding="utf-8") as f:
         for p in mp4s:
@@ -228,11 +261,30 @@ def main():
     print("成片封装 ", out_mp4)
     subprocess.run(cmd, check=True)
 
-    # 自动生成 4xN 视觉自检总览拼图，供人工或任意大模型闭环复核
+    # 自动生成平衡列数拼图、三时刻审片图与定性审片报告
     sheet_png = os.path.join(out_dir, f"compose_{slug}_sheet.png")
-    CS.make_sheet(out_mp4, sheet_png, durs=durs, fps=30, cols=4)
+    CS.make_sheet(out_mp4, sheet_png, durs=durs, fps=30, cols=0)
+
+    audit_png = None
+    review_md = None
+    if not a.no_review:
+        audit_png = os.path.join(out_dir, f"compose_{slug}_audit.png")
+        CS.make_audit_sheet(out_mp4, audit_png, durs=durs, fps=30)
+        review_md, _ = RV.generate_review(src, out_mp4=out_mp4, sheet_png=sheet_png, audit_png=audit_png, ver=ver)
+
+    if ver:
+        ver_mp4 = os.path.join(out_dir, f"compose_{slug}_{ver}.mp4")
+        ver_sheet = os.path.join(out_dir, f"compose_{slug}_{ver}_sheet.png")
+        shutil.copy2(out_mp4, ver_mp4)
+        shutil.copy2(sheet_png, ver_sheet)
+        print(f"VER   {ver_mp4}")
+
     print(f"DONE  {out_mp4}  ({cur_t:.1f}s)")
     print(f"SHEET {sheet_png}")
+    if audit_png:
+        print(f"AUDIT {audit_png}")
+    if review_md:
+        print(f"REVIEW {review_md}")
 
 
 if __name__ == "__main__":

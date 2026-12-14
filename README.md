@@ -78,7 +78,7 @@ curl -fsSL https://raw.githubusercontent.com/yangmuye814/story-motion-studio/mai
 - `/story-motion-studio 按 14 秒快闪发布风格给我们的新产品做一条宣发短片`
 - `/story-motion-studio 启动本地画廊，我想自己挑几个 V3 模板自由拼一条 40 秒视频`
 
-Agent 会自动走完：**解析内容 → 给出 2–3 套模板方案供你选择 → 写 JSON 剧本 → 8 帧硬质检 → 1080p30 渲染与 Foley 配乐 → 视觉自检拼图 → 交付 MP4**。
+Agent 会自动走完 **「三门禁 · 自我审片 + 多轮共创打磨」** 闭环：**解析内容 → 给出 2–3 套模板方案供你选分镜 → 写 JSON 剧本 → 8 帧硬质检 → 1080p30 渲染与 Foley 配乐 → 3 时刻审片图 + 6 维定性自我审片（0 FAIL 自修过关） → 呈递 `v1` 并与你多轮增量打磨（秒级缓存重渲 `v2`/`v3`）→ 定稿交付 MP4**。
 
 ---
 
@@ -93,7 +93,8 @@ Agent 会自动走完：**解析内容 → 给出 2–3 套模板方案供你选
 | **1,503 个离线 3D 与摄影素材** | `studio/assets/b3d_*` + `pi05_3d`（12 套 1,500 帧）+ `fast_launch/`（3 张写实摄影） | **不装 Blender 也能直接出 3D 棚拍特效与写实云层快闪** |
 | **前置校验与 8 帧硬质检** | `studio/schema/v3_film.schema.json`、`studio/engine/validate.py`、`studio/engine/qa.mjs` | 出片前自动拦下文字重叠、边缘裁切、超长孤字与末尾句号 |
 | **确定性逐帧渲染与配乐** | `studio/runtime/render_cdp.mjs`、`studio/engine/compose_v3.py`、`studio/engine/score_v3.py` | 无头 Chrome 精确步进 `tl.time(t)` + NumPy 合成 112 BPM 物理 Foley 音轨 |
-| **视觉终审拼图与交互画廊** | `studio/engine/contact_sheet.py`、`studio/engine/gallery.py`、`studio/gallery/` | 自动出每镜高光拼图自检；画廊支持实时试播与自由组合导出 JSON |
+| **视觉审片与多轮增量打磨** | `studio/engine/review_v3.py`、`studio/engine/contact_sheet.py`、`docs/REVIEW_RUBRIC.md` | 自动生成 `*_audit.png`（3 时刻）+ `*_review.md` 六维审片单，支持 `--ver v2` 单镜 SHA-256 增量快渲 |
+| **交互式本地与在线画廊** | `studio/engine/gallery.py`、`studio/gallery/` | 133 实例实时试播与「V3 自由组合编排台」一键导出剧本 JSON |
 
 ---
 
@@ -140,10 +141,16 @@ python engine/gallery.py
 python -m http.server 8341 --bind 127.0.0.1
 # 浏览器打开 http://127.0.0.1:8341/gallery/index.html
 
-# 3. 校验并一键生成正式 MP4 + Foley 配乐 + 终审拼图
+# 3. 校验并一键生成正式 MP4 + Foley 配乐 + 拼图/三时刻审片图/审片单
 python engine/validate.py content/v3_pi05.json
-python engine/compose_v3.py content/v3_pi05.json
-# 产出：studio/out/compose_v3_pi05.mp4 与 studio/out/compose_v3_pi05_sheet.png
+python engine/compose_v3.py content/v3_pi05.json --ver v1
+# 产出：
+#   studio/out/compose_v3_pi05.mp4        （正式成片 & _v1.mp4 快照）
+#   studio/out/compose_v3_pi05_sheet.png  （每镜高光拼图）
+#   studio/out/compose_v3_pi05_audit.png  （3×N 每镜 22%/62%/88% 三时刻审片图）
+#   studio/out/compose_v3_pi05_review.md  （六维定性+定量自我审片单）
+# 二轮交互微调只需改对应镜头 JSON 并重跑，未改动镜头自动命中缓存秒过：
+python engine/compose_v3.py content/v3_pi05.json --ver v2
 
 # 4. 单镜调试与硬质检
 python engine/build.py --list
@@ -170,13 +177,14 @@ story-motion-studio/
 ├── NOTICE.md                  # 第三方字体与运行时归属说明
 ├── index.html                 # GitHub Pages 入口（直达 133 实例在线画廊）
 ├── docs/
-│   ├── DATAFLOW.md            # 7 阶段完整确定性数据流、跨机复刻与维护 SOP
+│   ├── DATAFLOW.md            # 8 阶段完整确定性数据流、跨机复刻与维护 SOP
+│   ├── REVIEW_RUBRIC.md       # 六维定性自我审片标准与门禁自修速查表
 │   ├── BLENDER_STUDIO_GUIDE.md # Blender 5.3 明快棚拍 3D 资产制作规范
 │   └── PROMPT_FOR_ANY_MODEL.md # 给任意网页大模型即贴即用的单次制片提示词
 ├── showcase/                  # 示范成片 MP4（π0.5 论文精读）与预览拼图
 └── studio/                    # 100% 自包含确定性代码动效核心引擎
     ├── schema/                # v3_film.schema.json 严格剧本契约
-    ├── engine/                # doctor / validate / build / compose_v3 / contact_sheet / gallery / qa / score_v3 / registry
+    ├── engine/                # doctor / validate / build / compose_v3 / review_v3 / contact_sheet / gallery / qa / score_v3 / registry
     ├── runtime/               # 内置 NotoSansSC 字体、GSAP、Three.js、v3_transitions、render_cdp.mjs、package.json
     ├── assets/                # 12 套共 1,500 帧预烘焙 Blender 3D 序列帧 + 3 张快闪实拍摄影素材
     ├── shots/                 # 88 类 QA 通过的参数化 HTML 动效模板

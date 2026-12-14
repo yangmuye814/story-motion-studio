@@ -1,35 +1,38 @@
 # 完整确定性制片数据流与仓库维护指南
 
-本文档拆解本仓库从「一篇论文 / 选题资料」到「1080p 30fps 成片 MP4 + 视觉自检拼图」的 **7 阶段完整数据流**，确保：
+本文档拆解本仓库从「一篇论文 / 选题资料」到「1080p 30fps 成片 MP4 + 三时刻审片图 + 六维自我审片单 + 多轮增量打磨」的 **8 阶段完整数据流**，确保：
 1. **任意新电脑**克隆后可 100% 复刻完全一致的成片（包括逐帧一致的动画、配乐与 3D 序列帧）；
 2. **任意大模型**（Claude / GPT / Codex / DeepSeek / Qwen / Gemini）接入后都能稳定产出同等视觉品质；
 3. 长期迭代维护仓库时，视觉质感只升不降、不引入退化。
 
 ---
 
-## 一、7 阶段确定性数据流全景
+## 一、8 阶段确定性数据流全景
 
 ```mermaid
 flowchart LR
-  S0["0. 选题/论文资料"] --> S1["1. 结构化剧本<br/>content/*.json"]
+  S0["0. 选题/资料 + 分镜签字"] --> S1["1. 结构化剧本<br/>content/*.json"]
   S1 --> S2["2. 剧本校验<br/>validate.py + Schema"]
   S2 --> S3["3. 参数化装配<br/>build.py + shots/*.html"]
   S3 --> S4["4. 8 帧硬质检<br/>qa.mjs (Headless Chrome)"]
-  S4 --> S5["5. CDP 逐帧渲染<br/>render_cdp.mjs (30fps)"]
+  S4 --> S5["5. SHA-256 增量渲染<br/>render_cdp.mjs (30fps)"]
   S5 --> S6["6. Foley 配乐与无损拼接<br/>score_v3.py + ffmpeg"]
-  S6 --> S7["7. 视觉总览拼图复核<br/>contact_sheet.py → *_sheet.png"]
-  B3D["可选: blender_pi05.py<br/>或内置 assets/pi05_3d/"] -.-> S3
+  S6 --> S7["7. 拼图与三时刻审片图<br/>contact_sheet.py → _sheet & _audit"]
+  S7 --> S8["8. 定性自审 + 多轮打磨<br/>review_v3.py + REVIEW_RUBRIC"]
+  S8 -. "制作人批注改单镜" .-> S1
+  B3D["可选: blender_pi05.py<br/>或内置 12 套预烘焙 3D"] -.-> S3
 ```
 
 | 阶段 | 输入 | 执行器 | 输出 | 确定性保障 |
 | :--- | :--- | :--- | :--- | :--- |
-| `1. 编剧` | 原始资料 + 提示词 | 人类或任意 LLM | `studio/content/<slug>.json` | 遵守 [v3_film.schema.json](../studio/schema/v3_film.schema.json) |
+| `1. 编剧` | 原始资料 + 门禁 1 签字方案 | 人类或任意 LLM | `studio/content/<slug>.json` | 遵守 [v3_film.schema.json](../studio/schema/v3_film.schema.json) |
 | `2. 前检` | `content/<slug>.json` | `engine/validate.py` | Pass / 精确报错行 | 拦截未知字段、超长孤字换行、末尾句号、缺失 3D 帧 |
 | `3. 装配` | JSON + `shots/*.html` + `themes/` + `motion.js` | `engine/build.py` | `build/_gen_<slug>_NN.html` | 纯数据注入 `window.SHOT`，自动注入下镜 `outWipe` |
 | `4. 质检` | `build/_gen_*.html` | `engine/qa.mjs` | 8 时刻着墨检测结果 | 实测字形着墨边界，防出画/裁切/重叠/撞字幕 |
-| `5. 渲染` | 通过质检的 HTML | `runtime/render_cdp.mjs` | `out/_gen_<slug>_NN.mp4` | 暂停 GSAP 时间线，按 `tl.time(t)` 逐帧截屏直喂 x264 |
+| `5. 增量渲染` | 通过质检的 HTML + SHA-256 | `compose_v3.py` + `render_cdp.mjs` | `out/_gen_<slug>_NN.mp4` | 单镜 SHA-256 命中即跳过重渲；未命中按 `tl.time(t)` 逐帧截屏 |
 | `6. 音画封装` | 各镜 MP4 + 音效事件表 | `score_v3.py` + `ffmpeg` | `out/compose_<slug>.mp4` | 固定 RNG 种子合成木琴+Foley，`-c:v copy` 无损拼接 |
-| `7. 终审拼图` | 成品 MP4 + 每镜时长 | `engine/contact_sheet.py` | `out/compose_<slug>_sheet.png` | 每镜 60% 高光时刻拼 `4×N` 总览图，供人或 AI 看图终审 |
+| `7. 双图抽帧` | 成品 MP4 + 每镜时长 | `engine/contact_sheet.py` | `_sheet.png` + `3×N` `_audit.png` | 黄金帧总览 + 每镜 `22%/62%/88%` 三时刻全周期图 |
+| `8. 自我审片` | 剧本 + QA JSON + `_audit.png` | `engine/review_v3.py` + Agent | `out/compose_<slug>_review.md` | 对照 [REVIEW_RUBRIC.md](REVIEW_RUBRIC.md) 六维自检，0 FAIL 才呈递制作人打磨 |
 
 ---
 
